@@ -79,7 +79,7 @@ export const instruments = [
     name: 'HiChord',
     maker: 'HiChord',
     kind: 'Pocket chord instrument',
-    photo: { src: '/images/altar/hichord', w: 880, h: 660, alt: 'The HiChord, a small dark chord instrument with cream keys and yellow and red buttons, beside an OP-1 on a dark blanket' },
+    photo: { src: '/images/altar/hichord-upright', w: 880, h: 660, alt: 'The HiChord, a small dark chord instrument with cream keys and yellow and red buttons, beside an OP-1 on a dark blanket' },
     role: 'Harmony: whole chords at the press of a key.',
     why: 'It makes harmony immediate and tactile, which makes it easy to follow a feeling rather than a theory book.',
     sound: 'The tender chords that make haunted music feel like comfort.',
