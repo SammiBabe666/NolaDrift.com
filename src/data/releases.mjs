@@ -151,7 +151,7 @@ export const releases = [
     slug: 'breath-you-forgot-to-take',
     title: 'Breath You Forgot to Take',
     type: 'Single',
-    date: '2026', // exact release date: artist to confirm (YYYY-MM-DD)
+    date: '2026-07', // July 2026 (add the day as YYYY-MM-DD if wanted)
     cover: '/images/breath-you-forgot-to-take',
     coverAlt: 'Breath You Forgot to Take cover: the words Nola Drift in black distressed typewriter letters on white',
     bandcampId: null,

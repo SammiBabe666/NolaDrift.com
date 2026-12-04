@@ -25,7 +25,9 @@ export const ext = (href, text, cls = '') =>
   `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ''} rel="noopener" target="_blank">${text}<span class="vh"> (opens in a new tab)</span></a>`;
 
 export const fmtDate = (iso) =>
-  /^\d{4}$/.test(iso) ? iso : new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  /^\d{4}$/.test(iso) ? iso
+  : /^\d{4}-\d{2}$/.test(iso) ? new Date(iso + '-01T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' })
+  : new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 // ── Icons & motifs (original artwork) ────────────────────────
 export const moth = (cls = 'moth') => `<svg class="${cls}" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#moth"/></svg>`;
