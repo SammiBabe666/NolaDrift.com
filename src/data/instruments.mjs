@@ -1,0 +1,100 @@
+// ─────────────────────────────────────────────────────────────
+// THE ALTAR — instrument collection
+// `photo`: { src, w, h, alt } — src without extension; expects .webp + .jpg in public/images/altar/.
+//          While null, the card shows an atmospheric placeholder.
+// `inHerWords`: a line from the artist about this machine. Null until provided.
+// The `role`, `why` and `sound` text is a first draft for the artist to approve.
+// ─────────────────────────────────────────────────────────────
+
+export const altarIntro = {
+  photo: { src: '/images/altar/altar-desk', w: 1800, h: 475, alt: 'The altar at night: OP-1, K.O. Sidekick mixer, EP-1320 Medieval and OP-XY side by side, screens and pads glowing' },
+  motto: 'Small machines. Big feelings.',
+  text: [
+    'No wall of rack gear, no glowing studio monitor at the centre of everything. The Nola Drift sound comes from instruments that fit in a bag, run on batteries, and ask to be touched.',
+    'Small machines come with limits: a handful of tracks, a little memory, a single screen. Those limits are the point. They force decisions, invite accidents, and keep the music close to the hands instead of buried in a mouse and a timeline.',
+    'You don’t need to know anything about synthesizers to read this page. Think of it as a shelf of familiars: each one with its own temperament, each one bringing something different into the ritual.',
+  ],
+};
+
+export const instruments = [
+  {
+    id: 'p6',
+    name: 'Roland P-6',
+    maker: 'Roland · AIRA Compact',
+    kind: 'Granular sampler',
+    photo: { src: '/images/altar/p6', w: 827, h: 620, alt: 'The Roland P-6 sampler on an orange stand, its six white pads and gold knobs on a wooden desk' },
+    role: 'Capturing and twisting sound: a pocket sampler for chopping, stretching and replaying fragments.',
+    why: 'Its granular engine can take any sound — a voice, a breath, a bell — and smear it into slow clouds and shimmering textures.',
+    sound: 'Grains of memory. Ordinary recordings turned into something half-remembered.',
+    inHerWords: null,
+  },
+  {
+    id: 'op-xy',
+    name: 'Teenage Engineering OP-XY',
+    maker: 'Teenage Engineering',
+    kind: 'Synthesizer & sequencer',
+    photo: { src: '/images/altar/op-xy', w: 1000, h: 750, alt: 'The black Teenage Engineering OP-XY on an orange stand, lit by a warm lamp' },
+    role: 'Composing and arranging: a whole small studio of synth engines, drums and sequencing in one slab.',
+    why: 'Deep sequencing in a compact body means whole pieces can grow away from the computer.',
+    sound: 'The pulse underneath: patterns, drones and the ritual rhythms that hold a track together.',
+    inHerWords: null,
+    extra: 'Also a playground for custom Open-XY firmware experiments.',
+  },
+  {
+    id: 'op-1',
+    name: 'Teenage Engineering OP-1',
+    maker: 'Teenage Engineering · the original, not OP-1 Field',
+    kind: 'Portable synthesizer, sampler & tape',
+    photo: { src: '/images/altar/op-1', w: 720, h: 540, alt: 'The original OP-1 on a desk, its screen glowing with a red and blue plugin graphic' },
+    role: 'Sketching and building: synths, sampling and a four-track tape machine in one tiny instrument.',
+    why: 'A cult instrument with a playful screen and tape workflow. On a modded unit it also runs community plugins, including Nola Drift’s own: Hollow Saint, Bloodmoon and the Tarot Oracle.',
+    sound: 'Tape warmth, strange engines and happy accidents.',
+    inHerWords: null,
+    link: { path: '/workshop/#op-1', label: 'See the OP-1 creations' },
+  },
+  {
+    id: 'ep-1320',
+    name: 'Teenage Engineering EP-1320',
+    maker: 'Teenage Engineering · medieval',
+    kind: 'Sampler & drum machine',
+    photo: { src: '/images/altar/ep-1320', w: 1000, h: 553, alt: 'The EP-1320 Medieval sampler with illuminated-manuscript A B C D pads, between lit candles before a ruined cathedral' },
+    role: 'Beats and sampled sound: a sampler with a medieval soul.',
+    why: 'Its sound library leans into old instruments and ancient textures: a natural fit for cathedral atmospheres.',
+    sound: 'Ritual percussion, old-world tones, the medieval undercurrent.',
+    inHerWords: null,
+  },
+  {
+    id: 'hichord',
+    name: 'HiChord',
+    maker: 'HiChord',
+    kind: 'Pocket chord instrument',
+    photo: null,
+    role: 'Harmony: whole chords at the press of a key.',
+    why: 'It makes harmony immediate and tactile, which makes it easy to follow a feeling rather than a theory book.',
+    sound: 'The tender chords that make haunted music feel like comfort.',
+    inHerWords: null,
+  },
+  {
+    id: 'wind',
+    name: 'Wind instruments',
+    maker: 'Breath',
+    kind: 'Acoustic',
+    photo: null,
+    role: 'Breath, melody and air in the room.',
+    why: 'Breath is the most human sound there is. It keeps the electronics from ever feeling cold.',
+    sound: 'Breath as texture: the living voice inside the static.',
+    inHerWords: null,
+    placeholder: 'Which wind instruments? (Artist to confirm.)',
+  },
+  {
+    id: 'zoom-r4',
+    name: 'Zoom R4',
+    maker: 'Zoom · MultiTrak',
+    kind: '32-bit float multitrack recorder',
+    photo: null,
+    role: 'Recording and capture: the machine everything else plays into.',
+    why: '32-bit float recording means quiet whispers and loud moments can be captured without worrying about levels.',
+    sound: 'The room, the voice and the field: the space where it all comes together.',
+    inHerWords: null,
+  },
+];

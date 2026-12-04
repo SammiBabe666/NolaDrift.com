@@ -1,0 +1,64 @@
+// ─────────────────────────────────────────────────────────────
+// SITE-WIDE SETTINGS, LINKS AND NAVIGATION
+// Edit here once; every page picks it up.
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  name: 'Nola Drift',
+  epithet: 'The Static Oracle',
+  tagline: 'Haunted comfort music.',
+  supporting: 'Music for the parts of ourselves still learning how to become.',
+  location: 'Cincinnati, Ohio',
+  domain: 'https://noladrift.com',
+  description:
+    'Nola Drift — haunted comfort music from Cincinnati, Ohio. Witch house, dark ambient and experimental electronic music made on small machines, and home of The Low Way.',
+  ogImage: '/images/og-default.jpg',
+};
+
+// The FX Mic Hub (separate site, separate repository).
+export const hub = {
+  name: 'EP–2350 FX Mic Hub',
+  url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/',
+  // After the domain switch, fx.noladrift.com also forwards here (set in Squarespace).
+  shortUrl: 'https://fx.noladrift.com',
+  line: 'A playground for sound design, custom effects, samples, performance, and experimentation.',
+};
+
+// Verified profiles. Add new ones here and they appear in the footer,
+// the Archive and the press kit. `listen: true` puts them on listening rows.
+export const links = [
+  { id: 'bandcamp', label: 'Bandcamp', url: 'https://noladrift.bandcamp.com', listen: true },
+  { id: 'spotify', label: 'Spotify', url: 'https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK', listen: true },
+  { id: 'apple', label: 'Apple Music', url: 'https://music.apple.com/us/artist/nola-drift/6781670661', listen: true },
+  { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@noladrift666', listen: true },
+  { id: 'github', label: 'GitHub', url: 'https://github.com/SammiBabe666' },
+  { id: 'coffee', label: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/sammibabe666' },
+];
+export const link = (id) => links.find((l) => l.id === id);
+
+// Main navigation (order = menu order). `path` is relative to the site root.
+export const nav = [
+  { path: '/drift/', label: 'Home' },
+  { path: '/artist/', label: 'The Artist' },
+  { path: '/the-low-way/', label: 'The Low Way' },
+  { path: '/sound/', label: 'The Sound' },
+  { path: '/altar/', label: 'The Altar' },
+  { path: '/discography/', label: 'Discography' },
+  { path: '/workshop/', label: 'The Workshop' },
+  { path: '/tarot/', label: 'The Tarot Room' },
+  { path: '/archive/', label: 'The Archive' },
+  { path: '/contact/', label: 'Contact' },
+];
+
+// Contact. Leave `email` as null until the artist confirms one;
+// the Contact page and press kit then show a clearly marked placeholder.
+export const contact = {
+  email: null, // e.g. 'hello@noladrift.com'
+  categories: [
+    { id: 'bookings', label: 'Music bookings', text: 'Live sets, ritual-ambient performances, events and appearances.' },
+    { id: 'collab', label: 'Collaborations', text: 'Remixes, features, sound design, shared projects between strange and kindred artists.' },
+    { id: 'press', label: 'Press', text: 'Interviews, features, reviews and premieres. The press kit below has bios, photos and links.' },
+    { id: 'projects', label: 'Creative projects', text: 'FX packs, OP-1 plugins, the Tarot Oracle, tools, workshops and community work.' },
+    { id: 'general', label: 'General inquiries', text: 'Anything else. Kind words are always welcome too.' },
+  ],
+};
