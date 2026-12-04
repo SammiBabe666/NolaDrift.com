@@ -53,7 +53,7 @@ export const nav = [
 // Contact. Leave `email` as null until the artist confirms one;
 // the Contact page and press kit then show a clearly marked placeholder.
 export const contact = {
-  email: null, // e.g. 'hello@noladrift.com'
+  email: 'noladrift666@gmail.com',
   categories: [
     { id: 'bookings', label: 'Music bookings', text: 'Live sets, ritual-ambient performances, events and appearances.' },
     { id: 'collab', label: 'Collaborations', text: 'Remixes, features, sound design, shared projects between strange and kindred artists.' },
