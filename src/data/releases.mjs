@@ -53,6 +53,7 @@ export const releases = [
     summary: 'A single. Stay a little longer: the hum is getting warmer.',
     statement: null,
     links: {
+      hyperfollow: 'https://distrokid.com/hyperfollow/noladrift/breath-you-forgot-to-take/',
       spotify: 'https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK',
       apple: 'https://music.apple.com/us/artist/nola-drift/6781670661',
     },
