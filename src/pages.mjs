@@ -11,9 +11,10 @@ import { instruments, altarIntro } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, hundekraft } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
+import { drift } from './data/drift.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList,
+  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList, voice,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -109,6 +110,17 @@ function gateway() {
   };
 }
 
+// One section of the Drift page: heading and links on one side, her words on the other.
+// `after` (optional) is shown full width beneath, e.g. a photograph or feature links.
+const chapter = (id, c, more = '', after = '') => `<section class="band chapter chapter-${id}" aria-labelledby="${id}-h">
+  <div class="chapter-head">
+    ${heading({ eyebrow: c.eyebrow, title: esc(c.title), id: `${id}-h` })}
+    ${more ? `<p class="chapter-more">${more}</p>` : ''}
+  </div>
+  ${voice(c.text)}
+  ${after ? `<div class="chapter-after">${after}</div>` : ''}
+</section>`;
+
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
 // ═════════════════════════════════════════════════════════════
@@ -149,34 +161,35 @@ function home() {
 
 <section class="band intro split" aria-labelledby="intro-h">
   <div>
-    ${heading({ eyebrow: 'who', title: 'Not a character. A woman becoming herself.', id: 'intro-h' })}
-    <p>${esc(artist.shortBio)}</p>
-    <blockquote class="pull">“${esc(artist.notACharacter)}”</blockquote>
-    <a class="text-link" href="${url('/artist/')}">Meet the artist →</a>
+    ${heading({ eyebrow: drift.artist.eyebrow, title: esc(drift.artist.title), id: 'intro-h' })}
+    ${voice(drift.artist.text, 'first')}
+    <p class="chapter-more"><a class="text-link" href="${url('/artist/')}">Meet the artist →</a></p>
   </div>
   <figure class="portrait-frame">${pic({ src: '/images/nola-portrait', alt: 'Nola Drift in white face paint with black lips, dark streaks across her face and cat-eye glasses', w: 675, h: 900 })}</figure>
 </section>
 
-<section class="band lowway-teaser" aria-labelledby="lw-h">
-  ${heading({ eyebrow: 'the philosophy', title: 'The Low Way', id: 'lw-h', lede: 'Darkness. Beauty. Grace. Becoming. A living philosophy that runs underneath everything here.' })}
-  <ul class="tenet-strip">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-  <div class="hero-actions"><a class="btn btn-ghost" href="${url('/the-low-way/')}">Read the manifesto</a><a class="text-link" href="${url('/the-low-way/#oath')}">or read the oath →</a></div>
-</section>
+${chapter('lowway', drift.lowWay, `<a class="text-link" href="${url('/the-low-way/')}">Read the manifesto →</a><a class="text-link" href="${url('/the-low-way/#oath')}">Read the oath →</a>`, `<ul class="tenet-strip" aria-label="The Low Way in six lines">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`)}
 
+${chapter('sound', drift.sound, `<a class="text-link" href="${url('/sound/')}">Hear the sound →</a><a class="text-link" href="${url('/discography/')}">The discography →</a>`)}
 <section class="band" aria-labelledby="music-h">
   ${heading({ eyebrow: 'the archive of sound', title: 'Featured music', id: 'music-h' })}
   <div class="release-grid">${releases.slice(0, 3).map(releaseCard).join('')}</div>
   <ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul>
 </section>
 
-<section class="band" aria-labelledby="proj-h">
-  ${heading({ eyebrow: 'the workshop', title: 'She also builds the instruments', id: 'proj-h', lede: 'Free FX packs, dark synth engines and a tarot oracle hidden inside a synthesizer. Made for the music, then shared with everyone.' })}
-  <div class="feature-trio">
+${chapter('altar', drift.altar, `<a class="text-link" href="${url('/altar/')}">Meet the machines →</a>`, `<figure class="chapter-photo">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h })}</figure>`)}
+
+${chapter('workshop', drift.workshop, `<a class="text-link" href="${url('/workshop/')}">Enter the Workshop →</a>`, `<div class="feature-trio">
     <a class="feature" href="${url('/workshop/#fx-hub')}"><span class="mono">EP–2350</span><strong>FX Mic Hub</strong><span>Ten free FX collections, the Forge and the Performance Academy.</span></a>
     <a class="feature" href="${url('/workshop/#op-1')}"><span class="mono">OP-1</span><strong>Hollow Saint & Bloodmoon</strong><span>A haunted hurdy-gurdy and a dark organ with a haunted bell.</span></a>
     <a class="feature" href="${url('/tarot/')}"><span class="mono">78 cards</span><strong>The Tarot Room</strong><span>Draw a past, present and future reading from the Tarot Oracle.</span></a>
-  </div>
-</section>
+  </div>`)}
+
+${chapter('tarot', drift.tarot, `<a class="text-link" href="${url('/tarot/')}">Draw three cards →</a>`)}
+
+${chapter('archive', drift.archive, `<a class="text-link" href="${url('/archive/')}">Open the Archive →</a>`)}
+
+${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/')}">Say hello →</a>${contact.email ? `<a class="text-link" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>` : ''}`)}
 
 <section class="band rooms" aria-labelledby="rooms-h">
   ${heading({ eyebrow: 'every room', title: 'Wander the house', id: 'rooms-h' })}
@@ -389,17 +402,25 @@ function releasePage(r) {
     ${listenRow(r.links)}
   </div>
 </section>
+${r.intro ? `<section class="band narrow release-intro" aria-label="About ${esc(r.title)}">
+  <p class="eyebrow mono">before you listen</p>
+  ${voice(r.intro, 'first')}
+</section>` : ''}
 <section class="band release-body">
-  ${heading({ eyebrow: 'listen', title: r.tracks.length > 1 ? 'Play the record' : 'Play the single' })}
+  ${heading({ eyebrow: 'listen', title: r.tracks.length > 1 ? 'Play the record' : 'Play the single', lede: r.tracks.some((t) => Array.isArray(t.note)) ? 'Each track keeps its story folded beneath it.' : '' })}
   ${audioPlayer(r) || `<ol class="tracklist">${r.tracks.map((t) => `<li><span class="mono t-n">${String(t.n).padStart(2, '0')}</span><span class="t-title">${esc(t.title)}</span><span class="mono t-time">${esc(t.time)}</span></li>`).join('')}</ol>`}
   ${r.bandcampId ? `<div class="bc-wrap"><p class="mono">or listen &amp; buy on bandcamp</p>${bandcampPlayer(r, 'small')}</div>` : ''}
 </section>
-<section class="band narrow" aria-labelledby="stmt-h">
-  ${heading({ eyebrow: 'from the artist', title: 'Artist statement', id: 'stmt-h' })}
-  ${r.statement ? `<div class="prose">${[].concat(r.statement).map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : placeholder(`The story behind ${esc(r.title)} will be told here, in Nola Drift’s own words.`)}
+<section class="band narrow release-statement" aria-labelledby="stmt-h">
+  ${heading({ eyebrow: r.statementTitle ? 'artist statement' : 'from the artist', title: esc(r.statementTitle || 'Artist statement'), id: 'stmt-h' })}
+  ${r.statement ? `${voice(r.statement)}${r.statementSign ? `<p class="sig">${esc(r.statementSign)}</p>` : ''}` : placeholder(`The story behind ${esc(r.title)} will be told here, in Nola Drift’s own words.`)}
 </section>
+${r.closing ? `<section class="band center release-closing" aria-label="A closing thought">
+  <blockquote class="big-quote">${[].concat(r.closing.text).map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
+  <p class="mono">— ${esc(r.closing.by)}</p>
+</section>` : ''}
 ${others.length ? `<section class="band">${heading({ eyebrow: 'more', title: 'Related releases' })}<div class="release-grid">${others.map(releaseCard).join('')}</div></section>` : ''}
-<p class="band center"><a class="text-link" href="${url('/discography/')}">← all releases</a></p>`,
+<p class="band center release-foot"><a class="text-link" href="${url('/discography/')}">← all releases</a><a class="text-link" href="${url('/drift/')}">enter the Drift →</a></p>`,
   };
 }
 

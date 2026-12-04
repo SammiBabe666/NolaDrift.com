@@ -163,6 +163,14 @@ export const pic = ({ src, alt, w, h, cls = '', eager = false, sizes }) => {
   return `<picture><source srcset="${url(src + '.webp')}" type="image/webp"><img class="${cls}" src="${url(src + '.jpg')}" alt="${esc(alt)}" width="${w}" height="${h}" ${sizes ? `sizes="${sizes}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 };
 
+// The artist's own words: a list of paragraphs (or one string). A paragraph that starts
+// with "> " becomes a highlighted standalone line.
+export const voice = (paras, cls = '') =>
+  `<div class="voice${cls ? ' ' + cls : ''}">${[]
+    .concat(paras || [])
+    .map((p) => (p.startsWith('> ') ? `<p class="beat">${esc(p.slice(2))}</p>` : `<p>${esc(p)}</p>`))
+    .join('')}</div>`;
+
 export const placeholder = (text) => `<p class="placeholder mono" role="note"><span aria-hidden="true">✧</span> ${text}</p>`;
 
 export const listenRow = (l, cls = '') =>
@@ -174,6 +182,11 @@ export const bandcampPlayer = (r, size = 'large') =>
   r.bandcampId
     ? `<div class="bc-player bc-${size}"><iframe title="${esc(r.title)} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcampId}/size=large/bgcol=0c0b10/linkcol=b3a6c9/${size === 'large' ? 'tracklist=true/artwork=small/' : 'tracklist=false/artwork=none/'}transparent=true/" loading="lazy" seamless><a href="${esc(r.links.bandcamp)}">${esc(r.title)} by Nola Drift</a></iframe></div>`
     : '';
+
+// A track's story, folded beneath it in the player. Native <details>: keyboard and
+// screen-reader friendly, and works without JavaScript.
+const trackStory = (t) =>
+  `<details class="t-note t-story"><summary><span class="mono">the story</span><span class="t-sub">${esc(t.subtitle || t.title)}</span><span class="vh"> · ${esc(t.title)}</span></summary>${voice(t.note)}</details>`;
 
 // Site audio player. Without JavaScript the track list is plain links to the MP3s.
 // `compact` hides the track notes (home page / sound page).
@@ -200,7 +213,7 @@ export const audioPlayer = (r, { compact = false } = {}) => {
   </div>
   <ol class="np-list">${tracks
     .map((t, i) => `<li><a class="np-track" href="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></a>${
-      !compact ? (t.note ? `<p class="t-note">${esc(t.note)}</p>` : `<div class="t-note">${placeholder('The story behind this track, in the artist’s words, is coming.')}</div>`) : ''
+      !compact ? (t.note ? trackStory(t) : `<div class="t-note">${placeholder('The story behind this track, in the artist’s words, is coming.')}</div>`) : ''
     }</li>`)
     .join('')}</ol>
   <audio preload="none"></audio>

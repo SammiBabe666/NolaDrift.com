@@ -720,3 +720,54 @@ main { display: block; outline: none; }
   .door-hub { padding-top: 5rem; }
   .door-drift, .door-hub { padding-top: max(5rem, 34svh); }
 }
+
+/* ── Her words: the Drift chapters, album stories ─────────
+   .voice = first-person writing. .beat = a highlighted standalone line. */
+.voice { max-width: 38rem; font-family: var(--f-serif); font-size: clamp(1.08rem, 1.02rem + .3vw, 1.22rem); line-height: 1.68; color: #dcd8e4; }
+.voice p + p { margin-top: 1em; }
+.voice .beat { margin-block: 1.6em; font-style: italic; font-size: 1.28em; line-height: 1.38; color: #f1eef6; text-wrap: balance; }
+.voice .beat + .beat { margin-top: -.9em; }
+.voice > .beat:first-child { margin-top: 0; }
+.voice > .beat:last-child { margin-bottom: 0; }
+.voice.first > p:first-child { font-size: 1.14em; color: #ece8f2; }
+.chapter-more { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.6rem; }
+
+.chapter { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+.chapter .sec-head { margin-bottom: 0; }
+@media (min-width: 58rem) {
+  .chapter { grid-template-columns: minmax(0, 20rem) minmax(0, 38rem); justify-content: space-between; align-items: start; }
+  .chapter-head { position: sticky; top: 6.5rem; }
+  .chapter-after { grid-column: 1 / -1; }
+}
+.chapter-after { margin-top: clamp(1rem, 3vw, 2rem); }
+.chapter-after .tenet-strip { margin: 0; text-align: center; }
+.chapter-photo img { width: 100%; aspect-ratio: 1800 / 475; object-fit: cover; border-radius: var(--r); filter: saturate(.9); }
+.chapter-contact .voice .beat:last-child { font-family: var(--f-black); font-style: normal; font-size: 1.9em; color: var(--lavender); }
+
+/* Album: introduction, stories, statement, closing */
+.release-intro { padding-top: 0; }
+.release-hero + .release-intro { border-top: 0; }
+.release-intro .eyebrow { margin-bottom: 1.2rem; }
+.nd-player .t-story { padding: 0 1.1rem 0 4.1rem; }
+.t-story summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; padding: .1rem 0 .85rem; cursor: pointer; list-style: none; color: var(--silver-dim); }
+.t-story summary::-webkit-details-marker { display: none; }
+.t-story summary::before { content: "+"; font-family: var(--f-mono); color: var(--lavender); width: .8rem; transition: transform .3s var(--ease); }
+.t-story[open] summary::before { content: "–"; }
+.t-story summary .mono { color: var(--lavender); }
+.t-sub { font-family: var(--f-serif); font-style: italic; font-size: 1.02rem; color: var(--silver); }
+.t-story summary:hover .t-sub { color: #fff; }
+.t-story .voice { padding: .4rem 0 1.6rem 1.6rem; border-left: 1px solid var(--line-2); margin-left: .35rem; font-size: 1.05rem; }
+.t-story .voice .beat { font-size: 1.2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-story[open] .voice { animation: story-in .6s var(--ease); }
+  @keyframes story-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 30rem) {
+  .nd-player .t-story { padding-left: 1.1rem; }
+  .t-story .voice { padding-left: 1rem; }
+}
+.release-statement .sig { margin-top: 2rem; font-family: var(--f-serif); font-style: italic; font-size: 1.2rem; color: var(--lavender); }
+.release-closing .big-quote p + p { margin-top: .7em; }
+.release-closing .big-quote { margin-bottom: 1.2rem; }
+.release-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2rem; }
+@media print { .t-story .voice { border: 0; } }
