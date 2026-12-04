@@ -672,3 +672,31 @@ main { display: block; outline: none; }
 .lowway-page .vow .vows { font-family: var(--f-serif); font-size: 1.12em; }
 .lowway-page .vow .walk { margin: 1.4rem 0 .6rem; font-family: var(--f-black); font-size: clamp(2.6rem, 1.8rem + 4vw, 4.2rem); line-height: 1.05; color: #fff; letter-spacing: .02em; text-shadow: 0 0 40px rgba(179,166,201,.35), 0 0 2px rgba(255,255,255,.4); }
 .lowway-page .vow .close { font-size: 1.15em; }
+
+/* ── Free book sticker (The Low Way) ───────────────────── */
+.lowway-page { position: relative; }
+.book-sticker { position: absolute; top: clamp(1rem, 3vw, 2.2rem); right: 0; z-index: 5; font-family: var(--f-sans); }
+.book-sticker summary { list-style: none; cursor: pointer; display: grid; place-content: center; justify-items: center; width: 7.2rem; height: 7.2rem; border-radius: 50%; text-align: center; line-height: 1; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #a3243a, var(--crimson) 60%, #5c1020); border: 2px dashed rgba(255,255,255,.55); outline: 3px solid var(--crimson); outline-offset: -1px;
+  box-shadow: 0 10px 30px -8px rgba(0,0,0,.8), 0 0 30px rgba(140,28,46,.35); transform: rotate(-12deg); transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.book-sticker summary::-webkit-details-marker { display: none; }
+.book-sticker summary:hover, .book-sticker[open] summary { transform: rotate(-4deg) scale(1.06); box-shadow: 0 14px 34px -8px rgba(0,0,0,.8), 0 0 40px rgba(196,72,92,.55); }
+.book-sticker summary:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.bs-free { font-family: var(--f-mono); font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; padding-left: .3em; }
+.bs-main { font-family: var(--f-black); font-size: 1.95rem; margin: .1rem 0 .05rem; }
+.bs-dl { font-family: var(--f-mono); font-size: .56rem; letter-spacing: .22em; text-transform: uppercase; padding-left: .22em; }
+.bs-panel { position: absolute; right: 0; top: calc(100% + .6rem); width: min(19rem, 86vw); display: grid; gap: .6rem; padding: 1.1rem; background: var(--char); border: 1px solid var(--line-2); box-shadow: 0 20px 50px -10px rgba(0,0,0,.9); text-align: left; }
+.bs-panel .mono { text-transform: none; margin-bottom: .2rem; }
+.bs-panel .btn, .book-links .btn { display: grid; gap: .2rem; justify-items: start; text-align: left; }
+.bs-panel .btn .mono, .book-links .btn .mono { text-transform: none; letter-spacing: .02em; font-size: .68rem; opacity: .75; }
+.book-end { margin-top: 4rem; text-align: center; }
+.book-end h2 { margin-bottom: .6rem !important; }
+.book-end p { color: var(--silver); }
+.book-links { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; margin-top: 1.4rem; }
+@media (max-width: 40rem) {
+  .book-sticker { top: .6rem; right: -.2rem; }
+  .book-sticker summary { width: 5.6rem; height: 5.6rem; }
+  .bs-main { font-size: 1.5rem; }
+  .lowway-page header.open { padding-top: 5.5rem; }
+}
+@media print { .book-sticker, .book-end { display: none; } }
