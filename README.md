@@ -54,6 +54,18 @@ ffmpeg -i track.wav -map 0:a:0 -map_metadata -1 -c:a libmp3lame -b:a 192k \
 
 In `src/data/archive.mjs`, set `videoId` to the part after `watch?v=` in a YouTube link.
 
+### The Low Way book (PDF + EPUB)
+
+`public/downloads/the-low-way.pdf` and `.epub` are made from the same text as the website (`src/content/the-low-way.html` + `src/data/oath.mjs`). After changing either, rebuild the book once on your computer:
+
+```sh
+npm install
+npx playwright install chromium   # first time only
+npm run book
+```
+
+Commit the two new files. The site build itself never needs these tools. The FX Mic Hub keeps its own copy in `the-low-way/` of that repo, so copy the two files there too.
+
 ### Tarot deck
 
 The Tarot Room uses the card text from the Tarot Oracle project. If the cards change there, run:

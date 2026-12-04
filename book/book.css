@@ -1,0 +1,64 @@
+/* The Low Way — book styles (shared by the PDF and the EPUB) */
+@font-face { font-family: "Grenze Gotisch"; src: url("fonts/grenze-gotisch.woff"); }
+@font-face { font-family: "IM Fell"; src: url("fonts/fell-roman.woff"); }
+@font-face { font-family: "IM Fell"; font-style: italic; src: url("fonts/fell-italic.woff"); }
+@font-face { font-family: "IM Fell SC"; src: url("fonts/fell-sc.woff"); }
+
+body { font-family: "IM Fell", Georgia, serif; line-height: 1.55; margin: 0; }
+h1, h2, .t, .final, .walk, .lessons { font-family: "Grenze Gotisch", "IM Fell", Georgia, serif; font-weight: normal; }
+h1 { font-size: 2.6em; line-height: 1; text-align: center; margin: 0 0 .3em; }
+h2 { font-size: 1.9em; line-height: 1.1; text-align: center; margin: .2em 0 .6em; page-break-after: avoid; break-after: avoid; }
+h3 { font-family: "IM Fell", Georgia, serif; font-weight: normal; font-size: 1.3em; line-height: 1.2; margin: 1.8em 0 .5em; page-break-after: avoid; break-after: avoid; }
+h3 .n { display: block; font-family: "IM Fell SC", Georgia, serif; font-size: .62em; letter-spacing: .14em; color: #6b4f8f; margin-bottom: .2em; }
+p { margin: 0 0 .7em; text-align: left; orphans: 2; widows: 2; }
+em { font-style: italic; }
+.plabel { display: block; text-align: center; font-family: "IM Fell SC", Georgia, serif; letter-spacing: .2em; font-size: .8em; color: #8c1c2e; margin-top: 1.5em; }
+.sub { text-align: center; font-style: italic; color: #555; margin: -.2em 0 1.6em; }
+.pull { font-style: italic; margin: 1em 0; padding-left: .8em; border-left: 1px solid #b3a6c9; }
+.beat { margin-top: 1.4em; }
+.manifesto, .oath { text-align: center; }
+.manifesto p, .oath p { text-align: center; }
+.final { text-align: center; font-size: 1.7em; margin: 1.2em 0 .6em; }
+ul.not { list-style: none; padding: 0 0 0 .9em; border-left: 1px solid #8c1c2e; }
+ul.not li { margin: .25em 0; }
+.tenets { list-style: none; padding: 0; margin: 0; }
+.tenet { margin: 0 0 1.3em; page-break-inside: avoid; break-inside: avoid; }
+.tenet .num { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .15em; color: #8c1c2e; }
+.tenet h3 { margin: .1em 0 .3em; }
+.tenet .line { font-style: italic; }
+.oath-tenets .tenet { text-align: center; }
+table.ethics { width: 100%; border-collapse: collapse; font-size: .95em; }
+.ethics th { text-align: left; font-family: "IM Fell SC", Georgia, serif; font-weight: normal; letter-spacing: .1em; border-bottom: 1px solid #999; padding: 0 0 .3em; }
+.ethics td { vertical-align: top; padding: .4em .5em .4em 0; border-bottom: 1px solid #ddd; }
+.ethics td:first-child { font-family: "IM Fell SC", Georgia, serif; width: 34%; }
+.vocab dt { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .12em; color: #8c1c2e; margin-top: .9em; }
+.vocab dd { margin: .2em 0 0; }
+.principles li { margin: .2em 0; }
+.decl, .vow { text-align: center; }
+.decl p, .vow p { text-align: center; }
+.t { font-size: 2.4em; line-height: 1.05; margin: .3em 0 .2em; }
+.mot { text-align: center; font-family: "IM Fell SC", Georgia, serif; letter-spacing: .08em; }
+.by { text-align: center; font-style: italic; color: #555; }
+.vows span, .walk-lines span, .lessons span { display: block; }
+.vows { margin: 1.4em 0; line-height: 1.9; }
+.decl .vows { font-family: "IM Fell SC", Georgia, serif; }
+.walk-lines { font-style: italic; }
+.lessons { font-size: 1.3em; line-height: 1.5; margin-top: .4em; }
+.walk { font-size: 2.2em; line-height: 1.05; margin: .8em 0 .2em; }
+.close { font-style: italic; }
+.orn { display: block; text-align: center; letter-spacing: 1em; color: #8c1c2e; margin: 1.4em 0; }
+
+/* front & back matter */
+.titlepage { text-align: center; padding-top: 18%; }
+.titlepage p { text-align: center; }
+.titlepage .t { font-size: 3.6em; }
+.titlepage .mot { margin-top: 1em; font-size: 1.1em; }
+.titlepage .by { margin-top: .6em; }
+.toc-list { list-style: none; padding: 0; margin: 1em 0; }
+.toc-list li { margin: .45em 0; }
+.toc-list a { color: inherit; text-decoration: none; }
+.toc-list .r { display: inline-block; width: 2.6em; font-family: "IM Fell SC", Georgia, serif; color: #8c1c2e; }
+.colophon { font-size: .85em; color: #555; text-align: center; padding-top: 30%; }
+.colophon p { text-align: center; }
+.vow .vows { font-family: "IM Fell", Georgia, serif; font-size: 1.05em; }
+.oath-tenets .tenet p { text-align: center; }
