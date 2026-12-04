@@ -96,7 +96,7 @@ function header(p) {
     .join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
-  <a class="brand" href="${url('/drift/')}" aria-label="Nola Drift — home">
+  <a class="brand" href="${url('/')}" aria-label="Nola Drift — back to the threshold" title="Back to the threshold">
     <img src="${url('/images/nola-logo-silver-450.png')}" alt="" width="450" height="285">
     <span class="brand-sub">haunted comfort music</span>
   </a>
