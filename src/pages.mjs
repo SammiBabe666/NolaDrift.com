@@ -246,7 +246,7 @@ function lowWay() {
 
 // The Low Way as a free book (made by scripts/make-book.mjs)
 const BOOK = {
-  pdf: { href: '/downloads/the-low-way.pdf', size: '400 KB' },
+  pdf: { href: '/downloads/the-low-way.pdf', size: '291 KB' },
   epub: { href: '/downloads/the-low-way.epub', size: '369 KB' },
 };
 const bookLinks = () => `<a class="btn" href="${url(BOOK.pdf.href)}" download>PDF <span class="mono">for reading &amp; printing · ${BOOK.pdf.size}</span></a><a class="btn btn-ghost" href="${url(BOOK.epub.href)}" download>EPUB <span class="mono">for e-readers &amp; Apple Books · ${BOOK.epub.size}</span></a>`;

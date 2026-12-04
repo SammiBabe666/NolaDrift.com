@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import JSZip from 'jszip';
 import { chromium } from 'playwright';
+import { PDFDocument } from 'pdf-lib';
 import { oathSection } from '../src/pages.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -23,6 +24,7 @@ const YEAR = new Date().getFullYear();
 const TITLE = 'The Low Way';
 const SUB = 'Darkness. Beauty. Grace. Becoming.';
 const BY = 'a living philosophy by Nola Drift';
+const AUTHOR = 'Nola Drift';
 
 // ── Collect the parts ───────────────────────────────────────
 const fragment = readFileSync(join(root, 'src/content/the-low-way.html'), 'utf8');
@@ -60,6 +62,7 @@ body { font-size: 10.5pt; color: #1b1820; }
 .cover img { width: 112mm; height: 112mm; object-fit: cover; }
 .cover .t { color: #f1eef6; font-size: 34pt; margin: 8mm 0 2mm; }
 .cover .mot { color: #b3a6c9; }
+.cover .cover-by { margin-top: 6mm; font-family: "IM Fell SC", Georgia, serif; letter-spacing: .2em; font-size: 11pt; color: #e9e6ef; }
 .titlepage, .contents, .colophon { page: front; }
 .titlepage, .contents, .chapter, .colophon { break-before: page; }
 .contents h2 { margin-top: 0; }
@@ -69,7 +72,7 @@ a { color: inherit; text-decoration: none; }
 .plabel { break-after: avoid; }
 .pull:last-child { break-before: avoid; }`;
 const pdfHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${TITLE} — Nola Drift</title><link rel="stylesheet" href="book.css"><style>${printCss}</style></head><body>
-<section class="cover"><img src="cover.jpg" alt=""><p class="t">${TITLE}</p><p class="mot">${SUB}</p></section>
+<section class="cover"><img src="cover.jpg" alt=""><p class="t">${TITLE}</p><p class="mot">${SUB}</p><p class="cover-by">by ${AUTHOR}</p></section>
 ${titlePage}
 <section class="contents"><h2>Contents</h2>${tocList((c) => '#' + c.id)}</section>
 ${chapters.map((c) => `<div class="chapter" id="${c.id}">${c.html}</div>`).join('\n')}
@@ -84,6 +87,20 @@ await page.evaluate(() => document.fonts.ready);
 await page.pdf({ path: join(out, 'the-low-way.pdf'), preferCSSPageSize: true, printBackground: true, outline: true, tagged: true });
 await browser.close();
 
+// Credit the author in the PDF's own details (what readers show as Author).
+{
+  const file = join(out, 'the-low-way.pdf');
+  const pdf = await PDFDocument.load(readFileSync(file));
+  pdf.setTitle(`${TITLE} — ${SUB}`);
+  pdf.setAuthor(AUTHOR);
+  pdf.setSubject(`${TITLE}: ${BY}.`);
+  pdf.setKeywords(['The Low Way', 'Nola Drift', 'philosophy', 'the oath of the low way']);
+  pdf.setCreator(AUTHOR);
+  pdf.setProducer(`${AUTHOR} · noladrift.com`);
+  pdf.setLanguage('en');
+  writeFileSync(file, await pdf.save());
+}
+
 // ── EPUB 3 ─────────────────────────────────────────────────
 const zip = new JSZip();
 zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
@@ -93,7 +110,7 @@ const doc = (title, inner, extra = '') => `<?xml version="1.0" encoding="UTF-8"?
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en"><head><meta charset="UTF-8"/><title>${title}</title><link rel="stylesheet" type="text/css" href="book.css"/>${extra}</head><body>${xhtml(inner)}</body></html>`;
 const files = [
-  { id: 'cover', href: 'cover.xhtml', html: doc(TITLE, `<section epub:type="cover" style="text-align:center"><img src="cover.jpg" alt="${TITLE} — the Nola Drift wordmark over a veiled, crowned figure" style="max-width:100%;max-height:95vh"/></section>`) },
+  { id: 'cover', href: 'cover.xhtml', html: doc(TITLE, `<section epub:type="cover" style="text-align:center"><img src="cover.jpg" alt="${TITLE} — the Nola Drift wordmark over a veiled, crowned figure" style="max-width:100%;max-height:90vh"/><p style="text-align:center;letter-spacing:.2em">by ${AUTHOR}</p></section>`) },
   { id: 'title', href: 'title.xhtml', html: doc(TITLE, titlePage) },
   ...chapters.map((c) => ({ id: c.id, href: `${c.id}.xhtml`, html: doc(`${c.label} · ${c.title}`, c.html) })),
   { id: 'colophon', href: 'colophon.xhtml', html: doc('Colophon', colophon) },
@@ -112,7 +129,10 @@ zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?>
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="uid">https://noladrift.com/the-low-way/</dc:identifier>
 <dc:title>${TITLE}</dc:title>
-<dc:creator>Nola Drift</dc:creator>
+<dc:creator id="author">${AUTHOR}</dc:creator>
+<meta refines="#author" property="role" scheme="marc:relators">aut</meta>
+<meta refines="#author" property="file-as">Drift, Nola</meta>
+<dc:publisher>${AUTHOR}</dc:publisher>
 <dc:language>en</dc:language>
 <dc:description>${SUB} ${BY}.</dc:description>
 <dc:rights>© ${YEAR} Nola Drift</dc:rights>
