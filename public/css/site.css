@@ -771,3 +771,36 @@ main { display: block; outline: none; }
 .release-closing .big-quote { margin-bottom: 1.2rem; }
 .release-foot { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 2rem; }
 @media print { .t-story .voice { border: 0; } }
+.track-story .sig { margin-top: 2rem; font-family: var(--f-serif); font-style: italic; font-size: 1.2rem; color: var(--lavender); }
+
+/* ── Breath You Forgot to Take: quieter, warmer, more room to breathe ── */
+.mood-breath {
+  --warm: #e7c9bd;        /* candle-warm text accent */
+  --warm-dim: #b89a92;
+  background:
+    radial-gradient(70% 55% at 30% 0%, rgba(140, 28, 46, .16), transparent 65%),
+    radial-gradient(90% 70% at 50% 110%, rgba(58, 43, 86, .30), transparent 70%),
+    var(--void);
+  background-attachment: fixed;
+}
+.mood-breath .release-cover img { box-shadow: 0 0 60px rgba(231, 201, 189, .10); }
+@media (prefers-reduced-motion: no-preference) {
+  .mood-breath .release-cover img { animation: slow-breath 9s ease-in-out infinite; }
+  @keyframes slow-breath { 0%, 100% { box-shadow: 0 0 40px rgba(231, 201, 189, .06); } 50% { box-shadow: 0 0 90px rgba(231, 201, 189, .16); } }
+}
+.mood-breath .release-hero .eyebrow, .mood-breath .sec-head .eyebrow { color: var(--warm-dim); }
+.mood-breath .band + .band { border-top-color: transparent; }
+.mood-breath .track-story, .mood-breath .release-statement { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.mood-breath .track-story::before, .mood-breath .release-statement::before,
+.mood-breath .release-closing::before { content: "·"; display: block; text-align: center; margin: -1.5rem 0 2.5rem; font-family: var(--f-serif); font-size: 1.6rem; color: var(--warm-dim); opacity: .7; }
+.mood-breath .voice { max-width: 34rem; line-height: 1.85; color: #e2dcdf; }
+.mood-breath .voice p + p { margin-top: 1.25em; }
+.mood-breath .voice .beat { margin-block: 1.9em; font-size: 1.14em; color: var(--warm); }
+.mood-breath .voice .beat + .beat { margin-top: -1em; }
+.mood-breath .track-story .voice > .beat:last-child { margin-top: 2.4em; font-size: 1.3em; letter-spacing: .01em; }
+.mood-breath .sig { color: var(--warm-dim); }
+.mood-breath .release-statement .voice { padding-left: clamp(0rem, 3vw, 1.5rem); }
+.mood-breath .release-closing { padding-block: clamp(5rem, 12vw, 9rem); }
+.mood-breath .release-closing .big-quote { max-width: 30ch; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); line-height: 1.55; color: #ece4e4; }
+.mood-breath .release-closing .big-quote p + p { margin-top: .9em; }
+.mood-breath .release-closing .mono { color: var(--warm-dim); }

@@ -157,14 +157,61 @@ export const releases = [
     bandcampId: null,
     tags: ['witch house'],
     summary: 'A single. Stay a little longer: the hum is getting warmer.',
-    statement: null,
+    // Gives this page its own quieter, warmer presentation (see .mood-breath in site.css).
+    mood: 'breath',
+    // The artist statement, in her own words. "> " = highlighted line.
+    statementTitle: 'A Note From Nola',
+    statement: [
+      'I think one of the strangest things about growing through difficult chapters of your life is realizing how much of yourself you learned to put on pause just to get through them.',
+      'You become good at surviving. You learn how to keep moving, how to adapt, how to make it through another day. Eventually, you can almost forget that there’s supposed to be more to living than simply making it to tomorrow.',
+      'I’ve spent a lot of time learning that lesson.',
+      'I’ve had to rediscover myself, rebuild things I thought were permanent, and learn that being gentle with myself isn’t something I need to apologize for.',
+      'I wanted Breath You Forgot to Take to hold a little piece of that realization.',
+      'Not as a grand declaration of healing. Not as some inspirational promise that everything gets better if you just try hard enough.',
+      'Just a reminder.',
+      'You are allowed to be tired. You are allowed to have difficult days. You are allowed to put something down without knowing exactly when you’ll pick it back up.',
+      '> And you are still worthy of tenderness in the middle of all of it.',
+      'I don’t think music always needs to offer answers. Sometimes I think it just needs to make someone feel a little less alone in a feeling they couldn’t quite explain.',
+      'If this little song gives someone permission to stop, unclench their shoulders, and take one honest breath, then it has done something meaningful.',
+      'Thank you for listening.',
+      '> Be gentle with yourselves.',
+    ],
+    statementSign: '— Nola Drift',
+    // Closing quotation at the end of the page.
+    closing: {
+      text: [
+        'You don’t have to spend every moment proving how much you can survive.',
+        'You’re allowed to live, too.',
+        'Take the breath. You haven’t missed your chance.',
+      ],
+      by: 'Nola Drift',
+    },
     links: {
       hyperfollow: 'https://distrokid.com/hyperfollow/noladrift/breath-you-forgot-to-take/',
       spotify: 'https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK',
       apple: 'https://music.apple.com/us/artist/nola-drift/6781670661',
     },
     tracks: [
-      { n: 1, title: 'Breath You Forgot to Take', audio: '/audio/breath-you-forgot-to-take.mp3', time: '2:52', note: null },
+      {
+        n: 1, title: 'Breath You Forgot to Take', audio: '/audio/breath-you-forgot-to-take.mp3', time: '2:52',
+        // On a single the story is shown open, under its own heading, rather than folded in the player.
+        storyTitle: 'The Breath You Forgot to Take',
+        noteSign: '— Nola Drift',
+        note: [
+          'There are moments when life gets so loud that you stop noticing how quietly you’re falling apart.',
+          'You keep moving. You keep answering messages, showing up, doing what needs to be done, and telling everyone you’re okay because sometimes that’s easier than explaining everything happening underneath the surface.',
+          '> And somewhere in all that surviving, you forget to breathe.',
+          'This track is about that feeling.',
+          'It’s about the weight we carry without realizing how heavy it’s become. The things we swallow instead of saying. The tears we postpone. The exhaustion we learn to call normal.',
+          'But it’s also about something gentler.',
+          'The possibility that you don’t have to keep holding everything together every second of every day. That you are allowed to pause. That you are allowed to be tired. That you don’t have to earn the right to rest by reaching some imaginary breaking point first.',
+          '> Sometimes the most important thing you can do is take a breath you didn’t realize you’d been holding.',
+          'I wanted this song to feel like that moment. A little distant, a little haunted, but somehow warm. Like finding a quiet room in the middle of a storm.',
+          'If you’ve been carrying too much lately, let this one sit with you for a while.',
+          'You don’t have to figure everything out tonight.',
+          '> Just breathe.',
+        ],
+      },
     ],
     related: ['two-mirrors-facing'],
   },
