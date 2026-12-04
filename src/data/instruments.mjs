@@ -64,6 +64,17 @@ export const instruments = [
     inHerWords: null,
   },
   {
+    id: 'ko-sidekick',
+    name: 'K.O. Sidekick',
+    maker: '2-channel stereo mixer · docked beside the EP-1320',
+    kind: 'Stereo mixer',
+    photo: { src: '/images/altar/ko-sidekick', w: 1000, h: 750, alt: 'The K.O. Sidekick two-channel stereo mixer, with orange gain knobs and white, grey and black EQ knobs, docked beside the EP-1320 Medieval' },
+    role: 'Mixing: two stereo channels, each with gain, three-band EQ, cue and a fader, sitting right beside the sampler.',
+    why: 'Real knobs and faders mean the machines get balanced and shaped by ear, live, without a computer in between.',
+    sound: 'Where the machines meet: two voices blended, carved and sent out as one.',
+    inHerWords: null,
+  },
+  {
     id: 'hichord',
     name: 'HiChord',
     maker: 'HiChord',

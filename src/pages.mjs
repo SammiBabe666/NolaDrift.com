@@ -293,7 +293,7 @@ function altar() {
   return {
     path: '/altar/',
     title: 'The Altar — Instruments',
-    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, HiChord, wind instruments and Zoom R4.',
+    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4.',
     body: `
 ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
