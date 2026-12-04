@@ -1,0 +1,125 @@
+// Nola Drift — small enhancements. Every page works without this file.
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Mobile menu ────────────────────────────────────────
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  if (btn && nav) {
+    var setOpen = function (open) {
+      btn.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('open', open);
+      btn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
+    });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    var wide = window.matchMedia('(min-width: 82.01rem)');
+    if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+  }
+
+  // ── Gentle reveal on scroll ────────────────────────────
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.band > *, .instrument, .project, .lowway-page .chap, .lowway-page .tenet').forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); io.observe(el); }
+    });
+  }
+
+  // ── Reading progress (The Low Way) ─────────────────────
+  var bar = document.querySelector('.progress');
+  if (bar) {
+    var tick = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', h > 0 ? Math.min(1, window.scrollY / h) : 0);
+    };
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  }
+
+  // ── Print button (press kit) ───────────────────────────
+  var pr = document.querySelector('[data-print]');
+  if (pr) pr.addEventListener('click', function () { window.print(); });
+
+  // ── Audio player ───────────────────────────────────────
+  var players = [];
+  var fmt = function (s) { if (!isFinite(s)) return '0:00'; s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  document.querySelectorAll('[data-player]').forEach(function (root) {
+    var audio = root.querySelector('audio');
+    var links = Array.prototype.slice.call(root.querySelectorAll('.np-track'));
+    var play = root.querySelector('[data-play]');
+    var seek = root.querySelector('.np-seek');
+    var cur = root.querySelector('.np-cur');
+    var dur = root.querySelector('.np-dur');
+    var title = root.querySelector('.np-title');
+    var i = -1, seeking = false;
+    root.classList.add('ready');
+    players.push(audio);
+
+    function load(n, autoplay) {
+      i = (n + links.length) % links.length;
+      var a = links[i];
+      audio.src = a.getAttribute('href');
+      title.textContent = a.dataset.title;
+      dur.textContent = a.querySelector('.np-time').textContent;
+      links.forEach(function (l, k) { l.classList.toggle('current', k === i); if (k === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      seek.value = 0; cur.textContent = '0:00';
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: a.dataset.title, artist: 'Nola Drift', album: root.dataset.album, artwork: [{ src: root.dataset.art, sizes: '700x700', type: 'image/jpeg' }] });
+      }
+      if (autoplay) audio.play().catch(function () {});
+    }
+    function toggle() { if (i < 0) load(0, true); else if (audio.paused) audio.play().catch(function () {}); else audio.pause(); }
+    function sync() {
+      var playing = !audio.paused;
+      root.classList.toggle('playing', playing);
+      play.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title.textContent);
+    }
+
+    play.addEventListener('click', toggle);
+    root.querySelector('[data-prev]').addEventListener('click', function () { load(audio.currentTime > 3 || i < 0 ? Math.max(i, 0) : i - 1, true); });
+    root.querySelector('[data-next]').addEventListener('click', function () { load(i + 1, true); });
+    links.forEach(function (a, k) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (k === i) toggle(); else load(k, true);
+      });
+    });
+    audio.addEventListener('play', function () {
+      players.forEach(function (p) { if (p !== audio) p.pause(); }); // one voice at a time
+      sync();
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.setActionHandler('play', function () { audio.play(); });
+        navigator.mediaSession.setActionHandler('pause', function () { audio.pause(); });
+        navigator.mediaSession.setActionHandler('previoustrack', function () { load(i - 1, true); });
+        navigator.mediaSession.setActionHandler('nexttrack', function () { load(i + 1, true); });
+      }
+    });
+    audio.addEventListener('pause', sync);
+    audio.addEventListener('loadedmetadata', function () { dur.textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', function () {
+      if (seeking || !audio.duration) return;
+      seek.value = Math.round((audio.currentTime / audio.duration) * 1000);
+      cur.textContent = fmt(audio.currentTime);
+      seek.setAttribute('aria-valuetext', fmt(audio.currentTime) + ' of ' + fmt(audio.duration));
+      seek.style.setProperty('--fill', seek.value / 10 + '%');
+    });
+    audio.addEventListener('ended', function () { if (i < links.length - 1) load(i + 1, true); else { sync(); } });
+    seek.addEventListener('input', function () {
+      seeking = true;
+      seek.style.setProperty('--fill', seek.value / 10 + '%');
+      if (audio.duration) cur.textContent = fmt((seek.value / 1000) * audio.duration);
+    });
+    seek.addEventListener('change', function () {
+      seeking = false;
+      if (i < 0) { load(0, false); audio.addEventListener('loadedmetadata', function once() { audio.currentTime = (seek.value / 1000) * audio.duration; audio.removeEventListener('loadedmetadata', once); }); audio.load(); return; }
+      if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
+    });
+  });
+})();

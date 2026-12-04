@@ -1,0 +1,252 @@
+// ─────────────────────────────────────────────────────────────
+// Shared building blocks: layout, navigation, footer, cards.
+// Pages are plain template strings; nothing here runs in the browser.
+// ─────────────────────────────────────────────────────────────
+
+import { site, nav, links, hub } from './data/site.mjs';
+import { linkLabels } from './data/releases.mjs';
+
+// Set by build.mjs from the environment.
+export const env = {
+  base: '/', // '/' on noladrift.com, '/NolaDrift.com/' on a github.io preview
+  siteUrl: site.domain,
+  gtm: 'GTM-NVW5WT8J', // Google Tag Manager container already used on noladrift.com. Set to null to remove.
+};
+
+// Escape text for HTML.
+export const esc = (s = '') =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Root-relative URL that respects the base path. External URLs pass through.
+export const url = (p = '/') => (/^[a-z]+:/i.test(p) ? p : env.base + String(p).replace(/^\//, ''));
+export const abs = (p = '/') => (/^[a-z]+:/i.test(p) ? p : env.siteUrl.replace(/\/$/, '') + url(p));
+
+export const ext = (href, text, cls = '') =>
+  `<a href="${esc(href)}"${cls ? ` class="${cls}"` : ''} rel="noopener" target="_blank">${text}<span class="vh"> (opens in a new tab)</span></a>`;
+
+export const fmtDate = (iso) =>
+  /^\d{4}$/.test(iso) ? iso : new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+// ── Icons & motifs (original artwork) ────────────────────────
+export const moth = (cls = 'moth') => `<svg class="${cls}" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#moth"/></svg>`;
+
+const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="moth" viewBox="0 0 120 80">
+<g fill="currentColor">
+<path d="M60 18c-3-6-7-9-10-8 2 1 5 4 7 9z" opacity=".7"/><path d="M60 18c3-6 7-9 10-8-2 1-5 4-7 9z" opacity=".7"/>
+<path d="M57 26C44 8 18 2 6 8c-5 3-3 12 4 20 8 9 22 14 36 13 7-1 11-6 11-15z" opacity=".92"/>
+<path d="M63 26C76 8 102 2 114 8c5 3 3 12-4 20-8 9-22 14-36 13-7-1-11-6-11-15z" opacity=".92"/>
+<path d="M57 40c-12 1-26 8-31 18-3 7 1 13 8 12 10-1 20-12 24-24z" opacity=".75"/>
+<path d="M63 40c12 1 26 8 31 18 3 7-1 13-8 12-10-1-20-12-24-24z" opacity=".75"/>
+<ellipse cx="60" cy="38" rx="3.2" ry="17"/>
+</g>
+<g fill="none" stroke="var(--void, #09080c)" stroke-width="1" opacity=".55">
+<circle cx="32" cy="22" r="6"/><circle cx="88" cy="22" r="6"/><circle cx="32" cy="22" r="2"/><circle cx="88" cy="22" r="2"/>
+<path d="M14 14c12 2 26 8 38 16M106 14c-12 2-26 8-38 16M30 60c6-6 14-10 24-14M90 60c-6-6-14-10-24-14"/>
+</g>
+</symbol>
+<filter id="static-f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+</defs></svg>`;
+
+// ── Head / SEO ───────────────────────────────────────────────
+function head(p) {
+  const title = p.title ? `${p.title} · Nola Drift` : `Nola Drift — ${site.tagline.replace(/\.$/, '')}`;
+  const desc = p.description || site.description;
+  const canonical = abs(p.path);
+  const og = abs(p.image || site.ogImage);
+  const preview = env.siteUrl !== site.domain;
+  const ld = (p.jsonld || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
+  return `<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${esc(canonical)}">
+${preview ? '<meta name="robots" content="noindex">' : ''}
+<meta name="theme-color" content="#09080c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="${p.ogType || 'website'}">
+<meta property="og:site_name" content="Nola Drift">
+<meta property="og:title" content="${esc(p.title || 'Nola Drift')}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+<meta property="og:image" content="${esc(og)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="${url('/favicon.png')}">
+<link rel="apple-touch-icon" href="${url('/apple-touch-icon.png')}">
+<link rel="preload" href="${url('/fonts/fell-roman.woff')}" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="${url('/css/site.css')}">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+${env.gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${env.gtm}');</script>` : ''}
+${ld}
+${p.head || ''}
+</head>`;
+}
+
+// ── Navigation ───────────────────────────────────────────────
+function header(p) {
+  const items = nav
+    .map((n) => {
+      const cur = p.path === n.path || (n.path !== '/drift/' && p.path.startsWith(n.path));
+      return `<li><a href="${url(n.path)}"${cur ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`;
+    })
+    .join('');
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="${url('/drift/')}" aria-label="Nola Drift — home">
+    <img src="${url('/images/nola-logo-silver-450.png')}" alt="" width="450" height="285">
+    <span class="brand-sub">haunted comfort music</span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul>${items}</ul>
+    <a class="nav-threshold" href="${url('/')}">↩ the threshold</a>
+  </nav>
+</header>`;
+}
+
+function footer() {
+  const soc = links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('');
+  return `<footer class="footer">
+  <div class="footer-moth">${moth()}</div>
+  <p class="footer-motto">Darkness does not have to make you cruel.</p>
+  <ul class="footer-links" aria-label="Elsewhere">${soc}<li>${ext(hub.url, 'FX Mic Hub')}</li></ul>
+  <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a></p>
+  <p class="footer-meta mono small">© <span data-year>${new Date().getFullYear()}</span> Nola Drift. Music, words and images by the artist.</p>
+</footer>`;
+}
+
+// Full page.
+export function layout(p) {
+  return `${head(p)}
+<body class="${p.bodyClass || ''}">
+${sprite}
+<div class="grain" aria-hidden="true"></div>
+${header(p)}
+<main id="main" tabindex="-1">
+${p.body}
+</main>
+${footer()}
+<script src="${url('/js/site.js')}" defer></script>
+${p.scripts || ''}
+</body>
+</html>`;
+}
+
+// Bare page (gateway, legacy redirects).
+export function bare(p) {
+  return `${head(p)}
+<body class="${p.bodyClass || ''}">
+${sprite}
+${p.body}
+${p.scripts || ''}
+</body>
+</html>`;
+}
+
+// ── Components ───────────────────────────────────────────────
+export const heading = ({ eyebrow, title, lede, level = 2, id, cls = '' }) =>
+  `<header class="sec-head ${cls}">${eyebrow ? `<p class="eyebrow mono">${esc(eyebrow)}</p>` : ''}<h${level}${id ? ` id="${id}"` : ''}>${title}</h${level}>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
+
+export const pageHero = ({ eyebrow, title, lede, motif = true }) =>
+  `<section class="page-hero">${motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</section>`;
+
+// Responsive image: `src` without extension expects .webp + .jpg siblings.
+export const pic = ({ src, alt, w, h, cls = '', eager = false, sizes }) => {
+  if (/^https?:/.test(src) || /\.(png|jpe?g|webp|gif|svg)$/.test(src))
+    return `<img class="${cls}" src="${esc(url(src))}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<picture><source srcset="${url(src + '.webp')}" type="image/webp"><img class="${cls}" src="${url(src + '.jpg')}" alt="${esc(alt)}" width="${w}" height="${h}" ${sizes ? `sizes="${sizes}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+};
+
+export const placeholder = (text) => `<p class="placeholder mono" role="note"><span aria-hidden="true">✧</span> ${text}</p>`;
+
+export const listenRow = (l, cls = '') =>
+  `<ul class="listen ${cls}">${Object.entries(l)
+    .map(([k, v]) => `<li>${ext(v, `<span class="mono">listen on</span> ${esc(linkLabels[k] || k)}`, 'btn btn-ghost')}</li>`)
+    .join('')}</ul>`;
+
+export const bandcampPlayer = (r, size = 'large') =>
+  r.bandcampId
+    ? `<div class="bc-player bc-${size}"><iframe title="${esc(r.title)} on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/album=${r.bandcampId}/size=large/bgcol=0c0b10/linkcol=b3a6c9/${size === 'large' ? 'tracklist=true/artwork=small/' : 'tracklist=false/artwork=none/'}transparent=true/" loading="lazy" seamless><a href="${esc(r.links.bandcamp)}">${esc(r.title)} by Nola Drift</a></iframe></div>`
+    : '';
+
+// Site audio player. Without JavaScript the track list is plain links to the MP3s.
+// `compact` hides the track notes (home page / sound page).
+export const audioPlayer = (r, { compact = false } = {}) => {
+  const tracks = r.tracks.filter((t) => t.audio);
+  if (!tracks.length) return '';
+  return `<div class="nd-player${compact ? ' compact' : ''}" data-player data-album="${esc(r.title)}" data-art="${esc(abs(r.cover + '.jpg'))}">
+  <div class="np-bar">
+    <span class="np-art">${pic({ src: r.cover, alt: '', w: 700, h: 700 })}</span>
+    <div class="np-now">
+      <span class="mono np-label">${esc(r.title)}</span>
+      <span class="np-title" aria-live="polite">${esc(tracks[0].title)}</span>
+    </div>
+    <div class="np-ctrls" role="group" aria-label="Player controls">
+      <button type="button" class="np-btn" data-prev aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button type="button" class="np-btn np-play" data-play aria-label="Play ${esc(tracks[0].title)}"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button type="button" class="np-btn" data-next aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+  </div>
+  <div class="np-seekrow">
+    <span class="mono np-cur">0:00</span>
+    <input class="np-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuetext="0:00">
+    <span class="mono np-dur">${esc(tracks[0].time)}</span>
+  </div>
+  <ol class="np-list">${tracks
+    .map((t, i) => `<li><a class="np-track" href="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></a>${
+      !compact ? (t.note ? `<p class="t-note">${esc(t.note)}</p>` : `<div class="t-note">${placeholder('The story behind this track, in the artist’s words, is coming.')}</div>`) : ''
+    }</li>`)
+    .join('')}</ol>
+  <audio preload="none"></audio>
+</div>`;
+};
+
+export const releaseCard = (r) => `<article class="release-card">
+  <a class="release-link" href="${url(`/discography/${r.slug}/`)}">
+    <span class="cover-frame">${pic({ src: r.cover, alt: r.coverAlt, w: 700, h: 700 })}</span>
+    <span class="release-meta"><span class="mono">${esc(r.type)} · ${esc(fmtDate(r.date))}</span><span class="release-title">${esc(r.title)}</span><span class="release-sum">${esc(r.summary)}</span></span>
+  </a>
+</article>`;
+
+export const instrumentCard = (i, n) => `<article class="instrument" id="${i.id}">
+  <figure class="inst-photo">${
+    i.photo
+      ? pic({ src: i.photo.src, alt: i.photo.alt, w: i.photo.w, h: i.photo.h })
+      : `<div class="inst-ph" role="img" aria-label="Photograph of the ${esc(i.name)} coming soon">${moth('moth')}<span class="mono">photograph to come</span></div>`
+  }</figure>
+  <div class="inst-body">
+    <p class="mono inst-no">${String(n + 1).padStart(2, '0')} · ${esc(i.kind)}</p>
+    <h3>${esc(i.name)}</h3>
+    <p class="mono inst-maker">${esc(i.maker)}</p>
+    <dl class="inst-dl">
+      <div><dt>Its role</dt><dd>${esc(i.role)}</dd></div>
+      <div><dt>Why it’s interesting</dt><dd>${esc(i.why)}</dd></div>
+      <div><dt>In the sound</dt><dd>${esc(i.sound)}</dd></div>
+    </dl>
+    ${i.extra ? `<p class="small">${esc(i.extra)}</p>` : ''}
+    ${i.inHerWords ? `<blockquote class="her-words">${esc(i.inHerWords)}</blockquote>` : ''}
+    ${i.placeholder ? placeholder(esc(i.placeholder)) : ''}
+    ${i.link ? `<p><a class="text-link" href="${url(i.link.path)}">${esc(i.link.label)} →</a></p>` : ''}
+  </div>
+</article>`;
+
+export const projectCard = (p) => `<article class="project" id="${p.id}">
+  <figure class="project-img">${pic({ src: p.image, alt: p.imageAlt, w: p.imageSize[0], h: p.imageSize[1] })}</figure>
+  <div class="project-body">
+    <p class="mono">${esc(p.kind)} · ${esc(p.version)}</p>
+    <h3>${esc(p.fullName)}</h3>
+    <p class="project-tag">${esc(p.tagline)}</p>
+    <p>${esc(p.description)}</p>
+    <ul class="project-links">${p.links.map((l) => `<li>${ext(l.url, esc(l.label) + ' ↗', 'btn btn-ghost')}</li>`).join('')}${
+      p.roomLink ? `<li><a class="btn" href="${url('/tarot/')}">Draw cards in the Tarot Room</a></li>` : ''
+    }</ul>
+  </div>
+</article>`;
+
+export const socialList = (cls = '') => `<ul class="social ${cls}">${links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('')}</ul>`;
