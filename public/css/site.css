@@ -700,3 +700,23 @@ main { display: block; outline: none; }
   .lowway-page header.open { padding-top: 5.5rem; }
 }
 @media print { .book-sticker, .book-end { display: none; } }
+
+/* ── Gateway: keep the moth and hub dials clear of all text ── */
+@media (max-width: 51.99rem) {
+  .threshold { height: auto; padding: .8rem 0; background: #070609; border-block: 1px solid var(--line); }
+  .threshold-moth { margin-block: 0; width: 3.6rem; height: 3.6rem; }
+  .threshold-moth .moth { width: 2.2rem; }
+  .door-hub { padding-top: 4.6rem; }
+  .hub-meter, .hub-knobs { top: 1.4rem; }
+}
+@media (min-width: 52rem) {
+  .door-drift { padding-right: 3.8rem; }
+  .door-hub { padding-left: 3.8rem; }
+  .door-inner { min-width: 0; }
+  .door-title { overflow-wrap: anywhere; }
+}
+@media (max-width: 51.99rem) { .door { flex: 1 0 auto; } }
+@media (min-width: 52rem) {
+  .door-hub { padding-top: 5rem; }
+  .door-drift, .door-hub { padding-top: max(5rem, 34svh); }
+}
