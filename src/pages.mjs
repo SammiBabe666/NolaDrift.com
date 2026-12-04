@@ -299,7 +299,7 @@ ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'Th
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section class="band altar-list" aria-label="Instruments">${instruments.map(instrumentCard).join('')}</section>
-<section class="band center">${placeholder('Photographs of the HiChord, wind instruments and Zoom R4 are still to come.')}<a class="btn btn-ghost" href="${url('/workshop/')}">See what she builds for them</a></section>`,
+<section class="band center"><a class="btn btn-ghost" href="${url('/workshop/')}">See what she builds for them</a></section>`,
   };
 }
 
@@ -391,7 +391,7 @@ function tarot() {
     bodyClass: 'tarot-body',
     body: `
 ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 'Past, present, future. Three cards from the full 78-card deck, read in the voice of the Tarot Oracle.' })}
-<figure class="spread-photo">${pic({ src: '/images/tarot-spread', alt: 'A three-card reading on a grey blanket: Ace of Wands, Judgement and The Moon, all reversed', w: 1400, h: 649 })}</figure>
+<figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900 })}</figure>
 <section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}">
   <div class="tarot-controls">
     <button class="btn" type="button" data-act="deal">Deal a reading</button>
@@ -406,6 +406,7 @@ ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 
   <div class="reading-detail" tabindex="-1"></div>
   <noscript>${placeholder('The Tarot Room needs JavaScript to shuffle the deck.')}</noscript>
 </section>
+<figure class="band narrow spread-small">${pic({ src: '/images/tarot-spread', alt: 'A three-card reading on a grey blanket: Ace of Wands, Judgement and The Moon, all reversed', w: 1400, h: 649 })}<figcaption class="mono">a reading from the real deck · ace of wands, judgement, the moon · all reversed</figcaption></figure>
 <section class="band narrow small-print">
   <p>A tarot reading is a mirror for reflection, not a prediction. Nothing here is guaranteed to happen; take what is useful and leave the rest.</p>
   <p>Interpretations are from the <a href="${url('/workshop/#tarot-oracle')}">Tarot Oracle</a> by Nola Drift: original writing grounded in Arthur Edward Waite’s <cite>The Pictorial Key to the Tarot</cite> (1910). Card art by Pamela Colman Smith (1909), public domain.</p>
@@ -437,6 +438,13 @@ ${pageHero({ eyebrow: 'viii · the archive', title: 'Everything left behind on p
       ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.videoId)}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.caption ? `<p class="small">${esc(v.caption)}</p>` : ''}`
       : `<div class="video video-empty">${moth()}<p class="mono">featured video coming soon</p>${ext(yt.url, 'Visit the YouTube channel ↗', 'btn btn-ghost')}</div>`
   }
+</section>
+<section class="band" aria-labelledby="lowbit-h">
+  ${heading({ eyebrow: 'snapshots', title: 'Low-bit', id: 'lowbit-h', lede: 'The machines, dithered down to a handful of colours.' })}
+  <div class="gallery">
+    <figure>${pic({ src: '/images/dither-p6', alt: 'Dithered photo in violet and grey of the Roland P-6 and Zoom R4 resting among plush toys', w: 960, h: 720 })}</figure>
+    <figure>${pic({ src: '/images/dither-op1', alt: 'Dithered photo in violet and grey of an OP-1 keyboard at a steep angle', w: 1024, h: 512 })}</figure>
+  </div>
 </section>
 <section class="band shelves">${shelves
   .map((s) => `<article class="shelf" id="${s.id}"><p class="mono">${esc(s.label)}</p><h3>${esc(s.title)}</h3>${s.entries.length ? `<ul>${s.entries.map(entry).join('')}</ul>` : `<p class="shelf-empty">Still gathering.</p>`}</article>`)
