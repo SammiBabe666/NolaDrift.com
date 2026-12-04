@@ -646,3 +646,9 @@ main { display: block; outline: none; }
 }
 @media (min-width: 52rem) { .hub-meter { left: auto; right: calc(var(--gut) + 8.6rem); } }
 @media (max-width: 51.99rem) { .hub-scope .wave-a { opacity: .35; } .hub-scope .wave-b { opacity: .15; } }
+/* ── Gallery & tarot extras ───────────────────────────── */
+.gallery { display: grid; gap: clamp(.8rem, 2vw, 1.4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: center; }
+.gallery img { width: 100%; border: 1px solid var(--line-2); image-rendering: pixelated; }
+.spread-small { margin-block: 0; }
+.spread-small img { width: 100%; border: 1px solid var(--line-2); filter: saturate(.85) brightness(.9); }
+.spread-small figcaption { margin-top: .7rem; text-align: center; }
