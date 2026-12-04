@@ -384,7 +384,11 @@ ${pageHero({ eyebrow: 'v · discography', title: 'The archive of sound', lede: '
 
 function releasePage(r) {
   const others = releases.filter((o) => o !== r && (r.related.length ? r.related.includes(o.slug) : true)).slice(0, 3);
+  // A single's story is shown open beneath the player instead of folded inside it.
+  const single = r.tracks.length === 1 ? r.tracks[0] : null;
+  const openStory = single && Array.isArray(single.note) ? single : null;
   return {
+    bodyClass: r.mood ? `mood-${r.mood}` : '',
     path: `/discography/${r.slug}/`,
     title: `${r.title}`,
     description: `${r.title}, ${r.type.toLowerCase()} by Nola Drift, released ${fmtDate(r.date)}. ${r.summary}`,
@@ -395,7 +399,7 @@ function releasePage(r) {
 <section class="release-hero">
   <figure class="release-cover">${pic({ src: r.cover, alt: r.coverAlt, w: 700, h: 700, eager: true })}</figure>
   <div>
-    <p class="eyebrow mono">${esc(r.type)} · ${r.tracks.length} tracks · released ${esc(fmtDate(r.date))}</p>
+    <p class="eyebrow mono">${esc(r.type)} · ${r.tracks.length} track${r.tracks.length === 1 ? '' : 's'} · released ${esc(fmtDate(r.date))}</p>
     <h1>${esc(r.title)}</h1>
     <p class="lede">${esc(r.summary)}</p>
     <p class="mono tags">${r.tags.map(esc).join(' · ')}</p>
@@ -407,10 +411,15 @@ ${r.intro ? `<section class="band narrow release-intro" aria-label="About ${esc(
   ${voice(r.intro, 'first')}
 </section>` : ''}
 <section class="band release-body">
-  ${heading({ eyebrow: 'listen', title: r.tracks.length > 1 ? 'Play the record' : 'Play the single', lede: r.tracks.some((t) => Array.isArray(t.note)) ? 'Each track keeps its story folded beneath it.' : '' })}
-  ${audioPlayer(r) || `<ol class="tracklist">${r.tracks.map((t) => `<li><span class="mono t-n">${String(t.n).padStart(2, '0')}</span><span class="t-title">${esc(t.title)}</span><span class="mono t-time">${esc(t.time)}</span></li>`).join('')}</ol>`}
+  ${heading({ eyebrow: 'listen', title: r.tracks.length > 1 ? 'Play the record' : 'Play the single', lede: !openStory && r.tracks.some((t) => Array.isArray(t.note)) ? 'Each track keeps its story folded beneath it.' : '' })}
+  ${audioPlayer(r, { compact: !!openStory }) || `<ol class="tracklist">${r.tracks.map((t) => `<li><span class="mono t-n">${String(t.n).padStart(2, '0')}</span><span class="t-title">${esc(t.title)}</span><span class="mono t-time">${esc(t.time)}</span></li>`).join('')}</ol>`}
   ${r.bandcampId ? `<div class="bc-wrap"><p class="mono">or listen &amp; buy on bandcamp</p>${bandcampPlayer(r, 'small')}</div>` : ''}
 </section>
+${openStory ? `<section class="band narrow track-story" aria-labelledby="story-h">
+  ${heading({ eyebrow: 'the story', title: esc(openStory.storyTitle || openStory.title), id: 'story-h' })}
+  ${voice(openStory.note)}
+  ${openStory.noteSign ? `<p class="sig">${esc(openStory.noteSign)}</p>` : ''}
+</section>` : ''}
 <section class="band narrow release-statement" aria-labelledby="stmt-h">
   ${heading({ eyebrow: r.statementTitle ? 'artist statement' : 'from the artist', title: esc(r.statementTitle || 'Artist statement'), id: 'stmt-h' })}
   ${r.statement ? `${voice(r.statement)}${r.statementSign ? `<p class="sig">${esc(r.statementSign)}</p>` : ''}` : placeholder(`The story behind ${esc(r.title)} will be told here, in Nola Drift’s own words.`)}
