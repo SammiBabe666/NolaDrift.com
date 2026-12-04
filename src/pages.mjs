@@ -10,6 +10,7 @@ import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, hundekraft } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
+import { oath } from './data/oath.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, moth, layout, bare, heading, pageHero, pic, placeholder,
   listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList,
@@ -159,7 +160,7 @@ function home() {
 <section class="band lowway-teaser" aria-labelledby="lw-h">
   ${heading({ eyebrow: 'the philosophy', title: 'The Low Way', id: 'lw-h', lede: 'Darkness. Beauty. Grace. Becoming. A living philosophy that runs underneath everything here.' })}
   <ul class="tenet-strip">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-  <a class="btn btn-ghost" href="${url('/the-low-way/')}">Read the manifesto</a>
+  <div class="hero-actions"><a class="btn btn-ghost" href="${url('/the-low-way/')}">Read the manifesto</a><a class="text-link" href="${url('/the-low-way/#oath')}">or read the oath →</a></div>
 </section>
 
 <section class="band" aria-labelledby="music-h">
@@ -239,8 +240,41 @@ function lowWay() {
     ogType: 'article',
     bodyClass: 'lowway',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', author: { '@type': 'Person', name: 'Nola Drift' }, url: abs('/the-low-way/') }],
-    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${html}</div>`,
+    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${html}${oathSection()}</div>`,
   };
+}
+
+// Part VIII — The Oath of The Low Way (text in src/data/oath.mjs)
+function oathSection() {
+  const o = oath;
+  const para = (p) =>
+    p.startsWith('I will not be ashamed') ? `<p class="beat"><em>${esc(p)}</em></p>` : p.startsWith('Above all') ? `<p class="beat">${esc(p)}</p>` : `<p>${esc(p)}</p>`;
+  const spans = (a) => a.map((x) => `<span>${esc(x)}</span>`).join('');
+  return `
+<span class="orn" aria-hidden="true">✦ ✦ ✦</span>
+<section class="part manifesto oath" id="oath" aria-labelledby="h-oath">
+  <span class="plabel">Part VIII</span>
+  <h2 id="h-oath">${esc(o.title)}</h2>
+  <p class="sub">${esc(o.subtitle)}</p>
+  ${o.oath.map(para).join('\n  ')}
+  <p class="final">${esc(o.walk)}</p>
+  <p class="walk-lines">${spans(o.walkLines)}</p>
+  <p class="beat">${esc(o.remember)}</p>
+  <p class="lessons">${spans(o.lessons)}</p>
+</section>
+<span class="orn" aria-hidden="true">✦ ✦ ✦</span>
+<section class="part" id="oath-tenets" aria-labelledby="h-oath-tenets">
+  <span class="plabel">Part VIII · ii</span>
+  <h2 id="h-oath-tenets">${esc(o.tenetsTitle)}</h2>
+  <ol class="tenets oath-tenets">${o.tenets.map(([n, t, x], i) => `<li class="tenet" id="o${i + 1}"><span class="num">${n}</span><h3>${esc(t)}</h3><p class="line">${esc(x)}</p></li>`).join('')}</ol>
+</section>
+<section class="decl vow" id="vow" aria-labelledby="h-vow">
+  <span class="plabel">Part VIII · iii</span>
+  <h2 class="t" id="h-vow">${esc(o.vowTitle)}</h2>
+  <p class="vows">${spans(o.vow)}</p>
+  <p class="walk">${esc(o.vowWalk)}</p>
+  <p class="close">${esc(o.vowEnd)}</p>
+</section>`;
 }
 
 // ═════════════════════════════════════════════════════════════

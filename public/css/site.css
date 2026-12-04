@@ -652,3 +652,23 @@ main { display: block; outline: none; }
 .spread-small { margin-block: 0; }
 .spread-small img { width: 100%; border: 1px solid var(--line-2); filter: saturate(.85) brightness(.9); }
 .spread-small figcaption { margin-top: .7rem; text-align: center; }
+
+/* ── The Low Way · Part VIII: the oath ─────────────────── */
+.lowway-page .oath { text-align: center; }
+.lowway-page .oath h2 { margin-bottom: .6rem; }
+.lowway-page .oath .sub { margin: 0 0 2.6rem; font-family: var(--f-serif); font-style: italic; letter-spacing: .02em; }
+.lowway-page .oath p { max-width: 34rem; margin-inline: auto; }
+.lowway-page .oath .final { margin: 2.8rem auto 1rem !important; font-size: clamp(2.2rem, 1.6rem + 3vw, 3.2rem); letter-spacing: .01em; text-shadow: 0 0 30px rgba(179,166,201,.25); }
+.lowway-page .walk-lines span, .lowway-page .lessons span { display: block; }
+.lowway-page .walk-lines { font-style: italic; color: var(--silver); line-height: 1.9; }
+.lowway-page .lessons { margin-top: .8rem !important; font-family: var(--f-black); font-size: clamp(1.4rem, 1.15rem + 1.2vw, 1.9rem); line-height: 1.45; color: #f2eff7; }
+.lowway-page .lessons span:nth-child(2) { color: var(--lavender); }
+.lowway-page .lessons span:nth-child(3) { color: var(--crimson-lit); }
+.lowway-page .oath-tenets .tenet { text-align: center; }
+.lowway-page .oath-tenets .tenet .line { font-size: 1.02em; }
+.lowway-page .oath-tenets { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; background: none; border: 0; }
+.lowway-page .oath-tenets .tenet { flex: 1 1 100%; border: 1px solid var(--line); }
+@media (min-width: 46rem) { .lowway-page .oath-tenets .tenet { flex: 0 1 calc(33.333% - 1px); } }
+.lowway-page .vow .vows { font-family: var(--f-serif); font-size: 1.12em; }
+.lowway-page .vow .walk { margin: 1.4rem 0 .6rem; font-family: var(--f-black); font-size: clamp(2.6rem, 1.8rem + 4vw, 4.2rem); line-height: 1.05; color: #fff; letter-spacing: .02em; text-shadow: 0 0 40px rgba(179,166,201,.35), 0 0 2px rgba(255,255,255,.4); }
+.lowway-page .vow .close { font-size: 1.15em; }
