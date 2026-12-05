@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 import {
   parseISO, toISO, localToday, addDays, sameDay, dayNumber, dayIndex, entryFor, statusOf,
-  archiveDates, msUntilMidnight, formatDate, formatShort,
+  archiveDates, msUntilMidnight, formatDate, formatShort, cyclePosition,
 } from './daily-core.mjs';
 
 const root = document.querySelector('.daily-root');
@@ -165,7 +165,7 @@ async function viewOmen(today) {
   const o = entryFor(col, date);
   root.innerHTML = `${note ? `<p class="daily-note">${esc(note)}</p>` : ''}
 ${dayLine(col, date, today, 'omen')}
-${omenCard(o, dayIndex(col, date) + 1)}
+${omenCard(o, cyclePosition(col, date) + 1)}
 <div class="daily-actions">
   <button class="btn" type="button" data-share>Share this omen</button>
   <span class="daily-status mono" role="status" aria-live="polite"></span>
@@ -192,7 +192,7 @@ async function viewExperiment(today) {
   const e = entryFor(col, date);
   root.innerHTML = `${note ? `<p class="daily-note">${esc(note)}</p>` : ''}
 ${dayLine(col, date, today, 'experiment')}
-${expCard(e, dayIndex(col, date) + 1, date)}
+${expCard(e, cyclePosition(col, date) + 1, date)}
 <div class="daily-actions">
   <button class="btn" type="button" data-done aria-pressed="false">Mark as completed</button>
   <button class="btn btn-ghost" type="button" data-share>Share this experiment</button>
@@ -265,13 +265,13 @@ async function viewHub(today) {
   <section class="daily-panel daily-panel-omen" aria-labelledby="hub-omen-h">
     <p class="daily-kicker mono" id="hub-omen-h">The Daily Omen</p>
     <p class="daily-sub">A message from the other side of ordinary.</p>
-    ${omenCard(o, dayIndex(oc, today) + 1, { full: false })}
+    ${omenCard(o, cyclePosition(oc, today) + 1, { full: false })}
     <p class="daily-links"><a class="btn" href="${pageUrl(op)}">Read today’s omen</a> <a class="text-link" href="${root.dataset.omenArchive}">past omens →</a></p>
   </section>
   <section class="daily-panel daily-panel-lab" aria-labelledby="hub-exp-h">
     <p class="daily-kicker mono" id="hub-exp-h">Today’s Experiment</p>
     <p class="daily-sub">Make something. Break something. Discover something.</p>
-    ${expCard(e, dayIndex(ec, today) + 1, today, { full: false })}
+    ${expCard(e, cyclePosition(ec, today) + 1, today, { full: false })}
     <p class="daily-links"><a class="btn" href="${pageUrl(ep)}">Open today’s experiment</a> <a class="text-link" href="${root.dataset.expArchive}">past experiments →</a></p>
   </section>
 </div>`;

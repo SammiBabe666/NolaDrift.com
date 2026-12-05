@@ -1,8 +1,8 @@
 // Validate the Daily Drift content libraries.
 //   node scripts/validate-daily.mjs
-// Checks: entry count (a multiple of 365, one year per 365), start date, unique ids,
-// unique titles, required fields, empty content, allowed symbols/themes/categories/
-// difficulties, special dates, and duplicate or near-duplicate wording.
+// Checks: exactly 365 entries, start date, unique ids, unique titles, required fields,
+// empty content, allowed symbols/themes/categories/difficulties, and duplicate or
+// near-duplicate wording.
 import { readFileSync } from 'node:fs';
 import { parseISO } from '../public/js/daily-core.mjs';
 
@@ -26,7 +26,7 @@ function check(file, kind) {
   const E = col.entries || [];
   const prefix = kind === 'omen' ? 'omen-' : 'experiment-';
   if (!parseISO(col.startDate)) err(`startDate "${col.startDate}" is not a valid YYYY-MM-DD date`);
-  if (E.length === 0 || E.length % 365 !== 0) err(`${E.length} entries: expected 365 per year of content (365, 730, …)`);
+  if (E.length !== 365) err(`${E.length} entries: expected exactly 365`);
   const fields = kind === 'omen' ? ['id', 'title', 'message', 'interpretation', 'reflection', 'closing', 'symbol', 'theme'] : ['id', 'title', 'description', 'instructions', 'time', 'difficulty', 'category', 'closing'];
   const ids = new Set(), titles = new Map();
   E.forEach((e, i) => {
@@ -64,12 +64,7 @@ function check(file, kind) {
       }
       if (steps && steps[i].size >= 6 && overlap(steps[i], steps[j]) >= 0.7) err(`${E[i].id} and ${E[j].id}: near-duplicate instructions`);
     }
-  // Special dates (seasonal entries) must be valid dates with complete entries.
-  for (const [d, s] of Object.entries(col.specials || {})) {
-    if (!parseISO(d)) err(`special "${d}" is not a valid date`);
-    for (const f of fields.filter((f) => f !== 'id')) if (!s[f]) err(`special ${d}: missing "${f}"`);
-  }
-  console.log(`  ${E.length} entries, ${ids.size} unique ids, ${titles.size} unique titles, ${Object.keys(col.specials || {}).length} specials`);
+  console.log(`  ${E.length} entries, ${ids.size} unique ids, ${titles.size} unique titles`);
   return E.length;
 }
 

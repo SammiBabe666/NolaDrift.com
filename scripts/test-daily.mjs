@@ -2,7 +2,7 @@
 // Run it under several time zones too, e.g. TZ=Pacific/Kiritimati node scripts/test-daily.mjs
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { parseISO, toISO, addDays, entryFor, statusOf, archiveDates, dayIndex, localToday, msUntilMidnight } from '../public/js/daily-core.mjs';
+import { parseISO, toISO, addDays, entryFor, statusOf, archiveDates, dayIndex, localToday, msUntilMidnight, cyclePosition } from '../public/js/daily-core.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url)));
 let passed = 0;
@@ -25,9 +25,11 @@ for (const file of ['daily-omens.json', 'daily-experiments.json']) {
     assert.equal(seen.size, N);
   });
 
-  t('the cycle repeats only after every entry was used', () => {
+  t('after the last entry it recycles from the first, forever', () => {
     assert.equal(entryFor(col, addDays(start, N)).id, col.entries[0].id);
     assert.equal(entryFor(col, addDays(start, N + 41)).id, col.entries[41].id);
+    assert.equal(entryFor(col, addDays(start, 5 * N + 7)).id, col.entries[7].id);
+    assert.equal(cyclePosition(col, addDays(start, N)), 0);
   });
 
   t('leap days are ordinary days in the count', () => {
@@ -58,18 +60,7 @@ for (const file of ['daily-omens.json', 'daily-experiments.json']) {
     assert.ok(arch.every((d) => statusOf(col, d, today) !== 'future'));
   });
 
-  t('specials override a single date without shifting the rest', () => {
-    const c2 = { ...col, specials: { '2027-10-31': { ...col.entries[0], id: 'special-halloween', title: 'Special' } } };
-    assert.equal(entryFor(c2, parseISO('2027-10-31')).id, 'special-halloween');
-    assert.equal(entryFor(c2, parseISO('2027-11-01')).id, entryFor(col, parseISO('2027-11-01')).id);
-  });
 
-  t('adding a second year before day 366 keeps the first year unchanged', () => {
-    const extra = col.entries.map((e, i) => ({ ...e, id: `${e.id}-y2` }));
-    const c2 = { ...col, entries: [...col.entries, ...extra] };
-    for (let i = 0; i < N; i++) assert.equal(entryFor(c2, addDays(start, i)).id, entryFor(col, addDays(start, i)).id);
-    assert.equal(entryFor(c2, addDays(start, N)).id, `${col.entries[0].id}-y2`);
-  });
 }
 
 t(`local today and midnight countdown work in this time zone (${Intl.DateTimeFormat().resolvedOptions().timeZone})`, () => {

@@ -6,11 +6,9 @@
 // shifts and time zones never move an entry, and leap days are simply
 // one more day in the count.
 //
-// The entry for a date is:
-//   collection.specials[YYYY-MM-DD]                      if present
-//   collection.entries[(days since startDate) mod length] otherwise
-// So day 1 (startDate) shows entries[0], day 365 shows entries[364],
-// and the cycle only repeats once every entry has been shown.
+// The entry for a date is entries[(days since startDate) mod length]:
+// day 1 (startDate) shows entries[0], day 365 shows entries[364], and
+// day 366 starts the list over from entries[0]. It simply recycles.
 // ─────────────────────────────────────────────────────────────
 
 export const DAY_MS = 86400000;
@@ -48,12 +46,13 @@ export const sameDay = (a, b) => dayNumber(a) === dayNumber(b);
 export const dayIndex = (collection, date) => daysBetween(parseISO(collection.startDate), date);
 
 // The entry shown on a date.
-export function entryFor(collection, date) {
-  const special = collection.specials && collection.specials[toISO(date)];
-  if (special) return { ...special, special: true };
+export const cyclePosition = (collection, date) => {
   const n = collection.entries.length;
-  const i = dayIndex(collection, date);
-  return collection.entries[((i % n) + n) % n];
+  return ((dayIndex(collection, date) % n) + n) % n;
+};
+
+export function entryFor(collection, date) {
+  return collection.entries[cyclePosition(collection, date)];
 }
 
 // 'before' (earlier than startDate), 'past', 'today' or 'future' (never shown publicly).
