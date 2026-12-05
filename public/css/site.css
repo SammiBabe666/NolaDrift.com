@@ -551,7 +551,7 @@ main { display: block; outline: none; }
 /* desktop: side by side, full height */
 @media (min-width: 52rem) {
   .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: 1fr auto; min-height: 100svh; }
-  .gate { grid-template-columns: var(--l, 1fr) 1px var(--r, 1fr); transition: grid-template-columns var(--slow) var(--ease); }
+  .gate { grid-template-columns: var(--gate-l, 1fr) 1px var(--gate-r, 1fr); transition: grid-template-columns var(--slow) var(--ease); }
   .gate-crest { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding-top: 2rem; width: max-content; }
   .door { grid-row: 1; min-height: 0; padding-bottom: clamp(3.5rem, 8vh, 6rem); }
   .door-drift { grid-column: 1; justify-content: flex-start; padding-left: clamp(2rem, 6vw, 6rem); }
@@ -562,8 +562,8 @@ main { display: block; outline: none; }
   .threshold-line { width: 1px; height: auto; flex: 1; background: linear-gradient(180deg, transparent, var(--line-2) 20%, var(--line-2) 80%, transparent); }
   .threshold-moth { margin: 0 -2.2rem; flex: none; }
   .gate-foot { grid-column: 1 / -1; grid-row: 2; }
-  .gate:has(.door-drift:is(:hover, :focus-visible)) { --l: 1.3fr; --r: .7fr; }
-  .gate:has(.door-hub:is(:hover, :focus-visible)) { --l: .7fr; --r: 1.3fr; }
+  .gate:has(.door-drift:is(:hover, :focus-visible)) { --gate-l: 1.3fr; --gate-r: .7fr; }
+  .gate:has(.door-hub:is(:hover, :focus-visible)) { --gate-l: .7fr; --gate-r: 1.3fr; }
   .gate:has(.door-drift:is(:hover, :focus-visible)) .door-hub,
   .gate:has(.door-hub:is(:hover, :focus-visible)) .door-drift { filter: saturate(.5) brightness(.6); }
 }
@@ -809,3 +809,13 @@ main { display: block; outline: none; }
 .door-drift .door-bg img.door-figure { top: 50%; right: -1%; width: min(58%, 32rem); transform: translateY(-50%); opacity: .6; filter: saturate(.85) brightness(.95); mix-blend-mode: normal;
   -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 22%); mask-image: linear-gradient(0deg, transparent 0%, #000 22%); }
 .door-drift:hover .door-bg img.door-figure { opacity: .82; transform: translateY(-50%) scale(1.03); }
+
+/* The FX-MIC itself, held up in the hub door: faded behind the text on phones, opposite the text on desktop */
+.hub-mic { position: absolute; z-index: 1; right: 5%; top: 4.2rem; width: min(42%, 11rem); height: auto; transform: rotate(-6deg); opacity: .38;
+  filter: drop-shadow(0 22px 34px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(255,90,31,.10)); transition: opacity var(--slow) var(--ease), transform 1.6s var(--ease); }
+.door-hub:hover .hub-mic, .door-hub:focus-visible .hub-mic { opacity: .5; transform: rotate(-2deg) translateY(-4px); }
+@media (min-width: 52rem) {
+  .hub-mic { right: auto; left: clamp(1.5rem, 5vw, 4.5rem); top: 40%; width: min(36%, 17rem); transform: translateY(-50%) rotate(-6deg); opacity: .9; }
+  .door-hub:hover .hub-mic, .door-hub:focus-visible .hub-mic { transform: translateY(-52%) rotate(-2deg) scale(1.03); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hub-mic { transition: none; } }
