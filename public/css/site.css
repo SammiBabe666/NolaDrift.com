@@ -804,3 +804,8 @@ main { display: block; outline: none; }
 .mood-breath .release-closing .big-quote { max-width: 30ch; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); line-height: 1.55; color: #ece4e4; }
 .mood-breath .release-closing .big-quote p + p { margin-top: .9em; }
 .mood-breath .release-closing .mono { color: var(--warm-dim); }
+
+/* The illustrated figure behind "Enter the Drift" (a cut-out, so no photo treatment) */
+.door-drift .door-bg img.door-figure { top: 50%; right: -1%; width: min(58%, 32rem); transform: translateY(-50%); opacity: .6; filter: saturate(.85) brightness(.95); mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 22%); mask-image: linear-gradient(0deg, transparent 0%, #000 22%); }
+.door-drift:hover .door-bg img.door-figure { opacity: .82; transform: translateY(-50%) scale(1.03); }
