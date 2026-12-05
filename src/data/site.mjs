@@ -46,6 +46,7 @@ export const nav = [
   { path: '/discography/', label: 'Discography' },
   { path: '/workshop/', label: 'The Workshop' },
   { path: '/tarot/', label: 'The Tarot Room' },
+  { path: '/daily/', label: 'Daily Drift' },
   { path: '/archive/', label: 'The Archive' },
   { path: '/contact/', label: 'Contact' },
 ];

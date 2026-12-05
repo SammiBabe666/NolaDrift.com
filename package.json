@@ -2,7 +2,7 @@
   "name": "noladrift.com",
   "version": "1.0.0",
   "private": true,
-  "description": "The official website of Nola Drift \u2014 haunted comfort music.",
+  "description": "The official website of Nola Drift — haunted comfort music.",
   "type": "module",
   "engines": {
     "node": ">=18"
@@ -12,7 +12,9 @@
     "check": "node scripts/check.mjs",
     "preview": "node build.mjs && cd dist && python3 -m http.server 8080",
     "import-tarot": "node scripts/import-tarot.mjs",
-    "book": "node scripts/make-book.mjs"
+    "book": "node scripts/make-book.mjs",
+    "validate-daily": "node scripts/validate-daily.mjs",
+    "test-daily": "node scripts/test-daily.mjs"
   },
   "devDependencies": {
     "jszip": "^3.10.1",

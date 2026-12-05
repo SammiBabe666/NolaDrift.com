@@ -29,6 +29,9 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
 
+      - name: Validate Daily Drift content and dates
+        run: node scripts/validate-daily.mjs && node scripts/test-daily.mjs
+
       - name: Build
         run: node build.mjs
         env:
