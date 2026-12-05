@@ -2,8 +2,7 @@
  "collection": "experiments",
  "schemaVersion": 1,
  "startDate": "2026-12-05",
- "note": "Day 1 is startDate. Entry for a date = entries[(days since startDate) mod entries.length], unless the date is listed in specials. Append new entries (a second year) only before day 366 if the archive should stay unchanged; see scripts/validate-daily.mjs.",
- "specials": {},
+ "note": "Day 1 is startDate. Each day shows the next entry; after the last entry the list simply starts over from the first.",
  "entries": [
   {
    "id": "experiment-001",
