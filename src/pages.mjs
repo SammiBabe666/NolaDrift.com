@@ -86,7 +86,7 @@ function gateway() {
 
   <a class="door door-hub" href="${esc(hub.url)}">
     <span class="door-bg" aria-hidden="true">
-      <picture><source srcset="${url('/images/speaker-glow.webp')}" type="image/webp"><img class="hub-photo" src="${url('/images/speaker-glow.jpg')}" alt="" width="900" height="1200" loading="lazy"></picture>
+      <picture><source srcset="${url('/images/fx-mic.webp')}" type="image/webp"><img class="hub-mic" src="${url('/images/fx-mic.png')}" alt="" width="600" height="810"></picture>
       <svg class="hub-scope" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
         <defs><pattern id="hub-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".35"/></pattern></defs>
         <rect width="400" height="300" fill="url(#hub-grid)"/>
