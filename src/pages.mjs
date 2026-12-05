@@ -66,7 +66,7 @@ function gateway() {
 
   <a class="door door-drift" href="${url('/drift/')}">
     <span class="door-bg" aria-hidden="true">
-      <picture><source srcset="${url('/images/nola-portrait.webp')}" type="image/webp"><img src="${url('/images/nola-portrait.jpg')}" alt="" width="675" height="900" fetchpriority="high"></picture>
+      <picture><source srcset="${url('/images/nola-figure.webp')}" type="image/webp"><img class="door-figure" src="${url('/images/nola-figure.png')}" alt="" width="900" height="923" fetchpriority="high"></picture>
       <span class="door-mist"></span>
     </span>
     <span class="door-inner">
