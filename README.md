@@ -116,3 +116,19 @@ Right now noladrift.com belongs to the FX Mic Hub repository. GitHub lets only o
 ## Credits
 
 Music, words, photographs and artwork by Nola Drift. Fonts: Grenze Gotisch and IM Fell (SIL Open Font License; see `public/fonts/`). Tarot card art: Pamela Colman Smith (1909), public domain. Tarot interpretations: the Tarot Oracle by Nola Drift, after A. E. Waite (1910).
+
+## The Daily Drift (The Daily Omen + Today's Experiment)
+
+Pages: `/daily/` (both, linked from the moth on the threshold), `/omen/`, `/omen/archive/`, `/experiment/`, `/experiment/archive/`. A past day opens as `?d=YYYY-MM-DD`; future days are refused.
+
+Content: `public/data/daily-omens.json` and `public/data/daily-experiments.json` (365 entries each). Code: `public/js/daily-core.mjs` (date logic) and `public/js/daily.mjs` (pages).
+
+**How a day is chosen.** In the visitor's own time zone, take today's calendar date and count the days since `startDate` (2026-12-05 is day 1). Show `entries[count mod entries.length]`. Because days are counted on the calendar, not in hours, reloads, daylight-saving changes and leap days never change the entry. Every entry is shown once before any repeats.
+
+**Adding a second year.** Append 365 new entries to the end of each `entries` list (ids `omen-366` …, `experiment-366` …) **before day 366 (2027-12-05)**, so the archive of the first year stays exactly as it was. Then run `npm run validate-daily && npm run test-daily`.
+
+**Special days** (Halloween, winter collections and so on): add a complete entry under `"specials": { "2027-10-31": { … } }`. It replaces only that date; the rest of the cycle does not move.
+
+**Checks** (also run by the deploy workflow): `npm run validate-daily` checks counts, ids, titles, required fields, allowed symbols, themes, categories and difficulties, and near-duplicate wording. `npm run test-daily` checks the full cycle, leap years, time zones, future locking and specials.
+
+Completed experiments are remembered only in the visitor's browser (`localStorage`), with no accounts.

@@ -12,6 +12,7 @@ import { fxHub, op1Intro, op1Projects, hundekraft } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift } from './data/drift.mjs';
+import { dailyPages, dailyPaths } from './daily.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, moth, layout, bare, heading, pageHero, pic, placeholder,
   listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList, voice,
@@ -78,10 +79,13 @@ function gateway() {
     </span>
   </a>
 
-  <div class="threshold" aria-hidden="true">
-    <span class="threshold-line"></span>
-    <span class="threshold-moth">${moth()}</span>
-    <span class="threshold-line"></span>
+  <div class="threshold">
+    <span class="threshold-line" aria-hidden="true"></span>
+    <a class="threshold-daily" href="${url(dailyPaths.hub)}">
+      <span class="threshold-moth">${moth()}</span>
+      <span class="threshold-label mono"><span class="threshold-l1">Daily omens</span> <span class="threshold-l2">&amp; experiments</span></span>
+    </a>
+    <span class="threshold-line" aria-hidden="true"></span>
   </div>
 
   <a class="door door-hub" href="${esc(hub.url)}">
@@ -622,5 +626,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), ...releases.map(releasePage), workshop(), tarot(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }
