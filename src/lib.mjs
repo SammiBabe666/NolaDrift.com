@@ -247,7 +247,7 @@ export const instrumentCard = (i, n) => `<article class="instrument" id="${i.id}
     ${i.extra ? `<p class="small">${esc(i.extra)}</p>` : ''}
     ${i.inHerWords ? `<blockquote class="her-words">${esc(i.inHerWords)}</blockquote>` : ''}
     ${i.placeholder ? placeholder(esc(i.placeholder)) : ''}
-    ${i.link ? `<p><a class="text-link" href="${url(i.link.path)}">${esc(i.link.label)} →</a></p>` : ''}
+    ${i.link ? `<p>${i.link.url ? ext(i.link.url, `${esc(i.link.label)} ↗`, 'text-link') : `<a class="text-link" href="${url(i.link.path)}">${esc(i.link.label)} →</a>`}</p>` : ''}
   </div>
 </article>`;
 
