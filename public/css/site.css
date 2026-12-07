@@ -320,6 +320,14 @@ main { display: block; outline: none; }
 .lowway-page .vows { display: grid; gap: .3rem; margin: 2.5rem 0; font-family: var(--f-sc); font-size: 1.2em; color: #f2eff7; }
 .lowway-page .close { font-style: italic; color: var(--silver); margin: 0; }
 @media (min-width: 46rem) { .lowway-page .tenets { grid-template-columns: 1fr 1fr; } }
+.lowway-page .toc .toc-group { margin: 1.1rem 0 .3rem; padding-top: .8rem; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--silver-dim); }
+/* Parts IX–XV — the three foundations */
+.lowway-page ul.marks { list-style: none; padding: 0; margin: .4rem 0 1.5rem; }
+.lowway-page ul.marks li { position: relative; padding: .3rem 0 .3rem 1.6rem; color: var(--silver); }
+.lowway-page ul.marks li::before { content: "✦"; position: absolute; left: 0; top: .48rem; font-size: .62em; color: var(--crimson-lit); }
+.lowway-page .foundations { margin: 0 0 2.5rem; }
+.lowway-page .foundations .tenet h3 { font-style: italic; }
+.lowway-page .chap .vows { margin: 1.5rem 0; }
 
 /* ── The Sound ─────────────────────────────────────────── */
 .static-panel { position: relative; overflow: hidden; border: 1px solid var(--line-2); }

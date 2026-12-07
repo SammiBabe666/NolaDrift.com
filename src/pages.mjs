@@ -257,24 +257,30 @@ function lowWay() {
     ogType: 'article',
     bodyClass: 'lowway',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', author: { '@type': 'Person', name: 'Nola Drift' }, url: abs('/the-low-way/') }],
-    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${bookEnd()}</div>`,
+    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}${bookEnd()}</div>`,
   };
 }
 
 // The Low Way as a free book (made by scripts/make-book.mjs)
 const BOOK = {
-  pdf: { href: '/downloads/the-low-way.pdf', size: '291 KB' },
-  epub: { href: '/downloads/the-low-way.epub', size: '369 KB' },
+  pdf: { href: '/downloads/the-low-way.pdf', size: '399 KB' },
+  epub: { href: '/downloads/the-low-way.epub', size: '387 KB' },
 };
 const bookLinks = () => `<a class="btn" href="${url(BOOK.pdf.href)}" download>PDF <span class="mono">for reading &amp; printing · ${BOOK.pdf.size}</span></a><a class="btn btn-ghost" href="${url(BOOK.epub.href)}" download>EPUB <span class="mono">for e-readers &amp; Apple Books · ${BOOK.epub.size}</span></a>`;
 function bookSticker() {
   return `<details class="book-sticker">
   <summary><span class="bs-free">free</span><span class="bs-main">book</span><span class="bs-dl">download</span><span class="vh"> The Low Way as a free book: choose PDF or EPUB</span></summary>
-  <div class="bs-panel"><p class="mono">The Low Way · the whole philosophy and the oath</p>${bookLinks()}</div>
+  <div class="bs-panel"><p class="mono">The Low Way · the whole philosophy, the oath and the three foundations</p>${bookLinks()}</div>
 </details>`;
 }
 function bookEnd() {
-  return `<section class="book-end" aria-labelledby="book-end-h"><span class="orn" aria-hidden="true">✦ ✦ ✦</span><h2 id="book-end-h">Take it with you</h2><p>The whole of The Low Way, oath included, as a free book.</p><div class="book-links">${bookLinks()}</div></section>`;
+  return `<section class="book-end" aria-labelledby="book-end-h"><span class="orn" aria-hidden="true">✦ ✦ ✦</span><h2 id="book-end-h">Take it with you</h2><p>The whole of The Low Way, the oath and the three foundations included, as a free book.</p><div class="book-links">${bookLinks()}</div></section>`;
+}
+
+// Parts IX–XV — the expanded philosophy (text in src/content/the-low-way-expansion.html).
+// Shared with the PDF and EPUB through scripts/make-book.mjs.
+export function expansionSection() {
+  return readFileSync(new URL('./content/the-low-way-expansion.html', import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replaceAll('{{BASE}}', env.base);
 }
 
 // Part VIII — The Oath of The Low Way (text in src/data/oath.mjs)

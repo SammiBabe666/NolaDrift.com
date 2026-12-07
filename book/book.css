@@ -62,3 +62,10 @@ table.ethics { width: 100%; border-collapse: collapse; font-size: .95em; }
 .colophon p { text-align: center; }
 .vow .vows { font-family: "IM Fell", Georgia, serif; font-size: 1.05em; }
 .oath-tenets .tenet p { text-align: center; }
+
+/* Parts IX–XV — the three foundations */
+ul.marks { list-style: none; padding: 0 0 0 .9em; margin: .3em 0 1em; border-left: 1px solid #b3a6c9; }
+ul.marks li { margin: .25em 0; }
+.foundations .tenet h3 { font-style: italic; }
+.toc-list .toc-group { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .12em; font-size: .85em; color: #6b4f8f; margin-top: 1.1em; }
+h3:has(.n:only-child) { text-align: center; }

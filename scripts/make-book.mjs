@@ -3,6 +3,7 @@
 // The book is built from the same text as the website:
 //   src/content/the-low-way.html  (Parts I–VII)
 //   src/data/oath.mjs             (Part VIII · The Oath)
+//   src/content/the-low-way-expansion.html  (Parts IX–XV · the three foundations)
 // Re-run after changing either:  npm install && npm run book
 // (Needs the dev dependencies jszip and playwright: `npx playwright install chromium` once.)
 
@@ -12,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 import JSZip from 'jszip';
 import { chromium } from 'playwright';
 import { PDFDocument } from 'pdf-lib';
-import { oathSection } from '../src/pages.mjs';
+import { oathSection, expansionSection } from '../src/pages.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'public/downloads');
@@ -29,24 +30,25 @@ const AUTHOR = 'Nola Drift';
 // ── Collect the parts ───────────────────────────────────────
 const fragment = readFileSync(join(root, 'src/content/the-low-way.html'), 'utf8');
 const body = fragment.slice(fragment.indexOf('</header>') + '</header>'.length); // drop the web header & web contents
-const sections = [...(body + oathSection()).matchAll(/<section[\s\S]*?<\/section>/g)].map((m) => m[0]);
+const sections = [...(body + oathSection() + expansionSection()).matchAll(/<section[\s\S]*?<\/section>/g)].map((m) => m[0]);
 const xhtml = (s) => s.replace(/<br\s*>/g, '<br/>').replace(/<(img|source|hr)((?:[^>"]|"[^"]*")*?)\s*\/?>/g, '<$1$2/>');
 
-// Group into chapters: Part I … Part VII, and Part VIII (oath + tenets + vow) as one chapter.
+// Group into chapters: Part I … Part VII, Part VIII (oath + tenets + vow) as one chapter, then Parts IX … XV.
 const label = (s) => (s.match(/<span class="plabel">([^<]+)<\/span>/) || [])[1] || '';
 const heading = (s) => ((s.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || '').replace(/<[^>]+>/g, '');
 const chapters = [];
 for (const s of sections) {
   const l = label(s);
   if (/^Part VIII · (ii|iii)/.test(l)) chapters[chapters.length - 1].html += '\n<span class="orn">✦ ✦ ✦</span>\n' + s;
-  else chapters.push({ label: l.replace(/ · .*/, ''), title: /declaration/i.test(l) ? 'The Foundational Declaration' : heading(s), html: s });
+  else chapters.push({ label: l.replace(/ · .*/, ''), title: /foundational declaration/i.test(l) ? 'The Foundational Declaration' : heading(s), html: s });
 }
-if (chapters.length !== 8) throw new Error(`expected 8 parts, found ${chapters.length}`);
+if (chapters.length !== 15) throw new Error(`expected 15 parts, found ${chapters.length}`);
 chapters.forEach((c, i) => (c.id = `part-${i + 1}`));
 
 const titlePage = `<section class="titlepage"><p class="t">${TITLE}</p><p class="mot">${SUB}</p><p class="by">${BY}</p></section>`;
-const tocList = (href) => `<ol class="toc-list">${chapters.map((c) => `<li><a href="${href(c)}"><span class="r">${c.label.replace('Part ', '')}</span>${c.title}</a></li>`).join('')}</ol>`;
-const colophon = `<section class="colophon"><p>${TITLE}</p><p>${BY.replace('a living', 'A living')}.</p><p>© ${YEAR} Nola Drift · noladrift.com</p><p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License).</p></section>`;
+const tocItem = (c, href) => `${c.id === 'part-9' ? '<li class="toc-group">The Expanded Philosophy · Three Foundations</li>' : ''}<li><a href="${href(c)}"><span class="r">${c.label.replace('Part ', '')}</span>${c.title}</a></li>`;
+const tocList = (href) => `<ol class="toc-list">${chapters.map((c) => tocItem(c, href)).join('')}</ol>`;
+const colophon = `<section class="colophon"><p>${TITLE}</p><p>${BY.replace('a living', 'A living')}.</p><p>© ${YEAR} Nola Drift · noladrift.com</p><p>Parts IX–XV, the three foundations, expand the original philosophy; Parts I–VIII are unchanged.</p><p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License).</p></section>`;
 
 // ── PDF (A5 book) ──────────────────────────────────────────
 for (const f of ['grenze-gotisch.woff', 'fell-roman.woff', 'fell-italic.woff', 'fell-sc.woff']) copyFileSync(join(root, 'public/fonts', f), join(work, 'fonts', f));
@@ -70,7 +72,9 @@ body { font-size: 10.5pt; color: #1b1820; }
 a { color: inherit; text-decoration: none; }
 .vow { break-before: page; padding-top: 18mm; }
 .plabel { break-after: avoid; }
-.pull:last-child { break-before: avoid; }`;
+.pull:last-child { break-before: avoid; }
+.chap h3, .marks li, .foundations .tenet { break-inside: avoid; }
+.toc-list .toc-group { margin-top: 1em; }`;
 const pdfHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${TITLE} — Nola Drift</title><link rel="stylesheet" href="book.css"><style>${printCss}</style></head><body>
 <section class="cover"><img src="cover.jpg" alt=""><p class="t">${TITLE}</p><p class="mot">${SUB}</p><p class="cover-by">by ${AUTHOR}</p></section>
 ${titlePage}
@@ -94,7 +98,7 @@ await browser.close();
   pdf.setTitle(`${TITLE} — ${SUB}`);
   pdf.setAuthor(AUTHOR);
   pdf.setSubject(`${TITLE}: ${BY}.`);
-  pdf.setKeywords(['The Low Way', 'Nola Drift', 'philosophy', 'the oath of the low way']);
+  pdf.setKeywords(['The Low Way', 'Nola Drift', 'philosophy', 'the oath of the low way', 'ethics', 'epistemology', 'social philosophy', 'the declaration of becoming']);
   pdf.setCreator(AUTHOR);
   pdf.setProducer(`${AUTHOR} · noladrift.com`);
   pdf.setLanguage('en');

@@ -34,6 +34,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 | FX Mic Hub + OP-1 projects | `src/data/projects.mjs` |
 | Featured YouTube video, archive shelves | `src/data/archive.mjs` |
 | The Low Way (her own text) | `src/content/the-low-way.html` |
+| The Low Way · Parts IX–XV, the three foundations | `src/content/the-low-way-expansion.html` |
 | Colours, fonts, layout | `public/css/site.css` (tokens at the top) |
 
 ### Add a new release
@@ -57,7 +58,7 @@ In `src/data/archive.mjs`, set `videoId` to the part after `watch?v=` in a YouTu
 
 ### The Low Way book (PDF + EPUB)
 
-`public/downloads/the-low-way.pdf` and `.epub` are made from the same text as the website (`src/content/the-low-way.html` + `src/data/oath.mjs`). After changing either, rebuild the book once on your computer:
+`public/downloads/the-low-way.pdf` and `.epub` are made from the same text as the website (`src/content/the-low-way.html` + `src/data/oath.mjs` + `src/content/the-low-way-expansion.html`). After changing either, rebuild the book once on your computer:
 
 ```sh
 npm install
