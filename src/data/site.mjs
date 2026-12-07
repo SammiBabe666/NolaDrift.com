@@ -11,7 +11,7 @@ export const site = {
   location: 'Cincinnati, Ohio',
   domain: 'https://noladrift.com',
   description:
-    'Nola Drift — haunted comfort music from Cincinnati, Ohio. Witch house, dark ambient and experimental electronic music made on small machines, and home of The Low Way.',
+    'Nola Drift — haunted comfort music from Cincinnati, Ohio. Witch house, dark ambient and experimental electronic music made on Teenage Engineering instruments and other small machines, and home of The Low Way.',
   ogImage: '/images/og-default.jpg',
 };
 

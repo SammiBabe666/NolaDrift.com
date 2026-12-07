@@ -1,9 +1,11 @@
 // ─────────────────────────────────────────────────────────────
 // THE DAILY DRIFT — date logic shared by the website and the tests.
 //
-// A "date" here is a plain calendar day { y, m, d } in the visitor's
-// own time zone. Days are counted with Date.UTC, so daylight-saving
-// shifts and time zones never move an entry, and leap days are simply
+// A "date" here is a plain calendar day { y, m, d }. "Today" is the
+// calendar date in ONE site time zone (SITE_TZ), so every visitor in the
+// world sees the same omen and experiment on the same day, and the pages
+// turn at the same instant for everyone. Days are counted with Date.UTC,
+// so daylight-saving shifts never move an entry, and leap days are simply
 // one more day in the count.
 //
 // The entry for a date is entries[(days since startDate) mod length]:
@@ -12,6 +14,11 @@
 // ─────────────────────────────────────────────────────────────
 
 export const DAY_MS = 86400000;
+
+// The Daily Drift's clock: Nola Drift's home time zone (Cincinnati, Ohio).
+// Change it here and the website, the build and the tests all follow.
+export const SITE_TZ = 'America/New_York';
+export const SITE_TZ_LABEL = 'Eastern time';
 
 export const pad = (n) => String(n).padStart(2, '0');
 
@@ -27,8 +34,23 @@ export function parseISO(s) {
   return { y, m, d };
 }
 
-// Today in the visitor's local calendar.
+// Today in the visitor's local calendar (kept for reference; the site uses siteToday).
 export const localToday = (now = new Date()) => ({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() });
+
+// The calendar date in a given IANA time zone. Falls back to the visitor's
+// local date only if the browser cannot do time-zone conversion at all.
+const fmtCache = {};
+export function zonedToday(now = new Date(), tz = SITE_TZ) {
+  try {
+    const f = (fmtCache[tz] ||= new Intl.DateTimeFormat('en-US', { timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric' }));
+    const p = Object.fromEntries(f.formatToParts(now).filter((x) => x.type !== 'literal').map((x) => [x.type, +x.value]));
+    if (p.year && p.month && p.day) return { y: p.year, m: p.month, d: p.day };
+  } catch { /* old browser: fall through */ }
+  return localToday(now);
+}
+
+// Today on the Daily Drift's clock: the same answer for every visitor.
+export const siteToday = (now = new Date()) => zonedToday(now, SITE_TZ);
 
 // Whole days since 1970-01-01 for a calendar date (time zone independent).
 export const dayNumber = ({ y, m, d }) => Math.round(Date.UTC(y, m - 1, d) / DAY_MS);
@@ -69,6 +91,18 @@ export function archiveDates(collection, today) {
   const out = [];
   for (let n = daysBetween(start, today); n >= 0; n--) out.push(addDays(start, n));
   return out;
+}
+
+// Milliseconds until the next midnight in a time zone (the moment siteToday changes).
+// Found by bisection, so it is exact across daylight-saving changes.
+export function msUntilZonedMidnight(now = new Date(), tz = SITE_TZ) {
+  const t0 = now.getTime(), today = dayNumber(zonedToday(now, tz));
+  let lo = 0, hi = 26 * 3600000;
+  while (hi - lo > 500) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (dayNumber(zonedToday(new Date(t0 + mid), tz)) === today) lo = mid; else hi = mid;
+  }
+  return hi;
 }
 
 // Milliseconds until the visitor's next local midnight.

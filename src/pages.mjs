@@ -13,18 +13,22 @@ import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift } from './data/drift.mjs';
 import { dailyPages, dailyPaths } from './daily.mjs';
+import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
-  env, esc, url, abs, ext, fmtDate, moth, layout, bare, heading, pageHero, pic, placeholder,
+  env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
   listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList, voice,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
 const sameAs = links.map((l) => l.url);
 
+const ARTIST_ID = () => abs('/') + '#nola-drift';
 const artistLD = () => ({
   '@context': 'https://schema.org',
   '@type': 'MusicGroup',
+  '@id': ARTIST_ID(),
   name: 'Nola Drift',
+  description: site.description,
   url: abs('/drift/'),
   image: abs('/images/nola-crown.jpg'),
   genre: ['Witch house', 'Dark ambient', 'Experimental electronic'],
@@ -36,12 +40,15 @@ const albumLD = (r) => ({
   '@context': 'https://schema.org',
   '@type': 'MusicAlbum',
   name: r.title,
+  description: r.summary,
   datePublished: r.date,
-  image: r.cover,
+  image: abs(shareImage(r.cover).path),
   url: abs(`/discography/${r.slug}/`),
-  byArtist: { '@type': 'MusicGroup', name: 'Nola Drift', url: abs('/drift/') },
+  ...(/single/i.test(r.type) ? { albumReleaseType: 'https://schema.org/SingleRelease' } : /album/i.test(r.type) ? { albumReleaseType: 'https://schema.org/AlbumRelease' } : {}),
+  genre: r.tags,
+  byArtist: { '@type': 'MusicGroup', '@id': ARTIST_ID(), name: 'Nola Drift', url: abs('/drift/') },
   numTracks: r.tracks.length,
-  track: { '@type': 'ItemList', numberOfItems: r.tracks.length, itemListElement: r.tracks.map((t) => ({ '@type': 'ListItem', position: t.n, item: { '@type': 'MusicRecording', name: t.title, duration: 'PT' + t.time.replace(':', 'M') + 'S' } })) },
+  track: { '@type': 'ItemList', numberOfItems: r.tracks.length, itemListElement: r.tracks.map((t) => ({ '@type': 'ListItem', position: t.n, item: { '@type': 'MusicRecording', name: t.title, byArtist: { '@id': ARTIST_ID() }, ...(/^\d+:\d{2}$/.test(t.time || '') ? { duration: 'PT' + t.time.replace(':', 'M') + 'S' } : {}) } })) },
   sameAs: Object.values(r.links),
 });
 
@@ -132,6 +139,7 @@ function home() {
   const tenets = ['Darkness does not have to make you cruel.', 'Survival can become something beautiful.', 'Grief can teach grace.', 'Rest is not failure.', 'Joy can be an act of resistance.', 'Becoming yourself is an ongoing process.'];
   return {
     path: '/drift/',
+    sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/hub-collections.json'],
     title: 'Haunted comfort music',
     description: site.description,
     jsonld: [artistLD(), albumLD(featured)],
@@ -184,9 +192,9 @@ ${chapter('sound', drift.sound, `<a class="text-link" href="${url('/sound/')}">H
 ${chapter('altar', drift.altar, `<a class="text-link" href="${url('/altar/')}">Meet the machines →</a>`, `<figure class="chapter-photo">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h })}</figure>`)}
 
 ${chapter('workshop', drift.workshop, `<a class="text-link" href="${url('/workshop/')}">Enter the Workshop →</a>`, `<div class="feature-trio">
-    <a class="feature" href="${url('/workshop/#fx-hub')}"><span class="mono">EP–2350</span><strong>FX Mic Hub</strong><span>Ten free FX collections, the Forge and the Performance Academy.</span></a>
+    <a class="feature" href="${url('/workshop/#fx-hub')}"><span class="mono">EP–2350</span><strong>FX Mic Hub</strong><span>${hubStats ? `${numberWord(hubStats.collections, { cap: true })} free FX collections` : 'Free FX collections'}, the Forge and the Performance Academy.</span></a>
     <a class="feature" href="${url('/workshop/#op-1')}"><span class="mono">OP-1</span><strong>Hollow Saint & Bloodmoon</strong><span>A haunted hurdy-gurdy and a dark organ with a haunted bell.</span></a>
-    <a class="feature" href="${url('/tarot/')}"><span class="mono">78 cards</span><strong>The Tarot Room</strong><span>Draw a past, present and future reading from the Tarot Oracle.</span></a>
+    <a class="feature" href="${url('/tarot/')}"><span class="mono">${tarotStats.cards ? `${tarotStats.cards} cards` : 'the full deck'}</span><strong>The Tarot Room</strong><span>Draw a past, present and future reading from the Tarot Oracle.</span></a>
   </div>`)}
 
 ${chapter('tarot', drift.tarot, `<a class="text-link" href="${url('/tarot/')}">Draw three cards →</a>`)}
@@ -218,6 +226,7 @@ ${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/
 function artistPage() {
   return {
     path: '/artist/',
+    sources: ['src/data/artist.mjs'],
     title: 'The Artist',
     description: 'Nola Drift is not a character. She is another expression of the real woman behind the music: goth at heart, endlessly curious, still becoming.',
     jsonld: [artistLD()],
@@ -251,12 +260,14 @@ function lowWay() {
   const html = readFileSync(new URL('./content/the-low-way.html', import.meta.url), 'utf8').replaceAll('{{BASE}}', env.base);
   return {
     path: '/the-low-way/',
+    sources: ['src/content', 'src/data/oath.mjs'],
     title: 'The Low Way',
     description: 'The Low Way — a living philosophy by Nola Drift. Darkness does not have to make you cruel. Survival can become something beautiful. Darkness. Beauty. Grace. Becoming.',
     image: '/images/nola-crown.jpg',
+    imageAlt: 'The Nola Drift wordmark over a veiled figure wearing a jewelled crown',
     ogType: 'article',
     bodyClass: 'lowway',
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', author: { '@type': 'Person', name: 'Nola Drift' }, url: abs('/the-low-way/') }],
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', description: 'A living philosophy by Nola Drift: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: [{ '@type': 'MediaObject', name: 'The Low Way (PDF)', contentUrl: abs('/downloads/the-low-way.pdf'), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: 'The Low Way (EPUB)', contentUrl: abs('/downloads/the-low-way.epub'), encodingFormat: 'application/epub+zip' }] }],
     body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}${bookEnd()}</div>`,
   };
 }
@@ -365,13 +376,14 @@ ${pageHero({ eyebrow: 'iii · the sound', title: 'Haunted comfort', lede: 'Dark 
 function altar() {
   return {
     path: '/altar/',
+    sources: ['src/data/instruments.mjs'],
     title: 'The Altar — Instruments',
     description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4.',
     body: `
 ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
-<section class="band altar-list" aria-label="Instruments">${instruments.map(instrumentCard).join('')}</section>
+<section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
 <section class="band center"><a class="btn btn-ghost" href="${url('/workshop/')}">See what she builds for them</a></section>`,
   };
 }
@@ -382,6 +394,7 @@ ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'Th
 function discography() {
   return {
     path: '/discography/',
+    sources: ['src/data/releases.mjs'],
     title: 'Discography',
     description: 'Every Nola Drift release, with listening links, track listings and Bandcamp players.',
     jsonld: [artistLD(), ...releases.map(albumLD)],
@@ -400,9 +413,11 @@ function releasePage(r) {
   return {
     bodyClass: r.mood ? `mood-${r.mood}` : '',
     path: `/discography/${r.slug}/`,
+    sources: ['src/data/releases.mjs', `public/audio`],
     title: `${r.title}`,
     description: `${r.title}, ${r.type.toLowerCase()} by Nola Drift, released ${fmtDate(r.date)}. ${r.summary}`,
     image: r.cover,
+    imageAlt: r.coverAlt,
     ogType: 'music.album',
     jsonld: [albumLD(r)],
     body: `
@@ -449,14 +464,21 @@ ${others.length ? `<section class="band">${heading({ eyebrow: 'more', title: 'Re
 function workshop() {
   return {
     path: '/workshop/',
+    sources: ['src/data/projects.mjs', 'src/data/hub-collections.json'],
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, and OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub of free custom effects and sound design for the Teenage Engineering FX-MIC, and OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <section class="band hub-feature" id="fx-hub" aria-labelledby="hub-h">
   <div class="hub-panel">
     ${heading({ eyebrow: 'teenage engineering ep–2350 fx-mic', title: esc(fxHub.name), id: 'hub-h' })}
     <p class="lede">${esc(fxHub.intro)}</p>
+    ${hubStats ? `<dl class="hub-stats" aria-label="The FX Mic Hub in numbers">
+      <div><dt>collections</dt><dd>${hubStats.collections}</dd></div>
+      <div><dt>packs</dt><dd>${hubStats.packs}</dd></div>
+      <div><dt>effects</dt><dd>${hubStats.effects}</dd></div>
+      <div><dt>samples</dt><dd>${hubStats.samples}</dd></div>
+    </dl>` : ''}
     <ul class="hub-features">${fxHub.features.map((f) => `<li><strong>${esc(f.title)}</strong><span>${esc(f.text)}</span></li>`).join('')}</ul>
     <p>${ext(fxHub.url, 'Enter the FX Mic Hub →', 'btn btn-signal')}</p>
     <p class="small mono">${esc(fxHub.note)}</p>
@@ -476,11 +498,12 @@ ${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', led
 function tarot() {
   return {
     path: '/tarot/',
+    sources: ['public/data/tarot.json'],
     title: 'The Tarot Room',
     description: 'Draw a three-card Past, Present and Future reading from the Tarot Oracle by Nola Drift, after A. E. Waite and the Rider-Waite-Smith deck.',
     bodyClass: 'tarot-body',
     body: `
-${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 'Past, present, future. Three cards from the full 78-card deck, read in the voice of the Tarot Oracle.' })}
+${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: `Past, present, future. Three cards from the full ${tarotStats.cards ? `${tarotStats.cards}-card ` : ''}deck, read in the voice of the Tarot Oracle.` })}
 <figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900 })}</figure>
 <section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}">
   <div class="tarot-controls">
@@ -517,6 +540,7 @@ function archive() {
   };
   return {
     path: '/archive/',
+    sources: ['src/data/archive.mjs'],
     title: 'The Archive',
     description: 'Videos, experiments, writing, development projects and community work from Nola Drift.',
     body: `
@@ -574,6 +598,7 @@ function pressKit() {
   const dl = (href, label, meta) => `<li><a href="${url(href)}" download>${esc(label)}</a> <span class="mono">${esc(meta)}</span></li>`;
   return {
     path: '/press-kit/',
+    sources: ['src/data/artist.mjs'],
     title: 'Press Kit',
     description: 'Nola Drift electronic press kit: short and long biographies, photographs, logo, music links and contact.',
     bodyClass: 'press',
@@ -613,6 +638,7 @@ function notFound() {
     title: 'Lost in the static',
     description: 'This page drifted away.',
     noSitemap: true,
+    noindex: true,
     head: `<script>(function(){var b=${JSON.stringify(env.base)},p=location.pathname;if(p.indexOf(b)===0)p=p.slice(b.length);var d=${JSON.stringify(LEGACY_DIRS)},f=${JSON.stringify(LEGACY_PAGES)},first=p.split('/')[0];if(d.indexOf(first)>-1||f.indexOf(p)>-1||/\\.zip$/i.test(p)){location.replace(${JSON.stringify(hub.url)}+p+location.search+location.hash)}})()</script>`,
     body: `${pageHero({ eyebrow: '404 · lost in the static', title: 'This page drifted away', lede: 'Whatever was here has moved, or was never here at all. The way back is always open.' })}
 <p class="band center"><a class="btn" href="${url('/drift/')}">Return home</a> <a class="btn btn-ghost" href="${url('/')}">Back to the threshold</a> ${ext(hub.url, 'Looking for the FX Mic Hub?', 'btn btn-ghost')}</p>`,

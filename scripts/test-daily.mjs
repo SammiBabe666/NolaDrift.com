@@ -2,7 +2,8 @@
 // Run it under several time zones too, e.g. TZ=Pacific/Kiritimati node scripts/test-daily.mjs
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { parseISO, toISO, addDays, entryFor, statusOf, archiveDates, dayIndex, localToday, msUntilMidnight, cyclePosition } from '../public/js/daily-core.mjs';
+import { parseISO, toISO, addDays, entryFor, statusOf, archiveDates, dayIndex, localToday, msUntilMidnight, cyclePosition, zonedToday, siteToday, msUntilZonedMidnight, SITE_TZ } from '../public/js/daily-core.mjs';
+import { omenView, experimentView, hubView, archiveView } from '../public/js/daily-render.mjs';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}`, import.meta.url)));
 let passed = 0;
@@ -69,6 +70,43 @@ t(`local today and midnight countdown work in this time zone (${Intl.DateTimeFor
   const ms = msUntilMidnight(late);
   assert.ok(ms > 0 && ms <= 31000, `ms=${ms}`);
   assert.deepEqual(localToday(new Date(late.getTime() + ms)), { y: 2027, m: 3, d: 14 });
+});
+
+t(`every visitor gets the same day: the site clock (${SITE_TZ}) ignores this machine's time zone`, () => {
+  // 03:30 UTC on 8 Dec 2026 is 22:30 on 7 Dec in Cincinnati, but already 8 Dec in London and Tokyo.
+  const instant = new Date(Date.UTC(2026, 11, 8, 3, 30));
+  assert.deepEqual(siteToday(instant), { y: 2026, m: 12, d: 7 });
+  assert.deepEqual(zonedToday(instant, 'Asia/Tokyo'), { y: 2026, m: 12, d: 8 });
+  assert.deepEqual(zonedToday(instant, 'America/Los_Angeles'), { y: 2026, m: 12, d: 7 });
+  // one second either side of midnight Eastern (05:00 UTC in winter)
+  assert.deepEqual(siteToday(new Date(Date.UTC(2026, 11, 8, 4, 59, 59))), { y: 2026, m: 12, d: 7 });
+  assert.deepEqual(siteToday(new Date(Date.UTC(2026, 11, 8, 5, 0, 0))), { y: 2026, m: 12, d: 8 });
+  // summer (EDT): midnight is 04:00 UTC
+  assert.deepEqual(siteToday(new Date(Date.UTC(2027, 6, 1, 3, 59, 59))), { y: 2027, m: 6, d: 30 });
+  assert.deepEqual(siteToday(new Date(Date.UTC(2027, 6, 1, 4, 0, 0))), { y: 2027, m: 7, d: 1 });
+});
+
+t('the site-time countdown lands exactly on the next site midnight, across daylight-saving changes', () => {
+  for (const start of [Date.UTC(2027, 2, 14, 4, 30), Date.UTC(2027, 10, 7, 3, 15), Date.UTC(2026, 11, 7, 12, 0)]) {
+    const now = new Date(start);
+    const ms = msUntilZonedMidnight(now);
+    const before = siteToday(new Date(start + ms - 1000)), after = siteToday(new Date(start + ms));
+    assert.deepEqual(before, siteToday(now));
+    assert.notDeepEqual(after, siteToday(now));
+    assert.ok(ms > 0 && ms <= 25 * 3600000);
+  }
+});
+
+t('pages built at build time are identical to pages drawn in the browser (no flash, no mismatch)', () => {
+  const omens = load('daily-omens.json'), exps = load('daily-experiments.json');
+  const p = { omen: '/omen/', exp: '/experiment/', omenArchive: '/omen/archive/', expArchive: '/experiment/archive/' };
+  const day = parseISO('2027-01-10');
+  assert.equal(omenView(omens, day, day, p).html, omenView(structuredClone(omens), { ...day }, { ...day }, p).html);
+  assert.equal(experimentView(exps, day, day, p).html, experimentView(exps, { ...day }, { ...day }, p).html);
+  assert.ok(hubView(omens, exps, day, p).includes(entryFor(omens, day).title.replace(/'/g, '&#39;')));
+  assert.ok(archiveView(omens, day, 'omen', p).includes('37 days since'));
+  // a future date is sealed, never shown
+  assert.equal(omenView(omens, addDays(day, 1), day, p).entry, null);
 });
 
 console.log(`\n✓ ${passed} checks passed`);

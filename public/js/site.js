@@ -7,18 +7,36 @@
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
   if (btn && nav) {
+    // While the menu sheet is open, everything behind it is inert, so keyboard and
+    // screen-reader focus stays inside the menu (and the button that closes it).
+    var behind = function () {
+      return Array.prototype.filter.call(document.body.children, function (el) { return el.tagName !== 'HEADER' && el.tagName !== 'SCRIPT' && !el.classList.contains('skip'); })
+        .concat(Array.prototype.slice.call(document.querySelectorAll('.masthead > .brand')));
+    };
     var setOpen = function (open) {
+      if (!open && !nav.classList.contains('open')) return;
       btn.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('open', open);
       btn.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
       document.documentElement.style.overflow = open ? 'hidden' : '';
+      behind().forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+      if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
     };
     btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    var wide = window.matchMedia('(min-width: 82.01rem)');
+    // Keep Tab inside the open menu: from the last link back to the close button.
+    nav.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !nav.classList.contains('open')) return;
+      var items = nav.querySelectorAll('a');
+      if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); btn.focus(); }
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && nav.classList.contains('open')) { var items = nav.querySelectorAll('a'); e.preventDefault(); (e.shiftKey ? items[items.length - 1] : items[0]).focus(); }
+    });
+    var wide = window.matchMedia('(min-width: 90.01rem)');
     if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) setOpen(false); });
   }
 
@@ -41,6 +59,13 @@
     };
     window.addEventListener('scroll', tick, { passive: true }); tick();
   }
+
+  // ── Folding panels (the free-book sticker): Escape closes and returns focus ──
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var open = document.querySelector('details.book-sticker[open]');
+    if (open && open.contains(document.activeElement)) { open.open = false; open.querySelector('summary').focus(); }
+  });
 
   // ── Print button (press kit) ───────────────────────────
   var pr = document.querySelector('[data-print]');
@@ -70,6 +95,7 @@
       dur.textContent = a.querySelector('.np-time').textContent;
       links.forEach(function (l, k) { l.classList.toggle('current', k === i); if (k === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
       seek.value = 0; cur.textContent = '0:00';
+      seek.setAttribute('aria-label', 'Position in ' + a.dataset.title); seek.setAttribute('aria-valuetext', '0:00 of ' + dur.textContent);
       if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new MediaMetadata({ title: a.dataset.title, artist: 'Nola Drift', album: root.dataset.album, artwork: [{ src: root.dataset.art, sizes: '700x700', type: 'image/jpeg' }] });
       }

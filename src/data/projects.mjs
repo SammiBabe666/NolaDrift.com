@@ -3,6 +3,19 @@
 // Add a project by adding an object to a list. `links` accepts any
 // number of { label, url }. Only verified URLs go here.
 // ─────────────────────────────────────────────────────────────
+import { hubStats, count } from './stats.mjs';
+
+// How each FX Mic Hub collection is named on this site. The list of collections
+// itself comes from the hub (src/data/stats.mjs), so a new collection appears
+// here automatically; add a short name below only if the hub's name is too long.
+const SHORT = {
+  nola: 'Nola Drift FX', witch: 'Witch House', medieval: 'Medieval', lofi: 'Lo-Fi', industrial: 'Industrial',
+  'dream-eater': 'Dream Eater', 'house-music': 'House', 'dj-booth': 'DJ Booth', 'hip-hop': 'Hip-Hop', techno: 'Techno',
+  dnb: 'Drum & Bass / Jungle', 'lands-between': 'The Lands Between', bloodborne: 'Bloodborne: The Old Blood',
+};
+const titleCase = (s) => s.replace(/\b([a-z])/g, (m) => m.toUpperCase());
+const names = (hubStats ? hubStats.list : []).map((c) => SHORT[c.id] || titleCase(c.name));
+const andList = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
 
 export const fxHub = {
   name: 'EP–2350 FX Mic Hub',
@@ -10,7 +23,7 @@ export const fxHub = {
   intro:
     'An independent, unofficial creative resource for Teenage Engineering EP–2350 FX-MIC users: free custom FX packs, samples, tools and teaching, all made by Nola Drift and shared with the community.',
   features: [
-    { title: 'Custom sound collections', text: 'Witch House, Medieval, Lo-Fi, Industrial, Dream Eater, House, DJ Booth, Hip-Hop, Techno and Drum & Bass / Jungle.' },
+    { title: 'Custom sound collections', text: names.length ? `${andList(names)}.` : 'Collections for many genres, from witch house to jungle.' },
     { title: 'FX packs', text: 'Free, downloadable effect sets that turn the FX-MIC into a different instrument for every genre.' },
     { title: 'Samples', text: 'The Sample Forge and sample packs for building your own sounds.' },
     { title: 'Performance Academy', text: 'Lessons and techniques for performing with the FX-MIC.' },
