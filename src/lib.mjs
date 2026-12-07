@@ -3,6 +3,7 @@
 // Pages are plain template strings; nothing here runs in the browser.
 // ─────────────────────────────────────────────────────────────
 
+import { readFileSync, existsSync } from 'node:fs';
 import { site, nav, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
 
@@ -52,13 +53,79 @@ const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden=
 </defs></svg>`;
 
 // ── Head / SEO ───────────────────────────────────────────────
+// Pixel size of a JPEG or PNG in public/ (for og:image:width/height), or null.
+const sizeCache = {};
+export function imageSize(path) {
+  if (path in sizeCache) return sizeCache[path];
+  let out = null;
+  try {
+    const f = new URL('../public/' + path.replace(/^\//, ''), import.meta.url);
+    if (existsSync(f)) {
+      const b = readFileSync(f);
+      if (b[0] === 0x89 && b[1] === 0x50) out = { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+      else if (b[0] === 0xff && b[1] === 0xd8) {
+        for (let i = 2; i < b.length - 9; ) {
+          if (b[i] !== 0xff) { i++; continue; }
+          const m = b[i + 1], len = b.readUInt16BE(i + 2);
+          if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) { out = { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) }; break; }
+          i += 2 + len;
+        }
+      }
+    }
+  } catch { out = null; }
+  return (sizeCache[path] = out);
+}
+
+// The sharing image for a page: a path with an extension, preferring a large
+// "-lg.jpg" version when one exists (release covers pass their base name).
+export function shareImage(src) {
+  let path = src || site.ogImage;
+  if (!/\.(jpe?g|png|webp)$/i.test(path)) path = imageSize(path + '-lg.jpg') ? path + '-lg.jpg' : path + '.jpg';
+  return { path, size: imageSize(path) };
+}
+
+// Where a page sits in the site, for breadcrumbs: [{ name, path }, …].
+function crumbs(p) {
+  if (p.path === '/' || p.noindex) return null;
+  const out = [{ name: 'Nola Drift', path: '/' }];
+  const parts = p.path.split('/').filter(Boolean);
+  let acc = '/';
+  parts.forEach((seg, i) => {
+    acc += seg + '/';
+    const last = i === parts.length - 1;
+    const n = nav.find((x) => x.path === acc);
+    out.push({ name: last ? p.crumb || p.title || site.name : n ? n.label : seg.replace(/-/g, ' '), path: acc });
+  });
+  return out;
+}
+
+// Structured data every page shares: the page itself and its breadcrumb trail.
+function pageLD(p, desc, canonical) {
+  const graph = [{
+    '@type': p.path === '/' ? 'WebSite' : 'WebPage',
+    '@id': canonical + '#page',
+    url: canonical,
+    name: p.title || `Nola Drift — ${site.tagline.replace(/\.$/, '')}`,
+    description: desc,
+    inLanguage: 'en',
+    ...(p.path === '/' ? { publisher: { '@id': abs('/') + '#nola-drift' } } : { isPartOf: { '@type': 'WebSite', '@id': abs('/') + '#page', name: 'Nola Drift', url: abs('/') } }),
+  }];
+  const c = crumbs(p);
+  if (c) graph.push({ '@type': 'BreadcrumbList', itemListElement: c.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: abs(x.path) })) });
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
+
 function head(p) {
   const title = p.title ? `${p.title} · Nola Drift` : `Nola Drift — ${site.tagline.replace(/\.$/, '')}`;
   const desc = p.description || site.description;
   const canonical = abs(p.path);
-  const og = abs(p.image || site.ogImage);
+  const img = shareImage(p.image);
+  const og = abs(img.path);
+  const wide = !img.size || img.size.w / img.size.h >= 1.5;
+  const imgAlt = p.imageAlt || 'The Nola Drift blackletter wordmark over a veiled figure wearing a jewelled crown';
   const preview = env.siteUrl !== site.domain;
-  const ld = (p.jsonld || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
+  const robots = preview || p.noindex ? 'noindex' : 'index, follow, max-image-preview:large';
+  const ld = [pageLD(p, desc, canonical), ...(p.jsonld || [])].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -67,16 +134,25 @@ function head(p) {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
-${preview ? '<meta name="robots" content="noindex">' : ''}
+<meta name="robots" content="${robots}">
 <meta name="theme-color" content="#09080c">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="${p.ogType || 'website'}">
 <meta property="og:site_name" content="Nola Drift">
-<meta property="og:title" content="${esc(p.title || 'Nola Drift')}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="${esc(p.ogTitle || p.title || `Nola Drift — ${site.tagline.replace(/\.$/, '')}`)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(og)}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:secure_url" content="${esc(og)}">
+<meta property="og:image:type" content="${/\.png$/i.test(img.path) ? 'image/png' : 'image/jpeg'}">
+${img.size ? `<meta property="og:image:width" content="${img.size.w}">\n<meta property="og:image:height" content="${img.size.h}">` : ''}
+<meta property="og:image:alt" content="${esc(imgAlt)}">
+<meta name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}">
+<meta name="twitter:title" content="${esc(p.ogTitle || p.title || 'Nola Drift')}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(og)}">
+<meta name="twitter:image:alt" content="${esc(imgAlt)}">
 <link rel="icon" type="image/png" href="${url('/favicon.png')}">
 <link rel="apple-touch-icon" href="${url('/apple-touch-icon.png')}">
 <link rel="preload" href="${url('/fonts/fell-roman.woff')}" as="font" type="font/woff" crossorigin>
@@ -195,7 +271,7 @@ const trackStory = (t) =>
 export const audioPlayer = (r, { compact = false } = {}) => {
   const tracks = r.tracks.filter((t) => t.audio);
   if (!tracks.length) return '';
-  return `<div class="nd-player${compact ? ' compact' : ''}" data-player data-album="${esc(r.title)}" data-art="${esc(abs(r.cover + '.jpg'))}">
+  return `<div class="nd-player${compact ? ' compact' : ''}" role="region" aria-label="Audio player: ${esc(r.title)}, ${tracks.length} track${tracks.length === 1 ? '' : 's'}. Nothing plays until you press play." data-player data-album="${esc(r.title)}" data-art="${esc(abs(r.cover + '.jpg'))}">
   <div class="np-bar">
     <span class="np-art">${pic({ src: r.cover, alt: '', w: 700, h: 700 })}</span>
     <div class="np-now">
@@ -210,7 +286,7 @@ export const audioPlayer = (r, { compact = false } = {}) => {
   </div>
   <div class="np-seekrow">
     <span class="mono np-cur">0:00</span>
-    <input class="np-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek" aria-valuetext="0:00">
+    <input class="np-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Position in ${esc(tracks[0].title)}" aria-valuetext="0:00 of ${esc(tracks[0].time)}">
     <span class="mono np-dur">${esc(tracks[0].time)}</span>
   </div>
   <ol class="np-list">${tracks

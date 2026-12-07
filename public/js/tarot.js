@@ -60,6 +60,10 @@
     btns.forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.k); }); });
     var delay = reduce ? 0 : 450;
     btns.forEach(function (b, k) { setTimeout(function () { b.classList.add('flipped'); }, 150 + delay * k); });
+    // If the control that started this reading has gone (it lived in the old reading),
+    // give focus to the first card so keyboard users aren't dropped at the top of the page.
+    var lost = !document.activeElement || document.activeElement === document.body || !document.contains(document.activeElement) || pickBox.contains(document.activeElement);
+    if (lost && btns[0]) btns[0].focus({ preventScroll: true });
     setTimeout(function () {
       status.textContent = 'Your reading: ' + reading.map(function (r, k) { return POS[k] + ', ' + r.card.name + (r.rev ? ' reversed' : ''); }).join('; ') + '. Choose a card to read it.';
       show(-1);

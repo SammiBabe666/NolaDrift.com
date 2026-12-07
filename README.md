@@ -114,6 +114,22 @@ Right now noladrift.com belongs to the FX Mic Hub repository. GitHub lets only o
 
 ---
 
+## Numbers on the site
+
+Never type a count into a page. Every figure comes from `src/data/stats.mjs`:
+
+| Figure | Comes from | Rule |
+|---|---|---|
+| FX Mic Hub collections, packs, effects, samples | `src/data/hub-collections.json`, a snapshot of the hub's own `assistant/collections.js` | a collection needs a download and a valid pack; a pack needs a config name and 1–4 presets; an effect is a preset slot that isn't "clean signal"; a sample is one white-button sound |
+| Releases, tracks | `src/data/releases.mjs` | a release counts once it has a date and tracks |
+| Daily entries, tarot cards | `public/data/*.json` | |
+
+The deploy workflow refreshes the hub snapshot on every build (`npm run sync-hub`, or `node scripts/sync-hub-stats.mjs ../unofficial-TE-FX-mic-hub` from a local copy); if the hub can't be reached, the committed snapshot is used. `npm run check` fails if any page states a collection count, card count or track count that disagrees with these sources. The hub counts the same list with the same rules (`hub/stats.js` there), so the two sites always agree.
+
+## Search and sharing
+
+Every page gets its own title, description, canonical URL, Open Graph and X/Twitter tags (with image size and alt text), and structured data: the page and its breadcrumb trail, plus MusicGroup, MusicAlbum/MusicRecording and Article where they fit. Release pages share their cover art. `npm run check` fails on duplicate titles or descriptions, missing sharing tags, relative image URLs, invalid structured data, or a sitemap entry that is missing or not indexable. Sitemap `<lastmod>` dates come from git history of each page's sources.
+
 ## Credits
 
 Music, words, photographs and artwork by Nola Drift. Fonts: Grenze Gotisch and IM Fell (SIL Open Font License; see `public/fonts/`). Tarot card art: Pamela Colman Smith (1909), public domain. Tarot interpretations: the Tarot Oracle by Nola Drift, after A. E. Waite (1910).
@@ -124,7 +140,9 @@ Pages: `/daily/` (both, linked from the moth on the threshold), `/omen/`, `/omen
 
 Content: `public/data/daily-omens.json` and `public/data/daily-experiments.json` (365 entries each). Code: `public/js/daily-core.mjs` (date logic) and `public/js/daily.mjs` (pages).
 
-**How a day is chosen.** In the visitor's own time zone, take today's calendar date and count the days since `startDate` (2026-12-05 is day 1). Show `entries[count mod 365]`: one entry a day in order, and after day 365 the list simply starts over from the first entry, again and again. Reloads, daylight-saving changes and leap days never change the entry.
+**How a day is chosen.** Take today's calendar date **in Eastern time** (Cincinnati; `SITE_TZ` in `public/js/daily-core.mjs`) and count the days since `startDate` (2026-12-05 is day 1). Show `entries[count mod 365]`: one entry a day in order, and after day 365 the list simply starts over from the first entry, again and again. Everyone in the world sees the same entry on the same day, and the pages turn at midnight Eastern for everyone. Reloads, daylight-saving changes and leap days never change the entry.
+
+**Works without JavaScript.** The build writes the day's omen, experiment and archive straight into the HTML (`public/js/daily-render.mjs` makes the markup for both the build and the browser, so they always match). The deploy workflow rebuilds every night just after midnight Eastern. In the browser, `daily.mjs` only adds things: past days (`?d=`), sharing, "mark as completed", the countdown, and bringing a page up to date if the nightly build ran late. If the data can't load, the built-in entry stays on screen with a short, plain note. Test a particular day with `DAILY_DATE=2027-03-14 npm run build`.
 
 **Checks** (also run by the deploy workflow): `npm run validate-daily` checks counts, ids, titles, required fields, allowed symbols, themes, categories and difficulties, and near-duplicate wording. `npm run test-daily` checks the full cycle, the recycling, leap years, time zones and future locking.
 

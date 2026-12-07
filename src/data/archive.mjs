@@ -3,6 +3,7 @@
 // Featured video: paste the ID from a YouTube link
 //   https://www.youtube.com/watch?v=THIS_PART  →  videoId: 'THIS_PART'
 // ─────────────────────────────────────────────────────────────
+import { hubStats, numberWord } from './stats.mjs';
 
 export const featuredVideo = {
   videoId: null, // e.g. 'dQw4w9WgXcQ'
@@ -43,7 +44,7 @@ export const shelves = [
     title: 'Community contributions',
     label: 'shared freely',
     entries: [
-      { title: 'Ten FX-MIC collections', text: 'Free packs for every genre, from witch house to jungle.', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/' },
+      { title: hubStats ? `${numberWord(hubStats.collections, { cap: true })} FX-MIC collections` : 'FX-MIC collections', text: 'Free packs for every genre, from witch house to jungle.', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/' },
     ],
   },
   {
