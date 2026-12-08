@@ -63,7 +63,7 @@ export const instruments = [
     sound: 'The little voice of controlled chaos: witch house and dark ambient textures, distortion and strange transformations.',
     inHerWords: 'Experimentation doesn’t always need to begin with a song. Sometimes it begins with a voice, a strange sound, or an idea that doesn’t have a name yet.',
     extra: 'The inspiration behind the unofficial FX Mic Hub: a growing collection of custom effects, sound packs, creative experiments, and tools for the Teenage Engineering EP-2350.',
-    link: { url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/', label: 'Explore the FX Mic Hub' },
+    link: { url: 'https://fx.noladrift.com/', label: 'Explore the FX Mic Hub' },
   },
   {
     id: 'ep-1320',

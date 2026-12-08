@@ -19,7 +19,7 @@ const andList = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')
 
 export const fxHub = {
   name: 'EP–2350 FX Mic Hub',
-  url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/',
+  url: 'https://fx.noladrift.com/',
   intro:
     'An independent, unofficial creative resource for Teenage Engineering EP–2350 FX-MIC users: free custom FX packs, samples, tools and teaching, all made by Nola Drift and shared with the community.',
   features: [
@@ -77,7 +77,7 @@ export const op1Projects = [
     links: [
       { label: 'Download 1.5.2', url: 'https://github.com/SammiBabe666/Project_Bloodmoon/raw/main/download/bloodmoon-1.5.2.zip' },
       { label: 'View on GitHub', url: 'https://github.com/SammiBabe666/Project_Bloodmoon' },
-      { label: 'Watch the demo', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/works.html#bloodmoon' },
+      { label: 'Watch the demo', url: 'https://fx.noladrift.com/works.html#bloodmoon' },
     ],
   },
   {
