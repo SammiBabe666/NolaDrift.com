@@ -233,9 +233,8 @@ function artistPage() {
     body: `
 ${pageHero({ eyebrow: 'i · the artist', title: 'Not a mask. A mirror.', lede: esc(artist.notACharacter) })}
 <section class="band artist-story">
-  <figure class="diptych">
-    <div class="portrait-frame">${pic({ src: '/images/nola-bare', alt: 'The artist without face paint, smiling softly in cat-eye glasses and a dark knit cap with a jewelled pin', w: 750, h: 844 })}</div>
-    <div class="portrait-frame">${pic({ src: '/images/nola-portrait', alt: 'Nola Drift in white face paint with black lips, dark streaks across her face and cat-eye glasses', w: 675, h: 900 })}</div>
+  <figure class="diptych single">
+    <div class="portrait-frame">${pic({ src: '/images/nola-split', alt: 'One face split down the middle: on the left the artist bare-faced in cat-eye glasses, on the right Nola Drift in white face paint, black lips, dark streaks and a knit cap', w: 860, h: 1147 })}</div>
     <figcaption class="mono">two mirrors facing · the same woman · ${esc(site.location)}</figcaption>
   </figure>
   <div class="prose dropcap">${artist.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
