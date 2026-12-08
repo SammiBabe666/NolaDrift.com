@@ -27,8 +27,18 @@ export const artist = {
     { title: 'Making as expression', text: 'Each project is another little world, another mirror: a way to turn an emotion that is hard to explain into something someone else might recognize.', more: null },
     { title: 'Mythology and story', text: 'Drawn to darkness, transformation, mythology, grief, and the strange little moments of humanity that make life worth living.', more: null },
     { title: 'Grief, healing, growth', text: 'Loss, rebuilding, and the freedom to keep becoming. Softness without surrendering boundaries; confidence without losing compassion.', more: null },
-    { title: 'Cincinnati, Ohio', text: 'Home base.', more: null, placeholder: true },
     { title: 'Independent', text: 'Self-released music, self-built instruments and tools, everything shared freely with the community that grows around it.', more: null },
     { title: 'The human behind the machines', text: 'Instruments should feel like extensions of imagination rather than technical obstacles. The point is to make things that feel something.', more: null },
   ],
+
+  // "Where I'm Rooted" on The Artist page. The artist's own copy: keep it word for word.
+  rooted: {
+    heading: 'Where I’m Rooted',
+    place: 'Cincinnati, Ohio',
+    subtitle: '“Where the atmosphere begins.”',
+    text: [
+      'Based in Cincinnati, Ohio, Nola Drift creates from a place of curiosity, experimentation, and personal transformation. Rooted in the Midwest but never confined by geography, the work travels through imagined worlds, forgotten memories, shadowy landscapes, and emotions that don’t always have names.',
+      'Cincinnati is home, but the music belongs wherever someone finds a little piece of themselves in it.',
+    ],
+  },
 };

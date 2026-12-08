@@ -246,6 +246,14 @@ ${pageHero({ eyebrow: 'i · the artist', title: 'Not a mask. A mirror.', lede: e
     .map((t) => `<article class="thread"><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${t.more ? `<p>${esc(t.more)}</p>` : ''}${t.placeholder ? placeholder('More in the artist’s own words, coming soon.') : ''}</article>`)
     .join('')}</div>
 </section>
+<section class="band narrow rooted" aria-labelledby="rooted-h">
+  <header class="sec-head center">
+    <h2 id="rooted-h">${esc(artist.rooted.heading)}</h2>
+    <p class="rooted-place">${esc(artist.rooted.place)}</p>
+    <p class="rooted-sub">${esc(artist.rooted.subtitle)}</p>
+  </header>
+  <div class="prose">${artist.rooted.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+</section>
 <section class="band center">
   <p class="big-quote">a little haunted, a little whimsical, endlessly curious, and determined to leave something beautiful behind.</p>
   <div class="hero-actions"><a class="btn" href="${url('/sound/')}">Hear the sound</a><a class="btn btn-ghost" href="${url('/the-low-way/')}">Read The Low Way</a></div>
