@@ -340,4 +340,41 @@ export const projectCard = (p) => `<article class="project" id="${p.id}">
   </div>
 </article>`;
 
+// One of the Other Works: an editorial entry rather than a card. The project's own
+// screen if its repository publishes one; otherwise its control map, as text.
+const controlMap = (w) => `<div class="ctrl-map">
+    <table>
+      <caption class="vh">${esc(w.name)}: what each encoder does on its two pages</caption>
+      <thead><tr><th scope="col">encoder</th><th scope="col">page 1</th><th scope="col">page 2</th></tr></thead>
+      <tbody>${w.controlMap.rows.map((r) => `<tr><th scope="row"><span class="ctrl-dot" style="--dot:${r.colour}" aria-hidden="true"></span>${esc(r.name)}</th><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+
+export const workEntry = (w, n) => `<article class="work" id="${w.id}" style="--accent:${w.accent}" aria-labelledby="${w.id}-h">
+  <header class="work-head">
+    <p class="work-no mono"><span class="work-num">${String(n + 1).padStart(2, '0')}</span> ${esc(w.category)}</p>
+    <h3 id="${w.id}-h">${esc(w.name)}<span class="work-sub">${esc(w.subtitle)}</span></h3>
+  </header>
+  <figure class="work-media">${
+    w.image
+      ? `${pic({ src: w.image, alt: w.imageAlt, w: w.imageSize[0], h: w.imageSize[1], sizes: '(min-width: 58rem) 34rem, 100vw' })}<figcaption class="mono">${esc(w.imageCaption)}</figcaption>`
+      : `${controlMap(w)}<figcaption class="mono">The control map, from the project’s documentation. ${esc(w.controlMap.caption)}</figcaption>`
+  }</figure>
+  <div class="work-body">
+    ${w.description.map((p, i) => `<p${i === 0 ? ' class="work-lede"' : ''}>${esc(p)}</p>`).join('')}
+    <ul class="work-list" aria-label="Highlights">${w.highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+    <dl class="work-facts">
+      <div><dt>What it is</dt><dd>${esc(w.origin)}</dd></div>
+      <div><dt>Where it stands</dt><dd>${esc(w.status)}</dd></div>
+      <div><dt>Licence &amp; credit</dt><dd>${esc(w.credit)}</dd></div>
+    </dl>
+    ${w.note ? `<p class="small work-note">${esc(w.note)}</p>` : ''}
+    <ul class="project-links">
+      <li>${ext(w.repo.url, `${esc(w.repo.label)} <span class="mono">on GitHub</span> ↗`, 'btn')}</li>
+      ${w.demo ? `<li>${ext(w.demo.url, `${esc(w.demo.label)} ↗`, 'btn btn-ghost')}</li>` : ''}
+    </ul>
+    <p class="work-top"><a class="text-link" href="#other-works">↑ back to the index</a></p>
+  </div>
+</article>`;
+
 export const socialList = (cls = '') => `<ul class="social ${cls}">${links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('')}</ul>`;
