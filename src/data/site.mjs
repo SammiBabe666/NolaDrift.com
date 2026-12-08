@@ -41,7 +41,7 @@ export const dailyDrift = { url: 'https://sammibabe666.github.io/the-daily-drift
 
 // Main navigation (order = menu order). `path` is relative to the site root.
 export const nav = [
-  { path: '/drift/', label: 'Home' },
+  { path: '/drift/', label: 'The Drift' },
   { path: '/artist/', label: 'The Artist' },
   { path: '/the-low-way/', label: 'The Low Way' },
   { path: '/sound/', label: 'The Sound' },
