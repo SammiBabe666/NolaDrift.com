@@ -36,6 +36,9 @@ export const links = [
 ];
 export const link = (id) => links.find((l) => l.id === id);
 
+// The Daily Drift (its own site; the old /daily/, /omen/ and /experiment/ pages forward there).
+export const dailyDrift = { url: 'https://sammibabe666.github.io/the-daily-drift-tool/' };
+
 // Main navigation (order = menu order). `path` is relative to the site root.
 export const nav = [
   { path: '/drift/', label: 'Home' },
@@ -46,7 +49,7 @@ export const nav = [
   { path: '/discography/', label: 'Discography' },
   { path: '/workshop/', label: 'The Workshop' },
   { path: '/tarot/', label: 'The Tarot Room' },
-  { path: '/daily/', label: 'Daily Drift' },
+  { path: '/daily/', label: 'Daily Drift', href: 'https://sammibabe666.github.io/the-daily-drift-tool/' },
   { path: '/archive/', label: 'The Archive' },
   { path: '/contact/', label: 'Contact' },
 ];

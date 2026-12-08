@@ -169,7 +169,7 @@ function header(p) {
   const items = nav
     .map((n) => {
       const cur = p.path === n.path || (n.path !== '/drift/' && p.path.startsWith(n.path));
-      return `<li><a href="${url(n.path)}"${cur ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`;
+      return `<li><a href="${n.href ? esc(n.href) : url(n.path)}"${cur && !n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`;
     })
     .join('');
   return `<a class="skip" href="#main">Skip to content</a>
