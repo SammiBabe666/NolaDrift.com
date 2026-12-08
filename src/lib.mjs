@@ -122,7 +122,7 @@ function head(p) {
   const img = shareImage(p.image);
   const og = abs(img.path);
   const wide = !img.size || img.size.w / img.size.h >= 1.5;
-  const imgAlt = p.imageAlt || 'The Nola Drift blackletter wordmark over a veiled figure wearing a jewelled crown';
+  const imgAlt = p.imageAlt || 'The Nola Drift blackletter wordmark, Nola above drift, in distressed black letters on white';
   const preview = env.siteUrl !== site.domain;
   const robots = preview || p.noindex ? 'noindex' : 'index, follow, max-image-preview:large';
   const ld = [pageLD(p, desc, canonical), ...(p.jsonld || [])].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
@@ -328,7 +328,7 @@ export const instrumentCard = (i, n) => `<article class="instrument" id="${i.id}
 </article>`;
 
 export const projectCard = (p) => `<article class="project" id="${p.id}">
-  <figure class="project-img">${pic({ src: p.image, alt: p.imageAlt, w: p.imageSize[0], h: p.imageSize[1] })}</figure>
+  <figure class="project-img">${p.video ? `${video(p.video)}<figcaption class="mono">${esc(p.video.caption)}</figcaption>` : pic({ src: p.image, alt: p.imageAlt, w: p.imageSize[0], h: p.imageSize[1] })}</figure>
   <div class="project-body">
     <p class="mono">${esc(p.kind)} · ${esc(p.version)}</p>
     <h3>${esc(p.fullName)}</h3>
@@ -339,6 +339,10 @@ export const projectCard = (p) => `<article class="project" id="${p.id}">
     }</ul>
   </div>
 </article>`;
+
+// A demo video hosted on the site. Nothing loads or plays until the visitor presses play.
+export const video = (v) =>
+  `<video class="demo-video" controls playsinline preload="none" poster="${url(v.poster)}" width="${v.size[0]}" height="${v.size[1]}" aria-label="${esc(v.label)}"><source src="${url(v.src)}" type="video/mp4"><a href="${url(v.src)}">Download the video (MP4)</a></video>`;
 
 // One of the Other Works: an editorial entry rather than a card. The project's own
 // screen if its repository publishes one; otherwise its control map, as text.
@@ -356,7 +360,9 @@ export const workEntry = (w, n) => `<article class="work" id="${w.id}" style="--
     <h3 id="${w.id}-h">${esc(w.name)}<span class="work-sub">${esc(w.subtitle)}</span></h3>
   </header>
   <figure class="work-media">${
-    w.image
+    w.video
+      ? `${video(w.video)}<figcaption class="mono">${esc(w.video.caption)}</figcaption>`
+      : w.image
       ? `${pic({ src: w.image, alt: w.imageAlt, w: w.imageSize[0], h: w.imageSize[1], sizes: '(min-width: 58rem) 34rem, 100vw' })}<figcaption class="mono">${esc(w.imageCaption)}</figcaption>`
       : `${controlMap(w)}<figcaption class="mono">The control map, from the project’s documentation. ${esc(w.controlMap.caption)}</figcaption>`
   }</figure>

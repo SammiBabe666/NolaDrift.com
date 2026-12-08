@@ -12,7 +12,7 @@ export const site = {
   domain: 'https://noladrift.com',
   description:
     'Nola Drift — haunted comfort music from Cincinnati, Ohio. Witch house, dark ambient and experimental electronic music made on Teenage Engineering instruments and other small machines, and home of The Low Way.',
-  ogImage: '/images/og-default.jpg',
+  ogImage: '/images/og-nola-drift.jpg',
 };
 
 // The FX Mic Hub (separate site, separate repository).
