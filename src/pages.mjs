@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { readFileSync } from 'node:fs';
-import { site, hub, links, link, contact } from './data/site.mjs';
+import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
@@ -12,7 +12,7 @@ import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro }
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift } from './data/drift.mjs';
-import { dailyPages, dailyPaths } from './daily.mjs';
+import { dailyPages } from './daily.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -88,7 +88,7 @@ function gateway() {
 
   <div class="threshold">
     <span class="threshold-line" aria-hidden="true"></span>
-    <a class="threshold-daily" href="${url(dailyPaths.hub)}">
+    <a class="threshold-daily" href="${esc(dailyDrift.url)}">
       <span class="threshold-moth">${moth()}</span>
       <span class="threshold-label mono"><span class="threshold-l1">Daily omens</span> <span class="threshold-l2">&amp; experiments</span></span>
     </a>
