@@ -45,7 +45,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.band > *, .instrument, .project, .lowway-page .chap, .lowway-page .tenet').forEach(function (el) {
+    document.querySelectorAll('.band > *, .instrument, .project, .work, .lowway-page .chap, .lowway-page .tenet').forEach(function (el) {
       if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('reveal'); io.observe(el); }
     });
   }

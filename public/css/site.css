@@ -403,6 +403,62 @@ main { display: block; outline: none; }
 .project-tag { font-family: var(--f-serif); font-style: italic; font-size: 1.2rem; color: #ece8f2; margin-bottom: 1rem; }
 .project-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
 
+/* ── The Workshop · page index + Other Works ───────────── */
+.band.page-index { padding-block: 0 1.5rem; }
+.page-index ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 2rem; }
+.page-index a { display: inline-flex; gap: .5rem; min-height: 2.75rem; align-items: center; font-family: var(--f-serif); font-size: 1.1rem; color: var(--silver); text-decoration: none; border-bottom: 1px solid transparent; }
+.page-index a:hover { color: #fff; border-color: var(--line-2); }
+.page-index .mono { color: var(--crimson-lit); }
+
+.ow-intro { display: grid; gap: 1rem; max-width: 46rem; margin: -1rem 0 2.5rem; }
+.ow-index { display: grid; gap: 1px; margin-bottom: clamp(3rem, 7vw, 5rem); background: var(--line); border: 1px solid var(--line); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.ow-index a { display: grid; gap: .3rem; align-content: start; height: 100%; padding: 1.3rem 1.2rem 1.4rem; background: var(--void); color: var(--silver); text-decoration: none; transition: background .5s var(--ease); }
+.ow-index a:hover { background: linear-gradient(160deg, var(--char-2), var(--void)); }
+.ow-index a > .mono:first-child { color: var(--accent); }
+.ow-index strong { font-family: var(--f-serif); font-weight: 400; font-size: 1.35rem; line-height: 1.15; color: #fff; }
+.ow-index a > .mono:last-child { font-size: .7rem; }
+
+.works { display: grid; gap: clamp(4rem, 9vw, 7rem); }
+.work { display: grid; gap: clamp(1.4rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 3.5rem); align-items: start; scroll-margin-top: 5rem; }
+.work-head { position: relative; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.work-head::before { content: ""; position: absolute; left: 0; top: -1px; width: 4.5rem; height: 1px; background: var(--accent); }
+.work-no { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; margin-bottom: .7rem; }
+.work-num { font-size: .9rem; color: var(--accent); }
+.work-head h3 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); }
+.work-sub { display: block; margin-top: .45rem; font-style: italic; font-size: clamp(1.1rem, 1rem + .5vw, 1.4rem); color: var(--silver); }
+.work-media { margin: 0; display: grid; gap: .7rem; }
+.work-media img { width: 100%; background: #000; border: 1px solid var(--line-2); }
+.work-media figcaption { font-size: .7rem; line-height: 1.5; }
+.work-body { display: grid; gap: 1rem; max-width: 40rem; }
+.work-lede { font-family: var(--f-serif); font-size: 1.2rem; line-height: 1.5; color: #ece8f2; }
+.work-list { display: grid; gap: .5rem; margin: .6rem 0 .4rem; }
+.work-list li { position: relative; padding-left: 1.4rem; font-size: .95rem; }
+.work-list li::before { content: "✧"; position: absolute; left: 0; top: .05em; font-size: .8rem; color: var(--accent); }
+.work-facts { display: grid; gap: .8rem; padding: 1.1rem 1.2rem; background: rgba(22, 20, 27, .6); border: 1px solid var(--line); }
+.work-facts dt { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--lavender); }
+.work-facts dd { margin: .15rem 0 0; font-size: .9rem; }
+.work-note { color: var(--silver-dim); }
+.work .project-links { margin-top: .4rem; }
+.work-top { text-align: right; }
+.work-top .text-link { font-size: .72rem; color: var(--silver-dim); }
+
+/* The control map stands where a screenshot would: a dark panel, real text. */
+.ctrl-map { padding: clamp(1rem, 3vw, 1.6rem); background: #000; border: 1px solid var(--line-2); }
+.ctrl-map table { width: 100%; border-collapse: collapse; font-family: var(--f-mono); font-size: .85rem; }
+.ctrl-map th, .ctrl-map td { padding: .7rem .6rem; text-align: left; border-bottom: 1px solid var(--line); }
+.ctrl-map thead th { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; color: var(--silver-dim); }
+.ctrl-map tbody th { font-weight: 400; color: var(--silver-dim); white-space: nowrap; }
+.ctrl-map td { color: #fff; font-size: 1rem; }
+.ctrl-map tbody tr:last-child > * { border-bottom: 0; }
+.ctrl-dot { display: inline-block; width: .7rem; height: .7rem; margin-right: .6rem; border-radius: 50%; background: var(--dot); vertical-align: -.05em; }
+
+@media (min-width: 58rem) {
+  .work { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .work-head { grid-column: 1 / -1; }
+  .work-media { position: sticky; top: 6rem; }
+  .work:nth-child(even) .work-media { order: 2; }
+}
+
 /* ── Tarot room ────────────────────────────────────────── */
 .spread-photo { width: min(100% - 2 * var(--gut), 60rem); margin: 0 auto; position: relative; }
 .spread-photo img { width: 100%; border: 1px solid var(--line-2); filter: saturate(.85) brightness(.85); }

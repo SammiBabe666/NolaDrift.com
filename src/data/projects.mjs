@@ -96,3 +96,141 @@ export const op1Projects = [
 ];
 
 export const hundekraft = { label: 'Hundekraft OP-1 Workshop', url: 'https://hundekraft.github.io/op1-workshop/' };
+
+// ─────────────────────────────────────────────────────────────
+// OTHER WORKS — instrument development beyond the releases
+// Each entry's facts come from its own repository (README, AUDIT,
+// PROVENANCE, KNOWN_LIMITATIONS). Keep `status` honest: say what has and
+// has not been tested on a device, in the repository's own terms.
+// `accent` is a text colour; keep it at 4.5:1 or better on --void.
+// ─────────────────────────────────────────────────────────────
+export const otherWorksIntro = [
+  'Beyond the music, there are machines to build, instruments to reimagine, and strange little worlds waiting to be heard.',
+  'These are independent experiments in sound, software, instrument design and creative technology. Each project begins with curiosity and becomes something playable, tangible, and a little unfamiliar.',
+];
+
+export const otherWorks = [
+  {
+    id: 'hurdy-gurdy',
+    name: 'Hurdy Gurdy',
+    subtitle: 'A mechanical string instrument reimagined',
+    category: 'Instrument development · OP-XY sound engine',
+    accent: '#c9c6d4',
+    origin: 'Her own instrument, migrated to the Open-XY SDK 1.3 for the Teenage Engineering OP-XY. The repository holds that migration and its optimisation work.',
+    status: 'Tested on a computer. Device confirmation of this build is still pending.',
+    description: [
+      'A custom hurdy-gurdy-inspired bowed-string synthesizer machine for the Teenage Engineering OP-XY.',
+      'It recreates the character of a traditional mechanical string instrument through digital synthesis: a bowed melody string, three drone voices that carry on unbroken from note to note, a buzzing bridge, and a soundbox that grows from small and bright to large and warm.',
+      'It explores how an old-world acoustic instrument can become a modern electronic one while keeping its distinctive mechanical character.',
+    ],
+    highlights: [
+      'Digital bowed-string synthesis: a melody string driven by a model of a rosined wheel.',
+      'Three continuous drone voices, bourdon, mouche and trompette, tuned in just intonation from the tonic.',
+      'Wheel, Rosin, Buzz and Coup controls, with the chien, the buzzing bridge, struck in time.',
+      'Unison and Tonic controls, and twelve presets.',
+      'A custom instrument drawing: the crank turns, rosin dust falls and the chien jumps with the controls.',
+      'SDK migration, a performance audit and regression tests for tuning, presets and voice stealing.',
+    ],
+    // No screenshots are published in this repository (the machine draws its
+    // screen in code), so the entry shows its control map from the README.
+    controlMap: {
+      caption: 'Pressing any encoder switches all four controls between the two pages.',
+      rows: [
+        { colour: '#4f8cff', name: 'Blue', a: 'Wheel', b: 'Rosin' },
+        { colour: '#2bd47a', name: 'Green', a: 'Buzz', b: 'Coup' },
+        { colour: '#f2f2f2', name: 'White', a: 'Body', b: 'Drone' },
+        { colour: '#ff7a2f', name: 'Orange', a: 'Unison', b: 'Tonic' },
+      ],
+    },
+    credit: 'Distribution permission is recorded in the repository. The two-row control header is adapted from Open-XY’s Macro Osc (MIT).',
+    note: 'Not to be confused with Hollow Saint, her hurdy-gurdy for the original OP-1, above.',
+    repo: { label: 'Explore the Hurdy Gurdy Project', url: 'https://github.com/SammiBabe666/open-xy-hurdygurdy-fork' },
+  },
+  {
+    id: 'erdtree',
+    name: 'Project Erdtree',
+    subtitle: 'An orchestra beneath the Erdtree',
+    category: 'Original OP-1 synth engine · dark fantasy sound design',
+    accent: '#5fdcaa',
+    origin: 'An unofficial fan tribute inspired by Elden Ring. Not affiliated with or endorsed by FromSoftware or Bandai Namco.',
+    status: 'The Hundekraft Workshop build (v0.5) runs on an OP-1. The lighter Opus 2 build (0.6.1) has not been confirmed on a device yet.',
+    description: [
+      'An Elden Ring-inspired synthesizer engine for the original Teenage Engineering OP-1.',
+      'Project Erdtree turns the OP-1 into a miniature orchestral instrument. Its sound combines spectral choir voices, bowed strings, brass and spatial depth into a single playable engine, and each encoder brings in a different section of the orchestra, so the performer shapes an evolving dark-fantasy soundscape.',
+      'It comes in separate builds for Opus 2 and the Hundekraft Workshop, each with its own plugin and presets.',
+    ],
+    highlights: [
+      'Original synth engine: a small orchestra, one section on each encoder.',
+      'Spectral choir: harmonics one to six of a slightly sharp tone, with a slow breath and a shimmer.',
+      'Layered strings, two detuned violins and celli an octave down, with a brass horn on top.',
+      'An animated screen: leaves fall, the crown sways, stars multiply and light breaks through.',
+      'Separate firmware builds for Opus 2 and the Hundekraft Workshop, matched sample by sample on a computer.',
+      'Preset collections and installation guides for each platform.',
+    ],
+    image: '/images/works/erdtree-screen',
+    imageSize: [960, 480],
+    imageAlt: 'The Erdtree screen with every section at full: a green-crowned tree above white ruins, with red shafts of light, falling blue leaves and stars',
+    imageCaption: 'Every section at full, drawn by the Opus build’s own page code on a computer.',
+    credit: 'GPL-3.0-or-later. The brass voice comes from Brassophone by nick (nvmsocool).',
+    repo: { label: 'Explore Project Erdtree', url: 'https://github.com/SammiBabe666/Project_Erdtree' },
+    demo: { label: 'Demo video · 22 s MP4 (Opus build)', url: 'https://github.com/SammiBabe666/Project_Erdtree/blob/main/platforms/opus/assets/erdtree_opus_demo.mp4' },
+  },
+  {
+    id: 'daath',
+    name: 'Daath',
+    subtitle: 'A witch house bass engine',
+    category: 'Original OP-XY synth engine · witch house',
+    accent: '#b3a6c9',
+    origin: 'Original work, built on the Open-XY SDK. MIT licence.',
+    status: 'Release 1.0 was measured on an OP-XY at 3.461% of the audio block per voice, within the SDK’s recommended 3.5%. Later additions are waiting for their own hardware readout.',
+    description: [
+      'An original witch house bass synthesizer engine for the Teenage Engineering OP-XY, built with the Open-XY SDK.',
+      'Daath explores the darker side of synthesis: layered detuned oscillators over a sub-bass foundation, asymmetric distortion, a filter that tracks the note, sample degradation and tape-like pitch movement.',
+      'Its screen is a monochrome digital grimoire that every knob rewrites, so the aesthetic of witch house becomes both a playable sound engine and a visual instrument.',
+    ],
+    highlights: [
+      'Five-oscillator bass: five drifting saws, detuned or stacked into fifths and octaves.',
+      'A sine sub-bass an octave below.',
+      'Asymmetric drive and a pitch-tracking lowpass with its own LFO.',
+      'Sample-and-hold degradation and tape-style pitch warping.',
+      'Seven presets, from Sigil to Seance.',
+      'An animated grimoire interface, hardware-measured CPU and host regression tests.',
+    ],
+    image: '/images/works/daath-grimoire',
+    imageSize: [960, 440],
+    imageAlt: 'Daath’s screen: an open grey grimoire with a half moon and rows of runes on the left page, a nine-pointed sigil on the right, a candle on each side and the control header above',
+    imageCaption: 'The grimoire, from the project’s own media.',
+    credit: 'MIT licence.',
+    repo: { label: 'Explore Daath', url: 'https://github.com/SammiBabe666/Daath-OP-XY-WitchHouse-engine' },
+    demo: { label: 'Sound and screen tour · MP4', url: 'https://github.com/SammiBabe666/Daath-OP-XY-WitchHouse-engine/blob/main/media/daath-tour.mp4' },
+  },
+  {
+    id: 'bronze-choir',
+    name: 'The Bronze Choir',
+    subtitle: 'Four bells, one living instrument',
+    category: 'Original Opus 2 synth engine · instrument design',
+    accent: '#cf9f66',
+    origin: 'Original work, designed exclusively for Opus 2 on the original OP-1. Opus is by LizardMan; The Bronze Choir is an independent plugin.',
+    status: 'Builds into a valid Opus plugin and passed ten stress tests on a computer. Not yet verified on OP-1 hardware: its CPU figure is a simulator estimate.',
+    description: [
+      'An original synthesizer engine designed exclusively for Opus 2 on the original Teenage Engineering OP-1.',
+      'The Bronze Choir makes four distinct bronze bell voices through real-time modal synthesis rather than recordings. Each bell has its own register, harmonic character, decay and metallic ring, and sympathetic resonance lets the bells answer one another as one acoustic-inspired system.',
+      'On screen, four illustrated bronze bells swing whenever their register is played: an exploration of physical modelling, custom synthesis architecture and expressive interface design.',
+    ],
+    highlights: [
+      'Four bells, one per register: cathedral, church, ceremonial and chime.',
+      'Real-time inharmonic modal synthesis, with no prerecorded samples.',
+      'Size, Strike, Metal and Decay, with Sympathy and Detune on the shift layer.',
+      'Eight presets, from Funeral Procession to Hollow Vespers.',
+      'Custom T1 and T2 pages: the swinging bells, and the struck bell’s modes, live.',
+      'Original DSP architecture, with documentation, stress tests and a CPU analysis.',
+    ],
+    image: '/images/works/bronze-choir-bells',
+    imageSize: [960, 480],
+    imageAlt: 'The Bronze Choir’s T1 page: four white line-art bells of falling size hanging from a blue frame and swinging, the preset name above and meters for Size, Strike, Metal and Decay below',
+    imageCaption: 'Drawn from the engine’s own page code on a computer, not captured from an OP-1 screen.',
+    credit: 'GPL-3.0.',
+    repo: { label: 'Explore The Bronze Choir', url: 'https://github.com/SammiBabe666/The-Bronze-Choir' },
+    demo: { label: 'Demo and tour · about 3 min, MP4', url: 'https://github.com/SammiBabe666/The-Bronze-Choir/blob/main/media/the_bronze_choir_demo.mp4' },
+  },
+];

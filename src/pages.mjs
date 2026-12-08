@@ -8,7 +8,7 @@ import { site, hub, links, link, contact } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
-import { fxHub, op1Intro, op1Projects, hundekraft } from './data/projects.mjs';
+import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift } from './data/drift.mjs';
@@ -16,7 +16,7 @@ import { dailyPages, dailyPaths } from './daily.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, socialList, voice,
+  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -464,11 +464,18 @@ ${others.length ? `<section class="band">${heading({ eyebrow: 'more', title: 'Re
 function workshop() {
   return {
     path: '/workshop/',
-    sources: ['src/data/projects.mjs', 'src/data/hub-collections.json'],
+    sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/lib.mjs'],
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub of free custom effects and sound design for the Teenage Engineering FX-MIC, and OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
+<nav class="band page-index" aria-label="On this page">
+  <ol>
+    <li><a href="#fx-hub"><span class="mono">i</span> FX Mic Hub</a></li>
+    <li><a href="#op-1"><span class="mono">ii</span> OP-1 creations</a></li>
+    <li><a href="#other-works"><span class="mono">iii</span> Other Works</a></li>
+  </ol>
+</nav>
 <section class="band hub-feature" id="fx-hub" aria-labelledby="hub-h">
   <div class="hub-panel">
     ${heading({ eyebrow: 'teenage engineering ep–2350 fx-mic', title: esc(fxHub.name), id: 'hub-h' })}
@@ -488,6 +495,12 @@ ${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', led
   ${heading({ eyebrow: 'the original op-1', title: 'OP-1 creations', id: 'op1-h', lede: esc(op1Intro) })}
   <div class="projects">${op1Projects.map(projectCard).join('')}</div>
   <p class="center">${ext(hundekraft.url, `Install through the ${esc(hundekraft.label)} ↗`, 'text-link')}</p>
+</section>
+<section class="band other-works" id="other-works" aria-labelledby="ow-h">
+  ${heading({ eyebrow: 'beyond the releases · instrument development', title: 'Other Works', id: 'ow-h' })}
+  <div class="ow-intro">${otherWorksIntro.map((p, i) => `<p${i === 0 ? ' class="lede"' : ''}>${esc(p)}</p>`).join('')}</div>
+  <ol class="ow-index" aria-label="The four projects">${otherWorks.map((w, i) => `<li style="--accent:${w.accent}"><a href="#${w.id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><strong>${esc(w.name)}</strong><span class="mono">${esc(w.category)}</span></a></li>`).join('')}</ol>
+  <div class="works">${otherWorks.map(workEntry).join('')}</div>
 </section>`,
   };
 }
