@@ -535,22 +535,22 @@ function archive() {
   const v = featuredVideo;
   const yt = link('youtube');
   const entry = (e) => {
-    const t = `<strong>${esc(e.title)}</strong>${e.date ? ` <span class="mono">${esc(e.date)}</span>` : ''}${e.text ? `<span>${esc(e.text)}</span>` : ''}`;
+    const t = `<strong>${esc(e.title)}</strong>${e.date ? ` <span class="mono">${esc(e.date)}</span>` : ''}${e.meta ? ` <span class="mono">${esc(e.meta)}</span>` : ''}${e.text ? `<span>${esc(e.text)}</span>` : ''}`;
     return `<li>${e.url ? ext(e.url, t) : e.path ? `<a href="${url(e.path)}">${t}</a>` : t}</li>`;
   };
   return {
     path: '/archive/',
-    sources: ['src/data/archive.mjs'],
+    sources: ['src/data/archive.mjs', 'src/data/projects.mjs'],
     title: 'The Archive',
     description: 'Videos, experiments, writing, development projects and community work from Nola Drift.',
     body: `
 ${pageHero({ eyebrow: 'viii · the archive', title: 'Everything left behind on purpose', lede: 'A growing shelf of videos, experiments, writing and tools.' })}
 <section class="band" aria-labelledby="vid-h">
-  ${heading({ eyebrow: 'youtube · @noladrift666', title: esc(v.title), id: 'vid-h' })}
+  ${heading({ eyebrow: 'youtube · @noladrift666', title: esc(v.videoId ? v.title : 'Videos'), id: 'vid-h' })}
   ${
     v.videoId
       ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.videoId)}" title="${esc(v.title)}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${v.caption ? `<p class="small">${esc(v.caption)}</p>` : ''}`
-      : `<div class="video video-empty">${moth()}<p class="mono">featured video coming soon</p>${ext(yt.url, 'Visit the YouTube channel ↗', 'btn btn-ghost')}</div>`
+      : `<div class="video video-empty">${moth()}<p class="mono">videos live on the channel</p>${ext(yt.url, 'Visit the YouTube channel ↗', 'btn btn-ghost')}</div>`
   }
 </section>
 <section class="band" aria-labelledby="lowbit-h">
@@ -561,7 +561,8 @@ ${pageHero({ eyebrow: 'viii · the archive', title: 'Everything left behind on p
   </div>
 </section>
 <section class="band shelves">${shelves
-  .map((s) => `<article class="shelf" id="${s.id}"><p class="mono">${esc(s.label)}</p><h3>${esc(s.title)}</h3>${s.entries.length ? `<ul>${s.entries.map(entry).join('')}</ul>` : `<p class="shelf-empty">Still gathering.</p>`}</article>`)
+  .filter((s) => s.entries.length)
+  .map((s) => `<article class="shelf" id="${s.id}"><p class="mono">${esc(s.label)}</p><h3>${esc(s.title)}</h3><ul>${s.entries.map(entry).join('')}</ul></article>`)
   .join('')}</section>
 <section class="band center">${heading({ eyebrow: 'find her', title: 'Elsewhere', cls: 'center' })}${socialList('center-list')}</section>`,
   };

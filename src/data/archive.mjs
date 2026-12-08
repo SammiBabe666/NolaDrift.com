@@ -4,6 +4,7 @@
 //   https://www.youtube.com/watch?v=THIS_PART  →  videoId: 'THIS_PART'
 // ─────────────────────────────────────────────────────────────
 import { hubStats, numberWord } from './stats.mjs';
+import { fxHub, op1Projects } from './projects.mjs';
 
 export const featuredVideo = {
   videoId: null, // e.g. 'dQw4w9WgXcQ'
@@ -11,8 +12,9 @@ export const featuredVideo = {
   caption: null,
 };
 
-// Each shelf lists entries: { title, date?, text?, url? }.
-// Empty shelves show a gentle "still gathering" note.
+// Each shelf lists entries: { title, date?, meta?, text?, url? | path? }.
+// A shelf with no entries is left off the page until something is added to it,
+// so nothing is ever presented as existing before it does.
 export const shelves = [
   {
     id: 'experiments',
@@ -32,11 +34,15 @@ export const shelves = [
     id: 'development',
     title: 'Development projects',
     label: 'code · instruments · tools',
+    // Same names, versions and links as the Workshop (src/data/projects.mjs).
     entries: [
-      { title: 'EP–2350 FX Mic Hub', text: 'Free FX packs, tools and the Performance Academy.', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/' },
-      { title: 'Tarot Oracle', text: 'A tarot reader inside the OP-1.', url: 'https://github.com/SammiBabe666/op1-tarot-reader-for-HK' },
-      { title: 'Cathedral of the Hollow Saint', text: 'A haunted hurdy-gurdy synth for the OP-1.', url: 'https://github.com/SammiBabe666/Project_Hollow_Saint' },
-      { title: 'Bloodmoon', text: 'A dark organ with a haunted bell, for the OP-1.', url: 'https://github.com/SammiBabe666/Project_Bloodmoon' },
+      { title: fxHub.name, text: 'Free FX packs, tools and the Performance Academy.', url: fxHub.url },
+      ...op1Projects.map((p) => ({
+        title: p.fullName,
+        meta: p.version,
+        text: p.tagline,
+        url: (p.links.find((l) => /github\.com\/[^/]+\/[^/]+$/.test(l.url)) || p.links[0]).url,
+      })),
     ],
   },
   {

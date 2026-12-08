@@ -60,8 +60,9 @@ export const releases = [
     links: {
       bandcamp: 'https://noladrift.bandcamp.com/album/two-mirrors-facing',
       hyperfollow: 'https://distrokid.com/hyperfollow/noladrift/two-mirrors-facing/',
-      spotify: 'https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK',
-      apple: 'https://music.apple.com/us/artist/nola-drift/6781670661',
+      // Release pages, as listed on the DistroKid HyperFollow page above.
+      spotify: 'https://open.spotify.com/album/67fnOCKfUtxuVGWBhMCbSs',
+      apple: 'https://music.apple.com/us/album/two-mirrors-facing-ep/6802043617',
     },
     // `note` = the story behind each track, in the artist's words ("> " = highlighted line).
     // `subtitle` = the short line shown on the story's toggle.
@@ -151,7 +152,8 @@ export const releases = [
     slug: 'breath-you-forgot-to-take',
     title: 'Breath You Forgot to Take',
     type: 'Single',
-    date: '2026-07', // July 2026 (add the day as YYYY-MM-DD if wanted)
+    // Spotify and Apple Music both list 25 June 2026 (Bandcamp shows 15 June 2026).
+    date: '2026-06-25',
     cover: '/images/breath-you-forgot-to-take',
     coverAlt: 'Breath You Forgot to Take cover: the words Nola Drift in black distressed typewriter letters on white',
     bandcampId: null,
@@ -187,9 +189,11 @@ export const releases = [
       by: 'Nola Drift',
     },
     links: {
+      bandcamp: 'https://noladrift.bandcamp.com/track/breath-you-forgot-to-take-single',
       hyperfollow: 'https://distrokid.com/hyperfollow/noladrift/breath-you-forgot-to-take/',
-      spotify: 'https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK',
-      apple: 'https://music.apple.com/us/artist/nola-drift/6781670661',
+      // Release pages, as listed on the DistroKid HyperFollow page above.
+      spotify: 'https://open.spotify.com/album/3ig6TWiVHE2xvC76GXR91P',
+      apple: 'https://music.apple.com/us/album/breath-you-forgot-to-take-single/6782262929',
     },
     tracks: [
       {
