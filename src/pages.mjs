@@ -263,8 +263,6 @@ function lowWay() {
     sources: ['src/content', 'src/data/oath.mjs'],
     title: 'The Low Way',
     description: 'The Low Way — a living philosophy by Nola Drift. Darkness does not have to make you cruel. Survival can become something beautiful. Darkness. Beauty. Grace. Becoming.',
-    image: '/images/nola-crown.jpg',
-    imageAlt: 'The Nola Drift wordmark over a veiled figure wearing a jewelled crown',
     ogType: 'article',
     bodyClass: 'lowway',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', description: 'A living philosophy by Nola Drift: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: [{ '@type': 'MediaObject', name: 'The Low Way (PDF)', contentUrl: abs('/downloads/the-low-way.pdf'), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: 'The Low Way (EPUB)', contentUrl: abs('/downloads/the-low-way.epub'), encodingFormat: 'application/epub+zip' }] }],

@@ -53,8 +53,14 @@ export const op1Projects = [
     links: [
       { label: 'Download 0.7.8', url: 'https://github.com/SammiBabe666/Project_Hollow_Saint/raw/main/release/hollow_saint-0.7.8.zip' },
       { label: 'View on GitHub', url: 'https://github.com/SammiBabe666/Project_Hollow_Saint' },
-      { label: 'Watch the demo', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/works.html#hollow-saint' },
     ],
+    video: {
+      src: '/video/hollow-saint-demo.mp4',
+      poster: '/images/works/hollow-saint-poster.jpg',
+      size: [1280, 720],
+      label: 'Hollow Saint demo: the engine, lo-fi relic, crank and tremor, and the presets',
+      caption: 'Demo, about 4 minutes: a host render of the engine and screen code, not recorded on an OP-1.',
+    },
   },
   {
     id: 'bloodmoon',
@@ -131,16 +137,12 @@ export const otherWorks = [
       'A custom instrument drawing: the crank turns, rosin dust falls and the chien jumps with the controls.',
       'SDK migration, a performance audit and regression tests for tuning, presets and voice stealing.',
     ],
-    // No screenshots are published in this repository (the machine draws its
-    // screen in code), so the entry shows its control map from the README.
-    controlMap: {
-      caption: 'Pressing any encoder switches all four controls between the two pages.',
-      rows: [
-        { colour: '#4f8cff', name: 'Blue', a: 'Wheel', b: 'Rosin' },
-        { colour: '#2bd47a', name: 'Green', a: 'Buzz', b: 'Coup' },
-        { colour: '#f2f2f2', name: 'White', a: 'Body', b: 'Drone' },
-        { colour: '#ff7a2f', name: 'Orange', a: 'Unison', b: 'Tonic' },
-      ],
+    video: {
+      src: '/video/hurdy-gurdy-demo.mp4',
+      poster: '/images/works/hurdy-gurdy-poster.jpg',
+      size: [1280, 720],
+      label: 'Hurdy Gurdy demo: a tour of its twelve presets',
+      caption: 'All twelve presets, about a minute: a browser render of the machine’s own screen code, not recorded on an OP-XY.',
     },
     credit: 'Distribution permission is recorded in the repository. The two-row control header is adapted from Open-XY’s Macro Osc (MIT).',
     note: 'Not to be confused with Hollow Saint, her hurdy-gurdy for the original OP-1, above.',
@@ -167,10 +169,13 @@ export const otherWorks = [
       'Separate firmware builds for Opus 2 and the Hundekraft Workshop, matched sample by sample on a computer.',
       'Preset collections and installation guides for each platform.',
     ],
-    image: '/images/works/erdtree-screen',
-    imageSize: [960, 480],
-    imageAlt: 'The Erdtree screen with every section at full: a green-crowned tree above white ruins, with red shafts of light, falling blue leaves and stars',
-    imageCaption: 'Every section at full, drawn by the Opus build’s own page code on a computer.',
+    video: {
+      src: '/video/erdtree-preset-tour.mp4',
+      poster: '/images/works/erdtree-tour-poster.jpg',
+      size: [1280, 720],
+      label: 'Project Erdtree preset tour: all eight Hundekraft Workshop presets',
+      caption: 'Preset tour of the Hundekraft Workshop build, about 45 seconds: rendered from the plugin code on a computer, not recorded on an OP-1.',
+    },
     credit: 'GPL-3.0-or-later. The brass voice comes from Brassophone by nick (nvmsocool).',
     repo: { label: 'Explore Project Erdtree', url: 'https://github.com/SammiBabe666/Project_Erdtree' },
     demo: { label: 'Demo video · 22 s MP4 (Opus build)', url: 'https://github.com/SammiBabe666/Project_Erdtree/blob/main/platforms/opus/assets/erdtree_opus_demo.mp4' },
