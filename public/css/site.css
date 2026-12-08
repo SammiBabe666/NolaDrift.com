@@ -699,6 +699,7 @@ main { display: block; outline: none; }
 .np-now { display: grid; min-width: 0; }
 .np-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .np-title { font-family: var(--f-serif); font-size: 1.25rem; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-num { font-family: var(--f-mono); font-size: .8em; color: rgba(255,255,255,.55); }
 .np-ctrls { display: flex; gap: .3rem; align-items: center; }
 .np-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid transparent; border-radius: 50%; background: none; color: var(--silver); cursor: pointer; transition: color .25s, border-color .25s, background .25s; }
 .np-btn svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }

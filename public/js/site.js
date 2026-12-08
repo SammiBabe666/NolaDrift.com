@@ -91,7 +91,9 @@
       i = (n + links.length) % links.length;
       var a = links[i];
       audio.src = a.getAttribute('href');
-      title.textContent = a.dataset.title;
+      title.textContent = '';
+      var num = document.createElement('span'); num.className = 'np-num'; num.textContent = String(i + 1).padStart(2, '0') + ' · ';
+      title.appendChild(num); title.appendChild(document.createTextNode(a.dataset.title));
       dur.textContent = a.querySelector('.np-time').textContent;
       links.forEach(function (l, k) { l.classList.toggle('current', k === i); if (k === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
       seek.value = 0; cur.textContent = '0:00';

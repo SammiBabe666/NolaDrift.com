@@ -276,7 +276,7 @@ export const audioPlayer = (r, { compact = false } = {}) => {
     <span class="np-art">${pic({ src: r.cover, alt: '', w: 700, h: 700 })}</span>
     <div class="np-now">
       <span class="mono np-label">${esc(r.title)}</span>
-      <span class="np-title" aria-live="polite">${esc(tracks[0].title)}</span>
+      <span class="np-title" aria-live="polite"><span class="np-num">01 · </span>${esc(tracks[0].title)}</span>
     </div>
     <div class="np-ctrls" role="group" aria-label="Player controls">
       <button type="button" class="np-btn" data-prev aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
