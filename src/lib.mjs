@@ -4,6 +4,10 @@
 // ─────────────────────────────────────────────────────────────
 
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// Short content hash so browsers fetch a fresh copy whenever a file changes.
+const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
 import { site, nav, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
 
@@ -156,7 +160,7 @@ ${img.size ? `<meta property="og:image:width" content="${img.size.w}">\n<meta pr
 <link rel="icon" type="image/png" href="${url('/favicon.png')}">
 <link rel="apple-touch-icon" href="${url('/apple-touch-icon.png')}">
 <link rel="preload" href="${url('/fonts/fell-roman.woff')}" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="${url('/css/site.css')}">
+<link rel="stylesheet" href="${url('/css/site.css')}?v=${ver('/css/site.css')}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${env.gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${env.gtm}');</script>` : ''}
 ${ld}
@@ -210,7 +214,7 @@ ${header(p)}
 ${p.body}
 </main>
 ${footer()}
-<script src="${url('/js/site.js')}" defer></script>
+<script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>
 ${p.scripts || ''}
 </body>
 </html>`;
