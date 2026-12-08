@@ -228,6 +228,9 @@ main { display: block; outline: none; }
 .diptych .portrait-frame:first-child { transform: translateY(-1.5rem); }
 .diptych img { aspect-ratio: 3/4; object-fit: cover; }
 .diptych figcaption { grid-column: 1 / -1; text-align: center; }
+.diptych.single { grid-template-columns: 1fr; }
+.diptych.single .portrait-frame:first-child { transform: none; }
+.diptych.single img { aspect-ratio: auto; }
 .artist-story { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
 @media (min-width: 58rem) { .artist-story { grid-template-columns: .95fr 1.05fr; } .diptych { position: sticky; top: 6rem; } }
 
