@@ -18,8 +18,10 @@ export const site = {
 // The FX Mic Hub (separate site, separate repository).
 export const hub = {
   name: 'EP–2350 FX Mic Hub',
-  url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/',
-  // After the domain switch, fx.noladrift.com also forwards here (set in Squarespace).
+  // Served by GitHub Pages on its own subdomain (CNAME record fx → sammibabe666.github.io
+  // in Squarespace DNS, and a CNAME file in the hub repo). The old github.io address
+  // forwards here automatically.
+  url: 'https://fx.noladrift.com/',
   shortUrl: 'https://fx.noladrift.com',
   line: 'A playground for sound design, custom effects, samples, performance, and experimentation.',
 };

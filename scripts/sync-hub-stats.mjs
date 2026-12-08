@@ -24,7 +24,7 @@ import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 
-const LIVE = 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/assistant/collections.js';
+const LIVE = 'https://fx.noladrift.com/assistant/collections.js';
 const OUT = new URL('../src/data/hub-collections.json', import.meta.url);
 const args = process.argv.slice(2);
 const strict = args.includes('--strict');

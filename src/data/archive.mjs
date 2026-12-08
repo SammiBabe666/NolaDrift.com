@@ -50,7 +50,7 @@ export const shelves = [
     title: 'Community contributions',
     label: 'shared freely',
     entries: [
-      { title: hubStats ? `${numberWord(hubStats.collections, { cap: true })} FX-MIC collections` : 'FX-MIC collections', text: 'Free packs for every genre, from witch house to jungle.', url: 'https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/' },
+      { title: hubStats ? `${numberWord(hubStats.collections, { cap: true })} FX-MIC collections` : 'FX-MIC collections', text: 'Free packs for every genre, from witch house to jungle.', url: 'https://fx.noladrift.com/' },
     ],
   },
   {

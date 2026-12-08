@@ -104,11 +104,13 @@ The workflow reads the repository's Pages settings, so the same code works on th
 
 Right now noladrift.com belongs to the FX Mic Hub repository. GitHub lets only one repository own a domain at a time, so the switch takes three steps:
 
-1. **Hub repo** (`unofficial-TE-FX-mic-hub`): Settings → Pages → Custom domain → **Remove**, and delete its `CNAME` file. The hub then lives at `https://sammibabe666.github.io/unofficial-TE-FX-mic-hub/`. `fx.noladrift.com` already forwards there.
+1. **Hub repo** (`unofficial-TE-FX-mic-hub`): Settings → Pages → Custom domain → **Remove**, and delete its `CNAME` file. The hub later moved to its own subdomain, `https://fx.noladrift.com/` (see below).
 2. **This repo**: Settings → Pages → Custom domain → `noladrift.com` → Save. Tick **Enforce HTTPS** once the certificate is ready (can take a few minutes up to an hour).
 3. Re-run this repo's workflow so it rebuilds for the domain: canonical URLs, sitemap, and indexing switched on.
 
-**No Squarespace or DNS changes are needed.** The domain already points at GitHub Pages. Ignore Squarespace's "add the Squarespace Defaults preset" warning: following it would take the site offline.
+**The FX Mic Hub lives at fx.noladrift.com.** Squarespace DNS has a custom record `CNAME fx → sammibabe666.github.io` (no forwarding rule), and the hub repo has a `CNAME` file containing `fx.noladrift.com`. The old github.io address forwards there.
+
+**No other Squarespace or DNS changes are needed.** The domain already points at GitHub Pages. Ignore Squarespace's "add the Squarespace Defaults preset" warning: following it would take the site offline.
 
 **Old hub links keep working.** Every old address (`noladrift.com/forge.html`, `/academy.html`, the pack zip downloads, `#fxshare=` links and so on) forwards automatically to the hub's new address. `/the-low-way/` stays exactly where it was.
 
