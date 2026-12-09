@@ -1,0 +1,90 @@
+# Maintenance guide
+
+How to look after the three sites. Each one rebuilds and publishes itself when you push to `main`. You never upload files by hand.
+
+| Site | Repository | Publishes |
+|---|---|---|
+| noladrift.com | `NolaDrift.com` | GitHub Actions: build → check → publish (nothing goes live if a check fails), plus a nightly rebuild |
+| Daily Drift | `the-daily-drift-tool` | GitHub Actions: validate → test → build → check → publish, plus a nightly rebuild |
+| fx.noladrift.com | `unofficial-TE-FX-mic-hub` | GitHub Pages straight from `main`; the Tests workflow reports problems but can't stop a publish |
+
+## Everyday changes on noladrift.com
+
+**Never type a number into a page.** Counts come from `src/data/stats.mjs`, and the check fails if a page disagrees.
+
+| To change… | Edit |
+|---|---|
+| Menu, social links, contact email, the Daily Drift link | `src/data/site.mjs` |
+| Biography | `src/data/artist.mjs` |
+| The Drift page | `src/data/drift.mjs` |
+| Releases and tracks | `src/data/releases.mjs` (newest first) |
+| The Altar | `src/data/instruments.mjs` |
+| The Workshop (FX Mic Hub card, OP-1 creations, Other Works) | `src/data/projects.mjs` |
+| The Archive | `src/data/archive.mjs` |
+| The Low Way | `src/content/the-low-way.html`, `the-low-way-expansion.html` (then rebuild the book: `npm run book`) |
+| Colours and fonts | the tokens at the top of `public/css/site.css` |
+
+**Add a release:** put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `releases.mjs`, change it, and put it first. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
+
+**Add a page:**
+1. Write a function in `src/pages.mjs` that returns `{ path, title, description, body, sources }`. Build `body` from the helpers in `src/lib.mjs` (`pageHero`, `pic`, cards, `audioPlayer`, `video`…) so it matches the rest of the site.
+2. Add it to the list in `allPages()` at the bottom of that file.
+3. If it belongs in the menu, add `{ path, label }` to `nav` in `src/data/site.mjs`.
+
+The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
+
+**Never change a public address.** If you must, keep the old one as a forwarding page, the way `src/daily.mjs` does for the old Daily Drift addresses.
+
+## Everyday changes on the Daily Drift
+
+- Entries are blocks in `content/omens/*.md` and `content/experiments/*.md`. **Don't reorder or delete entries that have already appeared**, because the order is the calendar. Fix wording in place. To keep a link after renaming an entry, add `slug: the-old-slug`.
+- Each collection must have exactly 999 entries. `npm run validate` checks that, plus every field, duplicates, near-duplicate wording and the safety rules for experiments.
+
+## Everyday changes on the hub
+
+- **Every collection is listed once, in `assistant/collections.js`.** The counts, Download All, the Installation Assistant and ND FX Maker all read it.
+- Any count in a page goes in a span: `<span data-stat="packs">27</span>`, or `<span data-stat-word="collections">thirteen</span>` for the word. The browser fills in the live number, and `node tests/stats.test.js` checks the written-in fallback.
+- A new page needs its own `<link rel="canonical" href="https://fx.noladrift.com/<file>.html">` right after its description, or the test fails.
+- After adding a collection, noladrift.com picks up the new figures on its next build (push anything, or wait for the nightly run).
+
+## Running the checks
+
+Each repository needs Node 18 or newer and nothing else installed, except for the browser checks.
+
+**noladrift.com**
+
+```sh
+npm test                 # build + check: links, assets, metadata, counts, sitemap
+npm run check:browser    # every page in Chromium at 320/390/1440 px (after a build)
+npm run preview          # build and open http://localhost:8080
+```
+
+`check:browser` needs Playwright once: `npm install && npx playwright install chromium`. To use an installed Chrome instead, run `CHROME=/path/to/chrome npm run check:browser`.
+
+**Daily Drift**
+
+```sh
+npm test                 # validate content + date tests + build + check the built site
+npm run audit            # rewrites AUDIT.md: theme balance, repeated phrases
+DAILY_DATE=2027-03-14 npm run build   # build as if it were that day
+node scripts/browser-test.mjs         # browser checks (needs Playwright)
+```
+
+**Hub**
+
+```sh
+for t in tests/*.test.js; do node "$t"; done   # all unit tests (CI runs these too)
+node tests/browser-e2e.js                      # and the other *-e2e.js: real Chrome
+```
+
+## Troubleshooting
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| A push didn't change the live site | The build or a check failed, so nothing was published. | Open the repository's **Actions** tab and read the red step. Fix it and push again. The live site stays on the last good version in the meantime. |
+| "counts disagree" in the noladrift.com check | A page has a typed number, or the hub changed. | Replace the typed number with one from `stats.mjs`. If the hub is right and the snapshot is old, run `npm run sync-hub`. |
+| A hub figure looks wrong | A word or number in the HTML isn't wired to `data-stat`. | Run `node tests/stats.test.js`; it names the line. |
+| The Daily Drift shows yesterday | The nightly build ran late or failed. | The page corrects itself in the browser. If it persists, re-run the workflow from the Actions tab (Run workflow). |
+| "Turn on JavaScript…" on the Daily Drift | Only shown with JavaScript off (a `<noscript>` note). | Nothing to fix unless it shows in a normal browser with JavaScript on. |
+| The noladrift.com or fx.noladrift.com domain stops working | The Pages custom domain or the DNS record changed. | See "Moving noladrift.com" in the README. Don't apply Squarespace's "defaults" preset. |
+| The Daily Drift's sharing links or sitemap contain the folder name twice | `SITE_URL` handling regressed. | `npm run check` in that repo fails on this; see `src/build.mjs` near `ORIGIN`. |

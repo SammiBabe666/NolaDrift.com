@@ -6,7 +6,6 @@
 //             src/data/hub-collections.json (refreshed from the hub by
 //             scripts/sync-hub-stats.mjs; the deploy workflow does it daily)
 //   releases  published releases and tracks, from src/data/releases.mjs
-//   daily     entries in the Daily Omen / Today's Experiment cycles
 //   tarot     cards in the Tarot Room deck
 //
 // Each figure is null if its source is missing or unreadable; pages then
@@ -45,11 +44,8 @@ export const musicStats = {
   singles: published.filter((r) => /single/i.test(r.type)).length,
 };
 
-// ── Daily Drift and Tarot ──
-const omens = readJSON('../../public/data/daily-omens.json');
-const exps = readJSON('../../public/data/daily-experiments.json');
+// ── Tarot ── (the Daily Drift lives in its own repository, the-daily-drift-tool)
 const tarotDeck = readJSON('../../public/data/tarot.json');
-export const dailyStats = { omens: posInt(omens?.entries?.length), experiments: posInt(exps?.entries?.length) };
 export const tarotStats = { cards: posInt(tarotDeck?.cards?.length) };
 
 // ── Words ──
