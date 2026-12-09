@@ -15,7 +15,7 @@ One creative world with two entrances, published as three static sites. None of 
    /contact/   /press-kit/                        ├── Installation Assistant · Recovery Center
    /discography/<release>/                        ├── Performance Academy
                     │                              └── works.html (other works)
-                    └── the moth ── Daily Drift ── sammibabe666.github.io/the-daily-drift-tool/
+                    └── the moth ── Daily Drift ── daily.noladrift.com
                                    (/, /day/<date>/, /omen/<slug>/, /experiment/<slug>/,
                                     /archive/, /kept/, /about/)
 ```

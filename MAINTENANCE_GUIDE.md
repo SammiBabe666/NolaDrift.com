@@ -5,7 +5,7 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Site | Repository | Publishes |
 |---|---|---|
 | noladrift.com | `NolaDrift.com` | GitHub Actions: build → check → publish (nothing goes live if a check fails), plus a nightly rebuild |
-| Daily Drift | `the-daily-drift-tool` | GitHub Actions: validate → test → build → check → publish, plus a nightly rebuild |
+| daily.noladrift.com | `the-daily-drift-tool` | GitHub Actions: validate → test → build → check → publish, plus a nightly rebuild |
 | fx.noladrift.com | `unofficial-TE-FX-mic-hub` | GitHub Pages straight from `main`; the Tests workflow reports problems but can't stop a publish |
 
 ## Everyday changes on noladrift.com
