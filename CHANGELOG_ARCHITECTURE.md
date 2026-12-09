@@ -37,3 +37,10 @@ Full findings: `ARCHITECTURE_AUDIT.md`. No words, artwork, illustrations, animat
 - **Daily Drift:** `npm test` passes (validation, 25 date and rotation checks, build, site check), plus the date tests under Pacific/Kiritimati and Pacific/Pago_Pago. It was built with the exact inputs GitHub's workflow passes: the canonical is `https://sammibabe666.github.io/the-daily-drift-tool/`. With the old `build.mjs` and the same inputs, the new check reports 77 problems. In Chromium at 320, 390 and 1440 px across the home, archive, kept, about and a day page: no notices, no errors, no overflow and visible focus.
 - **Hub:** all 7 unit-test files pass. The new counts test fails as expected when "twelve" is put back. All 23 pages pass in Chromium at 3 widths, with no JavaScript errors and no overflow after the fixes.
 - **Live sites, before this deploy:** the Daily Drift's doubled canonical and the hub's "40 effects / four collections" and "twelve" were both confirmed on the live sites. Live checks after the deploy are recorded in the engineering report for this change.
+
+## 2026-12-09 · The Daily Drift moves to daily.noladrift.com
+
+- **DNS** (Squarespace, custom records): `CNAME daily → sammibabe666.github.io`, next to `fx` and `www`.
+- **the-daily-drift-tool:** Settings → Pages → Custom domain `daily.noladrift.com`. The build writes a `CNAME` file and defaults to the new domain, and the workflow takes the address from the Pages settings. GitHub forwards every old `sammibabe666.github.io/the-daily-drift-tool/…` address to the same page on the new domain.
+- **NolaDrift.com:** `dailyDrift.url` in `src/data/site.mjs` is now `https://daily.noladrift.com/`, and the menu reads it from there, so the menu, the moth on the threshold and the forwarding pages at `/daily/`, `/omen/` and `/experiment/` all point at the new domain.
+- **Still to do:** tick **Enforce HTTPS** in the Daily Drift's Pages settings once GitHub has issued the certificate (usually minutes, at most a day).

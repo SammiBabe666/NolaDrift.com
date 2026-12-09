@@ -2,7 +2,7 @@
 // THE DAILY DRIFT — forwarding pages.
 //
 // The Daily Drift (The Daily Omen and The Daily Experiment) now lives on its
-// own site: https://sammibabe666.github.io/the-daily-drift-tool/
+// own site: https://daily.noladrift.com/
 // The old addresses here forward there, so links and bookmarks keep working.
 // ─────────────────────────────────────────────────────────────
 import { pageHero, esc } from './lib.mjs';

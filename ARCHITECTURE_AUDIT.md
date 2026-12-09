@@ -5,7 +5,7 @@ An audit of the whole Nola Drift web presence, which is three repositories that 
 | Site | Repository | What it is |
 |---|---|---|
 | **noladrift.com** | `NolaDrift.com` (this one) | The artist site: the threshold, the Drift, and the rooms (Artist, Low Way, Sound, Altar, Discography, Workshop, Tarot, Archive, Contact, Press kit). |
-| **sammibabe666.github.io/the-daily-drift-tool/** | `the-daily-drift-tool` | The Daily Drift: 999 omens with reflections and 999 experiments, one of each a day. |
+| **daily.noladrift.com** (was sammibabe666.github.io/the-daily-drift-tool/) | `the-daily-drift-tool` | The Daily Drift: 999 omens with reflections and 999 experiments, one of each a day. |
 | **fx.noladrift.com** | `unofficial-TE-FX-mic-hub` | The machines: 13 EP-2350 FX collections and the tools (ND FX Maker, Forge 2.5, Signal Chain Designer, Sample Forge, Share Studio, Academy, Installation Assistant, Recovery Center, Vocal Character Library). |
 
 The audit covered every file in all three repositories, the live sites, the build and publishing setup, and a real-browser test of every page at 320 px, 390 px and 1440 px wide.
@@ -74,6 +74,6 @@ Severity follows the brief: **Critical** (broken, data-loss, deployment or serio
 ## What should be addressed next
 
 1. **Decide what the Observatory is** (H1). If it's a new, growing collection of entries, it fits the Daily Drift's pattern best: entries in markdown files, one page per entry, a paged archive, and its own validator. It would need its own collection settings, not a 999-day rotation. It should never mention future music projects or unpublished work (that rule is in the brief and belongs in its validator).
-2. **Move the Daily Drift to `daily.noladrift.com`** (M5), the same way the hub moved to `fx.noladrift.com`: a CNAME record at Squarespace, a CNAME file in the repo, then update `dailyDrift.url` in `src/data/site.mjs`.
+2. ~~Move the Daily Drift to `daily.noladrift.com`~~ (M5): done 2026-12-09.
 3. **Decide about Google Tag Manager on the hub** (M2).
 4. **Give the hub a build step** (technical debt 1).
