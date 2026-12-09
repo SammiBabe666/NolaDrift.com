@@ -1048,3 +1048,10 @@ main { display: block; outline: none; }
 .drift-demo-photo { width: 100%; margin: 0; line-height: 0; }
 .drift-demo-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.9); }
 .drift-demo .nd-player { width: 100%; }
+.drift-demo-link { display: grid; justify-items: center; width: 100%; color: inherit; text-decoration: none; }
+.drift-demo-link .drift-demo-photo img { transition: border-color .25s, transform .4s; }
+.drift-demo-link:hover .drift-demo-title, .drift-demo-link:focus-visible .drift-demo-title { color: var(--lavender); }
+.drift-demo-link:hover .drift-demo-photo img, .drift-demo-link:focus-visible .drift-demo-photo img { border-color: var(--lavender); }
+.drift-demo-more { margin: 1rem 0 0; }
+.demo-list { display: grid; justify-items: center; gap: 1rem; }
+.demo-list .drift-demo:first-child { margin-top: 0; border-top: 0; padding-top: 0; }

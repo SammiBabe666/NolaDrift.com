@@ -11,7 +11,7 @@ import { instruments, altarIntro } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
-import { drift, demo } from './data/drift.mjs';
+import { drift, demos, demosIntro } from './data/drift.mjs';
 import { dailyPages } from './daily.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
@@ -132,13 +132,22 @@ const chapter = (id, c, more = '', after = '') => `<section class="band chapter 
   ${after ? `<div class="chapter-after">${after}</div>` : ''}
 </section>`;
 
-// "Demo from the drift": a photo and a one-track player, under the hero buttons.
-const demoCard = () => demo ? `<aside class="drift-demo" aria-labelledby="demo-h">
-      <p class="eyebrow mono">${esc(demo.eyebrow)} · ${esc(fmtDate(demo.date))}</p>
-      <h2 id="demo-h" class="drift-demo-title">${esc(demo.title)}</h2>
-      <figure class="drift-demo-photo">${pic({ src: demo.cover + '-wide', alt: demo.photoAlt, w: 1200, h: 900 })}</figure>
-      ${audioPlayer({ title: demo.title, cover: demo.cover, tracks: [{ n: 1, title: demo.title, audio: demo.audio, time: demo.time }] }, { compact: true })}
-    </aside>` : '';
+// "Demos from the drift": the newest demo under the hero buttons.
+// The heading and photo lead to /demos/, where every demo is listed.
+const demoPlayer = (d) => audioPlayer({ title: d.title, cover: d.cover, tracks: [{ n: 1, title: d.title, audio: d.audio, time: d.time }] }, { compact: true });
+const demoCard = () => {
+  const d = demos[0];
+  if (!d) return '';
+  return `<aside class="drift-demo" aria-labelledby="demo-h">
+      <a class="drift-demo-link" href="${url('/demos/')}">
+        <p class="eyebrow mono">${esc(demosIntro.eyebrow)} · ${esc(fmtDate(d.date))}</p>
+        <h2 id="demo-h" class="drift-demo-title">${esc(d.title)}</h2>
+        <figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>
+      </a>
+      ${demoPlayer(d)}
+      <p class="drift-demo-more"><a class="text-link" href="${url('/demos/')}">All demos from the drift →</a></p>
+    </aside>`;
+};
 
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
@@ -399,6 +408,30 @@ ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'Th
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
 <section class="band center"><a class="btn btn-ghost" href="${url('/workshop/')}">See what she builds for them</a></section>`,
+  };
+}
+
+// ═════════════════════════════════════════════════════════════
+// DEMOS FROM THE DRIFT — /demos/
+// ═════════════════════════════════════════════════════════════
+function demosPage() {
+  return {
+    path: '/demos/',
+    sources: ['src/data/drift.mjs', 'public/audio'],
+    title: 'Demos from the drift',
+    description: 'Rough recordings, improvisations and sketches from Nola Drift, straight off the desk.',
+    jsonld: [artistLD()],
+    body: `
+${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: esc(demosIntro.lede) })}
+<section class="band demo-list" aria-label="Demos, newest first">
+  ${demos.map((d) => `<article class="drift-demo demo-entry" id="${esc(d.slug)}" aria-labelledby="${esc(d.slug)}-h">
+    <p class="eyebrow mono">demo · ${esc(fmtDate(d.date))}</p>
+    <h2 id="${esc(d.slug)}-h" class="drift-demo-title">${esc(d.title)}</h2>
+    <figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>
+    ${demoPlayer(d)}
+  </article>`).join('\n  ')}
+</section>
+<p class="band center"><a class="btn btn-ghost" href="${url('/drift/')}">Back home</a> <a class="btn btn-ghost" href="${url('/discography/')}">The finished releases →</a></p>`,
   };
 }
 
@@ -686,5 +719,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }
