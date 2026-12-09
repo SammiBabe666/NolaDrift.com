@@ -114,3 +114,21 @@ export const drift = {
     ],
   },
 };
+
+// ─────────────────────────────────────────────────────────────
+// DEMO FROM THE DRIFT — a rough recording shown on the home page,
+// right under the "Listen" and "Walk The Low Way" buttons.
+// To swap it: put the MP3 in public/audio/, the photo in
+// public/images/demos/ (name.jpg + name.webp at 700×700, and
+// name-wide.jpg + name-wide.webp at 1200×900), then change below.
+// ─────────────────────────────────────────────────────────────
+
+export const demo = {
+  eyebrow: 'demo from the drift',
+  title: 'December 8th improv session',
+  date: '2026-12-08',
+  audio: '/audio/december-8th-improv-session.mp3',
+  time: '0:58',
+  cover: '/images/demos/december-8th-improv-session',
+  photoAlt: 'The desk mid-session: a Roland P-6 glowing red, two K.O. Sidekick mixers either side of the EP-2350 Medieval edition, an OP-XY and OP-1 on a stand, and a tangle of cables',
+};

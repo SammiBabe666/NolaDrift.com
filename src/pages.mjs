@@ -11,7 +11,7 @@ import { instruments, altarIntro } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
-import { drift } from './data/drift.mjs';
+import { drift, demo } from './data/drift.mjs';
 import { dailyPages } from './daily.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
@@ -132,6 +132,14 @@ const chapter = (id, c, more = '', after = '') => `<section class="band chapter 
   ${after ? `<div class="chapter-after">${after}</div>` : ''}
 </section>`;
 
+// "Demo from the drift": a photo and a one-track player, under the hero buttons.
+const demoCard = () => demo ? `<aside class="drift-demo" aria-labelledby="demo-h">
+      <p class="eyebrow mono">${esc(demo.eyebrow)} · ${esc(fmtDate(demo.date))}</p>
+      <h2 id="demo-h" class="drift-demo-title">${esc(demo.title)}</h2>
+      <figure class="drift-demo-photo">${pic({ src: demo.cover + '-wide', alt: demo.photoAlt, w: 1200, h: 900 })}</figure>
+      ${audioPlayer({ title: demo.title, cover: demo.cover, tracks: [{ n: 1, title: demo.title, audio: demo.audio, time: demo.time }] }, { compact: true })}
+    </aside>` : '';
+
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
 // ═════════════════════════════════════════════════════════════
@@ -157,6 +165,7 @@ function home() {
       <a class="btn" href="${url(`/discography/${featured.slug}/`)}">Listen to ${esc(featured.title)}</a>
       <a class="btn btn-ghost" href="${url('/the-low-way/')}">Walk The Low Way</a>
     </div>
+    ${demoCard()}
   </div>
 </section>
 

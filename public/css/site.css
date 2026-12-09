@@ -1041,3 +1041,10 @@ main { display: block; outline: none; }
   .arch-date { grid-column: 1 / -1; }
   .arch-sigil { display: none; }
 }
+
+/* ── Demo from the drift (home hero, under the buttons) ── */
+.drift-demo { width: min(100%, 34rem); margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--line); display: grid; justify-items: center; }
+.drift-demo-title { margin: .4rem 0 1rem; font-family: var(--f-serif); font-style: italic; font-weight: 400; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); color: #fff; }
+.drift-demo-photo { width: 100%; margin: 0; line-height: 0; }
+.drift-demo-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line-2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.9); }
+.drift-demo .nd-player { width: 100%; }
