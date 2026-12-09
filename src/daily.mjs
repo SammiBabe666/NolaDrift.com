@@ -7,7 +7,6 @@
 // ─────────────────────────────────────────────────────────────
 import { pageHero, esc } from './lib.mjs';
 import { dailyDrift } from './data/site.mjs';
-import { parseISO, siteToday } from '../public/js/daily-core.mjs';
 
 const DAILY_URL = dailyDrift.url;
 const P = {
@@ -17,9 +16,6 @@ const P = {
   exp: '/experiment/',
   expArchive: '/experiment/archive/',
 };
-
-// The day these pages are built for.
-export const buildDay = () => (process.env.DAILY_DATE && parseISO(process.env.DAILY_DATE)) || siteToday();
 
 export const dailyPaths = P;
 

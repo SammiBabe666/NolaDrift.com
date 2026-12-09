@@ -18,8 +18,6 @@ env.base = norm(process.env.BASE_PATH);
 env.siteUrl = new URL(process.env.SITE_URL || site.domain).origin.replace('http://', 'https://');
 
 const { allPages, legacyStubs } = await import('./src/pages.mjs');
-const { buildDay } = await import('./src/daily.mjs');
-const { toISO } = await import('./public/js/daily-core.mjs');
 
 const out = new URL('./dist/', import.meta.url).pathname;
 rmSync(out, { recursive: true, force: true });
@@ -37,7 +35,6 @@ for (const p of pages) {
 // sitemap.xml + robots.txt
 // <lastmod> is the date of the last commit that touched the files a page is made from
 // (page.sources, else the page templates), so it only moves when the page really changes.
-// The Daily Drift pages change every day, so theirs is the day they were built for.
 // If git history isn't available the date is left out rather than guessed.
 const gitDates = {};
 const gitDate = (paths) => {
@@ -49,7 +46,7 @@ const gitDate = (paths) => {
   return gitDates[k];
 };
 const TEMPLATE = ['src/pages.mjs', 'src/lib.mjs', 'src/data/site.mjs'];
-const lastmod = (p) => (p.daily ? toISO(buildDay()) : gitDate([...TEMPLATE, ...(p.sources || [])]));
+const lastmod = (p) => gitDate([...TEMPLATE, ...(p.sources || [])]);
 const abs = (p) => env.siteUrl + env.base + p.replace(/^\//, '');
 const urls = pages.filter((p) => !p.noSitemap && !p.noindex).map((p) => { const d = lastmod(p); return `  <url><loc>${abs(p.path)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; });
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

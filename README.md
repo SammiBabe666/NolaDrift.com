@@ -136,16 +136,8 @@ Every page gets its own title, description, canonical URL, Open Graph and X/Twit
 
 Music, words, photographs and artwork by Nola Drift. Fonts: Grenze Gotisch and IM Fell (SIL Open Font License; see `public/fonts/`). Tarot card art: Pamela Colman Smith (1909), public domain. Tarot interpretations: the Tarot Oracle by Nola Drift, after A. E. Waite (1910).
 
-## The Daily Drift (The Daily Omen + Today's Experiment)
+## The Daily Drift
 
-Pages: `/daily/` (both, linked from the moth on the threshold), `/omen/`, `/omen/archive/`, `/experiment/`, `/experiment/archive/`. A past day opens as `?d=YYYY-MM-DD`; future days are refused.
+The Daily Drift (one omen and one experiment a day, 999 of each) lives in its own repository, **`the-daily-drift-tool`**, at https://sammibabe666.github.io/the-daily-drift-tool/. Its content, rotation rules and tests are there.
 
-Content: `public/data/daily-omens.json` and `public/data/daily-experiments.json` (365 entries each). Code: `public/js/daily-core.mjs` (date logic) and `public/js/daily.mjs` (pages).
-
-**How a day is chosen.** Take today's calendar date **in Eastern time** (Cincinnati; `SITE_TZ` in `public/js/daily-core.mjs`) and count the days since `startDate` (2026-12-05 is day 1). Show `entries[count mod 365]`: one entry a day in order, and after day 365 the list simply starts over from the first entry, again and again. Everyone in the world sees the same entry on the same day, and the pages turn at midnight Eastern for everyone. Reloads, daylight-saving changes and leap days never change the entry.
-
-**Works without JavaScript.** The build writes the day's omen, experiment and archive straight into the HTML (`public/js/daily-render.mjs` makes the markup for both the build and the browser, so they always match). The deploy workflow rebuilds every night just after midnight Eastern. In the browser, `daily.mjs` only adds things: past days (`?d=`), sharing, "mark as completed", the countdown, and bringing a page up to date if the nightly build ran late. If the data can't load, the built-in entry stays on screen with a short, plain note. Test a particular day with `DAILY_DATE=2027-03-14 npm run build`.
-
-**Checks** (also run by the deploy workflow): `npm run validate-daily` checks counts, ids, titles, required fields, allowed symbols, themes, categories and difficulties, and near-duplicate wording. `npm run test-daily` checks the full cycle, the recycling, leap years, time zones and future locking.
-
-Completed experiments are remembered only in the visitor's browser (`localStorage`), with no accounts.
+This site only links to it (`dailyDrift.url` in `src/data/site.mjs`) and keeps the old addresses `/daily/`, `/omen/`, `/omen/archive/`, `/experiment/` and `/experiment/archive/` as forwarding pages (`src/daily.mjs`), so old links still arrive. The older 365-entry version that used to live here was removed in December 2026; see `CHANGELOG_ARCHITECTURE.md`.

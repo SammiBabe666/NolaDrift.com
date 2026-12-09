@@ -5,8 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   # Rebuild every night just after midnight Eastern time (04:07 UTC in summer,
-  # 05:07 UTC in winter), so the Daily Drift pages carry the new day's omen and
-  # experiment in their HTML and the FX Mic Hub figures stay current.
+  # 05:07 UTC in winter), so the FX Mic Hub figures stay current.
   schedule:
     - cron: '7 4,5 * * *'
 
@@ -35,13 +34,6 @@ jobs:
       # "/NolaDrift.com" on the github.io preview address.
       - id: pages
         uses: actions/configure-pages@v5
-
-      - name: Validate Daily Drift content and dates
-        run: |
-          node scripts/validate-daily.mjs
-          node scripts/test-daily.mjs
-          TZ=Pacific/Kiritimati node scripts/test-daily.mjs > /dev/null
-          TZ=Pacific/Pago_Pago node scripts/test-daily.mjs > /dev/null
 
       # Counts the hub's own collection list. If the hub can't be reached or its list
       # looks wrong, the committed snapshot (src/data/hub-collections.json) is used.

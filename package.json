@@ -13,10 +13,9 @@
     "preview": "node build.mjs && cd dist && python3 -m http.server 8080",
     "import-tarot": "node scripts/import-tarot.mjs",
     "book": "node scripts/make-book.mjs",
-    "validate-daily": "node scripts/validate-daily.mjs",
-    "test-daily": "node scripts/test-daily.mjs",
     "sync-hub": "node scripts/sync-hub-stats.mjs",
-    "test": "node scripts/validate-daily.mjs && node scripts/test-daily.mjs && node build.mjs && node scripts/check.mjs"
+    "test": "node build.mjs && node scripts/check.mjs",
+    "check:browser": "node scripts/browser-check.mjs"
   },
   "devDependencies": {
     "jszip": "^3.10.1",
