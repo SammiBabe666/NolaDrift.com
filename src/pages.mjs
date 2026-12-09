@@ -132,22 +132,8 @@ const chapter = (id, c, more = '', after = '') => `<section class="band chapter 
   ${after ? `<div class="chapter-after">${after}</div>` : ''}
 </section>`;
 
-// "Demos from the drift": the newest demo under the hero buttons.
-// The heading and photo lead to /demos/, where every demo is listed.
+// Every demo is listed on /demos/; the Drift page links there with a button.
 const demoPlayer = (d) => audioPlayer({ title: d.title, cover: d.cover, tracks: [{ n: 1, title: d.title, audio: d.audio, time: d.time }] }, { compact: true });
-const demoCard = () => {
-  const d = demos[0];
-  if (!d) return '';
-  return `<aside class="drift-demo" aria-labelledby="demo-h">
-      <a class="drift-demo-link" href="${url('/demos/')}">
-        <p class="eyebrow mono">${esc(demosIntro.eyebrow)} · ${esc(fmtDate(d.date))}</p>
-        <h2 id="demo-h" class="drift-demo-title">${esc(d.title)}</h2>
-        <figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>
-      </a>
-      ${demoPlayer(d)}
-      <p class="drift-demo-more"><a class="text-link" href="${url('/demos/')}">All demos from the drift →</a></p>
-    </aside>`;
-};
 
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
@@ -174,7 +160,9 @@ function home() {
       <a class="btn" href="${url(`/discography/${featured.slug}/`)}">Listen to ${esc(featured.title)}</a>
       <a class="btn btn-ghost" href="${url('/the-low-way/')}">Walk The Low Way</a>
     </div>
-    ${demoCard()}
+    <div class="hero-actions hero-actions-demos">
+      <a class="btn btn-ghost" href="${url('/demos/')}">Demos from the drift</a>
+    </div>
   </div>
 </section>
 
