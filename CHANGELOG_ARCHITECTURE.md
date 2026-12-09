@@ -43,4 +43,4 @@ Full findings: `ARCHITECTURE_AUDIT.md`. No words, artwork, illustrations, animat
 - **DNS** (Squarespace, custom records): `CNAME daily → sammibabe666.github.io`, next to `fx` and `www`.
 - **the-daily-drift-tool:** Settings → Pages → Custom domain `daily.noladrift.com`. The build writes a `CNAME` file and defaults to the new domain, and the workflow takes the address from the Pages settings. GitHub forwards every old `sammibabe666.github.io/the-daily-drift-tool/…` address to the same page on the new domain.
 - **NolaDrift.com:** `dailyDrift.url` in `src/data/site.mjs` is now `https://daily.noladrift.com/`, and the menu reads it from there, so the menu, the moth on the threshold and the forwarding pages at `/daily/`, `/omen/` and `/experiment/` all point at the new domain.
-- **Still to do:** tick **Enforce HTTPS** in the Daily Drift's Pages settings once GitHub has issued the certificate (usually minutes, at most a day).
+- **Enforce HTTPS** is ticked in the Daily Drift's Pages settings. `http://daily.noladrift.com/` redirects to `https://` (checked 2026-12-09).
