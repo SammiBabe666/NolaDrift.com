@@ -116,19 +116,29 @@ export const drift = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// DEMO FROM THE DRIFT — a rough recording shown on the home page,
-// right under the "Listen" and "Walk The Low Way" buttons.
-// To swap it: put the MP3 in public/audio/, the photo in
+// DEMOS FROM THE DRIFT — rough recordings. The newest one is shown
+// on the home page under the "Listen" and "Walk The Low Way"
+// buttons, and every demo is listed on /demos/.
+// To add one: put the MP3 in public/audio/, the photo in
 // public/images/demos/ (name.jpg + name.webp at 700×700, and
-// name-wide.jpg + name-wide.webp at 1200×900), then change below.
+// name-wide.jpg + name-wide.webp at 1200×900), then add an entry
+// at the TOP of the list below (newest first).
 // ─────────────────────────────────────────────────────────────
 
-export const demo = {
-  eyebrow: 'demo from the drift',
-  title: 'December 8th improv session',
-  date: '2026-12-08',
-  audio: '/audio/december-8th-improv-session.mp3',
-  time: '0:58',
-  cover: '/images/demos/december-8th-improv-session',
-  photoAlt: 'The desk mid-session: a Roland P-6 glowing red, two K.O. Sidekick mixers either side of the EP-2350 Medieval edition, an OP-XY and OP-1 on a stand, and a tangle of cables',
+export const demosIntro = {
+  eyebrow: 'demos from the drift',
+  title: 'Demos from the drift',
+  lede: 'Rough recordings, improvisations and sketches straight off the desk: unpolished, unmastered, caught as they happened.',
 };
+
+export const demos = [
+  {
+    slug: 'december-8th-improv-session',
+    title: 'December 8th improv session',
+    date: '2026-12-08',
+    audio: '/audio/december-8th-improv-session.mp3',
+    time: '0:58',
+    cover: '/images/demos/december-8th-improv-session',
+    photoAlt: 'The desk mid-session: a Roland P-6 glowing red, two K.O. Sidekick mixers either side of the EP-2350 Medieval edition, an OP-XY and OP-1 on a stand, and a tangle of cables',
+  },
+];
