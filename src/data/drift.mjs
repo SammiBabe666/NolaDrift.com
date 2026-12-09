@@ -116,9 +116,9 @@ export const drift = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// DEMOS FROM THE DRIFT — rough recordings. The newest one is shown
-// on the home page under the "Listen" and "Walk The Low Way"
-// buttons, and every demo is listed on /demos/.
+// DEMOS FROM THE DRIFT — rough recordings, all listed on /demos/.
+// The Drift page links there with a "Demos from the drift" button
+// under the "Listen" and "Walk The Low Way" buttons.
 // To add one: put the MP3 in public/audio/, the photo in
 // public/images/demos/ (name.jpg + name.webp at 700×700, and
 // name-wide.jpg + name-wide.webp at 1200×900), then add an entry
