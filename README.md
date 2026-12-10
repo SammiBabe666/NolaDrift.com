@@ -9,6 +9,7 @@ A fast, static website with no frameworks and no dependencies: plain HTML, CSS a
 /drift/                 home
 /artist/                the artist
 /the-low-way/           the philosophy (same address it had on the hub)
+/field-guide/           The Nola Drift Field Guide (+ PDF and EPUB in /downloads/)
 /sound/                 the sound
 /altar/                 instruments
 /discography/           every release, plus a page for each one
@@ -26,7 +27,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 
 | To change… | Edit |
 |---|---|
-| Tagline, location, social links, menu, **contact email** | `src/data/site.mjs` |
+| Tagline, location, social links, menu (including the *Explore the Drift* group), **contact email** | `src/data/site.mjs` |
 | Biography | `src/data/artist.mjs` |
 | What's new in the drift (threshold strip, `/updates/`) | `src/data/updates.mjs` (how-to in `MAINTENANCE_GUIDE.md`) |
 | The eight sections of the Drift page (her words) | `src/data/drift.mjs` |
@@ -68,6 +69,24 @@ npm run book
 ```
 
 Commit the two new files. The site build itself never needs these tools. The FX Mic Hub keeps its own copy in `the-low-way/` of that repo, so copy the two files there too.
+
+### The Nola Drift Field Guide
+
+The Field Guide is written and built in its own repository,
+[Nola-Drift-field-guide-repo-master-manuscript](https://github.com/SammiBabe666/Nola-Drift-field-guide-repo-master-manuscript).
+**Don't edit its files here.** To bring a new edition in, check out its release tag and sync:
+
+```sh
+git clone --branch v1.0.0 https://github.com/SammiBabe666/Nola-Drift-field-guide-repo-master-manuscript ../field-guide
+npm run sync-field-guide -- ../field-guide
+npm test
+```
+
+The sync copies the manuscript, the pictures and both editions, and records their checksums in
+`src/content/field-guide/SOURCE.json`; `npm test` fails if any of them is changed here, or if the
+page's words differ from the manuscript. The page layout is `src/field-guide.mjs`; its styles are
+the `fg-` rules at the end of `public/css/site.css`. The menu group *Explore the Drift* is in
+`src/data/site.mjs`.
 
 ### Tarot deck
 

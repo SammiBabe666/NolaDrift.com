@@ -132,6 +132,51 @@ for (const u of updates) {
   if (updates.length > 3 && !exists(base + 'updates/')) problems.push('updates/: missing, but the threshold links to it');
 }
 
+// ── The Field Guide: synced files untouched, the page's words exactly the manuscript, cross-links land ──
+{
+  const { createHash } = await import('node:crypto');
+  const src = JSON.parse(readFileSync(new URL('../src/content/field-guide/SOURCE.json', import.meta.url), 'utf8'));
+  for (const [f, h] of Object.entries(src.files)) {
+    const p = new URL('../' + f, import.meta.url);
+    if (!existsSync(p)) problems.push(`field guide: synced file ${f} is missing`);
+    else if (createHash('sha256').update(readFileSync(p)).digest('hex') !== h) problems.push(`field guide: ${f} was edited here; change it in the master repository and run npm run sync-field-guide`);
+  }
+  const { parseManuscript, bookText, words, compareWords } = await import('../src/field-guide/manuscript.mjs');
+  const book = parseManuscript(readFileSync(new URL('../src/content/field-guide/MASTER-MANUSCRIPT.md', import.meta.url), 'utf8'));
+  const html = readFileSync(join(dist, 'field-guide/index.html'), 'utf8');
+  const art = html.slice(html.indexOf('<article class="fg-text"'), html.indexOf('</article>') + 10);
+  // The page's own text, leaving out everything marked data-web (contents, pictures, notes, links lists).
+  const VOID = /^(img|source|br|hr|meta|link|input|wbr)$/i;
+  const stack = []; let skip = -1; let out = ''; let last = 0;
+  for (const m of art.matchAll(/<(\/?)([a-zA-Z0-9]+)((?:[^>"]|"[^"]*")*)>/g)) {
+    if (skip < 0) out += art.slice(last, m.index);
+    last = m.index + m[0].length;
+    const [, close, tag, attrs] = m;
+    if (close) { const t = stack.pop(); if (stack.length === skip) skip = -1; if (t !== tag.toLowerCase()) { problems.push(`field guide: unbalanced <${tag}>`); break; } }
+    else if (!VOID.test(tag) && !attrs.endsWith('/')) { stack.push(tag.toLowerCase()); if (skip < 0 && /\sdata-web\b/.test(attrs)) skip = stack.length - 1; }
+    if (skip < 0) out += /^(p|li|h\d|dt|dd|div|section|header|ul|dl|aside|figure)$/i.test(tag) ? '\n' : '';
+  }
+  const text = out.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+  const diff = compareWords(words(bookText(book)), words(text));
+  if (diff.length) problems.push(...diff.slice(0, 15).map((d) => `field guide page: ${d}`));
+  // Every chapter is in the contents, and every cross-link's #anchor exists on its page.
+  for (const c of book.chapters) if (!html.includes(`href="#${c.id}"`) || !html.includes(`id="${c.id}"`)) problems.push(`field guide: chapter ${c.id} missing from the page or its contents`);
+  const reg = JSON.parse(readFileSync(new URL('../src/content/field-guide/cross-links.json', import.meta.url), 'utf8'));
+  for (const l of reg.links) {
+    if (/^https?:/.test(l.href)) continue;
+    const [path, hash] = l.href.split('#');
+    const full = base + path.replace(/^\//, '');
+    if (!exists(full)) { problems.push(`field guide cross-link ${l.id}: ${l.href} leads nowhere`); continue; }
+    if (hash && !readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8').includes(`id="${hash}"`)) problems.push(`field guide cross-link ${l.id}: ${path} has no #${hash}`);
+    if (l.anchor && !html.includes(`id="${l.chapter}--${l.anchor}"`)) problems.push(`field guide cross-link ${l.id}: section ${l.anchor} isn't in ${l.chapter}`);
+  }
+  for (const f of ['Nola-Drift-Field-Guide.pdf', 'Nola-Drift-Field-Guide.epub']) if (!existsSync(join(dist, 'downloads', f))) problems.push(`field guide: downloads/${f} missing`);
+  const epub = readFileSync(join(dist, 'downloads/Nola-Drift-Field-Guide.epub'));
+  if (epub.toString('latin1', 30, 58) !== 'mimetypeapplication/epub+zip') problems.push('field guide: the EPUB does not start with an uncompressed mimetype');
+  if (readFileSync(join(dist, 'downloads/Nola-Drift-Field-Guide.pdf')).toString('latin1', 0, 5) !== '%PDF-') problems.push('field guide: the PDF is not a PDF');
+  if (!diff.length) console.log(`field guide: page text identical to the manuscript (${words(bookText(book)).length} words), edition ${src.edition}, ${reg.links.length} cross-links land`);
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} problem(s) in ${files.length} pages`);

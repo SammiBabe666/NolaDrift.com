@@ -28,6 +28,7 @@ export const shelves = [
     label: 'words · rituals · notes from the drift',
     entries: [
       { title: 'The Low Way', text: 'A living philosophy: darkness, beauty, grace, becoming.', path: '/the-low-way/' },
+      { title: 'The Nola Drift Field Guide', text: 'The reference manual for the Drift: its philosophy, places, symbols and language. Free as PDF and EPUB.', path: '/field-guide/' },
     ],
   },
   {

@@ -1,0 +1,77 @@
+{
+  "about": "The artist's own photographs and artwork, placed at the opening of a chapter. `book` is shown in the PDF, the EPUB and the website; `more` only on the website. Captions are not used, so the manuscript stays the only text.",
+  "cover": {
+    "file": "assets/cover/nola-drift-wordmark.jpg",
+    "alt": "The Nola Drift blackletter wordmark over a medieval illumination: a bell tower, a walled garden, sweeping green ink strokes and a woman in a white veil and red gown"
+  },
+  "chapters": {
+    "the-low-way": {
+      "book": {
+        "file": "low-way-tree-pixel-art.jpg",
+        "alt": "Pixel artwork signed SM: a bare tree glowing against a dusk sky above a small house, a dark cloaked figure at its foot",
+        "pixelated": true
+      }
+    },
+    "the-static-oracle": {
+      "book": {
+        "file": "static-oracle-portrait.jpg",
+        "alt": "Nola Drift in white face paint, dark lines running down from her eyes, black lips and cat-eye glasses"
+      }
+    },
+    "the-drift": {
+      "book": {
+        "file": "drift-gear-on-the-bed.jpg",
+        "alt": "Dithered photograph in violet and grey: a sampler, a small recorder and headphones left among the blankets on a bed"
+      }
+    },
+    "the-altar": {
+      "book": {
+        "file": "altar-ep1320-op-xy.jpg",
+        "alt": "Dithered photograph in violet and grey: a Teenage Engineering EP-1320 resting above an OP-XY on a rumpled sheet"
+      },
+      "more": [
+        {
+          "file": "altar-keyboard-dithered.jpg",
+          "alt": "Dithered close-up in violet and grey of the OP-XY's keys and knobs"
+        },
+        {
+          "file": "altar-p6-and-mixer.jpg",
+          "alt": "Dithered photograph in violet and grey: a Roland P-6 above a small mixer, cables trailing across the bed"
+        },
+        {
+          "file": "altar-ep-yellow-dither.jpg",
+          "alt": "Dithered photograph in yellow, teal and red: an EP-series sampler lying on a dark sheet"
+        },
+        {
+          "file": "altar-op1-blue-dither.jpg",
+          "alt": "Dithered photograph in blue and cream: the keys and four coloured knobs of an OP-1"
+        }
+      ]
+    },
+    "the-observatory": {
+      "book": {
+        "file": "observatory-magenta-dither.jpg",
+        "alt": "An abstract dithered image in magenta and deep violet",
+        "pixelated": true
+      }
+    },
+    "the-tarot-room": {
+      "book": {
+        "file": "tarot-cards-fanned.jpg",
+        "alt": "Dithered photograph in grey-green and violet: tarot cards fanned across a dark cloth"
+      }
+    },
+    "symbols-of-the-drift": {
+      "book": {
+        "file": "symbols-cards-scattered.jpg",
+        "alt": "Dithered photograph in grey-green and violet: tarot cards scattered and overlapping"
+      }
+    },
+    "language-of-the-drift": {
+      "book": {
+        "file": "language-glyphs.jpg",
+        "alt": "A photograph rebuilt from tiny coloured glyphs on black, a glowing green shape at its centre"
+      }
+    }
+  }
+}

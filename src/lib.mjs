@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 
 // Short content hash so browsers fetch a fresh copy whenever a file changes.
 const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
-import { site, nav, links, hub } from './data/site.mjs';
+import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
 
 // Set by build.mjs from the environment.
@@ -97,7 +97,7 @@ function crumbs(p) {
   parts.forEach((seg, i) => {
     acc += seg + '/';
     const last = i === parts.length - 1;
-    const n = nav.find((x) => x.path === acc);
+    const n = navLinks.find((x) => x.path === acc);
     out.push({ name: last ? p.crumb || p.title || site.name : n ? n.label : seg.replace(/-/g, ' '), path: acc });
   });
   return out;
@@ -170,10 +170,14 @@ ${p.head || ''}
 
 // ── Navigation ───────────────────────────────────────────────
 function header(p) {
+  const isCur = (n) => !n.href && (p.path === n.path || (n.path !== '/drift/' && p.path.startsWith(n.path)));
+  const item = (n) => `<li><a href="${n.href ? esc(n.href) : url(n.path)}"${isCur(n) ? ' aria-current="page"' : ''}>${esc(n.label)}${n.note ? `<span class="nav-note">${esc(n.note)}</span>` : ''}</a></li>`;
   const items = nav
     .map((n) => {
-      const cur = p.path === n.path || (n.path !== '/drift/' && p.path.startsWith(n.path));
-      return `<li><a href="${n.href ? esc(n.href) : url(n.path)}"${cur && !n.href ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`;
+      if (!n.items) return item(n);
+      const here = n.items.some(isCur);
+      // <details>: opens on click, Enter or Space; announced as expandable; needs no script.
+      return `<li class="nav-group${here ? ' is-here' : ''}"><details class="nav-d" id="nav-${n.id}"${here ? ' data-here' : ''}><summary class="nav-sum"${here ? ' aria-current="true"' : ''}>${esc(n.label)}<span class="nav-caret" aria-hidden="true"></span></summary><ul class="nav-sub" aria-label="${esc(n.label)}">${n.items.map(item).join('')}</ul></details></li>`;
     })
     .join('');
   return `<a class="skip" href="#main">Skip to content</a>

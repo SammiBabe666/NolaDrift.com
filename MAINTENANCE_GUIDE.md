@@ -32,7 +32,7 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 **Add a page:**
 1. Write a function in `src/pages.mjs` that returns `{ path, title, description, body, sources }`. Build `body` from the helpers in `src/lib.mjs` (`pageHero`, `pic`, cards, `audioPlayer`, `video`…) so it matches the rest of the site.
 2. Add it to the list in `allPages()` at the bottom of that file.
-3. If it belongs in the menu, add `{ path, label }` to `nav` in `src/data/site.mjs`.
+3. If it belongs in the menu, add `{ path, label }` to `nav` in `src/data/site.mjs`, either at the top level or inside the *Explore the Drift* group's `items` (an optional `note` shows a small line under it).
 
 The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
 
