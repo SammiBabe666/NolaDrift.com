@@ -65,6 +65,8 @@ function gateway() {
     // Old hub share links (noladrift.com/#fxshare=…) still open the FX Share Studio.
     head: `<script>if(/(^#|&)fxshare=/.test(location.hash))location.replace(${JSON.stringify(hub.url + 'share.html')}+location.hash)</script>`,
     wrap: bare,
+    // Links open with Enter on their own; this lets Space open the Daily Drift moth too.
+    scripts: `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
     body: `<div class="grain" aria-hidden="true"></div>
 <main class="gate" id="main">
   <header class="gate-crest">
@@ -88,7 +90,7 @@ function gateway() {
 
   <div class="threshold">
     <span class="threshold-line" aria-hidden="true"></span>
-    <a class="threshold-daily" href="${esc(dailyDrift.url)}">
+    <a class="threshold-daily" href="${esc(dailyDrift.url)}" aria-label="Daily Omens &amp; Experiments — open the Daily Drift">
       <span class="threshold-moth">${moth()}</span>
       <span class="threshold-label mono"><span class="threshold-l1">Daily omens</span> <span class="threshold-l2">&amp; experiments</span></span>
     </a>
