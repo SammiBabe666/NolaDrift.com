@@ -45,6 +45,31 @@ for (const f of files) {
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) problems.push(`${rel}: <img> without alt`);
 }
 
+// ── Google Tag Manager: every page carries the one container exactly once ──
+// Script in <head>, noscript iframe immediately after <body>, no other container or
+// Analytics tag. Redirect stubs are left out on purpose (tagging them would count a visit
+// twice), and so is Google's site-verification file, which must stay as issued.
+{
+  const GTM = 'GTM-NVW5WT8J';
+  let tagged = 0;
+  for (const f of files) {
+    const html = readFileSync(f, 'utf8'), rel = relative(dist, f);
+    if (/http-equiv="refresh"/.test(html)) continue;
+    const scripts = html.match(/googletagmanager\.com\/gtm\.js\?id=/g) || [];
+    const iframes = html.match(/googletagmanager\.com\/ns\.html\?id=/g) || [];
+    const ids = [...new Set([...html.matchAll(/\b(GTM-[A-Z0-9]+|G-[A-Z0-9]{6,}|UA-\d{4,}-\d+|AW-\d+)\b/g)].map((m) => m[1]))];
+    if (scripts.length !== 1) problems.push(`${rel}: Google Tag Manager script appears ${scripts.length} times (needs exactly 1)`);
+    if (iframes.length !== 1) problems.push(`${rel}: Google Tag Manager noscript appears ${iframes.length} times (needs exactly 1)`);
+    if (ids.some((id) => id !== GTM)) problems.push(`${rel}: unexpected tag id ${ids.filter((id) => id !== GTM).join(', ')} (only ${GTM} belongs here)`);
+    if (/gtag\(|googletagmanager\.com\/gtag\/js/.test(html)) problems.push(`${rel}: a direct gtag.js Analytics tag (Analytics belongs inside the GTM container)`);
+    const head = html.slice(0, html.indexOf('</head>'));
+    if (!head.includes(`'dataLayer','${GTM}'`)) problems.push(`${rel}: the GTM script is not in <head>`);
+    if (!new RegExp(`<body[^>]*>\\s*(<!--[^>]*-->\\s*)?<noscript><iframe src="https://www\\.googletagmanager\\.com/ns\\.html\\?id=${GTM}"`).test(html)) problems.push(`${rel}: the GTM noscript is not immediately after <body>`);
+    tagged++;
+  }
+  console.log(`google tag manager: ${GTM} once on each of ${tagged} pages (head script + noscript after <body>)`);
+}
+
 // ── Search and sharing: unique titles/descriptions, valid structured data, sharing images ──
 const seenTitle = new Map(), seenDesc = new Map();
 const meta = (html, attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)) || [])[1];
