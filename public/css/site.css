@@ -663,6 +663,7 @@ main { display: block; outline: none; }
 .gate-foot { padding: 1rem var(--gut) 1.4rem; text-align: center; background: #070609; border-top: 1px solid var(--line); font-size: .66rem; }
 .gate-foot .gate-obs { display: inline-block; margin-top: .6rem; padding: .35rem 0; color: var(--lavender); }
 .gate-foot .gate-obs:hover { color: #fff; }
+.gate-foot .gate-privacy { display: inline-block; margin-top: .3rem; padding: .35rem 0; color: var(--silver-dim); }
 
 /* desktop: side by side, full height */
 @media (min-width: 52rem) {
