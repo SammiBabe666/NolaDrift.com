@@ -629,12 +629,43 @@ main { display: block; outline: none; }
 .threshold-moth { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin-block: -2.2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line-2); box-shadow: 0 0 40px rgba(179,166,201,.18); }
 .threshold-moth .moth { width: 2.6rem; color: var(--silver); animation: flutter 5s ease-in-out infinite; }
 @keyframes flutter { 0%,100% { transform: scaleX(1) translateY(0); } 45% { transform: scaleX(.86) translateY(-2px); } 50% { transform: scaleX(.92) translateY(-3px); } }
+/* What's new in the drift: a quiet strip under the doors (src/updates.mjs) */
+.whatsnew { position: relative; z-index: 4; padding: 1.1rem var(--gut) 1.2rem; background: #070609; border-top: 1px solid var(--line); }
+.wn-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1.5rem; max-width: var(--w); margin: 0 auto .7rem; }
+.wn-h { margin: 0; font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--silver-dim); font-weight: 400; }
+.wn-all { font-size: .72rem; color: var(--lavender); text-decoration: none; border-bottom: 1px solid var(--line-2); padding: .5rem 0 .1rem; }
+.wn-all:hover, .wn-all:focus-visible { color: #fff; border-color: var(--lavender); }
+.wn-list { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: .5rem; max-width: var(--w); }
+.wn-item { --wn: var(--lavender); }
+.wn-music { --wn: var(--crimson-lit); }
+.wn-daily { --wn: #c9b8e8; }
+.wn-tools { --wn: #ff8a5c; }
+.wn-project { --wn: #b9d0cc; }
+.wn-writing { --wn: #e3c3cf; }
+.wn-link { display: flex; gap: .9rem; height: 100%; padding: .65rem .9rem; border: 1px solid var(--line); border-left: 2px solid var(--wn); border-radius: var(--r); background: rgba(22, 20, 27, .55); color: var(--silver); text-decoration: none; transition: border-color .3s var(--ease), background .3s var(--ease); }
+.wn-link:hover, .wn-link:focus-visible { border-color: var(--line-2); border-left-color: var(--wn); background: rgba(36, 26, 54, .45); }
+.wn-link:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+.wn-body { display: grid; gap: .2rem; min-width: 0; }
+.wn-meta { font-size: .66rem; color: var(--silver-dim); }
+.wn-glyph { color: var(--wn); }
+.wn-title { margin: 0; font-family: var(--f-serif); font-weight: 400; font-size: 1.08rem; line-height: 1.25; color: #eeebf4; }
+.wn-text { font-size: .84rem; line-height: 1.45; color: var(--silver-dim); }
+.wn-thumb { flex: none; width: 4.5rem; }
+.wn-thumb img { width: 100%; height: auto; border-radius: var(--r); }
+.wn-full { gap: .8rem; max-width: var(--w-narrow); }
+.wn-full .wn-link { padding: 1rem 1.2rem; }
+.wn-full .wn-title { font-size: 1.35rem; }
+.wn-full .wn-text { font-size: .95rem; }
+@media (min-width: 52rem) {
+  .whatsnew .wn-list { grid-template-columns: repeat(3, 1fr); }
+  .whatsnew .wn-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
 .gate-foot { padding: 1rem var(--gut) 1.4rem; text-align: center; background: #070609; border-top: 1px solid var(--line); font-size: .66rem; }
 
 /* desktop: side by side, full height */
 @media (min-width: 52rem) {
   /* Three fixed gateways: the columns never change size, so nothing slides. */
-  .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: 1fr auto; min-height: 100svh; }
+  .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: 1fr auto auto; min-height: 100svh; }
   .gate-crest { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding-top: 2rem; width: max-content; }
   .door { grid-row: 1; min-height: 0; padding-bottom: clamp(3.5rem, 8vh, 6rem); }
   .door-drift { grid-column: 1; justify-content: flex-start; padding-left: clamp(2rem, 6vw, 6rem); }
@@ -644,7 +675,8 @@ main { display: block; outline: none; }
   .threshold { grid-column: 2; grid-row: 1; flex-direction: column; height: auto; gap: 1.2rem; }
   .threshold-line { width: 1px; height: auto; flex: 1; background: linear-gradient(180deg, transparent, var(--line-2) 20%, var(--line-2) 80%, transparent); }
   .threshold-moth { margin: 0 -2.2rem; flex: none; }
-  .gate-foot { grid-column: 1 / -1; grid-row: 2; }
+  .whatsnew { grid-column: 1 / -1; grid-row: 2; }
+  .gate-foot { grid-column: 1 / -1; grid-row: 3; }
   .gate:has(.door-drift:is(:hover, :focus-visible)) .door-hub,
   .gate:has(.door-hub:is(:hover, :focus-visible)) .door-drift { filter: saturate(.5) brightness(.6); }
 }

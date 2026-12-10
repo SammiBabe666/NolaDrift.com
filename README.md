@@ -28,6 +28,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 |---|---|
 | Tagline, location, social links, menu, **contact email** | `src/data/site.mjs` |
 | Biography | `src/data/artist.mjs` |
+| What's new in the drift (threshold strip, `/updates/`) | `src/data/updates.mjs` (how-to in `MAINTENANCE_GUIDE.md`) |
 | The eight sections of the Drift page (her words) | `src/data/drift.mjs` |
 | Releases, track lists, album introductions, track stories, artist statements | `src/data/releases.mjs` |
 | Instruments on the Altar | `src/data/instruments.mjs` |

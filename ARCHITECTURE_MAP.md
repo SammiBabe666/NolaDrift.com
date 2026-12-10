@@ -44,6 +44,7 @@ src/
                    cards, audio player, video, structured data, url()/esc()
   pages.mjs        one function per page, all composed from lib.mjs + data
   daily.mjs        forwarding pages for the old Daily Drift addresses
+  updates.mjs      What's new in the drift: the strip on the threshold and /updates/ (content: data/updates.mjs)
 public/            copied as is: css/site.css, js/site.js (menu, player),
                    js/tarot.js, data/tarot.json, images/, audio/, video/,
                    fonts/, downloads/ (the Low Way PDF + EPUB), CNAME
@@ -68,7 +69,7 @@ Each type has its own shape, and nothing is forced into one schema.
 
 ## The Daily Drift (`the-daily-drift-tool`)
 
-**Stack:** the same approach. `src/build.mjs` builds from markdown, with no dependencies. It is published on every push and nightly after midnight Eastern time.
+**Stack:** the same approach. `src/build.mjs` builds from markdown, with no dependencies. It is published on every push, and an hourly run publishes the new day's pages as soon as it can after midnight Eastern (it does nothing once they are live). Share cards are drawn in the browser by `site/js/card.mjs`.
 
 ```
 content/omens/*.md        999 omens (omen, reflection, invitation, theme, tags)

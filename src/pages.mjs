@@ -13,6 +13,7 @@ import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro } from './data/drift.mjs';
 import { dailyPages } from './daily.mjs';
+import { whatsNew, updatesPage } from './updates.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -58,6 +59,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
+    sources: ['src/data/updates.mjs', 'src/updates.mjs'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -117,6 +119,8 @@ function gateway() {
       <span class="door-cta">ENTER THE FX MIC HUB <span aria-hidden="true">→</span></span>
     </span>
   </a>
+
+  ${whatsNew(3)}
 
   <p class="gate-foot mono">one entrance leads into the artist · the other into the machines · both belong to the same world</p>
 </main>`,
@@ -709,5 +713,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

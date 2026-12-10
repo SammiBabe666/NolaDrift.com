@@ -108,6 +108,30 @@ if (!hubStats) console.warn('warning: src/data/hub-collections.json is missing, 
 const hubSnap = JSON.parse(readFileSync(new URL('../src/data/hub-collections.json', import.meta.url), 'utf8'));
 if (hubStats && ['collections', 'packs', 'effects', 'samples'].some((k) => hubSnap.totals[k] !== hubStats[k])) problems.push('src/data/hub-collections.json: totals do not match its own collection list (re-run scripts/sync-hub-stats.mjs)');
 
+// ── What's new: real dates, known categories, links that lead somewhere, the newest three on the threshold ──
+const { updates, categories, sortedUpdates } = await import('../src/data/updates.mjs');
+for (const u of updates) {
+  const where = `updates: "${u.title}"`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(u.date) || Number.isNaN(Date.parse(u.date + 'T12:00:00Z')) || new Date(u.date + 'T12:00:00Z').toISOString().slice(0, 10) !== u.date) problems.push(`${where}: bad date ${u.date}`);
+  if (!categories[u.category]) problems.push(`${where}: unknown category ${u.category}`);
+  if (!u.title || !u.text || !u.url) problems.push(`${where}: needs a title, text and url`);
+  if (u.image && !(existsSync(join(dist, u.image.replace(/^\//, '') + '.jpg')) && existsSync(join(dist, u.image.replace(/^\//, '') + '.webp')))) problems.push(`${where}: image ${u.image} needs .jpg and .webp`);
+  if (u.image && !u.alt) problems.push(`${where}: image needs alt text`);
+  if (u.url && !/^https:\/\//.test(u.url)) {
+    const [path, hash] = u.url.split('#');
+    const full = base + path.replace(/^\//, '');
+    if (!exists(full)) problems.push(`${where}: link ${u.url} leads nowhere`);
+    else if (hash) { const h = readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8'); if (!h.includes(`id="${hash}"`)) problems.push(`${where}: ${path} has no #${hash}`); }
+  }
+}
+{
+  const home = readFileSync(join(dist, 'index.html'), 'utf8');
+  const shown = [...home.matchAll(/<h3 class="wn-title">([^<]+)<\/h3>/g)].map((m) => m[1]);
+  const want = sortedUpdates().slice(0, 3).map((u) => u.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
+  if (JSON.stringify(shown) !== JSON.stringify(want)) problems.push(`index.html: What's new shows ${JSON.stringify(shown)}, expected the three newest ${JSON.stringify(want)}`);
+  if (updates.length > 3 && !exists(base + 'updates/')) problems.push('updates/: missing, but the threshold links to it');
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} problem(s) in ${files.length} pages`);

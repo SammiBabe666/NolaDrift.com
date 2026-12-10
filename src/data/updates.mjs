@@ -1,0 +1,87 @@
+// ─────────────────────────────────────────────────────────────
+// WHAT'S NEW IN THE DRIFT — recent additions across Nola Drift's sites.
+//
+// The home page (the threshold at /) shows the three newest; /updates/ lists
+// them all. Order here doesn't matter: both sort by date, newest first.
+//
+// To add an update, copy one block below and change it:
+//   date      'YYYY-MM-DD', the day it went live (Eastern time)
+//   title     a few words
+//   text      one sentence, two at most
+//   category  one of the keys in `categories` (decides its small sigil and colour)
+//   url       where it leads: a path on this site ('/demos/') or a full address
+//   image     optional: a picture in public/images/, without .jpg/.webp, that has
+//             both versions (e.g. '/images/demos/december-8th-improv-session')
+//   alt       describe the picture if there is one
+//
+// Only list things that are really live. Run `npm test` afterwards: the check
+// fails on a bad date, an unknown category, or a link that leads nowhere.
+// ─────────────────────────────────────────────────────────────
+
+export const categories = {
+  music: { label: 'music', glyph: '♪' },
+  project: { label: 'creative project', glyph: '✶' },
+  daily: { label: 'daily drift', glyph: '☾' },
+  archive: { label: 'archive', glyph: '❖' },
+  writing: { label: 'the low way', glyph: '✠' },
+  tools: { label: 'tools & experiments', glyph: '⚙' },
+  site: { label: 'website', glyph: '◇' },
+};
+
+export const updates = [
+  {
+    date: '2026-12-10',
+    title: 'Share cards for every daily page',
+    text: 'Any omen or experiment can now be shared as an image card, saved as a PNG, or copied with its own link.',
+    category: 'daily',
+    url: 'https://daily.noladrift.com/',
+  },
+  {
+    date: '2026-12-09',
+    title: 'The Daily Drift moves to daily.noladrift.com',
+    text: 'One omen and one experiment every day, from 999 of each, with a calendar of every past day, now at its own address.',
+    category: 'daily',
+    url: 'https://daily.noladrift.com/',
+  },
+  {
+    date: '2026-12-08',
+    title: 'Demos from the drift',
+    text: 'Rough recordings straight off the desk, starting with the December 8th improv session.',
+    category: 'music',
+    url: '/demos/',
+    image: '/images/demos/december-8th-improv-session',
+    alt: 'The desk mid-session: a Roland P-6 glowing red beside the EP-2350, an OP-XY and an OP-1',
+  },
+  {
+    date: '2026-12-08',
+    title: 'The FX Mic Hub moves to fx.noladrift.com',
+    text: 'The EP–2350 effects workshop now lives at its own address on this domain. Old links still arrive.',
+    category: 'tools',
+    url: 'https://fx.noladrift.com/',
+  },
+  {
+    date: '2026-12-07',
+    title: 'Other Works in the Workshop',
+    text: 'Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir: instrument development beyond the releases.',
+    category: 'project',
+    url: '/workshop/#other-works',
+  },
+  {
+    date: '2026-12-07',
+    title: 'The Low Way: the three foundations',
+    text: 'Parts IX to XV join the manifesto, on the page and in the free PDF and EPUB.',
+    category: 'writing',
+    url: '/the-low-way/#ethics-of-the-low-way',
+  },
+  {
+    date: '2026-12-05',
+    title: 'The Daily Drift begins',
+    text: 'The first daily omen and experiment surfaced on 5 December.',
+    category: 'daily',
+    url: 'https://daily.noladrift.com/day/2026-12-05/',
+  },
+];
+
+// Newest first; on the same day, the order written above.
+export const sortedUpdates = () =>
+  updates.map((u, i) => ({ u, i })).sort((a, b) => b.u.date.localeCompare(a.u.date) || a.i - b.i).map((x) => x.u);
