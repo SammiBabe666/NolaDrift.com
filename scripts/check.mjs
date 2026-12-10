@@ -61,13 +61,16 @@ for (const f of files) {
     if (scripts.length !== 1) problems.push(`${rel}: Google Tag Manager script appears ${scripts.length} times (needs exactly 1)`);
     if (iframes.length !== 1) problems.push(`${rel}: Google Tag Manager noscript appears ${iframes.length} times (needs exactly 1)`);
     if (ids.some((id) => id !== GTM)) problems.push(`${rel}: unexpected tag id ${ids.filter((id) => id !== GTM).join(', ')} (only ${GTM} belongs here)`);
-    if (/gtag\(|googletagmanager\.com\/gtag\/js/.test(html)) problems.push(`${rel}: a direct gtag.js Analytics tag (Analytics belongs inside the GTM container)`);
+    if (/googletagmanager\.com\/gtag\/js|gtag\('config'/.test(html)) problems.push(`${rel}: a direct gtag.js Analytics tag (Analytics belongs inside the GTM container)`);
+    const cDefault = html.indexOf("gtag('consent','default'"), gStart = html.indexOf("'dataLayer','" + GTM + "'");
+    if (cDefault < 0 || cDefault > gStart) problems.push(`${rel}: consent defaults must come before the GTM script`);
+    if (!/\/js\/consent\.js\?v=/.test(html)) problems.push(`${rel}: missing the privacy-choices banner (/js/consent.js)`);
     const head = html.slice(0, html.indexOf('</head>'));
     if (!head.includes(`'dataLayer','${GTM}'`)) problems.push(`${rel}: the GTM script is not in <head>`);
     if (!new RegExp(`<body[^>]*>\\s*(<!--[^>]*-->\\s*)?<noscript><iframe src="https://www\\.googletagmanager\\.com/ns\\.html\\?id=${GTM}"`).test(html)) problems.push(`${rel}: the GTM noscript is not immediately after <body>`);
     tagged++;
   }
-  console.log(`google tag manager: ${GTM} once on each of ${tagged} pages (head script + noscript after <body>)`);
+  console.log(`google tag manager: ${GTM} once on each of ${tagged} pages (consent defaults first, head script, noscript after <body>, privacy banner)`);
 }
 
 // ── Search and sharing: unique titles/descriptions, valid structured data, sharing images ──

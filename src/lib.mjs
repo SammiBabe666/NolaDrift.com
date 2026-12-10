@@ -23,7 +23,16 @@ export const env = {
 // builds goes through layout() or bare(), which add both parts, so new pages inherit it.
 // The official snippet: the script as high in <head> as possible, the noscript iframe
 // immediately after <body>. Never add a second copy or another container anywhere.
-export const gtmHead = () => (env.gtm ? `<!-- Google Tag Manager -->
+// Consent defaults (Google Consent Mode v2) come first: denied in the EU/EEA, UK and
+// Switzerland until the visitor chooses in the banner (public/js/consent.js), granted
+// elsewhere. The same snippet is used on the Daily Drift and the FX Mic Hub.
+export const consentDefaults = () => `<!-- Consent defaults: must run before Google Tag Manager (see /js/consent.js) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+(function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\\s*)nd_consent=(granted|denied)/));</script>`;
+export const gtmHead = () => (env.gtm ? `${consentDefaults()}
+<!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -219,7 +228,7 @@ function footer() {
   <div class="footer-moth">${moth()}</div>
   <p class="footer-motto">Darkness does not have to make you cruel.</p>
   <ul class="footer-links" aria-label="Elsewhere">${soc}<li>${ext(hub.url, 'FX Mic Hub')}</li></ul>
-  <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a></p>
+  <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a> · <a href="#" data-consent-open>privacy choices</a></p>
   <p class="footer-meta mono small">© <span data-year>${new Date().getFullYear()}</span> Nola Drift. Music, words and images by the artist.</p>
 </footer>`;
 }
@@ -237,6 +246,7 @@ ${p.body}
 </main>
 ${footer()}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`;
@@ -249,6 +259,7 @@ export function bare(p) {
 ${gtmBody()}
 ${sprite}
 ${p.body}
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`;
