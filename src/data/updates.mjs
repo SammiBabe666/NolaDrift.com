@@ -31,6 +31,13 @@ export const categories = {
 export const updates = [
   {
     date: '2026-12-10',
+    title: 'The Observatory',
+    text: 'A living map of the Drift: the instruments, experiments, ideas and archives, and the threads between them. Follow a star and see where it leads.',
+    category: 'site',
+    url: '/observatory/',
+  },
+  {
+    date: '2026-12-10',
     title: 'The Nola Drift Field Guide',
     text: 'A field manual for the curious and the wandering: the philosophy, places, symbols and language of the Drift. Read it here, or take it with you as a PDF or EPUB.',
     category: 'writing',

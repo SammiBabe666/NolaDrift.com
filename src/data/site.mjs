@@ -54,6 +54,7 @@ export const nav = [
     label: 'Explore the Drift',
     items: [
       { path: '/field-guide/', label: 'The Field Guide', note: 'the reference manual' },
+      { path: '/observatory/', label: 'The Observatory', note: 'the living map' },
       { path: '/the-low-way/', label: 'The Low Way', note: 'the philosophy' },
       { path: '/altar/', label: 'The Altar', note: 'the instruments' },
       { path: '/workshop/', label: 'The Workshop', note: 'what she builds' },
