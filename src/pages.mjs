@@ -123,7 +123,7 @@ function gateway() {
 
   ${whatsNew(3)}
 
-  <p class="gate-foot mono">one entrance leads into the artist · the other into the machines · both belong to the same world</p>
+  <p class="gate-foot mono">one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a></p>
 </main>`,
   };
 }

@@ -50,6 +50,12 @@ The sitemap, sharing tags and structured data come automatically. The check fail
 - A new page needs its own `<link rel="canonical" href="https://fx.noladrift.com/<file>.html">` right after its description, or the test fails.
 - After adding a collection, noladrift.com picks up the new figures on its next build (push anything, or wait for the nightly run).
 
+## Everyday changes on the Observatory
+
+- The Observatory (`/observatory/`) is built in its own repository, [Nola-Drift-Observatory-](https://github.com/SammiBabe666/Nola-Drift-Observatory-). Entries, relationships and its code live there. **Don't edit `public/observatory/` here**, because the next sync replaces it.
+- To publish changes made there: clone it next to this repo (`../Nola-Drift-Observatory-`), pull, then run `npm run sync-observatory` here. It builds the Observatory through this site's own layout (`src/lib.mjs`), so its header, menu and footer always match, and copies the result into `public/observatory/`. Then `npm test`, commit and push.
+- Its pages are added to `sitemap.xml` automatically from `public/observatory/data/routes.json`.
+
 ## Running the checks
 
 Each repository needs Node 18 or newer and nothing else installed, except for the browser checks.

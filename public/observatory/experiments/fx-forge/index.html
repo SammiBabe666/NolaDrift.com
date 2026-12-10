@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ND Custom FX Forge · The Observatory · Nola Drift</title>
+<meta name="description" content="A browser tool for designing EP-2350 effects from scratch, with a visual signal chain designer.">
+<link rel="canonical" href="https://noladrift.com/observatory/experiments/fx-forge/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#09080c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nola Drift">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ND Custom FX Forge · The Observatory">
+<meta property="og:description" content="A browser tool for designing EP-2350 effects from scratch, with a visual signal chain designer.">
+<meta property="og:url" content="https://noladrift.com/observatory/experiments/fx-forge/">
+<meta property="og:image" content="https://noladrift.com/images/og-nola-drift.jpg">
+<meta property="og:image:secure_url" content="https://noladrift.com/images/og-nola-drift.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Nola Drift blackletter wordmark, Nola above drift, in distressed black letters on white">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ND Custom FX Forge · The Observatory">
+<meta name="twitter:description" content="A browser tool for designing EP-2350 effects from scratch, with a visual signal chain designer.">
+<meta name="twitter:image" content="https://noladrift.com/images/og-nola-drift.jpg">
+<meta name="twitter:image:alt" content="The Nola Drift blackletter wordmark, Nola above drift, in distressed black letters on white">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/fell-roman.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=f9008859">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NVW5WT8J');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://noladrift.com/observatory/experiments/fx-forge/#page","url":"https://noladrift.com/observatory/experiments/fx-forge/","name":"ND Custom FX Forge · The Observatory","description":"A browser tool for designing EP-2350 effects from scratch, with a visual signal chain designer.","inLanguage":"en","isPartOf":{"@type":"WebSite","@id":"https://noladrift.com/#page","name":"Nola Drift","url":"https://noladrift.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Nola Drift","item":"https://noladrift.com/"},{"@type":"ListItem","position":2,"name":"The Observatory","item":"https://noladrift.com/observatory/"},{"@type":"ListItem","position":3,"name":"experiments","item":"https://noladrift.com/observatory/experiments/"},{"@type":"ListItem","position":4,"name":"ND Custom FX Forge","item":"https://noladrift.com/observatory/experiments/fx-forge/"}]}]}</script>
+<link rel="stylesheet" href="/observatory/assets/observatory.css?v=9d9a6ea348">
+<link rel="preload" href="/observatory/data/observatory.json?v=5e2f029cb9" as="fetch" crossorigin>
+<meta name="obs-data" content="/observatory/data/observatory.json?v=5e2f029cb9">
+</head>
+<body class="obs obs-entry-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="moth" viewBox="0 0 120 80">
+<g fill="currentColor">
+<path d="M60 18c-3-6-7-9-10-8 2 1 5 4 7 9z" opacity=".7"/><path d="M60 18c3-6 7-9 10-8-2 1-5 4-7 9z" opacity=".7"/>
+<path d="M57 26C44 8 18 2 6 8c-5 3-3 12 4 20 8 9 22 14 36 13 7-1 11-6 11-15z" opacity=".92"/>
+<path d="M63 26C76 8 102 2 114 8c5 3 3 12-4 20-8 9-22 14-36 13-7-1-11-6-11-15z" opacity=".92"/>
+<path d="M57 40c-12 1-26 8-31 18-3 7 1 13 8 12 10-1 20-12 24-24z" opacity=".75"/>
+<path d="M63 40c12 1 26 8 31 18 3 7-1 13-8 12-10-1-20-12-24-24z" opacity=".75"/>
+<ellipse cx="60" cy="38" rx="3.2" ry="17"/>
+</g>
+<g fill="none" stroke="var(--void, #09080c)" stroke-width="1" opacity=".55">
+<circle cx="32" cy="22" r="6"/><circle cx="88" cy="22" r="6"/><circle cx="32" cy="22" r="2"/><circle cx="88" cy="22" r="2"/>
+<path d="M14 14c12 2 26 8 38 16M106 14c-12 2-26 8-38 16M30 60c6-6 14-10 24-14M90 60c-6-6-14-10-24-14"/>
+</g>
+</symbol>
+<filter id="static-f"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0"/></filter>
+</defs></svg>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Nola Drift — back to the threshold" title="Back to the threshold">
+    <img src="/images/nola-logo-silver-450.png" alt="" width="450" height="285">
+    <span class="brand-sub">haunted comfort music</span>
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="menu-lines" aria-hidden="true"></span><span class="menu-label">Menu</span>
+  </button>
+  <nav id="site-nav" class="site-nav" aria-label="Main">
+    <ul><li><a href="/drift/">The Drift</a></li><li><a href="/artist/">The Artist</a></li><li><a href="/sound/">The Sound</a></li><li><a href="/discography/">Discography</a></li><li class="nav-group is-here"><details class="nav-d" id="nav-explore" data-here><summary class="nav-sum" aria-current="true">Explore the Drift<span class="nav-caret" aria-hidden="true"></span></summary><ul class="nav-sub" aria-label="Explore the Drift"><li><a href="/field-guide/">The Field Guide<span class="nav-note">the reference manual</span></a></li><li><a href="/observatory/" aria-current="page">The Observatory<span class="nav-note">the living map</span></a></li><li><a href="/the-low-way/">The Low Way<span class="nav-note">the philosophy</span></a></li><li><a href="/altar/">The Altar<span class="nav-note">the instruments</span></a></li><li><a href="/workshop/">The Workshop<span class="nav-note">what she builds</span></a></li><li><a href="/tarot/">The Tarot Room<span class="nav-note">draw three cards</span></a></li><li><a href="https://daily.noladrift.com/">Daily Drift<span class="nav-note">an omen a day</span></a></li><li><a href="/archive/">The Archive<span class="nav-note">everything left behind</span></a></li></ul></details></li><li><a href="/contact/">Contact</a></li></ul>
+    <a class="nav-threshold" href="/">↩ the threshold</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+
+    <article class="obs-section obs-top obs-entry obs-cat-experiments" data-entry="fx-forge">
+      <div class="obs-wrap obs-entry-grid">
+        <header class="obs-entry-head">
+          <nav class="obs-crumbs" aria-label="Breadcrumb"><ol><li><a href="/observatory/">The Observatory</a></li><li><a href="/observatory/experiments/">The Experiments</a></li><li aria-current="page">ND Custom FX Forge</li></ol></nav>
+          <p class="obs-eyebrow"><span class="obs-glyph obs-glyph-experiments" aria-hidden="true"></span>Experiment </p>
+          <h1 class="obs-title obs-title-sm">ND Custom FX Forge</h1>
+          <p class="obs-lede">A browser tool for designing EP-2350 effects from scratch, with a visual signal chain designer.</p>
+        </header>
+        <div class="obs-entry-body">
+          
+          <p>The Forge lets anyone design their own EP-2350 effects in a quick or an advanced mode, audition them, save builds and import existing configs.</p>
+          <p>Its companion, the FX Signal Chain Designer, turns the effect into a visible path from mic to output that can be arranged, bypassed and reordered. Hardware compatibility comes first throughout.</p>
+          
+        <dl class="obs-details">
+          <div><dt>Explored</dt><dd>Letting other people build effects, not just download them</dd></div>
+          <div><dt>Tools</dt><dd>Browser, EP-2350</dd></div>
+        </dl>
+          
+        <section class="obs-block" aria-labelledby="threads-title">
+          <h2 class="obs-h3" id="threads-title">Threads <span class="obs-dim">4</span></h2>
+          <h3 class="obs-thread-label">This experiment runs on</h3>
+          <ul class="obs-threadlist">
+            <li class="obs-cat-instruments"><a href="/observatory/instruments/ep-2350/"><span class="obs-glyph obs-glyph-instruments" aria-hidden="true"></span>EP-2350 FX Mic</a><span class="obs-thread-note">Builds effects for the EP-2350.</span></li>
+          </ul>
+          <h3 class="obs-thread-label">This experiment is documented in</h3>
+          <ul class="obs-threadlist">
+            <li class="obs-cat-archives"><a href="/observatory/archives/fx-mic-hub/"><span class="obs-glyph obs-glyph-archives" aria-hidden="true"></span>EP-2350 FX Mic Hub</a><span class="obs-thread-note">Lives on the FX Mic Hub.</span></li>
+          </ul>
+          <h3 class="obs-thread-label">This experiment shares a thread with</h3>
+          <ul class="obs-threadlist">
+            <li class="obs-cat-archives"><a href="/observatory/archives/installation-assistant/"><span class="obs-glyph obs-glyph-archives" aria-hidden="true"></span>Installation Assistant</a><span class="obs-thread-note">The Forge can hand its builds to the assistant for installing.</span></li>
+          </ul>
+          <h3 class="obs-thread-label">This experiment embodies</h3>
+          <ul class="obs-threadlist">
+            <li class="obs-cat-ideas"><a href="/observatory/ideas/make-it-yours/"><span class="obs-glyph obs-glyph-ideas" aria-hidden="true"></span>Take it, change it, make it yours</a><span class="obs-thread-note">A tool for making the instrument sound like its owner.</span></li>
+          </ul>
+        </section>
+          
+        <section class="obs-block" aria-labelledby="res-title"><h2 class="obs-h3" id="res-title">Resources</h2><ul class="obs-links"><li><a href="https://fx.noladrift.com/forge.html" rel="noopener">Open the Forge</a></li><li><a href="https://fx.noladrift.com/chain.html" rel="noopener">Signal Chain Designer</a></li></ul></section>
+          
+        <section class="obs-block" aria-labelledby="site-title"><h2 class="obs-h3" id="site-title">Elsewhere in the Drift</h2><ul class="obs-links"><li><a href="/workshop/">The Workshop</a></li></ul></section>
+          <section class="obs-block obs-sources" aria-labelledby="src-title">
+            <h2 class="obs-h3" id="src-title">How this is known</h2>
+            <ul><li>fx.noladrift.com (EP-2350 FX Mic Hub), read 2026-12-10</li><li>noladrift.com/workshop/ (The Workshop), read 2026-12-10</li></ul>
+            <p class="obs-dim">Updated <time datetime="2026-12-10">10 December 2026</time> · ep-2350 · tool · effect design · signal chain</p>
+          </section>
+        </div>
+        <nav class="obs-entry-nav" aria-label="Keep exploring">
+          <a class="btn btn-ghost obs-btn" href="/observatory/?focus=fx-forge#map">See it on the map</a>
+          <div class="obs-discover" data-discover hidden><button type="button" class="btn obs-btn" data-follow='[&quot;/observatory/instruments/ep-2350/&quot;,&quot;/observatory/archives/fx-mic-hub/&quot;,&quot;/observatory/archives/installation-assistant/&quot;,&quot;/observatory/ideas/make-it-yours/&quot;]'>Follow a connection</button><button type="button" class="btn btn-ghost obs-btn" data-random data-exclude="fx-forge">Random discovery</button></div>
+          <a class="text-link obs-back" href="/observatory/">← Return to the constellation</a>
+        </nav>
+      </div>
+    </article>
+</main>
+<footer class="footer">
+  <div class="footer-moth"><svg class="moth" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#moth"/></svg></div>
+  <p class="footer-motto">Darkness does not have to make you cruel.</p>
+  <ul class="footer-links" aria-label="Elsewhere"><li><a href="https://noladrift.bandcamp.com" rel="noopener" target="_blank">Bandcamp<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://open.spotify.com/artist/1OmsUUMHrv2NndlFZ2M6OK" rel="noopener" target="_blank">Spotify<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://music.apple.com/us/artist/nola-drift/6781670661" rel="noopener" target="_blank">Apple Music<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/@noladrift666" rel="noopener" target="_blank">YouTube<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://github.com/SammiBabe666" rel="noopener" target="_blank">GitHub<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://buymeacoffee.com/sammibabe666" rel="noopener" target="_blank">Buy Me a Coffee<span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://fx.noladrift.com/" rel="noopener" target="_blank">FX Mic Hub<span class="vh"> (opens in a new tab)</span></a></li></ul>
+  <p class="footer-meta mono">Nola Drift · Cincinnati, Ohio · <a href="/contact/">contact</a> · <a href="/press-kit/">press kit</a></p>
+  <p class="footer-meta mono small">© <span data-year>2026</span> Nola Drift. Music, words and images by the artist.</p>
+</footer>
+<script src="/js/site.js?v=f558b6d4" defer></script>
+<script src="/observatory/assets/observatory.js?v=d016fccf6a" defer></script>
+</body>
+</html>

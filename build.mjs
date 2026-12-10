@@ -6,7 +6,7 @@
 //
 // No dependencies: Node 18+ only.
 
-import { rmSync, mkdirSync, cpSync, writeFileSync } from 'node:fs';
+import { rmSync, mkdirSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { env } from './src/lib.mjs';
@@ -49,6 +49,13 @@ const TEMPLATE = ['src/pages.mjs', 'src/lib.mjs', 'src/data/site.mjs'];
 const lastmod = (p) => gitDate([...TEMPLATE, ...(p.sources || [])]);
 const abs = (p) => env.siteUrl + env.base + p.replace(/^\//, '');
 const urls = pages.filter((p) => !p.noSitemap && !p.noindex).map((p) => { const d = lastmod(p); return `  <url><loc>${abs(p.path)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; });
+// The Observatory is built in its own repository and copied into public/observatory/
+// (npm run sync-observatory); its routes are listed in its data/routes.json.
+try {
+  const obsRoutes = JSON.parse(readFileSync(join(out, 'observatory', 'data', 'routes.json'), 'utf8'));
+  const d = gitDate(['public/observatory']);
+  for (const r of obsRoutes) urls.push(`  <url><loc>${abs(r)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`);
+} catch { /* no Observatory in this build */ }
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 const preview = env.siteUrl !== site.domain;
 writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
