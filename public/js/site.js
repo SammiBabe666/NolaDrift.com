@@ -22,6 +22,8 @@
       behind().forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
       if (open) { var first = nav.querySelector('a'); if (first) first.focus(); }
     };
+    // What can take focus in the menu right now (links inside a closed group are hidden).
+    var stops = function () { return Array.prototype.filter.call(nav.querySelectorAll('a, summary'), function (el) { return el.offsetParent !== null || el.getClientRects().length; }); };
     btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); btn.focus(); }
@@ -30,14 +32,51 @@
     // Keep Tab inside the open menu: from the last link back to the close button.
     nav.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab' || !nav.classList.contains('open')) return;
-      var items = nav.querySelectorAll('a');
+      var items = stops();
       if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); btn.focus(); }
     });
     btn.addEventListener('keydown', function (e) {
-      if (e.key === 'Tab' && nav.classList.contains('open')) { var items = nav.querySelectorAll('a'); e.preventDefault(); (e.shiftKey ? items[items.length - 1] : items[0]).focus(); }
+      if (e.key === 'Tab' && nav.classList.contains('open')) { var items = stops(); e.preventDefault(); (e.shiftKey ? items[items.length - 1] : items[0]).focus(); }
     });
     var wide = window.matchMedia('(min-width: 90.01rem)');
     if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) setOpen(false); });
+  }
+
+  // ── Menu groups (Explore the Drift) ────────────────────
+  // A <details>, so it opens by click, Enter or Space with no script at all. On wide
+  // screens it is a small panel: Escape, a click elsewhere, or tabbing away closes it.
+  // In the phone menu it is open already when you are on one of its pages.
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-d'));
+  var wideNav = window.matchMedia('(min-width: 90.01rem)');
+  groups.forEach(function (d) {
+    if (d.hasAttribute('data-here') && !wideNav.matches) d.open = true;
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && d.open && wideNav.matches) { e.stopPropagation(); d.open = false; d.querySelector('summary').focus(); }
+    });
+    d.addEventListener('focusout', function (e) { if (wideNav.matches && d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false; });
+  });
+  document.addEventListener('click', function (e) { if (!wideNav.matches) return; groups.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+
+  // ── Field Guide: contents ──────────────────────────────
+  // Folded on small screens (it sits at the top of the page), open as a sidebar on wide
+  // ones; the chapter you are reading is marked in it.
+  var fgToc = document.querySelector('.fg-toc-d');
+  if (fgToc) {
+    var wideToc = window.matchMedia('(min-width: 64rem)');
+    var fitToc = function () { fgToc.open = wideToc.matches; };
+    fitToc();
+    if (wideToc.addEventListener) wideToc.addEventListener('change', fitToc);
+    fgToc.addEventListener('click', function (e) { if (e.target.closest('a') && !wideToc.matches) fgToc.open = false; });
+    var tocLinks = Array.prototype.slice.call(fgToc.querySelectorAll('ol a'));
+    if ('IntersectionObserver' in window) {
+      var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          tocLinks.forEach(function (a) { if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('.fg-chapter').forEach(function (c) { seen.observe(c); });
+    }
   }
 
   // ── Gentle reveal on scroll ────────────────────────────

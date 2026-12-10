@@ -31,6 +31,15 @@ export const categories = {
 export const updates = [
   {
     date: '2026-12-10',
+    title: 'The Nola Drift Field Guide',
+    text: 'A field manual for the curious and the wandering: the philosophy, places, symbols and language of the Drift. Read it here, or take it with you as a PDF or EPUB.',
+    category: 'writing',
+    url: '/field-guide/',
+    image: '/images/field-guide/cover-wordmark',
+    alt: 'The Nola Drift blackletter wordmark over a medieval illumination of a bell tower, a walled garden and a woman in a white veil',
+  },
+  {
+    date: '2026-12-10',
     title: 'Share cards for every daily page',
     text: 'Any omen or experiment can now be shared as an image card, saved as a PNG, or copied with its own link.',
     category: 'daily',

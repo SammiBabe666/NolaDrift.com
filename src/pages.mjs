@@ -14,6 +14,7 @@ import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro } from './data/drift.mjs';
 import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
+import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -192,7 +193,7 @@ function home() {
   <figure class="portrait-frame">${pic({ src: '/images/nola-portrait', alt: 'Nola Drift in white face paint with black lips, dark streaks across her face and cat-eye glasses', w: 675, h: 900 })}</figure>
 </section>
 
-${chapter('lowway', drift.lowWay, `<a class="text-link" href="${url('/the-low-way/')}">Read the manifesto →</a><a class="text-link" href="${url('/the-low-way/#oath')}">Read the oath →</a>`, `<ul class="tenet-strip" aria-label="The Low Way in six lines">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`)}
+${chapter('lowway', drift.lowWay, `<a class="text-link" href="${url('/the-low-way/')}">Read the manifesto →</a><a class="text-link" href="${url('/the-low-way/#oath')}">Read the oath →</a><a class="text-link" href="${url('/field-guide/')}">Open the Field Guide →</a>`, `<ul class="tenet-strip" aria-label="The Low Way in six lines">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`)}
 
 ${chapter('sound', drift.sound, `<a class="text-link" href="${url('/sound/')}">Hear the sound →</a><a class="text-link" href="${url('/discography/')}">The discography →</a>`)}
 <section class="band" aria-labelledby="music-h">
@@ -220,6 +221,7 @@ ${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/
   <ul class="room-list">
     <li><a href="${url('/artist/')}"><span class="mono">i</span> The Artist</a></li>
     <li><a href="${url('/the-low-way/')}"><span class="mono">ii</span> The Low Way</a></li>
+    <li><a href="${url('/field-guide/')}"><span class="mono">✦</span> The Field Guide</a></li>
     <li><a href="${url('/sound/')}"><span class="mono">iii</span> The Sound</a></li>
     <li><a href="${url('/altar/')}"><span class="mono">iv</span> The Altar</a></li>
     <li><a href="${url('/discography/')}"><span class="mono">v</span> Discography</a></li>
@@ -265,6 +267,7 @@ ${pageHero({ eyebrow: 'i · the artist', title: 'Not a mask. A mirror.', lede: e
   </header>
   <div class="prose">${artist.rooted.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 </section>
+<figure class="band narrow art-plate">${artPic('static-oracle-portrait')}</figure>
 <section class="band center">
   <p class="big-quote">a little haunted, a little whimsical, endlessly curious, and determined to leave something beautiful behind.</p>
   <div class="hero-actions"><a class="btn" href="${url('/sound/')}">Hear the sound</a><a class="btn btn-ghost" href="${url('/the-low-way/')}">Read The Low Way</a></div>
@@ -285,7 +288,7 @@ function lowWay() {
     ogType: 'article',
     bodyClass: 'lowway',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', description: 'A living philosophy by Nola Drift: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: [{ '@type': 'MediaObject', name: 'The Low Way (PDF)', contentUrl: abs('/downloads/the-low-way.pdf'), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: 'The Low Way (EPUB)', contentUrl: abs('/downloads/the-low-way.epub'), encodingFormat: 'application/epub+zip' }] }],
-    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}${bookEnd()}</div>`,
+    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}<figure class="art-plate lowway-art">${artPic('low-way-tree-pixel-art')}</figure>${bookEnd()}</div>`,
   };
 }
 
@@ -401,6 +404,11 @@ ${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'Th
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
+<section class="band" aria-labelledby="session-h">
+  ${heading({ eyebrow: 'low-bit', title: 'Mid-session', id: 'session-h', lede: 'The machines where they actually live: on the bed, between the blankets, mid-thought.' })}
+  <div class="art-gallery art-gallery-3">${['altar-ep1320-op-xy', 'altar-keyboard-dithered', 'drift-gear-on-the-bed'].map((f) => `<figure class="art-plate">${artPic(f)}</figure>`).join('')}</div>
+  <p class="center"><a class="text-link" href="${url('/field-guide/#the-altar')}">The Altar, in the Field Guide →</a></p>
+</section>
 <section class="band center"><a class="btn btn-ghost" href="${url('/workshop/')}">See what she builds for them</a></section>`,
   };
 }
@@ -574,9 +582,11 @@ ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 
   <noscript>${placeholder('The Tarot Room needs JavaScript to shuffle the deck.')}</noscript>
 </section>
 <figure class="band narrow spread-small">${pic({ src: '/images/tarot-spread', alt: 'A three-card reading on a grey blanket: Ace of Wands, Judgement and The Moon, all reversed', w: 1400, h: 649 })}<figcaption class="mono">a reading from the real deck · ace of wands, judgement, the moon · all reversed</figcaption></figure>
+<figure class="band narrow art-plate">${artPic('symbols-cards-scattered')}</figure>
 <section class="band narrow small-print">
   <p>A tarot reading is a mirror for reflection, not a prediction. Nothing here is guaranteed to happen; take what is useful and leave the rest.</p>
   <p>Interpretations are from the <a href="${url('/workshop/#tarot-oracle')}">Tarot Oracle</a> by Nola Drift: original writing grounded in Arthur Edward Waite’s <cite>The Pictorial Key to the Tarot</cite> (1910). Card art by Pamela Colman Smith (1909), public domain.</p>
+  <p>On reading the cards as symbols rather than predictions: <a href="${url('/field-guide/#the-tarot-room')}">The Tarot Room, in the Field Guide</a>.</p>
 </section>`,
     scripts: `<script src="${url('/js/tarot.js')}" defer></script>`,
   };
@@ -608,10 +618,11 @@ ${pageHero({ eyebrow: 'viii · the archive', title: 'Everything left behind on p
   }
 </section>
 <section class="band" aria-labelledby="lowbit-h">
-  ${heading({ eyebrow: 'snapshots', title: 'Low-bit', id: 'lowbit-h', lede: 'The machines, dithered down to a handful of colours.' })}
+  ${heading({ eyebrow: 'snapshots', title: 'Low-bit', id: 'lowbit-h', lede: 'The machines and the drift around them, dithered down to a handful of colours.' })}
   <div class="gallery">
     <figure>${pic({ src: '/images/dither-p6', alt: 'Dithered photo in violet and grey of the Roland P-6 and Zoom R4 resting among plush toys', w: 960, h: 720 })}</figure>
     <figure>${pic({ src: '/images/dither-op1', alt: 'Dithered photo in violet and grey of an OP-1 keyboard at a steep angle', w: 1024, h: 512 })}</figure>
+    ${['altar-op1-blue-dither', 'altar-ep-yellow-dither', 'altar-p6-and-mixer', 'low-way-tree-pixel-art', 'observatory-magenta-dither', 'language-glyphs', 'tarot-cards-fanned'].map((f) => `<figure>${artPic(f)}</figure>`).join('\n    ')}
   </div>
 </section>
 <section class="band shelves">${shelves
@@ -713,5 +724,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

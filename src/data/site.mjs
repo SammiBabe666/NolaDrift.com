@@ -42,19 +42,30 @@ export const link = (id) => links.find((l) => l.id === id);
 export const dailyDrift = { url: 'https://daily.noladrift.com/' };
 
 // Main navigation (order = menu order). `path` is relative to the site root.
+// A group ({ label, id, items }) opens as a small panel: a button, not a hover,
+// so it works by touch, keyboard and screen reader, and without JavaScript.
 export const nav = [
   { path: '/drift/', label: 'The Drift' },
   { path: '/artist/', label: 'The Artist' },
-  { path: '/the-low-way/', label: 'The Low Way' },
   { path: '/sound/', label: 'The Sound' },
-  { path: '/altar/', label: 'The Altar' },
   { path: '/discography/', label: 'Discography' },
-  { path: '/workshop/', label: 'The Workshop' },
-  { path: '/tarot/', label: 'The Tarot Room' },
-  { path: '/daily/', label: 'Daily Drift', href: dailyDrift.url },
-  { path: '/archive/', label: 'The Archive' },
+  {
+    id: 'explore',
+    label: 'Explore the Drift',
+    items: [
+      { path: '/field-guide/', label: 'The Field Guide', note: 'the reference manual' },
+      { path: '/the-low-way/', label: 'The Low Way', note: 'the philosophy' },
+      { path: '/altar/', label: 'The Altar', note: 'the instruments' },
+      { path: '/workshop/', label: 'The Workshop', note: 'what she builds' },
+      { path: '/tarot/', label: 'The Tarot Room', note: 'draw three cards' },
+      { path: '/daily/', label: 'Daily Drift', href: dailyDrift.url, note: 'an omen a day' },
+      { path: '/archive/', label: 'The Archive', note: 'everything left behind' },
+    ],
+  },
   { path: '/contact/', label: 'Contact' },
 ];
+// Every destination in the menu, groups opened out (breadcrumbs, checks).
+export const navLinks = nav.flatMap((n) => n.items || [n]);
 
 // Contact. Leave `email` as null until the artist confirms one;
 // the Contact page and press kit then show a clearly marked placeholder.

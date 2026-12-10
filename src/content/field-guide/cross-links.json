@@ -1,0 +1,73 @@
+{
+  "about": "Website-only links from the Field Guide to the rest of noladrift.com. Never part of the manuscript, the PDF or the EPUB. `anchor` is a heading inside the chapter (null = the end of the chapter); a `phrase` link wraps words already in the text without changing them; a `see` link is listed in a small 'elsewhere in the drift' note at the end of that section. Internal links are checked on every website build; external links were checked by hand on `verified`.",
+  "verified": "2026-12-10",
+  "links": [
+    { "id": "intro-drift", "chapter": "introduction", "anchor": null, "kind": "see", "href": "/drift/", "label": "The Drift", "why": "The home of the music and the philosophy the guide describes." },
+
+    { "id": "lw-philosophy", "chapter": "the-low-way", "anchor": null, "kind": "see", "href": "/the-low-way/", "label": "The Low Way, the whole philosophy", "why": "The full text of the philosophy this chapter introduces." },
+    { "id": "lw-oath", "chapter": "the-low-way", "anchor": null, "kind": "see", "href": "/the-low-way/#oath", "label": "The Oath of The Low Way", "why": "The philosophy as a vow." },
+    { "id": "lw-darkness", "chapter": "the-low-way", "anchor": "1-darkness-is-not-the-enemy", "kind": "see", "href": "/the-low-way/#darkness", "label": "The Low Way · Darkness Is Not the Enemy", "why": "The same tenet, written at length." },
+    { "id": "lw-grace", "chapter": "the-low-way", "anchor": "2-grief-teaches-grace", "kind": "see", "href": "/the-low-way/#grace", "label": "The Low Way · Grace Is a Form of Strength", "why": "Grace after grief, at length." },
+    { "id": "lw-boundaries", "chapter": "the-low-way", "anchor": "3-boundaries-are-sacred", "kind": "see", "href": "/the-low-way/#boundaries", "label": "The Low Way · Boundaries and Discernment", "why": "Boundaries, at length." },
+    { "id": "lw-rest", "chapter": "the-low-way", "anchor": "4-rest-is-part-of-the-ritual", "kind": "see", "href": "/the-low-way/#joy", "label": "The Low Way · Rest, Joy, and the Right to Live", "why": "Rest, at length." },
+    { "id": "lw-becoming", "chapter": "the-low-way", "anchor": "5-become-without-apology", "kind": "see", "href": "/the-low-way/#becoming", "label": "The Low Way · Becoming Yourself", "why": "Becoming, at length." },
+    { "id": "lw-creation", "chapter": "the-low-way", "anchor": "6-beauty-can-be-found-in-imperfection", "kind": "see", "href": "/the-low-way/#creation", "label": "The Low Way · Memory, Art, and Creation", "why": "Making imperfect things, at length." },
+    { "id": "lw-joy", "chapter": "the-low-way", "anchor": "7-joy-is-an-act-of-resistance", "kind": "see", "href": "/the-low-way/#t11", "label": "The tenets · Let Joy Be Resistance", "why": "The matching foundational tenet." },
+    { "id": "lw-practice", "chapter": "the-low-way", "anchor": "the-practice-of-the-low-way", "kind": "see", "href": "/the-low-way/#practice", "label": "The Low Way · A Daily Practice", "why": "The practice, day by day." },
+    { "id": "lw-daily", "chapter": "the-low-way", "anchor": "the-practice-of-the-low-way", "kind": "see", "href": "https://daily.noladrift.com/", "label": "The Daily Drift: one omen and one experiment a day", "why": "A daily way into the practice." },
+
+    { "id": "so-artist", "chapter": "the-static-oracle", "anchor": null, "kind": "see", "href": "/artist/", "label": "The Artist", "why": "The woman behind the Static Oracle, in her own words." },
+    { "id": "so-press", "chapter": "the-static-oracle", "anchor": null, "kind": "see", "href": "/press-kit/", "label": "Photographs and the press kit", "why": "Artist imagery." },
+    { "id": "so-sound", "chapter": "the-static-oracle", "anchor": "the-meaning-of-static", "kind": "see", "href": "/sound/", "label": "The Sound: haunted comfort", "why": "Static, breath and texture in the music itself." },
+    { "id": "so-discography", "chapter": "the-static-oracle", "anchor": "the-meaning-of-static", "kind": "see", "href": "/discography/", "label": "Discography", "why": "Every release." },
+    { "id": "so-mirrors", "chapter": "the-static-oracle", "anchor": "the-duality-of-the-static-oracle", "kind": "see", "href": "/discography/two-mirrors-facing/", "label": "Two Mirrors Facing", "why": "An album built on duality and reflection." },
+
+    { "id": "dr-lowway", "chapter": "the-drift", "anchor": "the-geography-of-the-drift", "kind": "see", "href": "/the-low-way/", "label": "The Low Way", "why": "The philosophy territory." },
+    { "id": "dr-coven", "chapter": "the-drift", "anchor": "the-geography-of-the-drift", "kind": "see", "href": "/the-low-way/#coven", "label": "The Coven of the Drift", "why": "The community territory." },
+    { "id": "dr-altar", "chapter": "the-drift", "anchor": "the-geography-of-the-drift", "kind": "see", "href": "/altar/", "label": "The Altar: the instruments", "why": "The making territory." },
+    { "id": "dr-tarot", "chapter": "the-drift", "anchor": "the-geography-of-the-drift", "kind": "see", "href": "/tarot/", "label": "The Tarot Room", "why": "The symbolic territory." },
+    { "id": "dr-music", "chapter": "the-drift", "anchor": "the-nature-of-the-drift", "kind": "see", "href": "/discography/", "label": "The music archive", "why": "Haunted ambient and industrial rhythm side by side." },
+    { "id": "dr-demos", "chapter": "the-drift", "anchor": "the-nature-of-the-drift", "kind": "see", "href": "/demos/", "label": "Demos from the drift", "why": "Unfinished experiments, kept." },
+    { "id": "dr-other", "chapter": "the-drift", "anchor": "the-nature-of-the-drift", "kind": "see", "href": "/workshop/#other-works", "label": "Other Works", "why": "Instruments built alongside the music." },
+    { "id": "dr-updates", "chapter": "the-drift", "anchor": null, "kind": "see", "href": "/updates/", "label": "What's new in the drift", "why": "The landscape as it expands." },
+    { "id": "dr-archive", "chapter": "the-drift", "anchor": null, "kind": "see", "href": "/archive/", "label": "The Archive", "why": "Videos, experiments, writing and tools." },
+
+    { "id": "cv-coven", "chapter": "the-coven", "anchor": null, "kind": "see", "href": "/the-low-way/#coven", "label": "The Low Way · The Coven of the Drift", "why": "The community's own section of the philosophy." },
+    { "id": "cv-belonging", "chapter": "the-coven", "anchor": "the-meaning-of-belonging", "kind": "see", "href": "/the-low-way/#s-belonging", "label": "The Low Way · Belonging", "why": "Belonging, from the social philosophy." },
+    { "id": "cv-community", "chapter": "the-coven", "anchor": null, "kind": "see", "href": "/archive/#community", "label": "Community contributions", "why": "What has been shared freely so far." },
+    { "id": "cv-contact", "chapter": "the-coven", "anchor": null, "kind": "see", "href": "/contact/", "label": "Send a signal", "why": "How to reach Nola Drift." },
+
+    { "id": "al-sampler", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "phrase", "phrase": "A sampler", "href": "/altar/#ep-1320", "title": "The EP-1320 on the Altar" },
+    { "id": "al-synth", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "phrase", "phrase": "A synthesizer", "href": "/altar/#op-xy", "title": "The OP-XY on the Altar" },
+    { "id": "al-mic", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "phrase", "phrase": "A microphone", "href": "/altar/#ep-2350", "title": "The EP-2350 FX Mic on the Altar" },
+    { "id": "al-op1", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "see", "href": "/altar/#op-1", "label": "OP-1", "why": "Synthesizer, sampler and tape." },
+    { "id": "al-opxy", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "see", "href": "/altar/#op-xy", "label": "OP-XY", "why": "Synthesizer and sequencer." },
+    { "id": "al-ep1320", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "see", "href": "/altar/#ep-1320", "label": "EP-1320", "why": "Sampler and drum machine." },
+    { "id": "al-ep2350", "chapter": "the-altar", "anchor": "the-instruments-as-ritual-objects", "kind": "see", "href": "/altar/#ep-2350", "label": "EP-2350 FX Mic", "why": "Microphone and effects instrument." },
+    { "id": "al-hub", "chapter": "the-altar", "anchor": "the-importance-of-experimentation", "kind": "see", "href": "https://fx.noladrift.com/", "label": "The EP-2350 FX Mic Hub", "why": "Free effects, samples and sound-design tools." },
+    { "id": "al-op1works", "chapter": "the-altar", "anchor": "the-importance-of-experimentation", "kind": "see", "href": "/workshop/#op-1", "label": "OP-1 creations: Hollow Saint and Bloodmoon", "why": "Instruments built for the OP-1." },
+    { "id": "al-other", "chapter": "the-altar", "anchor": "the-importance-of-experimentation", "kind": "see", "href": "/workshop/#other-works", "label": "Other Works", "why": "Experimental instrument development." },
+    { "id": "al-demos", "chapter": "the-altar", "anchor": "the-importance-of-experimentation", "kind": "see", "href": "/demos/", "label": "Demos from the drift", "why": "Sessions kept as they happened." },
+    { "id": "al-altar", "chapter": "the-altar", "anchor": null, "kind": "see", "href": "/altar/", "label": "The Altar: every instrument", "why": "The whole altar." },
+
+    { "id": "ob-other", "chapter": "the-observatory", "anchor": "what-belongs-in-the-observatory", "kind": "see", "href": "/workshop/#other-works", "label": "Other Works", "why": "Unusual instruments and experimental processes." },
+    { "id": "ob-daily", "chapter": "the-observatory", "anchor": "observation-as-an-artistic-practice", "kind": "see", "href": "https://daily.noladrift.com/", "label": "The Daily Drift: a creative experiment every day", "why": "Observation as a daily practice." },
+    { "id": "ob-mystery", "chapter": "the-observatory", "anchor": "3-the-unknown", "kind": "see", "href": "/the-low-way/#k-mystery", "label": "The Low Way · Mystery", "why": "On questions that stay open." },
+    { "id": "ob-archive", "chapter": "the-observatory", "anchor": null, "kind": "see", "href": "/archive/", "label": "The Archive", "why": "A growing collection, not a finished encyclopedia." },
+
+    { "id": "tr-reading", "chapter": "the-tarot-room", "anchor": "the-practice-of-reflection", "kind": "phrase", "phrase": "A simple three-card reading", "href": "/tarot/", "title": "Draw three cards in the Tarot Room" },
+    { "id": "tr-room", "chapter": "the-tarot-room", "anchor": null, "kind": "see", "href": "/tarot/", "label": "The Tarot Room: draw three cards", "why": "Past, present and future, from the full deck." },
+    { "id": "tr-oracle", "chapter": "the-tarot-room", "anchor": null, "kind": "see", "href": "/workshop/#tarot-oracle", "label": "The Tarot Oracle for the OP-1", "why": "The same reading, on an instrument." },
+
+    { "id": "sy-static", "chapter": "symbols-of-the-drift", "anchor": "static-and-interference", "kind": "see", "href": "/sound/", "label": "The Sound", "why": "Static as a sound." },
+    { "id": "sy-mirrors", "chapter": "symbols-of-the-drift", "anchor": "mirrors", "kind": "see", "href": "/discography/two-mirrors-facing/", "label": "Two Mirrors Facing", "why": "The mirror as an album." },
+    { "id": "sy-bell", "chapter": "symbols-of-the-drift", "anchor": "the-bell-tower", "kind": "see", "href": "https://fx.noladrift.com/medieval.html", "label": "The Medieval FX Collection · The Bell Tower", "why": "A pack of effects named for the bell tower." },
+    { "id": "sy-altar", "chapter": "symbols-of-the-drift", "anchor": "the-altar", "kind": "see", "href": "/altar/", "label": "The Altar", "why": "The real one." },
+    { "id": "sy-mask", "chapter": "symbols-of-the-drift", "anchor": "the-mask", "kind": "see", "href": "/artist/", "label": "The Artist: not a mask, a mirror", "why": "On presentation and being seen." },
+
+    { "id": "lg-language", "chapter": "language-of-the-drift", "anchor": null, "kind": "see", "href": "/the-low-way/#language", "label": "The Language of The Low Way", "why": "The philosophy's own vocabulary." },
+
+    { "id": "nf-updates", "chapter": "the-field-guide-is-never-finished", "anchor": null, "kind": "see", "href": "/updates/", "label": "What's new in the drift", "why": "Where new entries are announced." },
+    { "id": "nf-contact", "chapter": "the-field-guide-is-never-finished", "anchor": null, "kind": "see", "href": "/contact/", "label": "Send a signal", "why": "A conversation between people who have never met." }
+  ]
+}
