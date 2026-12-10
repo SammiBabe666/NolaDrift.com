@@ -76,6 +76,16 @@ for (const [w, h] of WIDTHS) {
     if (info.over > 0) fail(`${at}: ${info.over}px wider than the screen`);
     if (info.h1 !== 1) fail(`${at}: ${info.h1} h1 elements`);
     if (focus !== 'ok') fail(`${at}: first Tab stop has ${focus === 'nothing' ? 'nothing to focus' : 'no visible focus'}`);
+    if (path === '/') {
+      // What's new sits below both doors and the moth, never on top of them, and every item is a working link.
+      const wn = await page.evaluate(() => {
+        const box = (s) => { const r = document.querySelector(s)?.getBoundingClientRect(); return r && { top: r.top + scrollY, bottom: r.bottom + scrollY }; };
+        const items = [...document.querySelectorAll('.whatsnew .wn-link')].map((a) => a.getAttribute('href'));
+        return { items, strip: box('.whatsnew'), drift: box('.door-drift'), hub: box('.door-hub'), moth: box('.threshold-daily') };
+      });
+      if (wn.items.length !== 3) fail(`${at}: What's new shows ${wn.items.length} updates, not 3`);
+      for (const k of ['drift', 'hub', 'moth']) if (!wn.strip || !wn[k] || wn[k].bottom > wn.strip.top + 1) fail(`${at}: What's new overlaps the ${k} entrance`);
+    }
     await page.close();
   }
   await ctx.close();

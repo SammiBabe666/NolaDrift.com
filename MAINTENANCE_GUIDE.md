@@ -5,7 +5,7 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Site | Repository | Publishes |
 |---|---|---|
 | noladrift.com | `NolaDrift.com` | GitHub Actions: build → check → publish (nothing goes live if a check fails), plus a nightly rebuild |
-| daily.noladrift.com | `the-daily-drift-tool` | GitHub Actions: validate → test → build → check → publish, plus a nightly rebuild |
+| daily.noladrift.com | `the-daily-drift-tool` | GitHub Actions: validate → test → build → check → publish, plus an hourly check that publishes the new day as soon as it can after midnight Eastern |
 | fx.noladrift.com | `unofficial-TE-FX-mic-hub` | GitHub Pages straight from `main`; the Tests workflow reports problems but can't stop a publish |
 
 ## Everyday changes on noladrift.com
@@ -21,10 +21,13 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | The Altar | `src/data/instruments.mjs` |
 | The Workshop (FX Mic Hub card, OP-1 creations, Other Works) | `src/data/projects.mjs` |
 | The Archive | `src/data/archive.mjs` |
+| What's new in the drift (home page strip and `/updates/`) | `src/data/updates.mjs` |
 | The Low Way | `src/content/the-low-way.html`, `the-low-way-expansion.html` (then rebuild the book: `npm run book`) |
 | Colours and fonts | the tokens at the top of `public/css/site.css` |
 
 **Add a release:** put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `releases.mjs`, change it, and put it first. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
+
+**Add a "What's new" update:** open `src/data/updates.mjs`, copy one of the blocks and change it: `date` (the day it went live, `YYYY-MM-DD`), `title`, `text` (one sentence), `category` (one of the keys at the top of that file), `url` (a path like `/demos/` or a full address) and, if you like, `image` (a picture in `public/images/` with both `.jpg` and `.webp`, written without the extension) with `alt`. Order doesn't matter: the threshold shows the three newest and `/updates/` lists them all, newest first. Only add things that are already live. `npm test` fails on a bad date, an unknown category, a missing picture or a link that leads nowhere. To add a new kind of update, add it to `categories` (a label and a small symbol) and give it a colour in `public/css/site.css` next to `.wn-music`.
 
 **Add a page:**
 1. Write a function in `src/pages.mjs` that returns `{ path, title, description, body, sources }`. Build `body` from the helpers in `src/lib.mjs` (`pageHero`, `pic`, cards, `audioPlayer`, `video`…) so it matches the rest of the site.
@@ -84,7 +87,6 @@ node tests/browser-e2e.js                      # and the other *-e2e.js: real Ch
 | A push didn't change the live site | The build or a check failed, so nothing was published. | Open the repository's **Actions** tab and read the red step. Fix it and push again. The live site stays on the last good version in the meantime. |
 | "counts disagree" in the noladrift.com check | A page has a typed number, or the hub changed. | Replace the typed number with one from `stats.mjs`. If the hub is right and the snapshot is old, run `npm run sync-hub`. |
 | A hub figure looks wrong | A word or number in the HTML isn't wired to `data-stat`. | Run `node tests/stats.test.js`; it names the line. |
-| The Daily Drift shows yesterday | The nightly build ran late or failed. | The page corrects itself in the browser. If it persists, re-run the workflow from the Actions tab (Run workflow). |
-| "Turn on JavaScript…" on the Daily Drift | Only shown with JavaScript off (a `<noscript>` note). | Nothing to fix unless it shows in a normal browser with JavaScript on. |
+| The Daily Drift shows yesterday | Before about 01:20 Eastern the new day may not be published yet, or GitHub skipped several hourly runs. | The page corrects itself in the browser (on opening, and whenever the tab comes back into view). If it persists without JavaScript, re-run the workflow from the Actions tab (Run workflow); `daily.noladrift.com/data/built.json` shows the day that is live. |
 | The noladrift.com or fx.noladrift.com domain stops working | The Pages custom domain or the DNS record changed. | See "Moving noladrift.com" in the README. Don't apply Squarespace's "defaults" preset. |
 | The Daily Drift's sharing links or sitemap contain the folder name twice | `SITE_URL` handling regressed. | `npm run check` in that repo fails on this; see `src/build.mjs` near `ORIGIN`. |
