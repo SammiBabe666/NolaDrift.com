@@ -18,6 +18,23 @@ export const env = {
   gtm: 'GTM-NVW5WT8J', // Google Tag Manager container already used on noladrift.com. Set to null to remove.
 };
 
+// ── Google Tag Manager ───────────────────────────────────────
+// The one GTM container for every Nola Drift page (GTM-NVW5WT8J). Every page this site
+// builds goes through layout() or bare(), which add both parts, so new pages inherit it.
+// The official snippet: the script as high in <head> as possible, the noscript iframe
+// immediately after <body>. Never add a second copy or another container anywhere.
+export const gtmHead = () => (env.gtm ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','${env.gtm}');</script>
+<!-- End Google Tag Manager -->` : '');
+export const gtmBody = () => (env.gtm ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${env.gtm}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->` : '');
+
 // Escape text for HTML.
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -135,6 +152,7 @@ function head(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+${gtmHead()}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -162,7 +180,6 @@ ${img.size ? `<meta property="og:image:width" content="${img.size.w}">\n<meta pr
 <link rel="preload" href="${url('/fonts/fell-roman.woff')}" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="${url('/css/site.css')}?v=${ver('/css/site.css')}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
-${env.gtm ? `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${env.gtm}');</script>` : ''}
 ${ld}
 ${p.head || ''}
 </head>`;
@@ -211,6 +228,7 @@ function footer() {
 export function layout(p) {
   return `${head(p)}
 <body class="${p.bodyClass || ''}">
+${gtmBody()}
 ${sprite}
 <div class="grain" aria-hidden="true"></div>
 ${header(p)}
@@ -228,6 +246,7 @@ ${p.scripts || ''}
 export function bare(p) {
   return `${head(p)}
 <body class="${p.bodyClass || ''}">
+${gtmBody()}
 ${sprite}
 ${p.body}
 ${p.scripts || ''}

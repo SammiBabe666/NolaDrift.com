@@ -56,6 +56,23 @@ The sitemap, sharing tags and structured data come automatically. The check fail
 - To publish changes made there: clone it next to this repo (`../Nola-Drift-Observatory-`), pull, then run `npm run sync-observatory` here. It builds the Observatory through this site's own layout (`src/lib.mjs`), so its header, menu and footer always match, and copies the result into `public/observatory/`. Then `npm test`, commit and push.
 - Its pages are added to `sitemap.xml` automatically from `public/observatory/data/routes.json`.
 
+## Google Tag Manager (required on every page)
+
+**Every new Nola Drift webpage must include the existing Google Tag Manager container `GTM-NVW5WT8J`. No new page is published without it.** Use that one container everywhere. Never create another container, add a second copy, or add a direct Google Analytics (`gtag.js`) tag: Analytics is configured inside the container.
+
+The official installation has two parts: the script as high in `<head>` as possible, and the `<noscript>` iframe immediately after the opening `<body>` tag. Where each site gets it:
+
+| Site | Where the tag lives | New pages |
+| --- | --- | --- |
+| noladrift.com | `gtmHead()` and `gtmBody()` in `src/lib.mjs`, used by `layout()` and `bare()` | automatic, as long as the page uses `layout()` or `bare()` |
+| noladrift.com/observatory/ | built through this site's `layout()` by `npm run sync-observatory` | automatic |
+| daily.noladrift.com | `GTM_HEAD` and `GTM_BODY` in `src/build.mjs` of the-daily-drift-tool, used by `html()` | automatic |
+| fx.noladrift.com | written into each page of unofficial-TE-FX-mic-hub | **add both parts by hand**; copy them from `index.html` |
+
+Left untagged on purpose: instant redirect pages (`http-equiv="refresh"`), because tagging them would count one visit twice, and Google's site-verification file (`public/google…html`), which must stay exactly as Google issued it.
+
+Each repository's checks enforce the standard: `npm test` here, `npm test` in the Daily Drift, `node tests/gtm.test.js` in the hub and the unit tests in the Observatory. They fail if a page is missing the script or the noscript, has either twice, has them in the wrong place, or carries another container or Analytics ID.
+
 ## Running the checks
 
 Each repository needs Node 18 or newer and nothing else installed, except for the browser checks.
