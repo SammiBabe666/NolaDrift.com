@@ -574,7 +574,7 @@ main { display: block; outline: none; }
 .gate-crest .mono { margin-top: .5rem; }
 
 .door { position: relative; flex: 1 1 0; display: flex; align-items: flex-end; min-height: 42svh; padding: clamp(1.8rem, 5vw, 3.5rem) var(--gut); overflow: hidden; isolation: isolate; text-decoration: none; color: var(--silver);
-  transition: flex-grow var(--slow) var(--ease), filter var(--slow) var(--ease), opacity var(--slow) var(--ease); }
+  transition: filter var(--slow) var(--ease), opacity var(--slow) var(--ease); }
 .door-bg { position: absolute; inset: 0; z-index: -1; }
 .door-inner { display: grid; gap: .7rem; max-width: 30rem; }
 .door-kicker { color: var(--silver-dim); }
@@ -624,8 +624,8 @@ main { display: block; outline: none; }
 .door-hub:hover .door-cta, .door-hub:focus-visible .door-cta { background: var(--signal); color: #120802; }
 
 /* the threshold between */
-.threshold { position: relative; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 1rem; height: 0; }
-.threshold-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+.threshold { position: relative; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 1rem; height: 0; }
+.threshold-line { flex: 1; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
 .threshold-moth { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; margin-block: -2.2rem; border-radius: 50%; background: var(--void); border: 1px solid var(--line-2); box-shadow: 0 0 40px rgba(179,166,201,.18); }
 .threshold-moth .moth { width: 2.6rem; color: var(--silver); animation: flutter 5s ease-in-out infinite; }
 @keyframes flutter { 0%,100% { transform: scaleX(1) translateY(0); } 45% { transform: scaleX(.86) translateY(-2px); } 50% { transform: scaleX(.92) translateY(-3px); } }
@@ -633,8 +633,8 @@ main { display: block; outline: none; }
 
 /* desktop: side by side, full height */
 @media (min-width: 52rem) {
+  /* Three fixed gateways: the columns never change size, so nothing slides. */
   .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: 1fr auto; min-height: 100svh; }
-  .gate { grid-template-columns: var(--gate-l, 1fr) 1px var(--gate-r, 1fr); transition: grid-template-columns var(--slow) var(--ease); }
   .gate-crest { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding-top: 2rem; width: max-content; }
   .door { grid-row: 1; min-height: 0; padding-bottom: clamp(3.5rem, 8vh, 6rem); }
   .door-drift { grid-column: 1; justify-content: flex-start; padding-left: clamp(2rem, 6vw, 6rem); }
@@ -645,8 +645,6 @@ main { display: block; outline: none; }
   .threshold-line { width: 1px; height: auto; flex: 1; background: linear-gradient(180deg, transparent, var(--line-2) 20%, var(--line-2) 80%, transparent); }
   .threshold-moth { margin: 0 -2.2rem; flex: none; }
   .gate-foot { grid-column: 1 / -1; grid-row: 2; }
-  .gate:has(.door-drift:is(:hover, :focus-visible)) { --gate-l: 1.3fr; --gate-r: .7fr; }
-  .gate:has(.door-hub:is(:hover, :focus-visible)) { --gate-l: .7fr; --gate-r: 1.3fr; }
   .gate:has(.door-drift:is(:hover, :focus-visible)) .door-hub,
   .gate:has(.door-hub:is(:hover, :focus-visible)) .door-drift { filter: saturate(.5) brightness(.6); }
 }
@@ -815,8 +813,9 @@ main { display: block; outline: none; }
   .hub-meter, .hub-knobs { top: 1.4rem; }
 }
 @media (min-width: 52rem) {
-  .door-drift { padding-right: 3.8rem; }
-  .door-hub { padding-left: 3.8rem; }
+  /* Keep each panel's words clear of the Daily Drift moth and its click area in the middle. */
+  .door-drift { padding-right: 6.6rem; }
+  .door-hub { padding-left: 6.6rem; }
   .door-inner { min-width: 0; }
   .door-title { overflow-wrap: anywhere; }
 }
@@ -926,13 +925,18 @@ main { display: block; outline: none; }
 @media (prefers-reduced-motion: reduce) { .hub-mic { transition: none; } }
 
 /* ── The threshold moth: third entrance, to the Daily Drift ── */
-.threshold-daily { position: relative; display: grid; justify-items: center; gap: .55rem; color: var(--silver); text-decoration: none; }
+.threshold-daily { position: relative; z-index: 1; display: grid; justify-items: center; gap: .55rem; color: var(--silver); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* An invisible margin around the moth and its label that is part of the link, so the
+   whole area — ring, moth, label and the space between them — opens the Daily Drift. */
+.threshold-daily::before { content: ""; position: absolute; inset: -1rem -1.1rem; border-radius: 2.2rem; }
+.threshold-daily > * { pointer-events: none; }
 .threshold-daily .threshold-moth { transition: box-shadow .6s var(--ease), border-color .6s var(--ease), transform .6s var(--ease); }
 .threshold-daily:hover .threshold-moth, .threshold-daily:focus-visible .threshold-moth { border-color: var(--lavender); box-shadow: 0 0 55px rgba(179,166,201,.38); transform: scale(1.06); }
 .threshold-daily:focus-visible { outline: none; }
 .threshold-daily:focus-visible .threshold-label { outline: 2px solid var(--lavender); outline-offset: 3px; }
+.threshold-daily:focus-visible .threshold-moth { border-color: var(--lavender); outline: 2px solid var(--lavender); outline-offset: 4px; }
 .threshold-label { display: block; padding: .35rem .7rem; font-size: .66rem; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; text-align: center; color: var(--silver); background: rgba(9,8,12,.88); border: 1px solid var(--line-2); border-radius: 999px; white-space: nowrap; transition: color .4s var(--ease), border-color .4s var(--ease); }
-.threshold-daily:hover .threshold-label { color: #fff; border-color: var(--lavender); }
+.threshold-daily:is(:hover, :focus-visible) .threshold-label { color: #fff; border-color: var(--lavender); }
 @media (min-width: 52rem) {
   .threshold-daily { margin: 0 -6rem; }
   .threshold-daily .threshold-moth { margin: 0 auto; }
@@ -941,6 +945,7 @@ main { display: block; outline: none; }
 }
 @media (max-width: 51.99rem) {
   .threshold-daily { grid-auto-flow: column; align-items: center; gap: .8rem; }
+  .threshold-daily::before { inset: -.8rem -.5rem; }
 }
 
 /* ── The Daily Drift ── */
