@@ -222,6 +222,7 @@ ${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/
     <li><a href="${url('/artist/')}"><span class="mono">i</span> The Artist</a></li>
     <li><a href="${url('/the-low-way/')}"><span class="mono">ii</span> The Low Way</a></li>
     <li><a href="${url('/field-guide/')}"><span class="mono">✦</span> The Field Guide</a></li>
+    <li><a href="${url('/observatory/')}"><span class="mono" aria-hidden="true">☉</span> The Observatory</a></li>
     <li><a href="${url('/sound/')}"><span class="mono">iii</span> The Sound</a></li>
     <li><a href="${url('/altar/')}"><span class="mono">iv</span> The Altar</a></li>
     <li><a href="${url('/discography/')}"><span class="mono">v</span> Discography</a></li>
