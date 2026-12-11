@@ -104,7 +104,8 @@ Needs Node 18 or newer.
 
 ```sh
 npm run build     # → dist/
-npm run check     # broken links, missing images, titles, alt text
+npm run check     # broken links, missing images, titles, alt text, headings, HTML structure
+npm test          # JavaScript syntax + build + check (the same checks run on every push)
 npm run preview   # build and open http://localhost:8080
 ```
 

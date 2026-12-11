@@ -246,7 +246,8 @@ ${p.body}
 </main>
 ${footer()}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>
-${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>
+<script src="${url('/js/track.js')}?v=${ver('/js/track.js')}" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`;
@@ -259,7 +260,8 @@ export function bare(p) {
 ${gtmBody()}
 ${sprite}
 ${p.body}
-${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>
+<script src="${url('/js/track.js')}?v=${ver('/js/track.js')}" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`;
@@ -273,10 +275,17 @@ export const pageHero = ({ eyebrow, title, lede, motif = true }) =>
   `<section class="page-hero">${motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</section>`;
 
 // Responsive image: `src` without extension expects .webp + .jpg siblings.
+// eager: true for the main picture at the top of a page (loads first, never lazily).
+// A smaller copy saved next to a large picture as name-800.webp + name-800.jpg is offered
+// to small screens automatically; give `sizes` to say how wide the picture is shown.
+const smallCopy = (src, w) => w > 800 && existsSync(new URL('../public' + src + '-800.webp', import.meta.url)) && existsSync(new URL('../public' + src + '-800.jpg', import.meta.url));
 export const pic = ({ src, alt, w, h, cls = '', eager = false, sizes }) => {
+  const load = eager ? 'fetchpriority="high"' : 'loading="lazy"';
   if (/^https?:/.test(src) || /\.(png|jpe?g|webp|gif|svg)$/.test(src))
-    return `<img class="${cls}" src="${esc(url(src))}" alt="${esc(alt)}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
-  return `<picture><source srcset="${url(src + '.webp')}" type="image/webp"><img class="${cls}" src="${url(src + '.jpg')}" alt="${esc(alt)}" width="${w}" height="${h}" ${sizes ? `sizes="${sizes}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+    return `<img class="${cls}" src="${esc(url(src))}" alt="${esc(alt)}" width="${w}" height="${h}" ${load} decoding="async">`;
+  const set = (ext) => (smallCopy(src, w) ? `${url(src + '-800' + ext)} 800w, ${url(src + ext)} ${w}w` : url(src + ext));
+  const sz = sizes || (smallCopy(src, w) ? '100vw' : '');
+  return `<picture><source srcset="${set('.webp')}"${sz ? ` sizes="${sz}"` : ''} type="image/webp"><img class="${cls}" src="${url(src + '.jpg')}"${smallCopy(src, w) ? ` srcset="${set('.jpg')}"` : ''} alt="${esc(alt)}" width="${w}" height="${h}" ${sz ? `sizes="${sz}"` : ''} ${load} decoding="async"></picture>`;
 };
 
 // The artist's own words: a list of paragraphs (or one string). A paragraph that starts

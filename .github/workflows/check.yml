@@ -1,0 +1,44 @@
+name: Check
+
+# Runs every check on each push and pull request, so problems show up before (and
+# separately from) publishing. Publishing itself is deploy.yml, which runs the same
+# build checks and refuses to publish if they fail; this workflow adds the real-browser
+# check (every page at three widths in Chromium) and never publishes anything.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap's <lastmod> dates come from git history
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: JavaScript syntax
+        run: node scripts/check-js.mjs
+
+      - name: Build
+        run: node build.mjs
+
+      - name: Links, assets, metadata, accessibility, HTML structure, analytics
+        run: node scripts/check.mjs
+
+      - name: Install a browser for the browser check
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.49
+          npx playwright install --with-deps chromium
+
+      - name: Every page in a real browser (320, 390 and 1440 px)
+        run: node scripts/browser-check.mjs

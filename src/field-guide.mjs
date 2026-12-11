@@ -23,6 +23,21 @@ export const fieldGuide = {
   edition: JSON.parse(read('edition.json')),
 };
 
+// The manuscript sometimes steps down two heading levels at once (chapter VIII goes from
+// the chapter title straight to "####"). Screen readers navigate by heading level, so the
+// page closes those gaps: a heading is never more than one level below the one before it.
+// Only the tag changes; the class (and so the look) and the words stay as written.
+const evenHeadings = (html) => {
+  let prev = 1;
+  const open = [];
+  return html.replace(/<(\/?)h([1-6])\b/g, (m, close, n) => {
+    if (close) return `</h${open.pop()}`;
+    const level = Math.min(+n, prev + 1);
+    open.push(level); prev = level;
+    return `<h${level}`;
+  });
+};
+
 const kb = (p) => { try { const n = statSync(new URL('../public' + p, import.meta.url)).size; return n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`; } catch { return ''; } };
 export const FG_FILES = {
   pdf: '/downloads/Nola-Drift-Field-Guide.pdf',
@@ -125,7 +140,7 @@ export function fieldGuidePage() {
     <div class="fg-layout">
       ${toc()}
       <div class="fg-chapters">
-        ${b.chapters.map((c) => renderChapter(c, { web: { phrase, seeAlso }, headingLevel: 2, art: chapterArt(c.id) }) + `<p class="fg-back" data-web><a href="#fg-top">↑ back to the beginning</a> · <a href="#fg-contents">contents</a></p>`).join('\n')}
+        ${evenHeadings(b.chapters.map((c) => renderChapter(c, { web: { phrase, seeAlso }, headingLevel: 2, art: chapterArt(c.id) }) + `<p class="fg-back" data-web><a href="#fg-top">↑ back to the beginning</a> · <a href="#fg-contents">contents</a></p>`).join('\n'))}
       </div>
     </div>
   </article>

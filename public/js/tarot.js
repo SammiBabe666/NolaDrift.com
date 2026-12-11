@@ -42,7 +42,11 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  function render() {
+  // Tell Google Tag Manager a reading was laid (how it was drawn, and the cards; no personal data).
+  var report = function (event, extra) { if (window.ndTrack) window.ndTrack(event, extra); };
+
+  function render(method) {
+    report('nd_tarot_reading', { method: method, cards: reading.map(function (r) { return r.card.name + (r.rev ? ' (reversed)' : ''); }).join(' | ') });
     detail.innerHTML = '';
     spread.innerHTML = reading.map(function (r, k) {
       var c = r.card, o = r.rev ? c.reversed : c.upright;
@@ -78,6 +82,7 @@
         '<p>Choose any card above to read it in its place.</p></div>';
     } else {
       var r = reading[k], c = r.card, o = r.rev ? c.reversed : c.upright;
+      report('nd_tarot_card_open', { position: POS[k], card: c.name + (r.rev ? ' (reversed)' : '') });
       html = '<div class="rd-card">' +
         '<p class="mono">' + POS[k] + ' · ' + esc(o.word) + ' · ' + esc(o.keywords) + '</p>' +
         '<h3>' + esc(c.name) + (r.rev ? ', reversed' : '') + '</h3>' +
@@ -100,7 +105,7 @@
     load().then(function () {
       pickBox.hidden = true;
       reading = draw(shuffled());
-      render();
+      render('deal');
     });
   }
 
@@ -119,7 +124,7 @@
           pickedCount.textContent = String(picks.length);
           if (picks.length === 3) {
             reading = picks.map(function (idx) { return { idx: idx, card: deck.cards[idx], rev: rand(2) === 1 }; });
-            setTimeout(function () { pickBox.hidden = true; render(); }, reduce ? 0 : 400);
+            setTimeout(function () { pickBox.hidden = true; render('choose'); }, reduce ? 0 : 400);
           }
         });
       });

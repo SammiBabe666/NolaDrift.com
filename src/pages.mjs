@@ -249,7 +249,7 @@ function artistPage() {
 ${pageHero({ eyebrow: 'i · the artist', title: 'Not a mask. A mirror.', lede: esc(artist.notACharacter) })}
 <section class="band artist-story">
   <figure class="diptych single">
-    <div class="portrait-frame">${pic({ src: '/images/nola-split', alt: 'One face split down the middle: on the left the artist bare-faced in cat-eye glasses, on the right Nola Drift in white face paint, black lips, dark streaks and a knit cap', w: 860, h: 1147 })}</div>
+    <div class="portrait-frame">${pic({ src: '/images/nola-split', alt: 'One face split down the middle: on the left the artist bare-faced in cat-eye glasses, on the right Nola Drift in white face paint, black lips, dark streaks and a knit cap', w: 860, h: 1147, eager: true })}</div>
     <figcaption class="mono">two mirrors facing · the same woman · ${esc(site.location)}</figcaption>
   </figure>
   <div class="prose dropcap">${artist.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
@@ -567,7 +567,7 @@ function tarot() {
     bodyClass: 'tarot-body',
     body: `
 ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: `Past, present, future. Three cards from the full ${tarotStats.cards ? `${tarotStats.cards}-card ` : ''}deck, read in the voice of the Tarot Oracle.` })}
-<figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900 })}</figure>
+<figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900, eager: true, sizes: '(min-width: 64rem) 60rem, 100vw' })}</figure>
 <section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}">
   <div class="tarot-controls">
     <button class="btn" type="button" data-act="deal">Deal a reading</button>
