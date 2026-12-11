@@ -43,6 +43,53 @@ for (const f of files) {
   for (const m of html.matchAll(/href="#([^"]+)"/g)) if (!ids.includes(m[1])) problems.push(`${rel}: missing anchor #${m[1]}`);
   // images need alt
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) problems.push(`${rel}: <img> without alt`);
+  if (!isStub) problems.push(...pageQuality(html).map((p) => `${rel}: ${p}`));
+}
+
+// ── Accessibility, link safety and HTML structure ──
+// Fast checks on the built HTML, no extra tools needed. The browser check
+// (npm run check:browser) covers what only a real browser can see.
+function pageQuality(html) {
+  const out = [];
+  const body = html.replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<style\b[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  // one main landmark, and headings that never skip a level on the way down
+  if ((body.match(/<main\b/g) || []).length !== 1) out.push('needs exactly one <main>');
+  let prev = 0;
+  for (const m of body.matchAll(/<h([1-6])\b/g)) {
+    const n = +m[1];
+    if (prev && n > prev + 1) { out.push(`heading jumps from h${prev} to h${n}`); break; }
+    prev = n;
+  }
+  // every control has a name
+  for (const m of body.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+    if (!/aria-label(ledby)?="[^"]+"|title="[^"]+"/.test(m[1]) && !m[2].replace(/<(?!img)[^>]+>/g, '').trim() && !/<img[^>]+alt="[^"]+"/.test(m[2])) out.push('a <button> with no name');
+  }
+  for (const m of body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
+    if (!/\shref=/.test(m[1])) continue;
+    if (!/aria-label(ledby)?="[^"]+"/.test(m[1]) && !m[2].replace(/<(?!img)[^>]+>/g, '').trim() && !/<img[^>]+alt="[^"]+"/.test(m[2])) out.push(`a link with no words: ${m[0].slice(0, 80)}`);
+    if (/target="_blank"/.test(m[1]) && !/rel="[^"]*noopener/.test(m[1])) out.push(`a new-tab link without rel="noopener": ${m[0].slice(0, 80)}`);
+  }
+  for (const m of body.matchAll(/<(input|select|textarea)\b([^>]*)>/g)) {
+    if (/type="(hidden|submit|button|reset)"/.test(m[2]) || /aria-label(ledby)?="[^"]+"/.test(m[2])) continue;
+    const id = (m[2].match(/\sid="([^"]+)"/) || [])[1];
+    if (!id || !body.includes(`for="${id}"`)) out.push(`a form field with no label: ${m[0].slice(0, 80)}`);
+  }
+  for (const m of body.matchAll(/<iframe\b([^>]*)>/g)) if (!/googletagmanager/.test(m[1]) && !/title="[^"]+"/.test(m[1])) out.push('an <iframe> without a title');
+  // nothing insecure
+  if (/\s(?:src|href)="http:\/\//.test(body)) out.push('loads or links something over plain http://');
+  // structure: container elements open and close in order
+  const STRICT = new Set(['html', 'head', 'body', 'main', 'header', 'footer', 'nav', 'section', 'article', 'aside', 'div', 'figure', 'figcaption', 'ul', 'ol', 'dl', 'table', 'form', 'details', 'summary', 'a', 'button', 'span', 'picture', 'blockquote', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'label', 'select', 'textarea', 'audio', 'video', 'noscript', 'svg', 'strong', 'em']);
+  const stack = [];
+  for (const m of body.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b[^>]*?(\/?)>/g)) {
+    const [, close, tag0, self] = m, tag = tag0.toLowerCase();
+    if (!STRICT.has(tag) || self) continue;
+    if (!close) { stack.push(tag); continue; }
+    if (stack[stack.length - 1] === tag) { stack.pop(); continue; }
+    out.push(`</${tag}> closes <${stack[stack.length - 1] || 'nothing'}>`);
+    break;
+  }
+  if (!out.some((p) => p.startsWith('</')) && stack.length) out.push(`<${stack[stack.length - 1]}> is never closed`);
+  return out;
 }
 
 // ── Google Tag Manager: every page carries the one container exactly once ──
@@ -65,6 +112,8 @@ for (const f of files) {
     const cDefault = html.indexOf("gtag('consent','default'"), gStart = html.indexOf("'dataLayer','" + GTM + "'");
     if (cDefault < 0 || cDefault > gStart) problems.push(`${rel}: consent defaults must come before the GTM script`);
     if (!/\/js\/consent\.js\?v=/.test(html)) problems.push(`${rel}: missing the privacy-choices banner (/js/consent.js)`);
+    const trackers = html.match(/\/js\/track\.js\?v=/g) || [];
+    if (trackers.length !== 1) problems.push(`${rel}: the click-event script /js/track.js appears ${trackers.length} times (needs exactly 1)`);
     const head = html.slice(0, html.indexOf('</head>'));
     if (!head.includes(`'dataLayer','${GTM}'`)) problems.push(`${rel}: the GTM script is not in <head>`);
     if (!new RegExp(`<body[^>]*>\\s*(<!--[^>]*-->\\s*)?<noscript><iframe src="https://www\\.googletagmanager\\.com/ns\\.html\\?id=${GTM}"`).test(html)) problems.push(`${rel}: the GTM noscript is not immediately after <body>`);
