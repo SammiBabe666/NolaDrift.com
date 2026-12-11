@@ -13,7 +13,7 @@
   var pickBox = room.querySelector('.tarot-pick');
   var fan = room.querySelector('.pick-fan');
   var pickedCount = room.querySelector('[data-picked]');
-  var deck = null, reading = [];
+  var deck = null, reading = [], mode = 'deal';
 
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var rand = function (n) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -68,6 +68,30 @@
       status.textContent = 'Your reading: ' + reading.map(function (r, k) { return POS[k] + ', ' + r.card.name + (r.rev ? ' reversed' : ''); }).join('; ') + '. Choose a card to read it.';
       show(-1);
     }, 150 + delay * 3);
+    snapshot();
+  }
+
+  // A frozen copy of the finished reading, exactly as it was drawn and read, for the
+  // reading cards (tarot-save.js). Later readings never change it.
+  function snapshot() {
+    var now = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var snap = {
+      id: Date.now().toString(36) + rand(1e9).toString(36),
+      spread: 'past-present-future',
+      spreadName: 'Past, Present, Future',
+      mode: mode,
+      date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()),
+      dateText: now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }).toLowerCase(),
+      whole: whole(),
+      cards: reading.map(function (r, k) {
+        var c = r.card, o = r.rev ? c.reversed : c.upright;
+        return { pos: k, posLabel: POS[k], name: c.name, slug: c.slug, img: IMG + c.slug + '.webp', rev: !!r.rev,
+          word: o.word, keywords: o.keywords, glance: o.glance, text: o[POS[k]], ask: o.ask };
+      })
+    };
+    room.dispatchEvent(new CustomEvent('tarot:reading', { detail: JSON.parse(JSON.stringify(snap)) }));
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'tarot_reading_complete', tarot_spread: snap.spread, tarot_mode: mode });
   }
 
   function show(k) {
@@ -91,12 +115,15 @@
     }
     detail.innerHTML = html +
       '<div class="rd-whole-wrap">' + (k >= 0 ? '<p class="rd-whole">' + esc(whole()) + '</p>' : '') + '</div>' +
-      '<div class="rd-actions">' + (k >= 0 ? '<button type="button" class="btn btn-ghost" data-act="whole">The whole reading</button>' : '') +
-      '<button type="button" class="btn" data-act="deal">New reading</button><button type="button" class="btn btn-ghost" data-act="choose">Choose again</button></div>';
+      '<div class="rd-actions">' +
+      '<button type="button" class="btn btn-relic" data-act="save-card" aria-haspopup="dialog">Save your reading</button>' +
+      (k >= 0 ? '<button type="button" class="btn btn-ghost" data-act="whole">The whole reading</button>' : '') +
+      '<button type="button" class="btn btn-ghost" data-act="deal">New reading</button><button type="button" class="btn btn-ghost" data-act="choose">Choose again</button></div>';
     if (k >= 0) detail.focus({ preventScroll: true });
   }
 
   function deal() {
+    mode = 'deal';
     load().then(function () {
       pickBox.hidden = true;
       reading = draw(shuffled());
@@ -105,6 +132,7 @@
   }
 
   function choose() {
+    mode = 'choose';
     load().then(function () {
       var order = shuffled().slice(0, 12), picks = [];
       spread.innerHTML = ''; detail.innerHTML = '';

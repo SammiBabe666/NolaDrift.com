@@ -16,6 +16,7 @@
     "sync-hub": "node scripts/sync-hub-stats.mjs",
     "test": "node build.mjs && node scripts/check.mjs",
     "check:browser": "node scripts/browser-check.mjs",
+    "check:tarot-cards": "node scripts/tarot-card-check.mjs",
     "sync-field-guide": "node scripts/sync-field-guide.mjs",
     "sync-observatory": "node scripts/sync-observatory.mjs"
   },

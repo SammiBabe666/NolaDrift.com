@@ -558,6 +558,43 @@ ${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', led
 // ═════════════════════════════════════════════════════════════
 // THE TAROT ROOM
 // ═════════════════════════════════════════════════════════════
+// "Save your reading": the preview and save panel (public/js/tarot-save.js draws into it).
+function relicDialog() {
+  return `<dialog class="relic" aria-labelledby="relic-title" aria-describedby="relic-desc">
+  <form method="dialog" class="relic-x-form"><button class="relic-x" aria-label="Close and return to your reading">×</button></form>
+  <p class="eyebrow mono">an artifact from the drift</p>
+  <h2 id="relic-title">Your reading, kept</h2>
+  <p id="relic-desc" class="relic-desc">Your cards exactly as they fell, made into an image to keep. It is drawn here, in your browser; nothing is uploaded.</p>
+  <fieldset class="relic-which" hidden><legend class="mono">which reading</legend>
+    <label class="relic-chip"><input type="radio" name="relic-which" value="current" checked> <span>This reading</span></label>
+    <label class="relic-chip"><input type="radio" name="relic-which" value="previous"> <span>The one before</span></label>
+  </fieldset>
+  <fieldset class="relic-choice"><legend class="mono">edition</legend>
+    <label class="relic-opt relic-opt-midnight"><input type="radio" name="relic-edition" value="midnight" checked><span><b>I · The Midnight Oracle</b><small>violet night, silver ink, moth and moon</small></span></label>
+    <label class="relic-opt relic-opt-archive"><input type="radio" name="relic-edition" value="archive"><span><b>II · The Forgotten Archive</b><small>aged parchment, dark ink, a damaged plate</small></span></label>
+  </fieldset>
+  <fieldset class="relic-choice"><legend class="mono">shape</legend>
+    <label class="relic-opt"><input type="radio" name="relic-format" value="portrait" checked><span><b>Portrait 4:5</b><small data-pages="portrait">a set of images</small></span></label>
+    <label class="relic-opt"><input type="radio" name="relic-format" value="story"><span><b>Story 9:16</b><small data-pages="story">one image</small></span></label>
+  </fieldset>
+  <label class="relic-note"><span class="relic-note-q">What does this reading leave with you? <span class="mono">optional</span></span>
+    <textarea maxlength="240" rows="2" placeholder="A few words, if you like." aria-describedby="relic-note-help"></textarea>
+    <small id="relic-note-help" class="mono">written onto your image as “a note from the wanderer” · stays on this device</small></label>
+  <div class="relic-stage" aria-busy="true">
+    <p class="relic-wait mono">Drawing your card…</p>
+    <ol class="relic-pages" aria-label="Preview of your reading card"></ol>
+  </div>
+  <p class="relic-status" role="status" aria-live="polite"></p>
+  <div class="relic-hold" hidden></div>
+  <div class="relic-actions">
+    <button type="button" class="btn" data-relic="save">Save Reading to Phone</button>
+    <button type="button" class="btn btn-ghost" data-relic="share">Share</button>
+    <button type="button" class="btn btn-ghost" data-relic="back">Back to the reading</button>
+    <button type="button" class="btn btn-ghost" data-relic="new" data-act="deal">New reading</button>
+  </div>
+</dialog>`;
+}
+
 function tarot() {
   return {
     path: '/tarot/',
@@ -568,7 +605,7 @@ function tarot() {
     body: `
 ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: `Past, present, future. Three cards from the full ${tarotStats.cards ? `${tarotStats.cards}-card ` : ''}deck, read in the voice of the Tarot Oracle.` })}
 <figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900 })}</figure>
-<section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}">
+<section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}" data-signature="${url('/images/nola-drift-blackletter.png')}" data-share="${abs('/tarot/')}">
   <div class="tarot-controls">
     <button class="btn" type="button" data-act="deal">Deal a reading</button>
     <button class="btn btn-ghost" type="button" data-act="choose">Choose your own cards</button>
@@ -580,6 +617,7 @@ ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 
   </div>
   <ol class="spread" aria-label="Your reading"></ol>
   <div class="reading-detail" tabindex="-1"></div>
+${relicDialog()}
   <noscript>${placeholder('The Tarot Room needs JavaScript to shuffle the deck.')}</noscript>
 </section>
 <figure class="band narrow spread-small">${pic({ src: '/images/tarot-spread', alt: 'A three-card reading on a grey blanket: Ace of Wands, Judgement and The Moon, all reversed', w: 1400, h: 649 })}<figcaption class="mono">a reading from the real deck · ace of wands, judgement, the moon · all reversed</figcaption></figure>
@@ -589,7 +627,9 @@ ${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: 
   <p>Interpretations are from the <a href="${url('/workshop/#tarot-oracle')}">Tarot Oracle</a> by Nola Drift: original writing grounded in Arthur Edward Waite’s <cite>The Pictorial Key to the Tarot</cite> (1910). Card art by Pamela Colman Smith (1909), public domain.</p>
   <p>On reading the cards as symbols rather than predictions: <a href="${url('/field-guide/#the-tarot-room')}">The Tarot Room, in the Field Guide</a>.</p>
 </section>`,
-    scripts: `<script src="${url('/js/tarot.js')}" defer></script>`,
+    scripts: `<script src="${url('/js/tarot.js')}" defer></script>
+<script src="${url('/js/tarot-card.js')}" defer></script>
+<script src="${url('/js/tarot-save.js')}" defer></script>`,
   };
 }
 

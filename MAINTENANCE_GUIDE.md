@@ -24,6 +24,8 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | What's new in the drift (home page strip and `/updates/`) | `src/data/updates.mjs` |
 | The Low Way | `src/content/the-low-way.html`, `the-low-way-expansion.html` (then rebuild the book: `npm run book`) |
 | Colours and fonts | the tokens at the top of `public/css/site.css` |
+| Tarot Room reading cards (the images) | `public/js/tarot-card.js`: editions (colours, fonts) in `EDITIONS`, layouts in `overviewPage`, `featurePage`, `storyPage` |
+| Tarot Room save / share panel | `public/js/tarot-save.js` (behaviour), `relicDialog()` in `src/pages.mjs` (wording), `.relic` in `site.css` |
 
 **Add a release:** put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `releases.mjs`, change it, and put it first. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
 
@@ -35,6 +37,8 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 3. If it belongs in the menu, add `{ path, label }` to `nav` in `src/data/site.mjs`, either at the top level or inside the *Explore the Drift* group's `items` (an optional `note` shows a small line under it).
 
 The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
+
+**The Tarot Room's reading cards.** When a reading finishes, `public/js/tarot.js` makes a frozen snapshot of it (the cards, their order, orientation, positions and the exact text shown) and hands it to `tarot-save.js`. “Save your reading” opens a panel that draws the snapshot with `tarot-card.js` on a `<canvas>`, in the visitor's browser: nothing is uploaded or stored. Two editions (I · The Midnight Oracle, II · The Forgotten Archive) and two shapes: Portrait 4:5 (1080×1350: an overview, then one image per card) and Story 9:16 (1080×1920, everything on one image). Text is never shrunk below a readable size; a page that needs more room grows taller instead. The card art is the public-domain Rider-Waite-Smith deck already in `public/images/tarot/`; the parchment and the damaged-plate look are drawn in code, and the signature is Nola Drift's own lettering (`public/images/nola-drift-blackletter.png`). Analytics events: `tarot_reading_complete`, `tarot_card_preview`, `tarot_card_save`, `tarot_card_share`, carrying only the edition, shape, page count and method, never the reading or the visitor's note. After changing any of it, run `npm run build && npm run check:tarot-cards` and look at the images it writes to `/tmp/tarot-cards`.
 
 **Never change a public address.** If you must, keep the old one as a forwarding page, the way `src/daily.mjs` does for the old Daily Drift addresses.
 
@@ -84,6 +88,7 @@ Each repository needs Node 18 or newer and nothing else installed, except for th
 ```sh
 npm test                 # build + check: links, assets, metadata, counts, sitemap
 npm run check:browser    # every page in Chromium at 320/390/1440 px (after a build)
+npm run check:tarot-cards # the Tarot Room's reading cards in Chromium; writes every image to /tmp/tarot-cards
 npm run preview          # build and open http://localhost:8080
 ```
 
