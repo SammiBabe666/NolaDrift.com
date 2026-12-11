@@ -75,6 +75,48 @@ Left untagged on purpose: instant redirect pages (`http-equiv="refresh"`), becau
 
 Each repository's checks enforce the standard: `npm test` here, `npm test` in the Daily Drift, `node tests/gtm.test.js` in the hub and the unit tests in the Observatory. They fail if a page is missing the script or the noscript, has either twice, has them in the wrong place, or carries another container or Analytics ID.
 
+## Events (what Google Tag Manager is told about)
+
+`public/js/track.js` adds events to the dataLayer when visitors use the site. It sets no cookies and sends nothing itself; GTM decides what happens to each event and follows the visitor's privacy choice. Every page built through `layout()` or `bare()` loads it (and the Observatory gets it on its next `npm run sync-observatory`). `npm test` fails if a tagged page is missing it or loads it twice.
+
+No personal information is collected: no email addresses (an email link reports only that it was used), no form input, and link addresses are cut before any `?query` or `#fragment`.
+
+| Event | When | Parameters |
+|---|---|---|
+| `nd_music_link` | a link to Bandcamp, Spotify, Apple Music, YouTube, SoundCloud or DistroKid | `link_url`, `link_domain` |
+| `nd_fx_hub` | a link to fx.noladrift.com | `link_url`, `link_domain` |
+| `nd_daily_drift` | a link to daily.noladrift.com | `link_url`, `link_domain` |
+| `nd_repo_link` | a link to GitHub (a repository or a github.io page) | `link_url`, `link_domain` |
+| `nd_download` | a PDF, EPUB, ZIP, MP3 or WAV link (outside the audio player) | `link_url`, `file_name`, `file_extension` |
+| `nd_outbound` | any other link to another site | `link_url`, `link_domain` |
+| `nd_section_nav` | a link from one section of this site to another (e.g. Drift → Field Guide) | `link_url`, `section_from`, `section_to` |
+| `nd_field_guide_nav` | a chapter link inside the Field Guide | `link_url`, `chapter` |
+| `nd_observatory_nav` | a link from one Observatory page to another | `link_url`, `observatory_area` |
+| `nd_contact_email` | the contact email link | (none beyond the common ones) |
+| `nd_audio_play` | the first play of each track on a page | `track_title`, `album` |
+| `nd_tarot_reading` | a Tarot Room reading is laid | `method` (`deal` or `choose`), `cards` |
+| `nd_tarot_card_open` | a card in a reading is opened | `position`, `card` |
+
+Every event also has `page_section` (the first part of the address, `threshold` for the front door), and the link events have `link_text` (the link's words, at most 100 characters) and `link_location` (`navigation`, `page` or `footer`).
+
+**To send them to Google Analytics** (done once, in tagmanager.google.com, container GTM-NVW5WT8J):
+
+1. Triggers → New → *Custom Event*, event name `^nd_` with **Use regex matching** ticked. Name it "Nola Drift events".
+2. Variables → New → *Data Layer Variable* for each parameter you want in reports (`link_url`, `link_domain`, `link_text`, `link_location`, `page_section`, `section_to`, `file_name`, `track_title`, `card`…).
+3. Tags → New → *Google Analytics: GA4 Event*, measurement ID as in the existing GA4 tag, event name `{{Event}}`, and add the parameters from step 2. Trigger: "Nola Drift events".
+4. Preview, click a few links on noladrift.com and confirm the events in Tag Assistant, then Submit.
+
+To track a new kind of link, add its address to `HOSTS` at the top of `track.js` and the event to this table. Other scripts can report a moment with `window.ndTrack('nd_something', { … })`.
+
+## What the site stores in the browser
+
+| What | Where | Why | How long |
+|---|---|---|---|
+| `nd_consent` cookie (`granted` or `denied`) | `.noladrift.com`, set by `consent.js` | remembers the privacy choice across noladrift.com, the Daily Drift and the hub | one year |
+| Google Analytics cookies (`_ga…`) | set by the GA4 tag inside GTM | counts visits, only when analytics storage is granted | Google's defaults; removed when someone declines |
+
+Nothing else: no localStorage, sessionStorage or IndexedDB, no accounts, no forms that send data anywhere. If a feature ever needs browser storage, add it to this table.
+
 ## Running the checks
 
 Each repository needs Node 18 or newer and nothing else installed, except for the browser checks.
@@ -82,7 +124,9 @@ Each repository needs Node 18 or newer and nothing else installed, except for th
 **noladrift.com**
 
 ```sh
-npm test                 # build + check: links, assets, metadata, counts, sitemap
+npm test                 # JS syntax + build + check: links, assets, metadata, counts, sitemap,
+                         #   accessibility basics, HTML structure, analytics tags
+npm run check:js         # just the JavaScript syntax check
 npm run check:browser    # every page in Chromium at 320/390/1440 px (after a build)
 npm run preview          # build and open http://localhost:8080
 ```

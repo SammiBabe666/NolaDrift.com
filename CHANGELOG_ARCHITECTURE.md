@@ -1,5 +1,30 @@
 # Architecture changelog
 
+## 2026-12-11 · Technical polish: events, accessibility, speed, automated checks
+
+No words, artwork, design, menus or addresses were changed. The Field Guide's text still matches the manuscript word for word.
+
+### NolaDrift.com
+
+| Change | Files | Effect |
+|---|---|---|
+| Click and listening events for Google Tag Manager: music, FX Mic Hub, Daily Drift, GitHub, downloads, section, Field Guide and Observatory navigation, the Tarot Room and the audio player. No personal data. | new `public/js/track.js`; `public/js/tarot.js`; `src/lib.mjs` (loaded next to `consent.js`) | GA4 can report what visitors do, once the GTM trigger and tag in `MAINTENANCE_GUIDE.md` are set up. |
+| The Observatory re-synced through the site layout. Its content is unchanged; it gains `track.js` and a fresh cache-buster for `consent.js`, which had been pointing at an older version. | `public/observatory/**` | |
+| Field Guide headings never skip a level (chapter VIII went from h2 straight to h4). Only the tags change; classes, looks and words stay. | `src/field-guide.mjs` | Screen-reader heading navigation works through the whole guide. |
+| The Tarot Room and Artist main photos load first instead of lazily, and phones get an 800-pixel copy of the Tarot deck photo (116 KB instead of 313 KB). `pic()` now offers a `-800` copy automatically wherever one exists. | `src/lib.mjs`, `src/pages.mjs`, new `public/images/tarot-deck-800.webp` and `.jpg` | Largest paint on a throttled phone: Tarot 4.9 s → 2.5 s, Artist 3.3 s → 2.3 s. |
+| The site check now also fails on: heading levels that skip, a page without exactly one `<main>`, buttons or links with no name, form fields with no label, iframes without a title, new-tab links without `rel="noopener"`, plain `http://` resources, container elements closed out of order, and a missing or doubled `track.js`. | `scripts/check.mjs` | |
+| JavaScript syntax check for every `.js`/`.mjs` file, now part of `npm test`. | new `scripts/check-js.mjs`; `package.json` | |
+| A Check workflow on every push and pull request: syntax, build, site check and the real-browser check at 320, 390 and 1440 px. It never publishes. | new `.github/workflows/check.yml` | Problems show as a red ✗ before anything goes live. |
+| Documented the events, the GTM setup for them, and everything the site stores in the browser. | `MAINTENANCE_GUIDE.md` | |
+
+### Verification performed
+
+- `npm test` passes: 31 JavaScript files, 103 pages, all links and assets resolve, counts agree, GTM once on each of 78 pages, Field Guide text identical to the manuscript.
+- The new checks were tested by planting each problem in a built page (and by undoing the heading fix): each one is reported.
+- `npm run check:browser` passes: 77 pages × 3 widths, no JavaScript errors, no sideways scrolling, one h1 each, visible focus.
+- Events: 14 browser tests click real links on the built site and read the dataLayer; every event arrives with the expected name and parameters, and the contact link reports no address. Whether GA4 receives them depends on the GTM setup above, which has not been done or tested.
+- Text contrast measured in Chromium on all 77 pages (text over solid colour; text over photographs can't be measured this way): no text below WCAG AA.
+
 ## 2026-12-09 · Audit and first round of fixes
 
 Full findings: `ARCHITECTURE_AUDIT.md`. No words, artwork, illustrations, animations or public addresses were changed.
