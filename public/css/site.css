@@ -514,6 +514,66 @@ main { display: block; outline: none; }
 .rd-ask { margin-top: 1.4rem !important; padding-top: 1rem; border-top: 1px solid var(--line); font-family: var(--f-serif); font-style: italic; color: var(--lavender); }
 .rd-whole { margin-top: 1.5rem; padding: 1.3rem 1.5rem; border: 1px dashed var(--line-2); font-family: var(--f-serif); font-size: 1.1rem; text-align: center; color: #ece8f2; }
 .rd-actions { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+
+/* ── Save your reading: the reading card panel (public/js/tarot-save.js) ── */
+.btn-relic { position: relative; padding-inline: 1.5rem; }
+.btn-relic::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-right: .6rem; vertical-align: .08em; border: 1px solid currentColor; transform: rotate(45deg); opacity: .7; }
+.relic { width: min(100% - 1.2rem, 46rem); max-height: calc(100dvh - 1.2rem); margin: auto; padding: clamp(1.3rem, 4vw, 2.4rem) clamp(1rem, 4vw, 2.4rem) clamp(1.4rem, 4vw, 2.2rem); overflow-y: auto; overscroll-behavior: contain;
+  color: var(--silver); text-align: center; border: 1px solid var(--line-2); border-radius: var(--r);
+  background: radial-gradient(110% 60% at 50% 0, rgba(58, 43, 86, .55), transparent 70%), var(--char); box-shadow: 0 30px 90px rgba(0, 0, 0, .7); }
+.relic::backdrop { background: rgba(9, 8, 12, .82); backdrop-filter: blur(3px); }
+.relic h2 { margin: .4rem 0 .6rem; font-family: var(--f-black); font-size: clamp(2rem, 1.5rem + 2.4vw, 2.9rem); }
+.relic-desc { max-width: 32rem; margin: 0 auto 1.4rem; font-family: var(--f-serif); font-size: 1.06rem; color: var(--silver); }
+.relic-x-form { position: sticky; top: 0; height: 0; display: flex; justify-content: flex-end; z-index: 2; }
+.relic-x { width: 2.75rem; height: 2.75rem; margin: -.6rem -.6rem 0 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--silver); background: rgba(22, 20, 27, .85); border: 1px solid var(--line-2); border-radius: 50%; }
+.relic-x:hover { color: #fff; border-color: var(--lavender); }
+.relic fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+.relic legend { margin: 0 auto .5rem; padding: 0; text-transform: uppercase; letter-spacing: .2em; font-size: .68rem; color: var(--lavender); }
+.relic-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .6rem; }
+.relic-which { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.relic-which[hidden] { display: none; }
+.relic-opt, .relic-chip { position: relative; display: flex; align-items: center; gap: .7rem; min-height: 3.2rem; padding: .7rem 1rem; text-align: left; cursor: pointer;
+  border: 1px solid var(--line-2); border-radius: var(--r); background: rgba(9, 8, 12, .45); transition: border-color .3s, background .3s; }
+.relic-chip { min-height: 2.75rem; padding: .4rem .9rem; }
+.relic-opt input, .relic-chip input { width: 1.15rem; height: 1.15rem; flex: none; margin: 0; accent-color: var(--lavender); }
+.relic-opt span { display: grid; gap: .1rem; }
+.relic-opt b { font-family: var(--f-serif); font-weight: 400; font-size: 1.08rem; color: #f1eef6; }
+.relic-opt small { font-size: .8rem; color: var(--silver-dim); }
+.relic-opt:has(input:checked), .relic-chip:has(input:checked) { border-color: var(--lavender); background: rgba(58, 43, 86, .45); }
+.relic-opt-archive:has(input:checked) { background: linear-gradient(160deg, rgba(185, 141, 85, .22), rgba(58, 43, 86, .3)); }
+.relic-opt:has(input:focus-visible), .relic-chip:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.relic-note { display: grid; gap: .4rem; margin: .4rem auto 1.3rem; max-width: 34rem; text-align: left; }
+.relic-note-q { font-family: var(--f-serif); font-style: italic; font-size: 1.1rem; color: #ece8f2; }
+.relic-note-q .mono { font-style: normal; margin-left: .3rem; }
+.relic-note textarea { width: 100%; min-height: 3.6rem; padding: .7rem .8rem; font: 1rem/1.5 var(--f-serif); color: #f1eef6; resize: vertical;
+  background: rgba(9, 8, 12, .6); border: 1px solid var(--line-2); border-radius: var(--r); }
+.relic-note textarea:focus { outline: 2px solid var(--lavender); outline-offset: 1px; }
+.relic-note small { text-transform: none; letter-spacing: .02em; }
+.relic-stage { position: relative; min-height: 12rem; display: grid; place-items: center; }
+.relic-wait { margin: 0; letter-spacing: .1em; }
+.relic-pages { display: flex; gap: 1rem; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding: .2rem .2rem 1rem; -webkit-overflow-scrolling: touch; }
+.relic-pages:empty { display: none; }
+.relic-pages li { flex: 0 0 min(100%, 22rem); scroll-snap-align: center; display: grid; gap: .5rem; justify-items: center; margin-inline: auto; }
+.relic-pages li:only-child { flex-basis: min(100%, 24rem); }
+.relic-pages img { width: 100%; height: auto; border: 1px solid var(--line-2); box-shadow: 0 18px 50px rgba(0, 0, 0, .55); -webkit-touch-callout: default; }
+.relic-status { min-height: 1.6em; margin: .6rem auto 0; max-width: 34rem; font-size: .92rem; color: var(--silver); }
+.relic-status.is-error { color: var(--crimson-lit); }
+.relic-hold { max-width: 34rem; margin: .8rem auto 0; padding: 1rem; border: 1px dashed var(--line-2); font-size: .95rem; }
+.relic-hold ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.relic-hold a { display: inline-block; padding: .5rem .2rem; }
+.relic-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.2rem; }
+.relic-actions .btn { min-height: 3rem; }
+.relic-actions [data-relic="save"] { flex: 1 1 100%; max-width: 24rem; min-height: 3.4rem; font-size: 1.02rem; }
+.relic-actions .btn[disabled] { opacity: .5; cursor: progress; }
+.relic-actions [hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .relic[open] { animation: relic-in .6s var(--ease) both; }
+  .relic-stage.is-revealed .relic-pages li { animation: relic-reveal 1.1s var(--ease) both; }
+  .relic-stage.is-revealed .relic-pages li:nth-child(2) { animation-delay: .12s; }
+  .relic-stage.is-revealed .relic-pages li:nth-child(n+3) { animation-delay: .22s; }
+  @keyframes relic-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes relic-reveal { from { opacity: 0; transform: perspective(900px) rotateX(10deg) translateY(18px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+}
 .small-print { font-size: .9rem; color: var(--silver-dim); }
 .small-print p + p { margin-top: .8rem; }
 
