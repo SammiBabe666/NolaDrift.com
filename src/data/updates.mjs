@@ -31,6 +31,13 @@ export const categories = {
 export const updates = [
   {
     date: '2026-12-12',
+    title: 'New demo: December 12 session mix',
+    text: 'A fresh session mix from December 12, a rough recording straight off the desk.',
+    category: 'music',
+    url: '/demos/',
+  },
+  {
+    date: '2026-12-12',
     title: 'My Workshop on the FX Mic Hub',
     text: 'Save, version and back up everything you make for the EP-2350 in one place, and every tool now checks your configurations with the new FX Stability Guard so they can\'t feed back or run away.',
     category: 'tools',
