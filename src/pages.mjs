@@ -139,8 +139,9 @@ const chapter = (id, c, more = '', after = '') => `<section class="band chapter 
   ${after ? `<div class="chapter-after">${after}</div>` : ''}
 </section>`;
 
-// Every demo is listed on /demos/; the Drift page links there with a button.
-const demoPlayer = (d) => audioPlayer({ title: d.title, cover: d.cover, tracks: [{ n: 1, title: d.title, audio: d.audio, time: d.time }] }, { compact: true });
+// Every demo is listed on /demos/ in one player (newest first, plays straight through);
+// the Drift page links there with a button.
+const demosPlayer = () => audioPlayer({ title: demosIntro.title, cover: '/images/nola-crown', tracks: demos.map((d, i) => ({ n: i + 1, title: d.title, audio: d.audio, time: d.time })) }, { compact: true });
 
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
@@ -427,12 +428,11 @@ function demosPage() {
     body: `
 ${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: esc(demosIntro.lede) })}
 <section class="band demo-list" aria-label="Demos, newest first">
-  ${demos.map((d) => `<article class="drift-demo demo-entry" id="${esc(d.slug)}" aria-labelledby="${esc(d.slug)}-h">
-    <p class="eyebrow mono">demo · ${esc(fmtDate(d.date))}</p>
-    <h2 id="${esc(d.slug)}-h" class="drift-demo-title">${esc(d.title)}</h2>
-    ${d.photoAlt ? `<figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>` : ''}
-    ${demoPlayer(d)}
-  </article>`).join('\n  ')}
+  <div class="drift-demo demo-player">${demosPlayer()}</div>
+  ${demos.filter((d) => d.photoAlt).map((d) => `<figure class="drift-demo drift-demo-photo" id="${esc(d.slug)}">
+    ${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}
+    <figcaption class="mono">${esc(d.title)} · ${esc(fmtDate(d.date))}</figcaption>
+  </figure>`).join('\n  ')}
 </section>
 <p class="band center"><a class="btn btn-ghost" href="${url('/drift/')}">Back home</a> <a class="btn btn-ghost" href="${url('/discography/')}">The finished releases →</a></p>`,
   };
