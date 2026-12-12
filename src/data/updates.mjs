@@ -35,6 +35,8 @@ export const updates = [
     text: 'A fresh session mix from December 12, a rough recording straight off the desk.',
     category: 'music',
     url: '/demos/',
+    image: '/images/demos/december-12-session-mix',
+    alt: 'The desk in the dark during the December 12 session: a sampler with medieval keycaps, a K.O. Sidekick stereo mixer with its screen glowing, the OP-XY lit up blue, and a small white pocket unit, with cables piled behind',
   },
   {
     date: '2026-12-12',
