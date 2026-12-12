@@ -116,15 +116,16 @@ export const drift = {
 };
 
 // ─────────────────────────────────────────────────────────────
-// DEMOS FROM THE DRIFT — rough recordings, all listed on /demos/.
+// DEMOS FROM THE DRIFT — rough recordings, all in one player on /demos/.
 // The Drift page links there with a "Demos from the drift" button
 // under the "Listen" and "Walk The Low Way" buttons.
 // To add one: put the MP3 in public/audio/, the photo in
 // public/images/demos/ (name.jpg + name.webp at 700×700, and
 // name-wide.jpg + name-wide.webp at 1200×900), then add an entry
-// at the TOP of the list below (newest first). No photo? Leave out
-// photoAlt and point cover at '/images/nola-crown': the entry then
-// shows just the player, with the crown as its art.
+// at the TOP of the list below (newest first): it becomes track 01
+// of the one player. Demos with a photo (photoAlt set) also show it
+// beneath the player. No photo? Leave out photoAlt and point cover
+// at '/images/nola-crown'.
 // ─────────────────────────────────────────────────────────────
 
 export const demosIntro = {

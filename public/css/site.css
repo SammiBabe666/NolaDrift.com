@@ -1151,6 +1151,8 @@ main { display: block; outline: none; }
 .drift-demo .nd-player { width: 100%; }
 .demo-list { display: grid; justify-items: center; gap: 1rem; }
 .demo-list .drift-demo:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.demo-list .drift-demo-photo { width: min(100%, 34rem); }
+.drift-demo-photo figcaption { margin-top: .7rem; line-height: 1.4; font-size: .8rem; color: var(--silver-dim); text-align: center; }
 
 /* ── Menu group: Explore the Drift ─────────────────────── */
 .nav-d > summary { list-style: none; }
