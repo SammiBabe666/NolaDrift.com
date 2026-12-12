@@ -49,6 +49,7 @@ export const nav = [
   { path: '/artist/', label: 'The Artist' },
   { path: '/sound/', label: 'The Sound' },
   { path: '/discography/', label: 'Discography' },
+  { path: '/demos/', label: 'Demos' },
   {
     id: 'explore',
     label: 'Explore the Drift',

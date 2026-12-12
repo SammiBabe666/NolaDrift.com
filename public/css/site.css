@@ -1292,3 +1292,4 @@ img.pixelated { image-rendering: pixelated; }
 .art-gallery { display: grid; gap: clamp(.8rem, 2vw, 1.2rem); margin-bottom: 1.6rem; }
 @media (min-width: 52rem) { .art-gallery-3 { grid-template-columns: repeat(3, 1fr); align-items: center; } }
 .gallery img.pixelated, .art-plate img.pixelated { image-rendering: pixelated; }
+.disc-demos .btn { margin-top: 1.6rem; }
