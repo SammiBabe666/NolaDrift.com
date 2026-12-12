@@ -53,6 +53,13 @@ export const updates = [
     url: 'https://daily.noladrift.com/',
   },
   {
+    date: '2026-12-11',
+    title: 'Dec 11 sound exploration',
+    text: 'A new rough recording in the demos: almost two minutes straight off the desk.',
+    category: 'music',
+    url: '/demos/#dec-11-sound-exploration',
+  },
+  {
     date: '2026-12-09',
     title: 'The Daily Drift moves to daily.noladrift.com',
     text: 'One omen and one experiment every day, from 999 of each, with a calendar of every past day, now at its own address.',

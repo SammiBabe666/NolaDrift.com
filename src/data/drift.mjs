@@ -122,7 +122,9 @@ export const drift = {
 // To add one: put the MP3 in public/audio/, the photo in
 // public/images/demos/ (name.jpg + name.webp at 700×700, and
 // name-wide.jpg + name-wide.webp at 1200×900), then add an entry
-// at the TOP of the list below (newest first).
+// at the TOP of the list below (newest first). No photo? Leave out
+// photoAlt and point cover at '/images/nola-crown': the entry then
+// shows just the player, with the crown as its art.
 // ─────────────────────────────────────────────────────────────
 
 export const demosIntro = {
@@ -132,6 +134,14 @@ export const demosIntro = {
 };
 
 export const demos = [
+  {
+    slug: 'dec-11-sound-exploration',
+    title: 'Dec 11 sound exploration',
+    date: '2026-12-11',
+    audio: '/audio/dec-11-sound-exploration.mp3',
+    time: '1:46',
+    cover: '/images/nola-crown',
+  },
   {
     slug: 'december-8th-improv-session',
     title: 'December 8th improv session',

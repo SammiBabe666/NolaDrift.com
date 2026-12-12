@@ -430,7 +430,7 @@ ${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: es
   ${demos.map((d) => `<article class="drift-demo demo-entry" id="${esc(d.slug)}" aria-labelledby="${esc(d.slug)}-h">
     <p class="eyebrow mono">demo · ${esc(fmtDate(d.date))}</p>
     <h2 id="${esc(d.slug)}-h" class="drift-demo-title">${esc(d.title)}</h2>
-    <figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>
+    ${d.photoAlt ? `<figure class="drift-demo-photo">${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}</figure>` : ''}
     ${demoPlayer(d)}
   </article>`).join('\n  ')}
 </section>
