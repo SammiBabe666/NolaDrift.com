@@ -136,6 +136,14 @@ export const demosIntro = {
 
 export const demos = [
   {
+    slug: 'december-12-session-mix',
+    title: 'December 12 session mix',
+    date: '2026-12-12',
+    audio: '/audio/december-12-session-mix.mp3',
+    time: '1:28',
+    cover: '/images/nola-crown',
+  },
+  {
     slug: 'dec-11-sound-experiment',
     title: 'Dec 11 sound experiment',
     date: '2026-12-11',
