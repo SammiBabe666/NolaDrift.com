@@ -54,10 +54,10 @@ export const updates = [
   },
   {
     date: '2026-12-11',
-    title: 'Dec 11 sound exploration',
-    text: 'A new rough recording in the demos: almost two minutes straight off the desk.',
+    title: 'Two new demos from December 11',
+    text: 'A sound exploration and a sound experiment, both rough recordings straight off the desk.',
     category: 'music',
-    url: '/demos/#dec-11-sound-exploration',
+    url: '/demos/',
   },
   {
     date: '2026-12-09',
