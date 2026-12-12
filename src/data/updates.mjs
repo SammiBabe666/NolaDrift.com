@@ -30,6 +30,13 @@ export const categories = {
 
 export const updates = [
   {
+    date: '2026-12-12',
+    title: 'My Workshop on the FX Mic Hub',
+    text: 'Save, version and back up everything you make for the EP-2350 in one place, and every tool now checks your configurations with the new FX Stability Guard so they can\'t feed back or run away.',
+    category: 'tools',
+    url: 'https://fx.noladrift.com/workshop.html',
+  },
+  {
     date: '2026-12-10',
     title: 'The Observatory',
     text: 'A living map of the Drift: the instruments, experiments, ideas and archives, and the threads between them. Follow a star and see where it leads.',
