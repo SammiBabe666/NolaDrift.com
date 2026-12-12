@@ -18,7 +18,7 @@ import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice,
+  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -73,6 +73,7 @@ function gateway() {
     body: `<div class="grain" aria-hidden="true"></div>
 <main class="gate" id="main">
   <header class="gate-crest">
+    ${sigil('watcher', 'sigil gate-sigil')}
     <h1><img src="${url('/images/nola-logo-silver-450.png')}" alt="Nola Drift" width="450" height="285"></h1>
     <p class="mono">${esc(site.epithet)} · ${esc(site.location)}</p>
   </header>
@@ -123,7 +124,7 @@ function gateway() {
 
   ${whatsNew(3)}
 
-  <p class="gate-foot mono">one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
+  <p class="gate-foot mono"><span class="gate-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</span>one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
 </main>`,
   };
 }
@@ -247,7 +248,7 @@ function artistPage() {
     description: 'Nola Drift is not a character. She is another expression of the real woman behind the music: goth at heart, endlessly curious, still becoming.',
     jsonld: [artistLD()],
     body: `
-${pageHero({ eyebrow: 'i · the artist', title: 'Not a mask. A mirror.', lede: esc(artist.notACharacter) })}
+${pageHero({ eyebrow: 'i · the artist', mark: 'radiant', title: 'Not a mask. A mirror.', lede: esc(artist.notACharacter) })}
 <section class="band artist-story">
   <figure class="diptych single">
     <div class="portrait-frame">${pic({ src: '/images/nola-split', alt: 'One face split down the middle: on the left the artist bare-faced in cat-eye glasses, on the right Nola Drift in white face paint, black lips, dark streaks and a knit cap', w: 860, h: 1147 })}</div>
@@ -366,7 +367,7 @@ function sound() {
     title: 'The Sound',
     description: 'Haunted comfort music: witch house, dark ambient, experimental electronic and ritual-inspired soundscapes by Nola Drift.',
     body: `
-${pageHero({ eyebrow: 'iii · the sound', title: 'Haunted comfort', lede: 'Dark music that holds you instead of hurting you. Static and breath, cathedrals and fields, ritual and rest.' })}
+${pageHero({ eyebrow: 'iii · the sound', mark: 'descent', title: 'Haunted comfort', lede: 'Dark music that holds you instead of hurting you. Static and breath, cathedrals and fields, ritual and rest.' })}
 <section class="band split">
   <div class="prose">
     <p class="lede">“I’m not interested in chasing trends or proving how much I know. I’m interested in making things that feel something.”</p>
@@ -402,7 +403,7 @@ function altar() {
     title: 'The Altar — Instruments',
     description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4.',
     body: `
-${pageHero({ eyebrow: 'iv · the altar', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
+${pageHero({ eyebrow: 'iv · the altar', mark: 'vessel', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
@@ -451,7 +452,7 @@ function discography() {
     description: 'Every Nola Drift release, with listening links, track listings and Bandcamp players.',
     jsonld: [artistLD(), ...releases.map(albumLD)],
     body: `
-${pageHero({ eyebrow: 'v · discography', title: 'The archive of sound', lede: 'Every release, newest first.' })}
+${pageHero({ eyebrow: 'v · discography', mark: 'watcher', title: 'The archive of sound', lede: 'Every release, newest first.' })}
 <section class="band"><div class="release-grid big">${releases.map(releaseCard).join('')}</div></section>
 <section class="band center disc-demos">${heading({ eyebrow: 'off the desk', title: 'Demos from the drift', cls: 'center' })}<p>Rough recordings, improvisations and sketches, unpolished and caught as they happened.</p><a class="btn btn-ghost" href="${url('/demos/')}">Listen to the demos →</a></section>
 <section class="band center">${heading({ eyebrow: 'everywhere', title: 'Listen wherever you are', cls: 'center' })}<ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul></section>`,
@@ -521,7 +522,7 @@ function workshop() {
     title: 'The Workshop',
     description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
-${pageHero({ eyebrow: 'vi · the workshop', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
+${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
   <ol>
     <li><a href="#fx-hub"><span class="mono">i</span> FX Mic Hub</a></li>
@@ -606,7 +607,7 @@ function tarot() {
     description: 'Draw a three-card Past, Present and Future reading from the Tarot Oracle by Nola Drift, after A. E. Waite and the Rider-Waite-Smith deck.',
     bodyClass: 'tarot-body',
     body: `
-${pageHero({ eyebrow: 'vii · the tarot room', title: 'Draw three cards', lede: `Past, present, future. Three cards from the full ${tarotStats.cards ? `${tarotStats.cards}-card ` : ''}deck, read in the voice of the Tarot Oracle.` })}
+${pageHero({ eyebrow: 'vii · the tarot room', mark: 'watcher', title: 'Draw three cards', lede: `Past, present, future. Three cards from the full ${tarotStats.cards ? `${tarotStats.cards}-card ` : ''}deck, read in the voice of the Tarot Oracle.` })}
 <figure class="spread-photo">${pic({ src: '/images/tarot-deck', alt: 'A whole Rider-Waite-Smith deck scattered face up across a dark sheet: knights, pages, kings, the Star, Temperance, Justice and more', w: 1600, h: 900 })}</figure>
 <section class="band tarot-room" data-deck="${url('/data/tarot.json')}" data-img="${url('/images/tarot/')}" data-signature="${url('/images/nola-drift-blackletter.png')}" data-share="${abs('/tarot/')}">
   <div class="tarot-controls">
@@ -652,7 +653,7 @@ function archive() {
     title: 'The Archive',
     description: 'Videos, experiments, writing, development projects and community work from Nola Drift.',
     body: `
-${pageHero({ eyebrow: 'viii · the archive', title: 'Everything left behind on purpose', lede: 'A growing shelf of videos, experiments, writing and tools.' })}
+${pageHero({ eyebrow: 'viii · the archive', mark: 'vessel', title: 'Everything left behind on purpose', lede: 'A growing shelf of videos, experiments, writing and tools.' })}
 <section class="band" aria-labelledby="vid-h">
   ${heading({ eyebrow: 'youtube · @noladrift666', title: esc(v.videoId ? v.title : 'Videos'), id: 'vid-h' })}
   ${
@@ -691,7 +692,7 @@ function contactPage() {
     title: 'Contact',
     description: 'Contact Nola Drift for bookings, collaborations, press, creative projects and general inquiries.',
     body: `
-${pageHero({ eyebrow: 'ix · contact', title: 'Send a signal', lede: 'For bookings, collaborations, press and everything in between.' })}
+${pageHero({ eyebrow: 'ix · contact', mark: 'radiant', title: 'Send a signal', lede: 'For bookings, collaborations, press and everything in between.' })}
 <section class="band narrow">${emailBlock()}</section>
 <section class="band contact-grid">${contact.categories
   .map((c) => `<article class="contact-card"><h2>${esc(c.label)}</h2><p>${esc(c.text)}</p>${contact.email ? `<a class="text-link" href="mailto:${esc(contact.email)}?subject=${encodeURIComponent(c.label + ' — Nola Drift')}">Write about ${esc(c.label.toLowerCase())} →</a>` : ''}</article>`)
@@ -750,7 +751,7 @@ function notFound() {
     noSitemap: true,
     noindex: true,
     head: `<script>(function(){var b=${JSON.stringify(env.base)},p=location.pathname;if(p.indexOf(b)===0)p=p.slice(b.length);var d=${JSON.stringify(LEGACY_DIRS)},f=${JSON.stringify(LEGACY_PAGES)},first=p.split('/')[0];if(d.indexOf(first)>-1||f.indexOf(p)>-1||/\\.zip$/i.test(p)){location.replace(${JSON.stringify(hub.url)}+p+location.search+location.hash)}})()</script>`,
-    body: `${pageHero({ eyebrow: '404 · lost in the static', title: 'This page drifted away', lede: 'Whatever was here has moved, or was never here at all. The way back is always open.' })}
+    body: `${pageHero({ eyebrow: '404 · lost in the static', title: 'This page drifted away', motif: 'sigil', mark: false, lede: 'Whatever was here has moved, or was never here at all. The way back is always open.' })}
 <p class="band center"><a class="btn" href="${url('/drift/')}">Return home</a> <a class="btn btn-ghost" href="${url('/')}">Back to the threshold</a> ${ext(hub.url, 'Looking for the FX Mic Hub?', 'btn btn-ghost')}</p>`,
   };
 }

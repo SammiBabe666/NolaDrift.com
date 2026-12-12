@@ -1,6 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    NOLA DRIFT — design system
    Palette, type and motion live in the :root tokens below.
+   Motifs: the moth and the four sigils (see "The sigils" near the end,
+   and "Design language" in MAINTENANCE_GUIDE.md).
    ═══════════════════════════════════════════════════════════ */
 
 @font-face { font-family: "Grenze Gotisch"; src: url("../fonts/grenze-gotisch.woff") format("woff"); font-weight: 100 900; font-display: swap; }
@@ -1293,3 +1295,29 @@ img.pixelated { image-rendering: pixelated; }
 @media (min-width: 52rem) { .art-gallery-3 { grid-template-columns: repeat(3, 1fr); align-items: center; } }
 .gallery img.pixelated, .art-plate img.pixelated { image-rendering: pixelated; }
 .disc-demos .btn { margin-top: 1.6rem; }
+
+/* ── The sigils ───────────────────────────────────────────
+   Four hand-drawn marks by the artist (src/sigils.mjs), drawn with sigil() in lib.mjs.
+   They sit beside the moth as the site's second motif: quiet, silver or lavender,
+   never bright, never animated faster than a breath. Always decorative (aria-hidden). */
+.sigil { display: block; flex: none; width: auto; fill: currentColor; color: var(--silver-dim); }
+/* behind every page title: very faint, large, still */
+.page-hero > * { position: relative; }
+.page-hero > .hero-sigil { position: absolute; left: 50%; top: 50%; height: min(36rem, 115%); max-width: none; transform: translate(-50%, -50%); color: var(--lavender); opacity: .065; pointer-events: none; filter: blur(.3px); }
+/* in place of the moth (404) */
+.hero-mark { height: 6.5rem; margin: 0 auto 1.4rem; color: var(--lavender); opacity: .8; animation: sigil-breathe 6s ease-in-out infinite; }
+@keyframes sigil-breathe { 0%,100% { opacity: .55; filter: drop-shadow(0 0 0 rgba(179,166,201,0)); } 50% { opacity: .9; filter: drop-shadow(0 0 12px rgba(179,166,201,.45)); } }
+/* the threshold crest: the Watcher above the wordmark */
+.gate-sigil { height: 3.2rem; margin: 0 auto .7rem; color: var(--silver); opacity: .7; filter: drop-shadow(0 0 10px rgba(179,166,201,.35)); }
+@media (min-width: 52rem) and (max-height: 40rem) { .gate-sigil { height: 1.8rem; margin-bottom: .4rem; } }
+/* a row of seals: the four sigils (and on inner pages, the moth at the centre) */
+.footer-seals, .gate-seals { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 1.8rem); }
+.footer-seals { margin-bottom: 1.4rem; }
+.footer-seals .seal { height: 2.6rem; opacity: .62; }
+.footer-seals .footer-moth .moth { margin: 0 .4rem; }
+.gate-seals { margin: .3rem 0 .9rem; }
+.gate-seals .seal { height: 2.3rem; opacity: .55; }
+.seal { transition: opacity .8s var(--ease), color .8s var(--ease); }
+.footer:hover .seal, .gate-foot:hover .seal { opacity: .75; color: var(--lavender); }
+@media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; opacity: .8; } }
+@media print { .hero-sigil { display: none; } }

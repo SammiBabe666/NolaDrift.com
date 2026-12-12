@@ -38,6 +38,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 | The Low Way (her own text) | `src/content/the-low-way.html` |
 | The Low Way · Parts IX–XV, the three foundations | `src/content/the-low-way-expansion.html` |
 | Colours, fonts, layout | `public/css/site.css` (tokens at the top) |
+| The sigils (her four hand-drawn marks) and where they appear | `src/sigils.mjs`, `public/images/sigils/` (see *Design language* in `MAINTENANCE_GUIDE.md`) |
 
 ### Add a new release
 

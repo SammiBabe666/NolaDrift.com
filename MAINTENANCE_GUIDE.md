@@ -60,6 +60,33 @@ The sitemap, sharing tags and structured data come automatically. The check fail
 - To publish changes made there: clone it next to this repo (`../Nola-Drift-Observatory-`), pull, then run `npm run sync-observatory` here. It builds the Observatory through this site's own layout (`src/lib.mjs`), so its header, menu and footer always match, and copies the result into `public/observatory/`. Then `npm test`, commit and push.
 - Its pages are added to `sitemap.xml` automatically from `public/observatory/data/routes.json`.
 
+## Design language
+
+The look of noladrift.com rests on a few things that repeat everywhere. Keep new pages inside them.
+
+- **Colour:** near-black (`--void`), charcoal, deep midnight violet, muted silver text, desaturated lavender for links and glows, dark crimson for accents. The tokens are at the top of `public/css/site.css`. The hub's orange (`--signal`) only belongs to the machines.
+- **Type:** Grenze Gotisch (blackletter) for the wordmark and display moments, IM Fell for headings and her words, monospace in lowercase with wide spacing for small labels, the system sans for reading text.
+- **Texture:** the film grain over every page, soft violet and midnight-blue gradients, thin silver lines (`--line`), slow easing (`--ease`).
+- **The moth:** the first motif. It marks the way to the Daily Drift on the threshold and sits above page titles and in the footer.
+- **The sigils:** the second motif. Four hand-drawn marks by Nola Drift, traced from her ink and pencil drawings:
+
+  | Sigil | Name in code | The drawing |
+  |---|---|---|
+  | The Radiant Eye | `radiant` | a small eye within a crescent, crowned by a beaded staff and ringed by rays |
+  | The Descent | `descent` | a crescent on a staff, a rising triangle and a downward triangle, with four forked marks |
+  | The Vessel | `vessel` | a crescent cup holding a small triangle, a staff that breaks into a star and runs long below |
+  | The Watcher | `watcher` | a thorned inverted triangle crossed by a staff, with an open eye at its heart |
+
+  **Where they are now:**
+  - The threshold: the Watcher above the wordmark, and all four in a row at the foot of the page.
+  - Every page title: one sigil stands very faintly behind it (`pageHero({ …, mark: 'descent' })`; leave `mark` out and one is picked from the page, or `mark: false` for none).
+  - The footer of every page: two sigils either side of the moth.
+  - The 404 page: the Watcher in place of the moth, slowly breathing.
+
+  **How to use them:** in a page template, `sigil('watcher', 'sigil my-class')` from `src/lib.mjs`. They draw in `currentColor`, so colour them with CSS (`--silver-dim`, `--silver` or `--lavender`). Keep them quiet: never bright, never crimson or orange, never moving faster than a slow breath, and always decorative (the helper marks them `aria-hidden`), so never the only way something is said. Their styles are in the "The sigils" section near the end of `site.css`.
+
+  **Files:** `public/images/sigils/` holds each sigil as its own SVG (black on transparent, for print, merch or the press kit) and `sigils.svg`, the one sprite the pages draw from. Names and descriptions live in `src/sigils.mjs`. To add a new sigil: trace it to a single filled path, add its `<symbol id="sigil-NAME">` to `sigils.svg`, its own `NAME.svg`, and an entry in `src/sigils.mjs`.
+
 ## Google Tag Manager (required on every page)
 
 **Every new Nola Drift webpage must include the existing Google Tag Manager container `GTM-NVW5WT8J`. No new page is published without it.** Use that one container everywhere. Never create another container, add a second copy, or add a direct Google Analytics (`gtag.js`) tag: Analytics is configured inside the container.
