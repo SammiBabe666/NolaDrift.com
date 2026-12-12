@@ -10,6 +10,7 @@ import { createHash } from 'node:crypto';
 const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
 import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
+import { SIGILS } from './sigils.mjs';
 
 // Set by build.mjs from the environment.
 export const env = {
@@ -62,6 +63,17 @@ export const fmtDate = (iso) =>
 
 // ── Icons & motifs (original artwork) ────────────────────────
 export const moth = (cls = 'moth') => `<svg class="${cls}" viewBox="0 0 120 80" aria-hidden="true" focusable="false"><use href="#moth"/></svg>`;
+
+// The sigils: her four hand-drawn marks (src/sigils.mjs), drawn in currentColor from one
+// shared sprite file. Always decorative: aria-hidden, never the only way to say something.
+export const sigil = (name, cls = 'sigil') => {
+  const g = SIGILS[name];
+  if (!g) throw new Error(`Unknown sigil "${name}"`);
+  return `<svg class="${cls} sigil-${name}" viewBox="${g.viewBox}" aria-hidden="true" focusable="false"><use href="${url('/images/sigils/sigils.svg')}?v=${ver('/images/sigils/sigils.svg')}#sigil-${name}"/></svg>`;
+};
+export const SIGIL_NAMES = Object.keys(SIGILS);
+// The same page always gets the same sigil (picked from its address), so it feels placed.
+export const sigilFor = (path = '/') => SIGIL_NAMES[[...path].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % SIGIL_NAMES.length];
 
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -225,7 +237,7 @@ function header(p) {
 function footer() {
   const soc = links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('');
   return `<footer class="footer">
-  <div class="footer-moth">${moth()}</div>
+  <div class="footer-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}<span class="footer-moth">${moth()}</span>${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</div>
   <p class="footer-motto">Darkness does not have to make you cruel.</p>
   <ul class="footer-links" aria-label="Elsewhere">${soc}<li>${ext(hub.url, 'FX Mic Hub')}</li></ul>
   <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a> · <a href="#" data-consent-open>privacy choices</a></p>
@@ -269,8 +281,10 @@ ${p.scripts || ''}
 export const heading = ({ eyebrow, title, lede, level = 2, id, cls = '' }) =>
   `<header class="sec-head ${cls}">${eyebrow ? `<p class="eyebrow mono">${esc(eyebrow)}</p>` : ''}<h${level}${id ? ` id="${id}"` : ''}>${title}</h${level}>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
 
-export const pageHero = ({ eyebrow, title, lede, motif = true }) =>
-  `<section class="page-hero">${motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</section>`;
+// `mark`: a sigil name to stand faintly behind the title (default: one picked from the page),
+// or false for none. `motif`: the moth above the eyebrow.
+export const pageHero = ({ eyebrow, title, lede, motif = true, mark, path }) =>
+  `<section class="page-hero">${mark === false ? '' : sigil(mark || sigilFor(path || eyebrow), 'sigil hero-sigil')}${motif === 'sigil' ? sigil('watcher', 'sigil hero-mark') : motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</section>`;
 
 // Responsive image: `src` without extension expects .webp + .jpg siblings.
 export const pic = ({ src, alt, w, h, cls = '', eager = false, sizes }) => {
