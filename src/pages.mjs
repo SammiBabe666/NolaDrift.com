@@ -451,6 +451,7 @@ function discography() {
     body: `
 ${pageHero({ eyebrow: 'v · discography', title: 'The archive of sound', lede: 'Every release, newest first.' })}
 <section class="band"><div class="release-grid big">${releases.map(releaseCard).join('')}</div></section>
+<section class="band center disc-demos">${heading({ eyebrow: 'off the desk', title: 'Demos from the drift', cls: 'center' })}<p>Rough recordings, improvisations and sketches, unpolished and caught as they happened.</p><a class="btn btn-ghost" href="${url('/demos/')}">Listen to the demos →</a></section>
 <section class="band center">${heading({ eyebrow: 'everywhere', title: 'Listen wherever you are', cls: 'center' })}<ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul></section>`,
   };
 }
