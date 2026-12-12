@@ -141,7 +141,8 @@ export const demos = [
     date: '2026-12-12',
     audio: '/audio/december-12-session-mix.mp3',
     time: '1:28',
-    cover: '/images/nola-crown',
+    cover: '/images/demos/december-12-session-mix',
+    photoAlt: 'The desk in the dark during the December 12 session: a sampler with medieval keycaps, a K.O. Sidekick stereo mixer with its screen glowing, the OP-XY lit up blue, and a small white pocket unit, with cables piled behind',
   },
   {
     slug: 'dec-11-sound-experiment',

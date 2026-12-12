@@ -424,6 +424,8 @@ function demosPage() {
     sources: ['src/data/drift.mjs', 'public/audio'],
     title: 'Demos from the drift',
     description: 'Rough recordings, improvisations and sketches from Nola Drift, straight off the desk.',
+    // Share preview: the photo from the newest demo that has one.
+    ...(() => { const d = demos.find((x) => x.photoAlt); return d ? { image: d.cover + '-wide.jpg', imageAlt: d.photoAlt } : {}; })(),
     jsonld: [artistLD()],
     body: `
 ${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: esc(demosIntro.lede) })}
