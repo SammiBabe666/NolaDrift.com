@@ -11,6 +11,7 @@ const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new U
 import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
 import { SIGILS } from './sigils.mjs';
+import { GLYPH_COUNT } from './glyphs.mjs';
 
 // Set by build.mjs from the environment.
 export const env = {
@@ -74,6 +75,41 @@ export const sigil = (name, cls = 'sigil') => {
 export const SIGIL_NAMES = Object.keys(SIGILS);
 // The same page always gets the same sigil (picked from its address), so it feels placed.
 export const sigilFor = (path = '/') => SIGIL_NAMES[[...path].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % SIGIL_NAMES.length];
+
+// The glyphs: her hand-drawn script (src/glyphs.mjs), the third motif. Drawn in currentColor
+// from one shared sprite file; always decorative (aria-hidden), they spell nothing.
+const GLYPH_SPRITE = '/images/glyphs/glyphs.svg';
+export const glyph = (n, cls = 'glyph', style = '') => {
+  const i = ((Math.round(n) - 1) % GLYPH_COUNT + GLYPH_COUNT) % GLYPH_COUNT + 1;
+  return `<svg class="${cls}" viewBox="0 0 100 100"${style ? ` style="${style}"` : ''} aria-hidden="true" focusable="false"><use href="${url(GLYPH_SPRITE)}?v=${ver(GLYPH_SPRITE)}#glyph-${String(i).padStart(2, '0')}"/></svg>`;
+};
+// A steady random sequence from a word (a page address), so each page always gets the
+// same glyphs in the same places: placed, not shuffled on every visit.
+const seeded = (seed = '') => {
+  let a = [...String(seed)].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 2654435761) >>> 0, 0x9e3779b9);
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+};
+export const glyphFor = (word = '') => Math.floor(seeded('one' + word)() * GLYPH_COUNT) + 1;
+const pickGlyphs = (rnd, count) => { const pool = Array.from({ length: GLYPH_COUNT }, (_, i) => i + 1); return Array.from({ length: count }, () => pool.splice(Math.floor(rnd() * pool.length), 1)[0]); };
+// An inscription: a short line of glyphs, like a line of her script (no glyph repeats).
+export const glyphLine = (seed, count = 7, cls = 'glyph-line') =>
+  `<div class="${cls}" aria-hidden="true">${pickGlyphs(seeded('line' + seed), count).map((n) => glyph(n, 'glyph')).join('')}</div>`;
+// The drift of glyphs: a still, very faint scatter of her script behind every page,
+// mostly in the margins either side of the reading column, slowly surfacing and fading.
+export const glyphField = (seed, count = 18) => {
+  const rnd = seeded('field' + seed);
+  const marks = pickGlyphs(rnd, count).map((n, i) => {
+    const stray = i % 6 === 5; // one in six may wander in from the margins
+    const side = i % 2 ? 1 : 0;
+    const x = stray ? 14 + rnd() * 72 : side ? 89 + rnd() * 8 : 1.5 + rnd() * 8;
+    const y = ((i + rnd() * 0.85) / count) * 100;
+    const size = (1.5 + rnd() * 2.3).toFixed(2);
+    const turn = Math.round(rnd() * 24 - 12);
+    const delay = (-rnd() * 24).toFixed(1);
+    return glyph(n, `glyph drift-glyph${stray ? ' is-stray' : ''}`, `left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${size}rem;--r:${turn}deg;--d:${delay}s`);
+  });
+  return `<div class="glyph-field" aria-hidden="true">${marks.join('')}</div>`;
+};
 
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <defs>
@@ -234,9 +270,10 @@ function header(p) {
 </header>`;
 }
 
-function footer() {
+function footer(p = {}) {
   const soc = links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('');
   return `<footer class="footer">
+  ${glyphLine('footer' + (p.path || ''), 11, 'glyph-line footer-glyphs')}
   <div class="footer-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}<span class="footer-moth">${moth()}</span>${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</div>
   <p class="footer-motto">Darkness does not have to make you cruel.</p>
   <ul class="footer-links" aria-label="Elsewhere">${soc}<li>${ext(hub.url, 'FX Mic Hub')}</li></ul>
@@ -252,11 +289,12 @@ export function layout(p) {
 ${gtmBody()}
 ${sprite}
 <div class="grain" aria-hidden="true"></div>
+${glyphField(p.path)}
 ${header(p)}
 <main id="main" tabindex="-1">
 ${p.body}
 </main>
-${footer()}
+${footer(p)}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>
 ${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
 ${p.scripts || ''}
@@ -279,12 +317,12 @@ ${p.scripts || ''}
 
 // ── Components ───────────────────────────────────────────────
 export const heading = ({ eyebrow, title, lede, level = 2, id, cls = '' }) =>
-  `<header class="sec-head ${cls}">${eyebrow ? `<p class="eyebrow mono">${esc(eyebrow)}</p>` : ''}<h${level}${id ? ` id="${id}"` : ''}>${title}</h${level}>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
+  `<header class="sec-head ${cls}">${eyebrow ? `<p class="eyebrow mono">${glyph(glyphFor(eyebrow), 'glyph eyebrow-glyph')}${esc(eyebrow)}</p>` : ''}<h${level}${id ? ` id="${id}"` : ''}>${title}</h${level}>${lede ? `<p class="lede">${lede}</p>` : ''}</header>`;
 
 // `mark`: a sigil name to stand faintly behind the title (default: one picked from the page),
 // or false for none. `motif`: the moth above the eyebrow.
 export const pageHero = ({ eyebrow, title, lede, motif = true, mark, path }) =>
-  `<section class="page-hero">${mark === false ? '' : sigil(mark || sigilFor(path || eyebrow), 'sigil hero-sigil')}${motif === 'sigil' ? sigil('watcher', 'sigil hero-mark') : motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</section>`;
+  `<section class="page-hero">${mark === false ? '' : sigil(mark || sigilFor(path || eyebrow), 'sigil hero-sigil')}${motif === 'sigil' ? sigil('watcher', 'sigil hero-mark') : motif ? moth('moth hero-moth') : ''}<p class="eyebrow mono">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}${glyphLine(path || eyebrow, 7, 'glyph-line hero-glyphs')}</section>`;
 
 // Responsive image: `src` without extension expects .webp + .jpg siblings.
 export const pic = ({ src, alt, w, h, cls = '', eager = false, sizes }) => {

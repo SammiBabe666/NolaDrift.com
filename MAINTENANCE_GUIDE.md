@@ -87,6 +87,26 @@ The look of noladrift.com rests on a few things that repeat everywhere. Keep new
 
   **Files:** `public/images/sigils/` holds each sigil as its own SVG (black on transparent, for print, merch or the press kit) and `sigils.svg`, the one sprite the pages draw from. Names and descriptions live in `src/sigils.mjs`. To add a new sigil: trace it to a single filled path, add its `<symbol id="sigil-NAME">` to `sigils.svg`, its own `NAME.svg`, and an entry in `src/sigils.mjs`.
 
+- **The glyphs:** the third motif. Nola Drift's hand-drawn script: 52 invented characters, written one to a square on a sheet of graph paper in ink and traced to vectors. They are not an alphabet and spell nothing. They work as texture and inscription, the feeling of a language just out of reach.
+
+  **Where they are now:**
+  - Behind every page, the threshold included: a still, very faint scatter of glyphs (the drift), mostly in the margins either side of the reading column, slowly surfacing and fading. On the threshold it rests on the edges of the two doors.
+  - Under every page title: a line of seven glyphs, an inscription.
+  - Beside every section's small label (the eyebrow above a section heading): one glyph.
+  - The footer of every page: a line of eleven glyphs above the seals. The threshold foot: a line of nine.
+
+  Each page always gets the same glyphs in the same places (picked from its address), so they feel placed, not shuffled.
+
+  **How to use them:** in a page template, from `src/lib.mjs`:
+  - `glyph(7, 'glyph my-class')`: one glyph, by number (1 to 52).
+  - `glyphLine(seed, count, 'glyph-line my-class')`: an inscription of `count` different glyphs, chosen by `seed` (use the page's address).
+  - `glyphField(seed, count)`: the drift. `layout()` already adds it to every page; only bare pages need it by hand.
+  - `glyphFor(word)`: a glyph number picked from a word.
+
+  They draw in `currentColor`, like the sigils, and follow the same rules: quiet, silver or lavender at low opacity, never moving faster than a slow breath, always decorative (`aria-hidden`), never the only way something is said. They stand still for visitors who ask for reduced motion and are left out of print. Their styles are in "The glyphs" section at the end of `site.css`.
+
+  **Files:** `public/images/glyphs/` holds `glyphs.svg` (the one sprite the pages draw from, `#glyph-01` … `#glyph-52`), each glyph as its own SVG (`glyph-01.svg` …, black on transparent, for print, merch or the press kit) and `glyphs-sheet.svg` with all 52 together. Every glyph sits in a 100 × 100 square at the size it was written, so they line up like letters. To add glyphs: trace each to a filled path in a 100 × 100 square, add its `<symbol id="glyph-NN">` to `glyphs.svg` and its own file, and raise `GLYPH_COUNT` in `src/glyphs.mjs`.
+
 ## Google Tag Manager (required on every page)
 
 **Every new Nola Drift webpage must include the existing Google Tag Manager container `GTM-NVW5WT8J`. No new page is published without it.** Use that one container everywhere. Never create another container, add a second copy, or add a direct Google Analytics (`gtag.js`) tag: Analytics is configured inside the container.
