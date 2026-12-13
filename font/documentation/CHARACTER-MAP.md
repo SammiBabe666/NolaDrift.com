@@ -1,4 +1,4 @@
-# Drift Glyphs — character map (v1.0.0)
+# Drift Glyphs — character map (v1.1.0)
 
 Type the key and the font draws the glyph. Upper- and lowercase letters share one glyph.
 Every glyph also has its own code point in the Unicode Private Use Area; that is how
@@ -57,5 +57,5 @@ alternate forms and ceremonial marks are reached, and how glyph text is copied a
 | — | the seal (`dg-seal`) | U+E02F | DG-0105 | — |
 | — | the pause (`dg-pause`) | U+E030 | DG-0516 | — |
 
-Also mapped, so typed text keeps working: ‘ ’ → the apostrophe glyph, “ ” → the quotation mark glyph, ‐ ‑ → the hyphen glyph.
+Also mapped, so typed text keeps working: ‘ ’ → the apostrophe glyph, “ ” → the quotation mark glyph, ‐ ‑ → the hyphen glyph, — (long dash) → the pause mark.
 Every other character has no glyph and falls back to your app’s ordinary font: nothing is ever drawn with a look-alike.

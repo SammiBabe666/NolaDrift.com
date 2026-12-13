@@ -30,6 +30,27 @@ export const categories = {
 
 export const updates = [
   {
+    date: '2026-12-13',
+    title: 'The Low Way: The Parallel Manuscript',
+    text: 'One philosophy, two written forms. Read The Low Way in English, in Drift Glyphs, or side by side, and take any edition with you as a PDF or EPUB.',
+    category: 'writing',
+    url: '/the-low-way/',
+  },
+  {
+    date: '2026-12-13',
+    title: 'The Drift Decoder',
+    text: 'A written language has been living beneath the surface of the Drift. Learn its glyphs, read the messages left around this site, and write your own.',
+    category: 'project',
+    url: '/decoder/',
+  },
+  {
+    date: '2026-12-13',
+    title: 'Drift Glyphs, a font in my own hand',
+    text: 'The alphabet of the Drift as a real typeface: install it, type on an ordinary keyboard, and write in the language of the Drift anywhere.',
+    category: 'tools',
+    url: '/decoder/#font-studio',
+  },
+  {
     date: '2026-12-12',
     title: 'New demo: December 12 session mix',
     text: 'A fresh session mix from December 12, a rough recording straight off the desk.',

@@ -1540,3 +1540,57 @@ section:hover .insc-veiled .insc-glyphs, article:hover .insc-veiled .insc-glyphs
 .wl-status { font-size: .95rem; }
 .wl-badge { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .1em; padding: .1rem .45rem; border: 1px solid var(--ok, #8fc29c); border-radius: 2px; color: #8fc29c; margin-right: .3rem; }
 .wl-badge.is-prov { border-color: var(--magenta); color: var(--magenta); }
+
+/* ── The Low Way · the Parallel Manuscript (src/low-way-manuscript.mjs, public/js/low-way.mjs) ──
+   Every passage holds .pe (English) and .pg (the same text in Drift Glyphs). The page's
+   data-ed chooses the reading mode: english · parallel · glyph. */
+.pg, .pg * { font-family: "Drift Glyphs", var(--f-serif) !important; font-style: normal !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: .03em !important; }
+.pg { font-size: 1.12em; line-height: 1.65; color: #e3dcec; }
+.lowway-page[data-ed="english"] .pg, .lowway-page[data-ed="english"] .two-scripts, .lowway-page[data-ed="english"] .oath-sealed, .lowway-page[data-ed="english"] .oath-sealed + * { display: none; }
+.lowway-page[data-ed="glyph"] .pe { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.lowway-page[data-ed="parallel"] { width: min(100% - 2 * var(--gut), 78rem); }
+.lowway-page[data-ed="parallel"] .pe, .lowway-page[data-ed="parallel"] .pg { display: block; }
+@media (min-width: 48rem) {
+  .lowway-page[data-ed="parallel"] [data-pair] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.6rem, 4vw, 3.4rem); align-items: start; }
+  .lowway-page[data-ed="parallel"] li[data-pair] { display: list-item; }
+  .lowway-page[data-ed="parallel"] li[data-pair] > .pe, .lowway-page[data-ed="parallel"] li[data-pair] > .pg { display: inline-block; vertical-align: top; width: calc(50% - 1.4rem); }
+  .lowway-page[data-ed="parallel"] li[data-pair] > .pg { margin-left: 2.4rem; }
+  .lowway-page[data-ed="parallel"] .pg { border-left: 1px solid color-mix(in srgb, var(--magenta) 30%, transparent); padding-left: clamp(1rem, 2.5vw, 1.7rem); }
+  .lowway-page[data-ed="parallel"] :is(td, th, dt, dd)[data-pair] { display: block; }
+  .lowway-page[data-ed="parallel"] :is(td, th, dt, dd)[data-pair] > .pg { border: 0; padding: 0; margin-top: .3rem; }
+  .lowway-page[data-ed="parallel"] .part > :is(p, h3, ul, ol, dl, table, article), .lowway-page[data-ed="parallel"] .oath p { max-width: none; }
+}
+@media (max-width: 47.99rem) { .lowway-page[data-ed="parallel"] .pg { margin: .35rem 0 .2rem; padding-left: .8rem; border-left: 2px solid color-mix(in srgb, var(--magenta) 45%, transparent); } }
+.lowway-page[data-ed="parallel"] span[data-pair] > .pg, .lowway-page[data-ed="parallel"] h2[data-pair] > .pg { border-left: 0; padding-left: 0; }
+.lowway-page:not([data-ed="english"]) .orn { font-size: 0; }
+.lowway-page:not([data-ed="english"]) .orn::after { content: "\E02D  \E02F  \E02E"; font-family: "Drift Glyphs"; font-size: 1.6rem; color: var(--magenta); letter-spacing: .4em; }
+/* the reading-mode bar */
+.ed-bar { position: sticky; top: 4.4rem; z-index: 15; display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; justify-content: center; margin: 2.2rem auto 1rem; padding: .55rem .8rem; background: color-mix(in srgb, var(--void) 90%, transparent); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: var(--r); width: fit-content; max-width: 100%; }
+.ed-ed { color: var(--magenta); font-size: .66rem; }
+.ed-btns { display: flex; gap: .3rem; }
+.ed-btns button { min-height: 40px; padding: .35rem .9rem; border: 1px solid var(--line-2); border-radius: var(--r); background: transparent; color: var(--silver); font-family: var(--f-mono); font-size: .74rem; letter-spacing: .06em; cursor: pointer; }
+.ed-btns button:hover { border-color: var(--magenta); color: #fff; }
+.ed-btns button[aria-pressed="true"] { border-color: var(--magenta); background: color-mix(in srgb, var(--magenta) 20%, transparent); color: #fff; }
+.two-scripts { max-width: 46rem; margin: 1.6rem auto 2.4rem; padding: 1.4rem 1.6rem; text-align: center; border-block: 1px solid color-mix(in srgb, var(--magenta) 35%, transparent); font-size: .98em; color: var(--silver); }
+.ts-line { font-family: var(--f-sc); color: var(--lavender); letter-spacing: .06em; margin-bottom: .6rem; }
+.vh-print { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* the close: the Oath, sealed */
+.oath-sealed { margin-top: 3rem; padding: clamp(1.6rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem); text-align: center; border: 1px solid color-mix(in srgb, var(--magenta) 40%, transparent); outline: 1px solid var(--line); outline-offset: 6px; background: radial-gradient(120% 70% at 50% 0%, rgba(58,43,86,.35), transparent 70%); }
+.oath-sealed p { margin: .55rem auto; }
+.oath-sealed .final, .oath-sealed .beat { margin-top: 1.4rem; color: var(--lavender); }
+.oath-sealed .walk-line, .oath-sealed .lesson { font-style: italic; }
+.seal-sign { display: grid; justify-items: center; gap: .6rem; margin-top: 2.4rem; }
+.seal-wordmark { width: min(15rem, 60%); height: auto; filter: invert(1) brightness(.92); }
+.seal-sigil { width: 2.6rem; height: auto; color: var(--lavender); opacity: .8; }
+.seal-by { font-family: var(--f-sc); letter-spacing: .1em; color: var(--silver); }
+.seal-ed { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; color: var(--silver-dim); }
+/* the editions to download */
+.lw-dls { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; text-align: left; }
+.lw-ed-name { margin: 0 0 .35rem; font-family: var(--f-serif); color: var(--silver); }
+.lw-ed-name .mono { display: block; font-size: .66rem; color: var(--silver-dim); }
+.lw-dls li > div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lw-dl { display: inline-grid; min-width: 8.5rem; min-height: 44px; padding: .45rem .8rem; border: 1px solid var(--line-2); border-radius: var(--r); text-decoration: none; color: var(--silver); }
+.lw-dl:hover { border-color: var(--magenta); color: #fff; }
+.lw-dl .mono { font-size: .62rem; color: var(--silver-dim); }
+.lw-ver { margin-top: 1rem; font-size: .66rem; color: var(--silver-dim); }
+@media print { .ed-bar { display: none; } }

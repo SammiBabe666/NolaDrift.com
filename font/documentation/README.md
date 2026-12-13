@@ -1,4 +1,4 @@
-# Drift Glyphs — Nola Drift · version 1.0.0
+# Drift Glyphs — Nola Drift · version 1.1.0
 
 *A handwritten language preserved in ink, shadow, and memory. The written form of the Drift, created as an extension of The Low Way.*
 
@@ -127,7 +127,7 @@ Full table: CHARACTER-MAP.md.
 
 ## Version
 
-1.0.0 · 2026-12-13 · 49 characters (26 letters, 10 numbers, 9 punctuation marks, 4 ceremonial marks) and
+1.1.0 · 2026-12-13 · 49 characters (26 letters, 10 numbers, 9 punctuation marks, 4 ceremonial marks) and
 20 alternate forms. Every mapping in this font was approved by Nola Drift.
 Released versions are kept in font/exports/ of the noladrift.com repository and are never overwritten.
 

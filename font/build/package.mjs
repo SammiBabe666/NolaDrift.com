@@ -52,7 +52,7 @@ alternate forms and ceremonial marks are reached, and how glyph text is copied a
 |---|---|---|---|---|
 ${chars.map((c) => `| ${c.latin ? keys(c).split(' ').map((k) => '`' + (k === '|' ? '\\|' : k) + '`').join(' ') : '—'} | ${c.name} (\`${c.id}\`) | ${c.pua} | ${c.glyph} | ${c.alternates.map((a) => `${a.pua} (${a.glyph})`).join(', ') || '—'} |`).join('\n')}
 
-Also mapped, so typed text keeps working: ‘ ’ → the apostrophe glyph, “ ” → the quotation mark glyph, ‐ ‑ → the hyphen glyph.
+Also mapped, so typed text keeps working: ‘ ’ → the apostrophe glyph, “ ” → the quotation mark glyph, ‐ ‑ → the hyphen glyph, — (long dash) → the pause mark.
 Every other character has no glyph and falls back to your app’s ordinary font: nothing is ever drawn with a look-alike.
 `;
 writeFileSync(join(docs, 'CHARACTER-MAP.md'), md);
