@@ -1,0 +1,17 @@
+{
+  "familyName": "Drift Glyphs",
+  "styleName": "Regular",
+  "fullName": "Drift Glyphs — Nola Drift",
+  "postScriptName": "DriftGlyphs-Regular",
+  "version": "1.0.0",
+  "designer": "Nola Drift",
+  "designerURL": "https://noladrift.com/",
+  "vendorURL": "https://noladrift.com/decoder/",
+  "copyright": "Copyright © 2026 Nola Drift",
+  "description": "A handwritten language preserved in ink, shadow, and memory. The written form of the Drift, created as an extension of The Low Way.",
+  "license": "Free to install and use for your own personal and creative work. Please do not sell the font itself or redistribute it as your own.",
+  "unitsPerEm": 1000,
+  "ascender": 1250,
+  "descender": -300,
+  "spaceWidth": 420
+}

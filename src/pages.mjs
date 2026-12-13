@@ -3,7 +3,7 @@
 // Content comes from src/data/ — edit there, not here.
 // ─────────────────────────────────────────────────────────────
 
-import { readFileSync } from 'node:fs';
+import { statSync, readFileSync } from 'node:fs';
 import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
@@ -15,10 +15,12 @@ import { drift, demos, demosIntro } from './data/drift.mjs';
 import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
+import { decoderPage } from './decoder.mjs';
+import { writtenLanguageSection } from './low-way-language.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine,
+  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine, ver,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -283,29 +285,34 @@ ${pageHero({ eyebrow: 'i · the artist', mark: 'radiant', title: 'Not a mask. A 
 // THE LOW WAY — the artist's own text, unchanged
 // ═════════════════════════════════════════════════════════════
 function lowWay() {
-  const html = readFileSync(new URL('./content/the-low-way.html', import.meta.url), 'utf8').replaceAll('{{BASE}}', env.base);
+  // Part XVI (the written language) joins the contents after Part XV; her file is left as written.
+  const html = readFileSync(new URL('./content/the-low-way.html', import.meta.url), 'utf8').replaceAll('{{BASE}}', env.base)
+    .replace(/(<li><a href="#declaration-of-becoming">[\s\S]*?<\/li>)\n<\/ol>\n<\/details>/, '$1\n<li class="toc-group">the written language</li>\n<li><a href="#written-language"><span class="r">XVI</span>the written language of the drift</a></li>\n</ol>\n</details>');
+  if (!html.includes('href="#written-language"')) throw new Error('The Low Way: could not add Part XVI to the contents');
   return {
     path: '/the-low-way/',
-    sources: ['src/content', 'src/data/oath.mjs'],
+    sources: ['src/content', 'src/data/oath.mjs', 'alphabet/mapping.json'],
     title: 'The Low Way',
+    scripts: `<script type="module" src="${url('/js/low-way-alphabet.mjs')}?v=${ver('/js/low-way-alphabet.mjs')}"></script>`,
     description: 'The Low Way — a living philosophy by Nola Drift. Darkness does not have to make you cruel. Survival can become something beautiful. Darkness. Beauty. Grace. Becoming.',
     ogType: 'article',
     bodyClass: 'lowway',
     jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', description: 'A living philosophy by Nola Drift: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: [{ '@type': 'MediaObject', name: 'The Low Way (PDF)', contentUrl: abs('/downloads/the-low-way.pdf'), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: 'The Low Way (EPUB)', contentUrl: abs('/downloads/the-low-way.epub'), encodingFormat: 'application/epub+zip' }] }],
-    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}<figure class="art-plate lowway-art">${artPic('low-way-tree-pixel-art')}</figure>${bookEnd()}</div>`,
+    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}\n<span class="orn" aria-hidden="true">✦ ✦ ✦</span>\n${writtenLanguageSection(env.base)}<figure class="art-plate lowway-art">${artPic('low-way-tree-pixel-art')}</figure>${bookEnd()}</div>`,
   };
 }
 
 // The Low Way as a free book (made by scripts/make-book.mjs)
+const fileKB = (p) => `${Math.round(statSync(new URL('../public' + p, import.meta.url)).size / 1024)} KB`;
 const BOOK = {
-  pdf: { href: '/downloads/the-low-way.pdf', size: '399 KB' },
-  epub: { href: '/downloads/the-low-way.epub', size: '387 KB' },
+  pdf: { href: '/downloads/the-low-way.pdf', size: fileKB('/downloads/the-low-way.pdf') },
+  epub: { href: '/downloads/the-low-way.epub', size: fileKB('/downloads/the-low-way.epub') },
 };
 const bookLinks = () => `<a class="btn" href="${url(BOOK.pdf.href)}" download>PDF <span class="mono">for reading &amp; printing · ${BOOK.pdf.size}</span></a><a class="btn btn-ghost" href="${url(BOOK.epub.href)}" download>EPUB <span class="mono">for e-readers &amp; Apple Books · ${BOOK.epub.size}</span></a>`;
 function bookSticker() {
   return `<details class="book-sticker">
   <summary><span class="bs-free">free</span><span class="bs-main">book</span><span class="bs-dl">download</span><span class="vh"> The Low Way as a free book: choose PDF or EPUB</span></summary>
-  <div class="bs-panel"><p class="mono">The Low Way · the whole philosophy, the oath and the three foundations</p>${bookLinks()}</div>
+  <div class="bs-panel"><p class="mono">The Low Way · the whole philosophy, the oath, the three foundations and its written language</p>${bookLinks()}</div>
 </details>`;
 }
 function bookEnd() {
@@ -770,5 +777,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

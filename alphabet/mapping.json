@@ -1,0 +1,1467 @@
+{
+ "name": "The Drift Glyph Alphabet",
+ "version": "1.0.0",
+ "approved": "2026-12-13",
+ "approvedBy": "Nola Drift",
+ "source": {
+  "image": "alphabet/source/reference.jpg",
+  "note": "Nola Drift’s hand-written page of glyphs on graph paper (IMG_1038). Glyph IDs are DG-row-position on that page, read left to right, top to bottom."
+ },
+ "rules": {
+  "case": "Upper- and lowercase letters share one glyph.",
+  "space": "A space is a space.",
+  "unsupported": "Characters with no glyph are left as they are and flagged; nothing is ever swapped for a look-alike.",
+  "pua": "Every glyph also has its own Private Use Area code point, so a message can be copied as glyphs and decoded back.",
+  "aliases": "Curly quotes and the typographic hyphen are read as the plain quote, apostrophe and hyphen."
+ },
+ "characters": [
+  {
+   "id": "dg-a",
+   "latin": "A",
+   "name": "letter A",
+   "kind": "letter",
+   "glyph": "DG-0206",
+   "pua": "U+E000",
+   "alternates": [
+    {
+     "glyph": "DG-1814",
+     "pua": "U+E100",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-b",
+   "latin": "B",
+   "name": "letter B",
+   "kind": "letter",
+   "glyph": "DG-0618",
+   "pua": "U+E001",
+   "alternates": [
+    {
+     "glyph": "DG-1906",
+     "pua": "U+E101",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-c",
+   "latin": "C",
+   "name": "letter C",
+   "kind": "letter",
+   "glyph": "DG-0208",
+   "pua": "U+E002",
+   "alternates": [
+    {
+     "glyph": "DG-2005",
+     "pua": "U+E102",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-d",
+   "latin": "D",
+   "name": "letter D",
+   "kind": "letter",
+   "glyph": "DG-0216",
+   "pua": "U+E003",
+   "alternates": [
+    {
+     "glyph": "DG-2106",
+     "pua": "U+E103",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-e",
+   "latin": "E",
+   "name": "letter E",
+   "kind": "letter",
+   "glyph": "DG-0217",
+   "pua": "U+E004",
+   "alternates": [
+    {
+     "glyph": "DG-2113",
+     "pua": "U+E104",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-f",
+   "latin": "F",
+   "name": "letter F",
+   "kind": "letter",
+   "glyph": "DG-0503",
+   "pua": "U+E005",
+   "alternates": [
+    {
+     "glyph": "DG-2213",
+     "pua": "U+E105",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-g",
+   "latin": "G",
+   "name": "letter G",
+   "kind": "letter",
+   "glyph": "DG-0511",
+   "pua": "U+E006",
+   "alternates": [
+    {
+     "glyph": "DG-2314",
+     "pua": "U+E106",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-h",
+   "latin": "H",
+   "name": "letter H",
+   "kind": "letter",
+   "glyph": "DG-0512",
+   "pua": "U+E007",
+   "alternates": [
+    {
+     "glyph": "DG-2401",
+     "pua": "U+E107",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-i",
+   "latin": "I",
+   "name": "letter I",
+   "kind": "letter",
+   "glyph": "DG-0603",
+   "pua": "U+E008",
+   "alternates": [
+    {
+     "glyph": "DG-2607",
+     "pua": "U+E108",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-j",
+   "latin": "J",
+   "name": "letter J",
+   "kind": "letter",
+   "glyph": "DG-0612",
+   "pua": "U+E009",
+   "alternates": [
+    {
+     "glyph": "DG-2608",
+     "pua": "U+E109",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-k",
+   "latin": "K",
+   "name": "letter K",
+   "kind": "letter",
+   "glyph": "DG-0613",
+   "pua": "U+E00A",
+   "alternates": [
+    {
+     "glyph": "DG-2615",
+     "pua": "U+E10A",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-l",
+   "latin": "L",
+   "name": "letter L",
+   "kind": "letter",
+   "glyph": "DG-0703",
+   "pua": "U+E00B",
+   "alternates": [
+    {
+     "glyph": "DG-2707",
+     "pua": "U+E10B",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-m",
+   "latin": "M",
+   "name": "letter M",
+   "kind": "letter",
+   "glyph": "DG-3102",
+   "pua": "U+E00C",
+   "alternates": [
+    {
+     "glyph": "DG-2708",
+     "pua": "U+E10C",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-n",
+   "latin": "N",
+   "name": "letter N",
+   "kind": "letter",
+   "glyph": "DG-1009",
+   "pua": "U+E00D",
+   "alternates": [
+    {
+     "glyph": "DG-2716",
+     "pua": "U+E10D",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-o",
+   "latin": "O",
+   "name": "letter O",
+   "kind": "letter",
+   "glyph": "DG-1018",
+   "pua": "U+E00E",
+   "alternates": [
+    {
+     "glyph": "DG-2816",
+     "pua": "U+E10E",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-p",
+   "latin": "P",
+   "name": "letter P",
+   "kind": "letter",
+   "glyph": "DG-0204",
+   "pua": "U+E00F",
+   "alternates": [
+    {
+     "glyph": "DG-2917",
+     "pua": "U+E10F",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-q",
+   "latin": "Q",
+   "name": "letter Q",
+   "kind": "letter",
+   "glyph": "DG-1210",
+   "pua": "U+E010",
+   "alternates": [
+    {
+     "glyph": "DG-3003",
+     "pua": "U+E110",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-r",
+   "latin": "R",
+   "name": "letter R",
+   "kind": "letter",
+   "glyph": "DG-1211",
+   "pua": "U+E011",
+   "alternates": [
+    {
+     "glyph": "DG-3016",
+     "pua": "U+E111",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-s",
+   "latin": "S",
+   "name": "letter S",
+   "kind": "letter",
+   "glyph": "DG-1212",
+   "pua": "U+E012",
+   "alternates": [
+    {
+     "glyph": "DG-3117",
+     "pua": "U+E112",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-t",
+   "latin": "T",
+   "name": "letter T",
+   "kind": "letter",
+   "glyph": "DG-1216",
+   "pua": "U+E013",
+   "alternates": [
+    {
+     "glyph": "DG-3217",
+     "pua": "U+E113",
+     "feature": "ss01"
+    }
+   ],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-u",
+   "latin": "U",
+   "name": "letter U",
+   "kind": "letter",
+   "glyph": "DG-1303",
+   "pua": "U+E014",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-v",
+   "latin": "V",
+   "name": "letter V",
+   "kind": "letter",
+   "glyph": "DG-1311",
+   "pua": "U+E015",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-w",
+   "latin": "W",
+   "name": "letter W",
+   "kind": "letter",
+   "glyph": "DG-0309",
+   "pua": "U+E016",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-x",
+   "latin": "X",
+   "name": "letter X",
+   "kind": "letter",
+   "glyph": "DG-0508",
+   "pua": "U+E017",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-y",
+   "latin": "Y",
+   "name": "letter Y",
+   "kind": "letter",
+   "glyph": "DG-1415",
+   "pua": "U+E018",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-z",
+   "latin": "Z",
+   "name": "letter Z",
+   "kind": "letter",
+   "glyph": "DG-1612",
+   "pua": "U+E019",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-0",
+   "latin": "0",
+   "name": "number 0",
+   "kind": "number",
+   "glyph": "DG-1610",
+   "pua": "U+E01A",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-1",
+   "latin": "1",
+   "name": "number 1",
+   "kind": "number",
+   "glyph": "DG-1412",
+   "pua": "U+E01B",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-2",
+   "latin": "2",
+   "name": "number 2",
+   "kind": "number",
+   "glyph": "DG-1413",
+   "pua": "U+E01C",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-3",
+   "latin": "3",
+   "name": "number 3",
+   "kind": "number",
+   "glyph": "DG-1416",
+   "pua": "U+E01D",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-4",
+   "latin": "4",
+   "name": "number 4",
+   "kind": "number",
+   "glyph": "DG-1503",
+   "pua": "U+E01E",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-5",
+   "latin": "5",
+   "name": "number 5",
+   "kind": "number",
+   "glyph": "DG-1706",
+   "pua": "U+E01F",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-6",
+   "latin": "6",
+   "name": "number 6",
+   "kind": "number",
+   "glyph": "DG-1806",
+   "pua": "U+E020",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-7",
+   "latin": "7",
+   "name": "number 7",
+   "kind": "number",
+   "glyph": "DG-2901",
+   "pua": "U+E021",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-8",
+   "latin": "8",
+   "name": "number 8",
+   "kind": "number",
+   "glyph": "DG-1812",
+   "pua": "U+E022",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-num-9",
+   "latin": "9",
+   "name": "number 9",
+   "kind": "number",
+   "glyph": "DG-1813",
+   "pua": "U+E023",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-period",
+   "latin": ".",
+   "name": "full stop",
+   "kind": "punctuation",
+   "glyph": "DG-2103",
+   "pua": "U+E024",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-comma",
+   "latin": ",",
+   "name": "comma",
+   "kind": "punctuation",
+   "glyph": "DG-3304",
+   "pua": "U+E025",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-question",
+   "latin": "?",
+   "name": "question mark",
+   "kind": "punctuation",
+   "glyph": "DG-3306",
+   "pua": "U+E026",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-exclaim",
+   "latin": "!",
+   "name": "exclamation mark",
+   "kind": "punctuation",
+   "glyph": "DG-3107",
+   "pua": "U+E027",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-apostrophe",
+   "latin": "'",
+   "name": "apostrophe",
+   "kind": "punctuation",
+   "glyph": "DG-3308",
+   "pua": "U+E028",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-hyphen",
+   "latin": "-",
+   "name": "hyphen",
+   "kind": "punctuation",
+   "glyph": "DG-3309",
+   "pua": "U+E029",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-colon",
+   "latin": ":",
+   "name": "colon",
+   "kind": "punctuation",
+   "glyph": "DG-1107",
+   "pua": "U+E02A",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-semicolon",
+   "latin": ";",
+   "name": "semicolon",
+   "kind": "punctuation",
+   "glyph": "DG-3311",
+   "pua": "U+E02B",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-quote",
+   "latin": "\"",
+   "name": "quotation mark",
+   "kind": "punctuation",
+   "glyph": "DG-0913",
+   "pua": "U+E02C",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-open",
+   "latin": null,
+   "name": "the opening mark",
+   "kind": "ceremonial",
+   "glyph": "DG-0104",
+   "pua": "U+E02D",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-close",
+   "latin": null,
+   "name": "the closing mark",
+   "kind": "ceremonial",
+   "glyph": "DG-3313",
+   "pua": "U+E02E",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-seal",
+   "latin": null,
+   "name": "the seal",
+   "kind": "ceremonial",
+   "glyph": "DG-0105",
+   "pua": "U+E02F",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "dg-pause",
+   "latin": null,
+   "name": "the pause",
+   "kind": "ceremonial",
+   "glyph": "DG-0516",
+   "pua": "U+E030",
+   "alternates": [],
+   "status": "confirmed"
+  }
+ ],
+ "glyphs": {
+  "DG-0104": {
+   "row": 1,
+   "col": 4,
+   "box": [
+    368,
+    124,
+    35,
+    33
+   ],
+   "pinkMarked": false,
+   "rowCentre": 118.0
+  },
+  "DG-0105": {
+   "row": 1,
+   "col": 5,
+   "box": [
+    415,
+    95,
+    56,
+    58
+   ],
+   "pinkMarked": false,
+   "rowCentre": 118.0
+  },
+  "DG-0204": {
+   "row": 2,
+   "col": 4,
+   "box": [
+    269,
+    165,
+    25,
+    41
+   ],
+   "pinkMarked": false,
+   "rowCentre": 174.3
+  },
+  "DG-0206": {
+   "row": 2,
+   "col": 6,
+   "box": [
+    373,
+    169,
+    30,
+    39
+   ],
+   "pinkMarked": true,
+   "rowCentre": 174.3
+  },
+  "DG-0208": {
+   "row": 2,
+   "col": 8,
+   "box": [
+    475,
+    141,
+    34,
+    70
+   ],
+   "pinkMarked": true,
+   "rowCentre": 174.3
+  },
+  "DG-0216": {
+   "row": 2,
+   "col": 16,
+   "box": [
+    970,
+    158,
+    41,
+    55
+   ],
+   "pinkMarked": true,
+   "rowCentre": 174.3
+  },
+  "DG-0217": {
+   "row": 2,
+   "col": 17,
+   "box": [
+    1037,
+    172,
+    41,
+    49
+   ],
+   "pinkMarked": true,
+   "rowCentre": 174.3
+  },
+  "DG-0309": {
+   "row": 3,
+   "col": 9,
+   "box": [
+    578,
+    217,
+    52,
+    54
+   ],
+   "pinkMarked": false,
+   "rowCentre": 230.6
+  },
+  "DG-0503": {
+   "row": 5,
+   "col": 3,
+   "box": [
+    202,
+    326,
+    34,
+    55
+   ],
+   "pinkMarked": true,
+   "rowCentre": 343.2
+  },
+  "DG-0508": {
+   "row": 5,
+   "col": 8,
+   "box": [
+    474,
+    322,
+    87,
+    67
+   ],
+   "pinkMarked": false,
+   "rowCentre": 343.2
+  },
+  "DG-0511": {
+   "row": 5,
+   "col": 11,
+   "box": [
+    695,
+    339,
+    46,
+    44
+   ],
+   "pinkMarked": true,
+   "rowCentre": 343.2
+  },
+  "DG-0512": {
+   "row": 5,
+   "col": 12,
+   "box": [
+    762,
+    330,
+    53,
+    55
+   ],
+   "pinkMarked": true,
+   "rowCentre": 343.2
+  },
+  "DG-0516": {
+   "row": 5,
+   "col": 16,
+   "box": [
+    1035,
+    344,
+    10,
+    34
+   ],
+   "pinkMarked": false,
+   "rowCentre": 343.2
+  },
+  "DG-0603": {
+   "row": 6,
+   "col": 3,
+   "box": [
+    209,
+    388,
+    37,
+    42
+   ],
+   "pinkMarked": true,
+   "rowCentre": 399.5
+  },
+  "DG-0612": {
+   "row": 6,
+   "col": 12,
+   "box": [
+    715,
+    396,
+    32,
+    41
+   ],
+   "pinkMarked": true,
+   "rowCentre": 399.5
+  },
+  "DG-0613": {
+   "row": 6,
+   "col": 13,
+   "box": [
+    766,
+    393,
+    41,
+    42
+   ],
+   "pinkMarked": true,
+   "rowCentre": 399.5
+  },
+  "DG-0618": {
+   "row": 6,
+   "col": 18,
+   "box": [
+    1035,
+    338,
+    58,
+    105
+   ],
+   "pinkMarked": false,
+   "rowCentre": 399.5
+  },
+  "DG-0703": {
+   "row": 7,
+   "col": 3,
+   "box": [
+    208,
+    441,
+    41,
+    48
+   ],
+   "pinkMarked": true,
+   "rowCentre": 455.8
+  },
+  "DG-0913": {
+   "row": 9,
+   "col": 13,
+   "box": [
+    800,
+    565,
+    15,
+    11
+   ],
+   "pinkMarked": false,
+   "rowCentre": 568.4
+  },
+  "DG-1009": {
+   "row": 10,
+   "col": 9,
+   "box": [
+    487,
+    608,
+    35,
+    48
+   ],
+   "pinkMarked": true,
+   "rowCentre": 624.7
+  },
+  "DG-1018": {
+   "row": 10,
+   "col": 18,
+   "box": [
+    1025,
+    611,
+    62,
+    59
+   ],
+   "pinkMarked": true,
+   "rowCentre": 624.7
+  },
+  "DG-1107": {
+   "row": 11,
+   "col": 7,
+   "box": [
+    388,
+    673,
+    21,
+    38
+   ],
+   "pinkMarked": false,
+   "rowCentre": 681.0
+  },
+  "DG-1210": {
+   "row": 12,
+   "col": 10,
+   "box": [
+    648,
+    728,
+    46,
+    44
+   ],
+   "pinkMarked": true,
+   "rowCentre": 737.3
+  },
+  "DG-1211": {
+   "row": 12,
+   "col": 11,
+   "box": [
+    704,
+    728,
+    42,
+    48
+   ],
+   "pinkMarked": true,
+   "rowCentre": 737.3
+  },
+  "DG-1212": {
+   "row": 12,
+   "col": 12,
+   "box": [
+    771,
+    732,
+    50,
+    37
+   ],
+   "pinkMarked": true,
+   "rowCentre": 737.3
+  },
+  "DG-1216": {
+   "row": 12,
+   "col": 16,
+   "box": [
+    1048,
+    727,
+    39,
+    54
+   ],
+   "pinkMarked": true,
+   "rowCentre": 737.3
+  },
+  "DG-1303": {
+   "row": 13,
+   "col": 3,
+   "box": [
+    213,
+    768,
+    47,
+    53
+   ],
+   "pinkMarked": true,
+   "rowCentre": 793.6
+  },
+  "DG-1311": {
+   "row": 13,
+   "col": 11,
+   "box": [
+    640,
+    783,
+    59,
+    47
+   ],
+   "pinkMarked": true,
+   "rowCentre": 793.6
+  },
+  "DG-1412": {
+   "row": 14,
+   "col": 12,
+   "box": [
+    701,
+    837,
+    45,
+    47
+   ],
+   "pinkMarked": true,
+   "rowCentre": 849.9
+  },
+  "DG-1413": {
+   "row": 14,
+   "col": 13,
+   "box": [
+    761,
+    840,
+    62,
+    48
+   ],
+   "pinkMarked": true,
+   "rowCentre": 849.9
+  },
+  "DG-1415": {
+   "row": 14,
+   "col": 15,
+   "box": [
+    903,
+    795,
+    45,
+    93
+   ],
+   "pinkMarked": false,
+   "rowCentre": 849.9
+  },
+  "DG-1416": {
+   "row": 14,
+   "col": 16,
+   "box": [
+    1020,
+    832,
+    57,
+    53
+   ],
+   "pinkMarked": true,
+   "rowCentre": 849.9
+  },
+  "DG-1503": {
+   "row": 15,
+   "col": 3,
+   "box": [
+    222,
+    876,
+    39,
+    56
+   ],
+   "pinkMarked": true,
+   "rowCentre": 906.2
+  },
+  "DG-1610": {
+   "row": 16,
+   "col": 10,
+   "box": [
+    640,
+    939,
+    52,
+    52
+   ],
+   "pinkMarked": false,
+   "rowCentre": 962.5
+  },
+  "DG-1612": {
+   "row": 16,
+   "col": 12,
+   "box": [
+    758,
+    949,
+    63,
+    41
+   ],
+   "pinkMarked": false,
+   "rowCentre": 962.5
+  },
+  "DG-1706": {
+   "row": 17,
+   "col": 6,
+   "box": [
+    379,
+    1000,
+    40,
+    48
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1018.8
+  },
+  "DG-1806": {
+   "row": 18,
+   "col": 6,
+   "box": [
+    369,
+    1053,
+    56,
+    50
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1075.1
+  },
+  "DG-1812": {
+   "row": 18,
+   "col": 12,
+   "box": [
+    711,
+    1064,
+    38,
+    34
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1075.1
+  },
+  "DG-1813": {
+   "row": 18,
+   "col": 13,
+   "box": [
+    746,
+    1051,
+    67,
+    56
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1075.1
+  },
+  "DG-1814": {
+   "row": 18,
+   "col": 14,
+   "box": [
+    842,
+    1054,
+    39,
+    52
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1075.1
+  },
+  "DG-1906": {
+   "row": 19,
+   "col": 6,
+   "box": [
+    378,
+    1104,
+    42,
+    52
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1131.4
+  },
+  "DG-2005": {
+   "row": 20,
+   "col": 5,
+   "box": [
+    379,
+    1164,
+    35,
+    44
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1187.7
+  },
+  "DG-2103": {
+   "row": 21,
+   "col": 3,
+   "box": [
+    222,
+    1217,
+    36,
+    50
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1244.0
+  },
+  "DG-2106": {
+   "row": 21,
+   "col": 6,
+   "box": [
+    385,
+    1220,
+    30,
+    54
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1244.0
+  },
+  "DG-2113": {
+   "row": 21,
+   "col": 13,
+   "box": [
+    835,
+    1222,
+    39,
+    41
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1244.0
+  },
+  "DG-2213": {
+   "row": 22,
+   "col": 13,
+   "box": [
+    838,
+    1273,
+    48,
+    47
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1300.3
+  },
+  "DG-2314": {
+   "row": 23,
+   "col": 14,
+   "box": [
+    840,
+    1333,
+    48,
+    49
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1356.6
+  },
+  "DG-2401": {
+   "row": 24,
+   "col": 1,
+   "box": [
+    103,
+    1382,
+    51,
+    47
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1412.9
+  },
+  "DG-2607": {
+   "row": 26,
+   "col": 7,
+   "box": [
+    439,
+    1499,
+    38,
+    43
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1525.5
+  },
+  "DG-2608": {
+   "row": 26,
+   "col": 8,
+   "box": [
+    472,
+    1497,
+    51,
+    49
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1525.5
+  },
+  "DG-2615": {
+   "row": 26,
+   "col": 15,
+   "box": [
+    905,
+    1498,
+    51,
+    56
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1525.5
+  },
+  "DG-2707": {
+   "row": 27,
+   "col": 7,
+   "box": [
+    434,
+    1558,
+    37,
+    41
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1581.8
+  },
+  "DG-2708": {
+   "row": 27,
+   "col": 8,
+   "box": [
+    483,
+    1555,
+    36,
+    50
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1581.8
+  },
+  "DG-2716": {
+   "row": 27,
+   "col": 16,
+   "box": [
+    961,
+    1545,
+    43,
+    47
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1581.8
+  },
+  "DG-2816": {
+   "row": 28,
+   "col": 16,
+   "box": [
+    1016,
+    1616,
+    43,
+    31
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1638.1
+  },
+  "DG-2901": {
+   "row": 29,
+   "col": 1,
+   "box": [
+    94,
+    1659,
+    60,
+    47
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1694.4
+  },
+  "DG-2917": {
+   "row": 29,
+   "col": 17,
+   "box": [
+    1067,
+    1668,
+    69,
+    45
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1694.4
+  },
+  "DG-3003": {
+   "row": 30,
+   "col": 3,
+   "box": [
+    228,
+    1718,
+    40,
+    51
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1750.7
+  },
+  "DG-3016": {
+   "row": 30,
+   "col": 16,
+   "box": [
+    1074,
+    1720,
+    62,
+    40
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1750.7
+  },
+  "DG-3102": {
+   "row": 31,
+   "col": 2,
+   "box": [
+    167,
+    1770,
+    81,
+    59
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1807.0
+  },
+  "DG-3107": {
+   "row": 31,
+   "col": 7,
+   "box": [
+    518,
+    1762,
+    59,
+    56
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1807.0
+  },
+  "DG-3117": {
+   "row": 31,
+   "col": 17,
+   "box": [
+    1091,
+    1773,
+    45,
+    44
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1807.0
+  },
+  "DG-3217": {
+   "row": 32,
+   "col": 17,
+   "box": [
+    1078,
+    1829,
+    58,
+    56
+   ],
+   "pinkMarked": true,
+   "rowCentre": 1863.3
+  },
+  "DG-3304": {
+   "row": 33,
+   "col": 4,
+   "box": [
+    373,
+    1887,
+    57,
+    55
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  },
+  "DG-3306": {
+   "row": 33,
+   "col": 6,
+   "box": [
+    642,
+    1877,
+    31,
+    70
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  },
+  "DG-3308": {
+   "row": 33,
+   "col": 8,
+   "box": [
+    697,
+    1863,
+    44,
+    74
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  },
+  "DG-3309": {
+   "row": 33,
+   "col": 9,
+   "box": [
+    762,
+    1875,
+    53,
+    56
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  },
+  "DG-3311": {
+   "row": 33,
+   "col": 11,
+   "box": [
+    833,
+    1878,
+    55,
+    57
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  },
+  "DG-3313": {
+   "row": 33,
+   "col": 13,
+   "box": [
+    942,
+    1875,
+    72,
+    60
+   ],
+   "pinkMarked": false,
+   "rowCentre": 1919.6
+  }
+ },
+ "aliases": {
+  "U+2018": "'",
+  "U+2019": "'",
+  "U+201C": "\"",
+  "U+201D": "\"",
+  "U+2010": "-",
+  "U+2011": "-"
+ }
+}

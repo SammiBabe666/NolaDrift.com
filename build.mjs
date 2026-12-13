@@ -32,6 +32,16 @@ for (const p of pages) {
   writeFileSync(dest, p.wrap(p));
 }
 
+// The Drift Glyph Alphabet for the browser, from the one mapping (alphabet/mapping.json),
+// and the hidden inscriptions without their English (src/data/inscriptions.mjs).
+{
+  const { browserData } = await import('./src/drift.mjs');
+  const { publicRegistry } = await import('./src/inscriptions.mjs');
+  mkdirSync(join(out, 'data'), { recursive: true });
+  writeFileSync(join(out, 'data', 'drift-alphabet.json'), JSON.stringify(browserData()));
+  writeFileSync(join(out, 'data', 'drift-inscriptions.json'), JSON.stringify(publicRegistry()));
+}
+
 // sitemap.xml + robots.txt
 // <lastmod> is the date of the last commit that touched the files a page is made from
 // (page.sources, else the page templates), so it only moves when the page really changes.

@@ -1,0 +1,342 @@
+{
+ "format": "drift-glyph-mapping",
+ "version": 1,
+ "source": "IMG_1038 glyph page",
+ "exported": "2026-12-13",
+ "slots": {
+  "0": {
+   "id": "dg-num-0",
+   "glyph": "DG-1610",
+   "alternates": [],
+   "status": "approved"
+  },
+  "1": {
+   "id": "dg-num-1",
+   "glyph": "DG-1412",
+   "alternates": [],
+   "status": "approved"
+  },
+  "2": {
+   "id": "dg-num-2",
+   "glyph": "DG-1413",
+   "alternates": [],
+   "status": "approved"
+  },
+  "3": {
+   "id": "dg-num-3",
+   "glyph": "DG-1416",
+   "alternates": [],
+   "status": "approved"
+  },
+  "4": {
+   "id": "dg-num-4",
+   "glyph": "DG-1503",
+   "alternates": [],
+   "status": "approved"
+  },
+  "5": {
+   "id": "dg-num-5",
+   "glyph": "DG-1706",
+   "alternates": [],
+   "status": "approved"
+  },
+  "6": {
+   "id": "dg-num-6",
+   "glyph": "DG-1806",
+   "alternates": [],
+   "status": "approved"
+  },
+  "7": {
+   "id": "dg-num-7",
+   "glyph": "DG-2901",
+   "alternates": [],
+   "status": "approved"
+  },
+  "8": {
+   "id": "dg-num-8",
+   "glyph": "DG-1812",
+   "alternates": [],
+   "status": "approved"
+  },
+  "9": {
+   "id": "dg-num-9",
+   "glyph": "DG-1813",
+   "alternates": [],
+   "status": "approved"
+  },
+  "A": {
+   "id": "dg-a",
+   "glyph": "DG-0206",
+   "alternates": [
+    "DG-1814"
+   ],
+   "status": "approved"
+  },
+  "B": {
+   "id": "dg-b",
+   "glyph": "DG-0618",
+   "alternates": [
+    "DG-1906"
+   ],
+   "status": "approved"
+  },
+  "C": {
+   "id": "dg-c",
+   "glyph": "DG-0208",
+   "alternates": [
+    "DG-2005"
+   ],
+   "status": "approved"
+  },
+  "D": {
+   "id": "dg-d",
+   "glyph": "DG-0216",
+   "alternates": [
+    "DG-2106"
+   ],
+   "status": "approved"
+  },
+  "E": {
+   "id": "dg-e",
+   "glyph": "DG-0217",
+   "alternates": [
+    "DG-2113"
+   ],
+   "status": "approved"
+  },
+  "F": {
+   "id": "dg-f",
+   "glyph": "DG-0503",
+   "alternates": [
+    "DG-2213"
+   ],
+   "status": "approved"
+  },
+  "G": {
+   "id": "dg-g",
+   "glyph": "DG-0511",
+   "alternates": [
+    "DG-2314"
+   ],
+   "status": "approved"
+  },
+  "H": {
+   "id": "dg-h",
+   "glyph": "DG-0512",
+   "alternates": [
+    "DG-2401"
+   ],
+   "status": "approved"
+  },
+  "I": {
+   "id": "dg-i",
+   "glyph": "DG-0603",
+   "alternates": [
+    "DG-2607"
+   ],
+   "status": "approved"
+  },
+  "J": {
+   "id": "dg-j",
+   "glyph": "DG-0612",
+   "alternates": [
+    "DG-2608"
+   ],
+   "status": "approved"
+  },
+  "K": {
+   "id": "dg-k",
+   "glyph": "DG-0613",
+   "alternates": [
+    "DG-2615"
+   ],
+   "status": "approved"
+  },
+  "L": {
+   "id": "dg-l",
+   "glyph": "DG-0703",
+   "alternates": [
+    "DG-2707"
+   ],
+   "status": "approved"
+  },
+  "M": {
+   "id": "dg-m",
+   "glyph": "DG-3102",
+   "alternates": [
+    "DG-2708"
+   ],
+   "status": "approved"
+  },
+  "N": {
+   "id": "dg-n",
+   "glyph": "DG-1009",
+   "alternates": [
+    "DG-2716"
+   ],
+   "status": "approved"
+  },
+  "O": {
+   "id": "dg-o",
+   "glyph": "DG-1018",
+   "alternates": [
+    "DG-2816"
+   ],
+   "status": "approved"
+  },
+  "P": {
+   "id": "dg-p",
+   "glyph": "DG-0204",
+   "alternates": [
+    "DG-2917"
+   ],
+   "status": "approved"
+  },
+  "Q": {
+   "id": "dg-q",
+   "glyph": "DG-1210",
+   "alternates": [
+    "DG-3003"
+   ],
+   "status": "approved"
+  },
+  "R": {
+   "id": "dg-r",
+   "glyph": "DG-1211",
+   "alternates": [
+    "DG-3016"
+   ],
+   "status": "approved"
+  },
+  "S": {
+   "id": "dg-s",
+   "glyph": "DG-1212",
+   "alternates": [
+    "DG-3117"
+   ],
+   "status": "approved"
+  },
+  "T": {
+   "id": "dg-t",
+   "glyph": "DG-1216",
+   "alternates": [
+    "DG-3217"
+   ],
+   "status": "approved"
+  },
+  "U": {
+   "id": "dg-u",
+   "glyph": "DG-1303",
+   "alternates": [],
+   "status": "approved"
+  },
+  "V": {
+   "id": "dg-v",
+   "glyph": "DG-1311",
+   "alternates": [],
+   "status": "approved"
+  },
+  "W": {
+   "id": "dg-w",
+   "glyph": "DG-0309",
+   "alternates": [],
+   "status": "approved"
+  },
+  "X": {
+   "id": "dg-x",
+   "glyph": "DG-0508",
+   "alternates": [],
+   "status": "approved"
+  },
+  "Y": {
+   "id": "dg-y",
+   "glyph": "DG-1415",
+   "alternates": [],
+   "status": "approved"
+  },
+  "Z": {
+   "id": "dg-z",
+   "glyph": "DG-1612",
+   "alternates": [],
+   "status": "approved"
+  },
+  ".": {
+   "id": "dg-period",
+   "glyph": "DG-2103",
+   "alternates": [],
+   "status": "approved"
+  },
+  ",": {
+   "id": "dg-comma",
+   "glyph": "DG-3304",
+   "alternates": [],
+   "status": "approved"
+  },
+  "?": {
+   "id": "dg-question",
+   "glyph": "DG-3306",
+   "alternates": [],
+   "status": "approved"
+  },
+  "!": {
+   "id": "dg-exclaim",
+   "glyph": "DG-3107",
+   "alternates": [],
+   "status": "approved"
+  },
+  "'": {
+   "id": "dg-apostrophe",
+   "glyph": "DG-3308",
+   "alternates": [],
+   "status": "approved"
+  },
+  "-": {
+   "id": "dg-hyphen",
+   "glyph": "DG-3309",
+   "alternates": [],
+   "status": "approved"
+  },
+  ":": {
+   "id": "dg-colon",
+   "glyph": "DG-1107",
+   "alternates": [],
+   "status": "approved"
+  },
+  ";": {
+   "id": "dg-semicolon",
+   "glyph": "DG-3311",
+   "alternates": [],
+   "status": "approved"
+  },
+  "open": {
+   "id": "dg-open",
+   "glyph": "DG-0104",
+   "alternates": [],
+   "status": "approved"
+  },
+  "close": {
+   "id": "dg-close",
+   "glyph": "DG-3313",
+   "alternates": [],
+   "status": "approved"
+  },
+  "seal": {
+   "id": "dg-seal",
+   "glyph": "DG-0105",
+   "alternates": [],
+   "status": "approved"
+  },
+  "\"": {
+   "id": "dg-quote",
+   "glyph": "DG-0913",
+   "alternates": [],
+   "status": "approved"
+  },
+  "pause": {
+   "id": "dg-pause",
+   "glyph": "DG-0516",
+   "alternates": [],
+   "status": "approved"
+  }
+ }
+}
