@@ -1594,3 +1594,5 @@ section:hover .insc-veiled .insc-glyphs, article:hover .insc-veiled .insc-glyphs
 .lw-dl .mono { font-size: .62rem; color: var(--silver-dim); }
 .lw-ver { margin-top: 1rem; font-size: .66rem; color: var(--silver-dim); }
 @media print { .ed-bar { display: none; } }
+.lab-hold { padding: 1rem; border: 1px solid color-mix(in srgb, var(--magenta) 45%, transparent); border-radius: var(--r); background: var(--char); font-size: .95rem; }
+.lab-hold img { display: block; width: 100%; height: auto; margin: .7rem 0; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }

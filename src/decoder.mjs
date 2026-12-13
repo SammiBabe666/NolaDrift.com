@@ -87,7 +87,8 @@ function labSection() {
         <label><input type="checkbox" id="lab-alt"> second hand (alternate forms)</label>
         <label><input type="checkbox" id="lab-sig" checked> “written in the Drift script”</label>
       </fieldset>
-      <div class="lab-dl"><button type="button" class="btn" id="lab-png">Download PNG</button><button type="button" class="btn btn-ghost" id="lab-svg">Download SVG</button></div>
+      <div class="lab-dl"><button type="button" class="btn" id="lab-png">Download PNG</button><button type="button" class="btn btn-ghost" id="lab-share" hidden>Share</button><button type="button" class="btn btn-ghost" id="lab-svg">Download SVG</button></div>
+      <div class="lab-hold" id="lab-hold" hidden></div>
       <p class="dc-note" id="lab-note"></p>
     </div>
     <figure class="lab-stage"><div id="lab-view" class="lab-view" role="img" aria-label="Your message drawn in glyphs"></div><figcaption class="mono">what you see is what you download · the glyphs are her original shapes, untouched</figcaption></figure>

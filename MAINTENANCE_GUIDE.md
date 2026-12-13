@@ -174,7 +174,7 @@ Pages with inscriptions now: the threshold (foot), /the-low-way/ (beside the Cov
 | `drift_glyph_select` | a glyph is chosen in the archive | `character_id`, `glyph_id`, `character_kind` |
 | `drift_encode` / `drift_decode` | after 1.5 s without typing, once per distinct input | `input_method`, `length_band`, `unsupported_count` / `unknown_count` |
 | `drift_message_copy` | copy glyphs / translation | `copy_type`, `copy_source` |
-| `drift_image_download` / `drift_svg_download` | laboratory downloads | `glyph_count_band`, `parchment`, `manuscript`, `alternates` |
+| `drift_image_download` / `drift_svg_download` | laboratory downloads (PNG: saved to Photos via the share sheet, press-and-hold, download, or shared) | `glyph_count_band`, `parchment`, `manuscript`, `alternates`; PNG also `save_method`, `device` |
 | `drift_archive_open` | reveal, decipher, or a correct reading in the archive | `message_id`, `interaction_type` |
 | `drift_hidden_message_found` | an inscription is found (once per inscription per visit) | `message_id`, `discovery_method`, `interaction_type` |
 | `drift_low_way_alphabet` | Part XVI of The Low Way comes into view | `arrival` |

@@ -167,18 +167,70 @@ Object.values(lab).forEach((el) => el.addEventListener('input', drawLab));
 const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); };
 const labParams = () => ({ glyph_count_band: lengthBand(current.count), parchment: lab.parch.checked, manuscript: lab.ms.checked, alternates: lab.alt.checked });
 $('#lab-svg').addEventListener('click', () => { drawLab(); save(new Blob([current.svg], { type: 'image/svg+xml' }), 'drift-message.svg'); track('drift_svg_download', labParams()); });
-$('#lab-png').addEventListener('click', () => {
-  drawLab();
-  const img = new Image(), px = Math.min(4000, Math.max(1200, Math.round(current.W * current.scale * 2)));
-  img.onload = () => {
-    const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * current.H / current.W);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    c.toBlob((b) => { if (b) { save(b, 'drift-message.png'); track('drift_image_download', labParams()); } else $('#lab-note').textContent = 'This browser could not make the image; try the SVG.'; }, 'image/png');
+// Saving the image where each device keeps pictures:
+//   iPhone / iPad — the share sheet with the image only, so it offers "Save Image" (to Photos);
+//                   without file sharing, the image is shown to press and hold ("Save to Photos").
+//   Android       — downloaded (it lands in Downloads and shows in the Photos / Gallery app);
+//                   "Share" opens the share sheet.
+//   Desktop       — downloaded.
+// The PNG is made ahead of the tap (a moment after each change), because phones only allow the
+// share sheet straight from a tap.
+const ua = navigator.userAgent || '';
+const device = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/i.test(ua) ? 'android' : 'desktop';
+const pngBtn = $('#lab-png'), shareBtn = $('#lab-share'), hold = $('#lab-hold');
+if (device !== 'desktop') pngBtn.textContent = device === 'ios' ? 'Save to Photos' : 'Save to phone';
+let png = null, pngFor = '', pngTimer, holdUrl;
+function makePng() {
+  const svg = current.svg, key = svg + current.scale;
+  if (png && pngFor === key) return Promise.resolve(png);
+  return new Promise((resolve, reject) => {
+    const img = new Image(), px = Math.min(3600, Math.max(1200, Math.round(current.W * current.scale * 2)));
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * current.H / current.W);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob((bl) => { if (!bl) return reject(new Error('no image')); png = new File([bl], 'drift-message.png', { type: 'image/png' }); pngFor = key; resolve(png); }, 'image/png');
+    };
+    img.onerror = () => reject(new Error('no image'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+}
+const prepare = () => { clearTimeout(pngTimer); png = null; pngTimer = setTimeout(() => makePng().catch(() => {}), 350); };
+Object.values(lab).forEach((el) => el.addEventListener('input', prepare));
+const canShareFile = (f) => { try { return !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch { return false; } };
+function holdToSave(f) {
+  if (holdUrl) URL.revokeObjectURL(holdUrl);
+  holdUrl = URL.createObjectURL(f);
+  hold.innerHTML = `<p>Press and hold the picture, then tap <b>${device === 'ios' ? '“Save to Photos”' : '“Download image”'}</b>.</p><img src="${holdUrl}" alt="Your message in the Drift script, ready to save"><p><a href="${holdUrl}" target="_blank" rel="noopener">Open the picture on its own</a></p>`;
+  hold.hidden = false;
+  hold.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  track('drift_image_download', { ...labParams(), save_method: 'hold-to-save', device });
+}
+function fail() { $('#lab-note').textContent = 'This browser could not make the image; try the SVG.'; }
+pngBtn.addEventListener('click', () => {
+  hold.hidden = true;
+  const go = (f) => {
+    if (device === 'ios') {
+      if (canShareFile(f)) return navigator.share({ files: [f] }).then(() => { $('#lab-note').textContent = 'Saved or shared. In the sheet, “Save Image” puts it in Photos.'; track('drift_image_download', { ...labParams(), save_method: 'share-sheet', device }); }, (e) => { if (e && e.name !== 'AbortError') holdToSave(f); });
+      return holdToSave(f);
+    }
+    save(f, 'drift-message.png');
+    if (device === 'android') $('#lab-note').textContent = 'Saved to your Downloads; it shows in your Photos or Gallery app. Or use Share to send it somewhere.';
+    track('drift_image_download', { ...labParams(), save_method: 'download', device });
   };
-  img.onerror = () => { $('#lab-note').textContent = 'This browser could not make the image; try the SVG.'; };
-  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(current.svg);
+  // ready already: use it inside the tap; otherwise make it first
+  if (png && pngFor === current.svg + current.scale) go(png);
+  else makePng().then(go, fail);
 });
+if (navigator.share && device !== 'desktop') {
+  shareBtn.hidden = false;
+  shareBtn.addEventListener('click', () => {
+    const go = (f) => (canShareFile(f) ? navigator.share({ files: [f], title: 'A message in the Drift script' }) : navigator.share({ title: 'The Drift Decoder', url: location.origin + location.pathname + '#laboratory' }))
+      .then(() => track('drift_image_download', { ...labParams(), save_method: 'share', device }), () => {});
+    if (png && pngFor === current.svg + current.scale) go(png); else makePng().then(go, fail);
+  });
+}
 drawLab();
+prepare();
 
 // ── iv · the hidden message archive ─────────────────────────
 $('.hm').addEventListener('click', (e) => {
