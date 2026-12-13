@@ -17,6 +17,8 @@ import { whatsNew, updatesPage } from './updates.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPage } from './decoder.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
+import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
+import { edition, editions, history } from './data/low-way-edition.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -285,38 +287,47 @@ ${pageHero({ eyebrow: 'i · the artist', mark: 'radiant', title: 'Not a mask. A 
 // THE LOW WAY — the artist's own text, unchanged
 // ═════════════════════════════════════════════════════════════
 function lowWay() {
-  // Part XVI (the written language) joins the contents after Part XV; her file is left as written.
-  const html = readFileSync(new URL('./content/the-low-way.html', import.meta.url), 'utf8').replaceAll('{{BASE}}', env.base)
-    .replace(/(<li><a href="#declaration-of-becoming">[\s\S]*?<\/li>)\n<\/ol>\n<\/details>/, '$1\n<li class="toc-group">the written language</li>\n<li><a href="#written-language"><span class="r">XVI</span>the written language of the drift</a></li>\n</ol>\n</details>');
-  if (!html.includes('href="#written-language"')) throw new Error('The Low Way: could not add Part XVI to the contents');
+  // Part XVI (the written language) and the sealed Oath join the contents; her file is left as written.
+  const raw = readFileSync(new URL('./content/the-low-way.html', import.meta.url), 'utf8').replaceAll('{{BASE}}', env.base)
+    .replace(/(<li><a href="#declaration-of-becoming">[\s\S]*?<\/li>)\n<\/ol>\n<\/details>/, '$1\n<li class="toc-group">the written language</li>\n<li><a href="#written-language"><span class="r">XVI</span>the written language of the drift</a></li>\n<li class="toc-sealed"><a href="#oath-sealed"><span class="r">✦</span>the oath, sealed</a></li>\n</ol>\n</details>');
+  if (!raw.includes('href="#written-language"')) throw new Error('The Low Way: could not add Part XVI to the contents');
+  const split = raw.indexOf('</header>') + '</header>'.length;
+  const head = raw.slice(0, split);
+  // The Parallel Manuscript: every passage carries its English and its Drift Glyph twin (src/low-way-manuscript.mjs).
+  const parts = pair(raw.slice(split) + oathSection() + expansionSection() + '\n<span class="orn" aria-hidden="true">✦ ✦ ✦</span>\n' + writtenLanguageSection(env.base) + '\n<span class="orn" aria-hidden="true">✦ ✦ ✦</span>\n' + sealedOath((n) => url(n === 'wordmark' ? '/images/nola-drift-blackletter.png' : '/images/sigils/watcher.svg')));
   return {
     path: '/the-low-way/',
-    sources: ['src/content', 'src/data/oath.mjs', 'alphabet/mapping.json'],
+    sources: ['src/content', 'src/data/oath.mjs', 'src/data/low-way-edition.mjs', 'src/low-way-manuscript.mjs', 'alphabet/mapping.json'],
     title: 'The Low Way',
-    scripts: `<script type="module" src="${url('/js/low-way-alphabet.mjs')}?v=${ver('/js/low-way-alphabet.mjs')}"></script>`,
-    description: 'The Low Way — a living philosophy by Nola Drift. Darkness does not have to make you cruel. Survival can become something beautiful. Darkness. Beauty. Grace. Becoming.',
+    head: `<link rel="preload" href="${url('/fonts/drift-glyphs.woff2')}?v=${ver('/fonts/drift-glyphs.woff2')}" as="font" type="font/woff2" crossorigin>`,
+    scripts: `<script type="module" src="${url('/js/low-way.mjs')}?v=${ver('/js/low-way.mjs')}"></script>`,
+    description: 'The Low Way — a living philosophy by Nola Drift, now The Parallel Manuscript: the English and the Drift Glyph editions side by side. Darkness does not have to make you cruel. Survival can become something beautiful.',
     ogType: 'article',
     bodyClass: 'lowway',
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: 'The Low Way — A Living Philosophy', description: 'A living philosophy by Nola Drift: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: [{ '@type': 'MediaObject', name: 'The Low Way (PDF)', contentUrl: abs('/downloads/the-low-way.pdf'), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: 'The Low Way (EPUB)', contentUrl: abs('/downloads/the-low-way.epub'), encodingFormat: 'application/epub+zip' }] }],
-    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page">${bookSticker()}${html}${oathSection()}${expansionSection()}\n<span class="orn" aria-hidden="true">✦ ✦ ✦</span>\n${writtenLanguageSection(env.base)}<figure class="art-plate lowway-art">${artPic('low-way-tree-pixel-art')}</figure>${bookEnd()}</div>`,
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${edition.title} — ${edition.subtitle}`, alternativeHeadline: 'The Low Way — A Living Philosophy', version: edition.number, datePublished: edition.date, description: 'A living philosophy by Nola Drift, in English and in the Drift Glyph Alphabet: darkness does not have to make you cruel, and survival can become something beautiful.', image: abs('/images/nola-crown.jpg'), inLanguage: 'en', author: { '@type': 'Person', name: 'Nola Drift', url: abs('/artist/') }, url: abs('/the-low-way/'), mainEntityOfPage: abs('/the-low-way/'), associatedMedia: Object.values(editions).flatMap((e) => [{ '@type': 'MediaObject', name: `The Low Way — ${e.name} (PDF)`, contentUrl: abs('/downloads/' + e.pdf), encodingFormat: 'application/pdf' }, { '@type': 'MediaObject', name: `The Low Way — ${e.name} (EPUB)`, contentUrl: abs('/downloads/' + e.epub), encodingFormat: 'application/epub+zip' }]) }],
+    body: `<div class="progress" aria-hidden="true"></div><div class="lowway-page" data-ed="english">${bookSticker()}${head}${editionSwitch()}${twoScriptsNote(env.base)}${parts}<figure class="art-plate lowway-art">${artPic('low-way-tree-pixel-art')}</figure>${bookEnd()}</div>`,
   };
 }
 
-// The Low Way as a free book (made by scripts/make-book.mjs)
+// Reading modes: English, the Parallel Manuscript, the Drift Glyph edition (public/js/low-way.mjs).
+function editionSwitch() {
+  return `<div class="ed-bar" role="group" aria-label="Reading mode"><span class="ed-ed mono">${esc(edition.subtitle.toLowerCase())} · edition ${esc(edition.number)}</span><div class="ed-btns"><button type="button" data-ed="english" aria-pressed="true">English</button><button type="button" data-ed="parallel" aria-pressed="false">Parallel</button><button type="button" data-ed="glyph" aria-pressed="false">Drift Glyphs</button></div></div>`;
+}
+
+// The Low Way as free books (made by scripts/make-book.mjs from the same words)
 const fileKB = (p) => `${Math.round(statSync(new URL('../public' + p, import.meta.url)).size / 1024)} KB`;
-const BOOK = {
-  pdf: { href: '/downloads/the-low-way.pdf', size: fileKB('/downloads/the-low-way.pdf') },
-  epub: { href: '/downloads/the-low-way.epub', size: fileKB('/downloads/the-low-way.epub') },
-};
-const bookLinks = () => `<a class="btn" href="${url(BOOK.pdf.href)}" download>PDF <span class="mono">for reading &amp; printing · ${BOOK.pdf.size}</span></a><a class="btn btn-ghost" href="${url(BOOK.epub.href)}" download>EPUB <span class="mono">for e-readers &amp; Apple Books · ${BOOK.epub.size}</span></a>`;
+const dl = (file, label, kind, ed) => `<a class="lw-dl" href="${url('/downloads/' + file)}" download data-lw-kind="${kind}" data-lw-ed="${ed}"><span>${label}</span><span class="mono">${kind.toUpperCase()} · ${fileKB('/downloads/' + file)}</span></a>`;
+const bookLinks = () => `<ul class="lw-dls">${Object.entries(editions).map(([k, e]) => `<li><p class="lw-ed-name">${esc(e.name)} <span class="mono">${esc(e.note)}</span></p><div>${dl(e.pdf, 'PDF', 'pdf', k)}${dl(e.epub, 'EPUB', 'epub', k)}</div></li>`).join('')}
+<li><p class="lw-ed-name">The alphabet <span class="mono">reference sheet and the Drift Glyphs font</span></p><div><a class="lw-dl" href="${url('/downloads/drift-glyphs/Drift-Glyphs-Alphabet-Reference.pdf')}" download data-lw-kind="pdf" data-lw-ed="reference"><span>Reference sheet</span><span class="mono">PDF · ${fileKB('/downloads/drift-glyphs/Drift-Glyphs-Alphabet-Reference.pdf')}</span></a><a class="lw-dl" href="${url('/decoder/')}#font-studio" data-lw-font><span>The font</span><span class="mono">Drift Glyphs · font studio</span></a></div></li></ul>
+<p class="lw-ver mono">edition ${esc(edition.number)} · ${esc(new Date(edition.date + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }))} · earlier editions: ${history.filter((h) => h.files).map((h) => `<a href="${url('/downloads/archive/' + h.files[0])}">${esc(h.number)} PDF</a> <a href="${url('/downloads/archive/' + h.files[1])}">EPUB</a>`).join(' · ')}</p>`;
 function bookSticker() {
   return `<details class="book-sticker">
-  <summary><span class="bs-free">free</span><span class="bs-main">book</span><span class="bs-dl">download</span><span class="vh"> The Low Way as a free book: choose PDF or EPUB</span></summary>
-  <div class="bs-panel"><p class="mono">The Low Way · the whole philosophy, the oath, the three foundations and its written language</p>${bookLinks()}</div>
+  <summary><span class="bs-free">free</span><span class="bs-main">books</span><span class="bs-dl">download</span><span class="vh"> The Low Way as free books: the Parallel Manuscript, the English and the Drift Glyph editions, as PDF or EPUB</span></summary>
+  <div class="bs-panel"><p class="mono">${esc(edition.title)} · ${esc(edition.subtitle.toLowerCase())} · edition ${esc(edition.number)}</p>${bookLinks()}</div>
 </details>`;
 }
 function bookEnd() {
-  return `<section class="book-end" aria-labelledby="book-end-h"><span class="orn" aria-hidden="true">✦ ✦ ✦</span><h2 id="book-end-h">Take it with you</h2><p>The whole of The Low Way, the oath and the three foundations included, as a free book.</p><div class="book-links">${bookLinks()}</div></section>`;
+  return `<section class="book-end" aria-labelledby="book-end-h"><span class="orn" aria-hidden="true">✦ ✦ ✦</span><h2 id="book-end-h">Take it with you</h2><p>${esc(edition.line)} The whole of The Low Way in three editions, free.</p><div class="book-links">${bookLinks()}</div></section>`;
 }
 
 // Parts IX–XV — the expanded philosophy (text in src/content/the-low-way-expansion.html).

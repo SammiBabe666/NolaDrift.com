@@ -14,7 +14,7 @@ function chart() {
   const cell = (c) => `<li class="wl-cell"><span class="wl-g">${glyphSvg(c.glyph, { h: 2.6 })}</span><span class="wl-l">${esc(c.latin ?? c.name.replace(/^the /, ''))}</span><span class="wl-id">${esc(c.id)}</span><span class="wl-src">${esc(c.glyph)}</span>${c.alternates.length ? `<span class="wl-alt" title="second hand">${c.alternates.map((a) => glyphSvg(a.glyph, { h: 1.5 })).join('')}<span class="wl-src">${c.alternates.map((a) => esc(a.glyph)).join(' ')}</span></span>` : ''}</li>`;
   return `<figure class="wl-chart" aria-label="The Drift Glyph Alphabet: every character, its glyph, its character id, the glyph’s place on the original page, and its second hand where it has one">
 ${kinds.map(([k, title]) => `<h4 class="wl-ch">${title}</h4><ul class="wl-grid">${[...CONFIRMED, ...PROVISIONAL].filter((c) => c.kind === k).map(cell).join('')}</ul>`).join('\n')}
-<figcaption>Each square: the glyph, its letter or name, its character id, and the glyph’s place on the original page (row, then position). Smaller glyphs below are the second hand. One glyph serves both the capital and the small letter.</figcaption>
+<figcaption>Each square: the glyph, its letter or name, its character id, and the glyph’s place on the original page: its row, then its place in the row. Smaller glyphs below are the second hand. One glyph serves both the capital and the small letter.</figcaption>
 </figure>`;
 }
 

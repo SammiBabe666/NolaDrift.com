@@ -107,6 +107,44 @@ The look of noladrift.com rests on a few things that repeat everywhere. Keep new
 
   **Files:** `public/images/glyphs/` holds `glyphs.svg` (the one sprite the pages draw from, `#glyph-01` … `#glyph-52`), each glyph as its own SVG (`glyph-01.svg` …, black on transparent, for print, merch or the press kit) and `glyphs-sheet.svg` with all 52 together. Every glyph sits in a 100 × 100 square at the size it was written, so they line up like letters. To add glyphs: trace each to a filled path in a 100 × 100 square, add its `<symbol id="glyph-NN">` to `glyphs.svg` and its own file, and raise `GLYPH_COUNT` in `src/glyphs.mjs`.
 
+## The Low Way — The Parallel Manuscript (editions)
+
+One philosophy, two written forms, one source. The words live only in the four content files
+(`src/content/the-low-way.html` I–VII, `src/data/oath.mjs` VIII, `src/content/the-low-way-expansion.html`
+IX–XV, `src/content/the-low-way-written-language.html` XVI). From them:
+
+- `src/low-way-manuscript.mjs` makes the shared structure: every heading, paragraph, list item and cell gets an
+  English twin (`.pe`) and a Drift Glyph twin (`.pg`), plus the sealed Oath that closes the manuscript (signature:
+  the blackletter wordmark; sigil: the Watcher). The glyph twin is the same text set in the Drift Glyphs font, so
+  it can never differ from the English; the long dash is drawn with the pause mark (approved 2026-12-13); the label
+  dot (·) and her ✦ ornaments have no glyph and stay as they are.
+- The website (`/the-low-way/`) shows three reading modes: English (default), Parallel (side by side from 48rem,
+  stacked pairs on phones) and Drift Glyphs. The choice is remembered; `?edition=parallel|glyph|english` links to
+  one. Switching keeps the reader on the same passage.
+- `npm run book` (scripts/make-book.mjs) prints three PDFs and writes three EPUBs: the Parallel Manuscript (A4,
+  two columns on parchment), the English Edition (A5) and the Drift Glyph Edition (A5), named in
+  `src/data/low-way-edition.mjs`; `the-low-way.pdf/.epub` are copies of the English Edition so old links work.
+  PDFs embed Drift Glyphs; EPUBs carry the TTF, stack each pair (side by side on wide readers), hide glyph
+  passages from screen readers and declare accessibility metadata.
+- Edition number and date: `src/data/low-way-edition.mjs` (shown on the page, title pages, colophons, metadata).
+  **New edition:** change the words → raise `number`, set `date`, add a `history` line → copy the current files
+  into `public/downloads/archive/` with versioned names → `npm run book` → checks below.
+- Checks: `npm run check:drift` (every passage paired with an identical glyph twin, every part present, editions
+  built and linked, GTM present) and `python3 scripts/book-check.py` (opens every PDF and EPUB and finds every
+  passage, twice in the parallel edition, the Oath complete, the tenets once per column). EPUBs are also validated
+  with EPUBCheck (`pip install epubcheck`).
+
+**Version history:** 2.0 (2026-12-13) the Parallel Manuscript, English and Drift Glyph editions · 1.1 (2026-12-13)
+Part XVI added · 1.0 (2026-12-12) Parts I–XV and the Oath. Earlier files: `public/downloads/archive/`.
+The Field Guide's own chapter on The Low Way (seven tenets) is a separate, shorter book and is left as written
+(decided by Nola Drift, 2026-12-13); the full document above is the authoritative Low Way.
+
+**Low Way events** (dataLayer → GTM-NVW5WT8J): `low_way_english_view`, `low_way_parallel_view`,
+`low_way_glyph_view` (on load and on each switch: `arrival`, `layout`), `low_way_pdf_download` /
+`low_way_epub_download` (Parallel Manuscript files), `low_way_english_download`, `low_way_glyph_download`
+(those editions, `file_format`), `low_way_font_download`, `low_way_section_navigation` (`section_id`), plus
+`drift_low_way_alphabet` for Part XVI. Add `^low_way_` to the GTM Custom Event trigger beside `^drift_`.
+
 ## The Drift Glyph Alphabet, the Decoder and the font
 
 Nola Drift's alphabet, chosen and approved by her from her hand-drawn page of glyphs. Seven parts, kept apart:

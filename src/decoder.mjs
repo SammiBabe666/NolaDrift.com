@@ -6,14 +6,15 @@
 // the hidden messages in src/data/inscriptions.mjs. Styles: "The Drift Decoder" in site.css.
 // ─────────────────────────────────────────────────────────────
 
-import { statSync } from 'node:fs';
+import { statSync, readFileSync } from 'node:fs';
+const FONT_V = JSON.parse(readFileSync(new URL('../font/source/fontinfo.json', import.meta.url), 'utf8')).version.split('.').slice(0, 2).join('.');
 import { esc, url, abs, pageHero, ver } from './lib.mjs';
 import { ALPHABET, CONFIRMED, PROVISIONAL, puaChar, script } from './drift.mjs';
 import { archiveEntries, glyphsOf } from './inscriptions.mjs';
 
 const FONT_DIR = '/downloads/drift-glyphs/';
 export const FONT_FILES = {
-  zip: { file: 'Nola-Drift-Drift-Glyphs-Font-v1.0.zip', label: 'Complete font package', note: 'OTF, TTF, WOFF2, WOFF, README, guides', event: 'drift_font_package_download', format: 'zip' },
+  zip: { file: `Nola-Drift-Drift-Glyphs-Font-v${FONT_V}.zip`, label: 'Complete font package', note: 'OTF, TTF, WOFF2, WOFF, README, guides', event: 'drift_font_package_download', format: 'zip' },
   otf: { file: 'DriftGlyphs-Regular.otf', label: 'Drift Glyphs OTF', note: 'OpenType: Mac, Windows, design apps', event: 'drift_font_download', format: 'otf' },
   ttf: { file: 'DriftGlyphs-Regular.ttf', label: 'Drift Glyphs TTF', note: 'TrueType: Windows, Office, most apps', event: 'drift_font_download', format: 'ttf' },
   woff2: { file: 'DriftGlyphs-Regular.woff2', label: 'Drift Glyphs WOFF2', note: 'for websites only', event: 'drift_font_download', format: 'woff2' },

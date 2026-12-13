@@ -65,11 +65,34 @@ if (existsSync(dist)) {
   const data = JSON.parse(readFileSync(dist + 'data/drift-alphabet.json', 'utf8'));
   ok(data.characters.length === CONFIRMED.length && data.characters.every((c) => c.status === 'confirmed'), 'the Decoder data holds unconfirmed characters');
   const dec = readFileSync(dist + 'decoder/index.html', 'utf8');
-  for (const f of ['Nola-Drift-Drift-Glyphs-Font-v1.0.zip', 'DriftGlyphs-Regular.otf', 'DriftGlyphs-Regular.ttf', 'DriftGlyphs-Regular.woff2', 'Drift-Glyphs-Installation-Guide.pdf', 'Drift-Glyphs-Alphabet-Reference.pdf', 'Drift-Glyphs-Character-Map.csv'])
+  const FV = JSON.parse(readFileSync(new URL('../font/source/fontinfo.json', import.meta.url), 'utf8')).version.split('.').slice(0, 2).join('.');
+  for (const f of [`Nola-Drift-Drift-Glyphs-Font-v${FV}.zip`, 'DriftGlyphs-Regular.otf', 'DriftGlyphs-Regular.ttf', 'DriftGlyphs-Regular.woff2', 'Drift-Glyphs-Installation-Guide.pdf', 'Drift-Glyphs-Alphabet-Reference.pdf', 'Drift-Glyphs-Character-Map.csv'])
     ok(dec.includes(f) && existsSync(dist + 'downloads/drift-glyphs/' + f), `download ${f} is not linked or not built`);
   const lw = readFileSync(dist + 'the-low-way/index.html', 'utf8');
   ok(lw.includes('id="written-language"') && lw.includes('href="#written-language"'), 'The Low Way lacks Part XVI or its contents entry');
   ok((lw.match(/class="wl-cell"/g) || []).length === ALPHABET.characters.length, 'The Low Way chart does not show every character');
+}
+// The Parallel Manuscript: every passage paired with an identical glyph twin; every part present; every edition built
+if (existsSync(dist)) {
+  const { editions } = await import('../src/data/low-way-edition.mjs');
+  const lw = readFileSync(dist + 'the-low-way/index.html', 'utf8');
+  // read each twin with balanced <span> counting (twins hold inline spans of their own)
+  const spanEnd = (h, from) => { let d = 0; const re = /<span\b[^>]*>|<\/span>/g; re.lastIndex = from; let m; while ((m = re.exec(h))) { d += m[0][1] === '/' ? -1 : 1; if (d === 0) return re.lastIndex; } return -1; };
+  const pairs = [];
+  for (const m of lw.matchAll(/data-pair="">\s*(?=<span class="pe">)/g)) {
+    const a = m.index + m[0].length, b = spanEnd(lw, a), c = spanEnd(lw, b);
+    pairs.push([lw.slice(a + '<span class="pe">'.length, b - 7), lw.slice(b + '<span class="pg" aria-hidden="true">'.length, c - 7), lw.slice(b, b + 40)]);
+  }
+  ok(pairs.length > 600, `only ${pairs.length} paired passages on The Low Way`);
+  ok(pairs.every((p) => p[2].startsWith('<span class="pg" aria-hidden="true">')), 'a passage lacks its glyph twin');
+  let diff = 0; for (const p of pairs) if (p[0].replace(/\sid="[^"]*"/g, '') !== p[1]) diff++;
+  ok(diff === 0, `${diff} glyph passages differ from their English`);
+  ok((lw.match(/data-pair=""/g) || []).length === pairs.length, 'a paired element has no English twin');
+  const src = readFileSync(new URL('../src/content/the-low-way.html', import.meta.url), 'utf8') + readFileSync(new URL('../src/content/the-low-way-expansion.html', import.meta.url), 'utf8');
+  for (const id of [...src.matchAll(/<(?:section|article)[^>]*\bid="([^"]+)"/g)].map((m) => m[1])) ok(lw.includes(`id="${id}"`), `part or chapter #${id} missing from the manuscript page`);
+  ok(lw.includes('id="oath-sealed"') && lw.includes('seal-wordmark') && lw.includes('seal-sigil'), 'the sealed Oath, signature or sigil is missing');
+  for (const e of Object.values(editions)) for (const f of [e.pdf, e.epub]) { ok(existsSync(dist + 'downloads/' + f), `edition file ${f} not built`); ok(lw.includes('downloads/' + f), `edition file ${f} not linked`); }
+  ok(lw.includes('GTM-NVW5WT8J'), 'The Low Way lacks GTM-NVW5WT8J');
 }
 console.log(fails.length ? `drift: ${fails.length} of ${n} checks failed\n - ${fails.join('\n - ')}` : `drift: all ${n} checks pass (${CONFIRMED.length} characters, ${inscriptions.length} inscriptions, ${live.length} placed)`);
 process.exit(fails.length ? 1 : 0);

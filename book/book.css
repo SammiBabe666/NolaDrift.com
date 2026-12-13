@@ -89,3 +89,34 @@ h3:has(.n:only-child) { text-align: center; }
 .wl-chart figcaption { font-size: .78em; color: #5b4a5e; margin-top: .6em; }
 .wl-status { font-size: .9em; }
 .wl-badge { font-family: Menlo, Consolas, monospace; font-size: .7em; border: 1px solid #3d6b4a; color: #3d6b4a; padding: 0 .3em; }
+
+/* ── The Parallel Manuscript (src/low-way-manuscript.mjs) ─────────────────────
+   .pe = English, .pg = the same text set in Drift Glyphs. EPUBs stack each pair (reflowable);
+   wide readers and the PDF set them side by side. */
+@font-face { font-family: "Drift Glyphs"; src: url("fonts/DriftGlyphs-Regular.ttf"); }
+.pg, .pg * { font-family: "Drift Glyphs", "IM Fell", Georgia, serif !important; font-style: normal !important; font-weight: normal !important; text-transform: none !important; letter-spacing: .03em !important; }
+.pe, .pg { display: block; }
+.pg { font-size: 1.08em; line-height: 1.6; color: #241b2c; margin: .25em 0 .9em; padding-left: .7em; border-left: 2px solid #c8589a; }
+span[data-pair] > .pg, h2[data-pair] > .pg { border-left: 0; padding-left: 0; }
+h2 .pg { font-size: .85em; }
+.legend { display: flex; justify-content: space-between; font-family: "IM Fell SC", Georgia, serif; font-size: .7em; letter-spacing: .2em; color: #8a3a6a; border-bottom: 1px solid #d6c7a6; margin: 0 0 1em; padding-bottom: .2em; }
+.two-scripts { text-align: center; border-top: 1px solid #c8589a; border-bottom: 1px solid #c8589a; padding: .8em 0; margin: 1em 0 1.5em; }
+.ts-line { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .08em; color: #6b2a5a; }
+.vh-print { display: none; }
+.oath-sealed { text-align: center; border: 1px solid #c8589a; outline: 1px solid #b9a782; outline-offset: 3px; padding: 1.2em 1em; }
+.oath-sealed p { text-align: center; }
+.oath-sealed .walk-line, .oath-sealed .lesson { font-style: italic; }
+.seal-sign { text-align: center; margin-top: 1.6em; }
+.seal-wordmark { width: 45%; max-width: 12em; height: auto; display: block; margin: 0 auto .4em; }
+.seal-sigil { width: 2.2em; height: auto; display: block; margin: .4em auto; fill: #3a2b56; color: #3a2b56; }
+.seal-by { font-family: "IM Fell SC", Georgia, serif; letter-spacing: .12em; }
+.seal-ed { font-size: .75em; color: #6a5f70; }
+.glyph-edition .chapter :is(p, h2, h3, li, dt, dd, td, th, .plabel, .num, .n, em, span):not(.wl-chart *):not(.wl-ex *):not(.seal-ed):not(.seal-by) { font-family: "Drift Glyphs", "IM Fell", Georgia, serif; font-style: normal; text-transform: none; letter-spacing: .03em; }
+@media (min-width: 40em) {
+  .parallel-edition [data-pair] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.4em; }
+  .parallel-edition li[data-pair] { display: list-item; }
+  .parallel-edition li[data-pair] > .pe, .parallel-edition li[data-pair] > .pg { display: inline-block; vertical-align: top; width: 47%; }
+  .parallel-edition li[data-pair] > .pg { margin-left: 5%; }
+  .parallel-edition [data-pair] > .pg { margin-top: 0; }
+  .parallel-edition :is(td, th, dt, dd)[data-pair] { display: block; }
+}

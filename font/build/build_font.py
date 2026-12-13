@@ -67,7 +67,7 @@ for c in confirmed:
         glyphs[alt] = outline(a['glyph'])
         cmap[int(a['pua'][2:], 16)] = alt
         alternates.append((name, alt))
-by_latin = {c['latin']: gname(c['id']) for c in confirmed if c['latin']}
+by_latin = {(c['latin'] or '{' + c['id'][3:] + '}'): gname(c['id']) for c in confirmed}
 for cp, ch in mapping.get('aliases', {}).items():
     if ch in by_latin:
         cmap[int(cp[2:], 16)] = by_latin[ch]

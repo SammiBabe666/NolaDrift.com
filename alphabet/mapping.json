@@ -1,6 +1,6 @@
 {
  "name": "The Drift Glyph Alphabet",
- "version": "1.0.0",
+ "version": "1.1.0",
  "approved": "2026-12-13",
  "approvedBy": "Nola Drift",
  "source": {
@@ -12,7 +12,7 @@
   "space": "A space is a space.",
   "unsupported": "Characters with no glyph are left as they are and flagged; nothing is ever swapped for a look-alike.",
   "pua": "Every glyph also has its own Private Use Area code point, so a message can be copied as glyphs and decoded back.",
-  "aliases": "Curly quotes and the typographic hyphen are read as the plain quote, apostrophe and hyphen."
+  "aliases": "Curly quotes and the typographic hyphen are read as the plain quote, apostrophe and hyphen. The long dash (—) is written with the pause mark (approved by Nola Drift, 2026-12-13, for The Low Way)."
  },
  "characters": [
   {
@@ -1462,6 +1462,7 @@
   "U+201C": "\"",
   "U+201D": "\"",
   "U+2010": "-",
-  "U+2011": "-"
+  "U+2011": "-",
+  "U+2014": "{pause}"
  }
 }
