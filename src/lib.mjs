@@ -7,11 +7,12 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 // Short content hash so browsers fetch a fresh copy whenever a file changes.
-const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
+export const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
 import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
 import { SIGILS } from './sigils.mjs';
 import { GLYPH_COUNT } from './glyphs.mjs';
+import { placeInscriptions } from './inscriptions.mjs';
 
 // Set by build.mjs from the environment.
 export const env = {
@@ -282,9 +283,19 @@ function footer(p = {}) {
 </footer>`;
 }
 
+// The hidden inscriptions (src/data/inscriptions.mjs) go in last, wherever the registry says;
+// a page that has one also gets the Drift Glyphs font preloaded and the script that notices them.
+function finish(html, p) {
+  html = placeInscriptions(html, p.path, env.base);
+  if (!html.includes('data-inscription=')) return html;
+  return html
+    .replace('</head>', `<link rel="preload" href="${url('/fonts/drift-glyphs.woff2')}?v=${ver('/fonts/drift-glyphs.woff2')}" as="font" type="font/woff2" crossorigin>\n</head>`)
+    .replace('</body>', `<script type="module" src="${url('/js/inscriptions.mjs')}?v=${ver('/js/inscriptions.mjs')}"></script>\n</body>`);
+}
+
 // Full page.
 export function layout(p) {
-  return `${head(p)}
+  return finish(`${head(p)}
 <body class="${p.bodyClass || ''}">
 ${gtmBody()}
 ${sprite}
@@ -299,12 +310,12 @@ ${footer(p)}
 ${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
-</html>`;
+</html>`, p);
 }
 
 // Bare page (gateway, legacy redirects).
 export function bare(p) {
-  return `${head(p)}
+  return finish(`${head(p)}
 <body class="${p.bodyClass || ''}">
 ${gtmBody()}
 ${sprite}
@@ -312,7 +323,7 @@ ${p.body}
 ${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
-</html>`;
+</html>`, p);
 }
 
 // ── Components ───────────────────────────────────────────────

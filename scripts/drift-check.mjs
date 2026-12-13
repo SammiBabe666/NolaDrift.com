@@ -1,0 +1,75 @@
+// Checks the Drift Glyph Alphabet end to end:   npm run check:drift   (after npm run build)
+// mapping → engine round trips, every inscription, the built pages and the Decoder's data.
+import { readFileSync, existsSync } from 'node:fs';
+import { ALPHABET, CONFIRMED, PROVISIONAL, script, puaChar, GLYPHS } from '../src/drift.mjs';
+import { inscriptions } from '../src/data/inscriptions.mjs';
+
+const fails = []; let n = 0;
+const ok = (cond, msg) => { n++; if (!cond) fails.push(msg); };
+const dist = new URL('../dist/', import.meta.url).pathname;
+const rt = (t, o) => script.decode(script.encode(t, o).glyphText).text;
+
+// the mapping itself
+const ids = new Set(), puas = new Set(), glyphs = new Map();
+for (const c of ALPHABET.characters) {
+  ok(!ids.has(c.id), `character id used twice: ${c.id}`); ids.add(c.id);
+  for (const u of [c.pua, ...c.alternates.map((a) => a.pua)]) { ok(!puas.has(u), `code point used twice: ${u}`); puas.add(u); }
+  for (const g of [c.glyph, ...c.alternates.map((a) => a.glyph)]) { ok(!glyphs.has(g), `glyph ${g} used for both ${glyphs.get(g)} and ${c.id}`); glyphs.set(g, c.id); ok(GLYPHS[g] && GLYPHS[g].d.length > 20, `glyph ${g} has no outline`); }
+}
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+for (const L of letters) ok(CONFIRMED.some((c) => c.latin === L), `letter ${L} has no confirmed glyph`);
+ok(PROVISIONAL.length === 0 || PROVISIONAL.every((c) => !script.supported.includes(c.latin ?? `{${c.id.slice(3)}}`)), 'a provisional mapping is usable by the engine');
+
+// every character both ways, both cases, alone and repeated
+for (const c of CONFIRMED) {
+  const key = c.latin ?? `{${c.id.slice(3)}}`;
+  ok(script.encode(key).glyphText === puaChar(c.pua), `${key} does not encode to ${c.pua}`);
+  ok(rt(key) === key, `${key} does not survive a round trip`);
+  if (c.kind === 'letter') ok(script.encode(key.toLowerCase()).glyphText === puaChar(c.pua), `${key.toLowerCase()} is not the same glyph as ${key}`);
+  ok(rt(key + key + key) === key + key + key, `${key} repeated does not survive a round trip`);
+  for (const a of c.alternates) ok(script.decode(puaChar(a.pua)).text === key, `alternate ${a.pua} does not read as ${key}`);
+}
+ok(rt(letters, { alternates: true }) === letters, 'alternate forms do not round-trip');
+
+// sentences, spacing, line breaks, unsupported characters
+const samples = ['THE DRIFT REMEMBERS', 'the drift remembers', 'Carry it differently.\nTend the ember.\n\nKeep walking!', '  two  spaces  ', '0123456789', `. , ? ! ' - : ; "`, '{open} the oracle {seal} {pause} {close}', 'aaaa bbbb zzzz 1111'];
+const up = (s) => s.toUpperCase().replace(/\{(\w+)\}/g, (m) => m.toLowerCase());
+for (const s of samples) ok(rt(s) === up(s), `round trip changed ${JSON.stringify(s)} → ${JSON.stringify(rt(s))}`);
+const odd = script.encode('café & ünïcödé @ 😀');
+ok(['é', '&', 'ü', 'ï', 'ö', '@', '😀'].every((ch) => odd.unsupported.includes(ch)), 'unsupported characters are not all reported');
+ok(rt('café & 😀') === 'CAFé & 😀', 'unsupported characters are not left as written');
+ok(rt('it’s “here” ‐ now') === `IT'S "HERE" - NOW`, 'typographic quotes and hyphen are not read as plain ones');
+ok(script.decode('').unknown.length === 1, 'an unknown private-use glyph is not reported');
+
+// inscriptions
+const live = inscriptions.filter((m) => ['live', 'page'].includes(m.visibility));
+const pageFile = (p) => dist + (p.endsWith('/') ? p + 'index.html' : p.replace(/^\//, ''));
+for (const m of inscriptions) {
+  ok(rt(m.message) === script.normalize(m.message), `inscription ${m.id} does not decode to its message`);
+  ok(!/\{(?!open|close|seal|pause)/.test(m.message), `inscription ${m.id} has an unknown {mark}`);
+}
+const msgs = inscriptions.map((m) => script.normalize(m.message));
+ok(new Set(msgs).size === msgs.length, 'the same message is used twice');
+if (existsSync(dist)) {
+  for (const m of live) {
+    const f = pageFile(m.page);
+    const html = existsSync(f) ? readFileSync(f, 'utf8') : '';
+    ok(html.includes(`data-inscription="${m.id}"`), `inscription ${m.id} is missing from ${m.page}`);
+    ok(html.includes(`decoder/?read=${m.id}#decoder`), `inscription ${m.id} has no link to the decoder`);
+    ok(!html.includes(m.message), `the English of ${m.id} appears on ${m.page}`);
+    ok(html.includes('drift-glyphs.woff2') && html.includes('/js/inscriptions.mjs'), `${m.page} lacks the font preload or the inscription script`);
+  }
+  const reg = JSON.parse(readFileSync(dist + 'data/drift-inscriptions.json', 'utf8'));
+  ok(reg.every((r) => !('message' in r)), 'the public registry contains English');
+  ok(live.every((m) => reg.some((r) => r.id === m.id && script.decode(r.glyphs).text === script.normalize(m.message))), 'the public registry does not match the inscriptions');
+  const data = JSON.parse(readFileSync(dist + 'data/drift-alphabet.json', 'utf8'));
+  ok(data.characters.length === CONFIRMED.length && data.characters.every((c) => c.status === 'confirmed'), 'the Decoder data holds unconfirmed characters');
+  const dec = readFileSync(dist + 'decoder/index.html', 'utf8');
+  for (const f of ['Nola-Drift-Drift-Glyphs-Font-v1.0.zip', 'DriftGlyphs-Regular.otf', 'DriftGlyphs-Regular.ttf', 'DriftGlyphs-Regular.woff2', 'Drift-Glyphs-Installation-Guide.pdf', 'Drift-Glyphs-Alphabet-Reference.pdf', 'Drift-Glyphs-Character-Map.csv'])
+    ok(dec.includes(f) && existsSync(dist + 'downloads/drift-glyphs/' + f), `download ${f} is not linked or not built`);
+  const lw = readFileSync(dist + 'the-low-way/index.html', 'utf8');
+  ok(lw.includes('id="written-language"') && lw.includes('href="#written-language"'), 'The Low Way lacks Part XVI or its contents entry');
+  ok((lw.match(/class="wl-cell"/g) || []).length === ALPHABET.characters.length, 'The Low Way chart does not show every character');
+}
+console.log(fails.length ? `drift: ${fails.length} of ${n} checks failed\n - ${fails.join('\n - ')}` : `drift: all ${n} checks pass (${CONFIRMED.length} characters, ${inscriptions.length} inscriptions, ${live.length} placed)`);
+process.exit(fails.length ? 1 : 0);

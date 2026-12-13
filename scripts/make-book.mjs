@@ -4,6 +4,7 @@
 //   src/content/the-low-way.html  (Parts I–VII)
 //   src/data/oath.mjs             (Part VIII · The Oath)
 //   src/content/the-low-way-expansion.html  (Parts IX–XV · the three foundations)
+//   src/content/the-low-way-written-language.html + alphabet/  (Part XVI · the written language)
 // Re-run after changing either:  npm install && npm run book
 // (Needs the dev dependencies jszip and playwright: `npx playwright install chromium` once.)
 
@@ -14,6 +15,7 @@ import JSZip from 'jszip';
 import { chromium } from 'playwright';
 import { PDFDocument } from 'pdf-lib';
 import { oathSection, expansionSection } from '../src/pages.mjs';
+import { writtenLanguageSection } from '../src/low-way-language.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const out = join(root, 'public/downloads');
@@ -30,7 +32,7 @@ const AUTHOR = 'Nola Drift';
 // ── Collect the parts ───────────────────────────────────────
 const fragment = readFileSync(join(root, 'src/content/the-low-way.html'), 'utf8');
 const body = fragment.slice(fragment.indexOf('</header>') + '</header>'.length); // drop the web header & web contents
-const sections = [...(body + oathSection() + expansionSection()).matchAll(/<section[\s\S]*?<\/section>/g)].map((m) => m[0]);
+const sections = [...(body + oathSection() + expansionSection() + writtenLanguageSection('https://noladrift.com/')).matchAll(/<section[\s\S]*?<\/section>/g)].map((m) => m[0]);
 const xhtml = (s) => s.replace(/<br\s*>/g, '<br/>').replace(/<(img|source|hr)((?:[^>"]|"[^"]*")*?)\s*\/?>/g, '<$1$2/>');
 
 // Group into chapters: Part I … Part VII, Part VIII (oath + tenets + vow) as one chapter, then Parts IX … XV.
@@ -42,13 +44,13 @@ for (const s of sections) {
   if (/^Part VIII · (ii|iii)/.test(l)) chapters[chapters.length - 1].html += '\n<span class="orn">✦ ✦ ✦</span>\n' + s;
   else chapters.push({ label: l.replace(/ · .*/, ''), title: /foundational declaration/i.test(l) ? 'The Foundational Declaration' : heading(s), html: s });
 }
-if (chapters.length !== 15) throw new Error(`expected 15 parts, found ${chapters.length}`);
+if (chapters.length !== 16) throw new Error(`expected 16 parts, found ${chapters.length}`);
 chapters.forEach((c, i) => (c.id = `part-${i + 1}`));
 
 const titlePage = `<section class="titlepage"><p class="t">${TITLE}</p><p class="mot">${SUB}</p><p class="by">${BY}</p></section>`;
-const tocItem = (c, href) => `${c.id === 'part-9' ? '<li class="toc-group">The Expanded Philosophy · Three Foundations</li>' : ''}<li><a href="${href(c)}"><span class="r">${c.label.replace('Part ', '')}</span>${c.title}</a></li>`;
+const tocItem = (c, href) => `${c.id === 'part-9' ? '<li class="toc-group">The Expanded Philosophy · Three Foundations</li>' : c.id === 'part-16' ? '<li class="toc-group">The Written Language</li>' : ''}<li><a href="${href(c)}"><span class="r">${c.label.replace('Part ', '')}</span>${c.title}</a></li>`;
 const tocList = (href) => `<ol class="toc-list">${chapters.map((c) => tocItem(c, href)).join('')}</ol>`;
-const colophon = `<section class="colophon"><p>${TITLE}</p><p>${BY.replace('a living', 'A living')}.</p><p>© ${YEAR} Nola Drift · noladrift.com</p><p>Parts IX–XV, the three foundations, expand the original philosophy; Parts I–VIII are unchanged.</p><p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License).</p></section>`;
+const colophon = `<section class="colophon"><p>${TITLE}</p><p>${BY.replace('a living', 'A living')}.</p><p>© ${YEAR} Nola Drift · noladrift.com</p><p>Parts IX–XV, the three foundations, expand the original philosophy; Parts I–VIII are unchanged. Part XVI gives The Low Way its written language, the Drift Glyph Alphabet.</p><p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License).</p></section>`;
 
 // ── PDF (A5 book) ──────────────────────────────────────────
 for (const f of ['grenze-gotisch.woff', 'fell-roman.woff', 'fell-italic.woff', 'fell-sc.woff']) copyFileSync(join(root, 'public/fonts', f), join(work, 'fonts', f));
@@ -84,7 +86,7 @@ ${colophon}
 </body></html>`;
 writeFileSync(join(work, 'book.html'), pdfHtml);
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const page = await browser.newPage();
 await page.goto(pathToFileURL(join(work, 'book.html')).href, { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
@@ -148,7 +150,7 @@ zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?>
 <item id="css" href="book.css" media-type="text/css"/>
 <item id="cover-image" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>
 ${fonts.map((f, i) => `<item id="font${i}" href="fonts/${f}" media-type="font/woff"/>`).join('\n')}
-${files.map((f) => `<item id="${f.id}" href="${f.href}" media-type="application/xhtml+xml"/>`).join('\n')}
+${files.map((f) => `<item id="${f.id}" href="${f.href}" media-type="application/xhtml+xml"${/<svg/.test(f.html) ? ' properties="svg"' : ''}/>`).join('\n')}
 </manifest>
 <spine>
 <itemref idref="cover" linear="no"/>

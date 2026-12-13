@@ -107,6 +107,49 @@ The look of noladrift.com rests on a few things that repeat everywhere. Keep new
 
   **Files:** `public/images/glyphs/` holds `glyphs.svg` (the one sprite the pages draw from, `#glyph-01` … `#glyph-52`), each glyph as its own SVG (`glyph-01.svg` …, black on transparent, for print, merch or the press kit) and `glyphs-sheet.svg` with all 52 together. Every glyph sits in a 100 × 100 square at the size it was written, so they line up like letters. To add glyphs: trace each to a filled path in a 100 × 100 square, add its `<symbol id="glyph-NN">` to `glyphs.svg` and its own file, and raise `GLYPH_COUNT` in `src/glyphs.mjs`.
 
+## The Drift Glyph Alphabet, the Decoder and the font
+
+Nola Drift's alphabet, chosen and approved by her from her hand-drawn page of glyphs. Seven parts, kept apart:
+
+| Part | Where | Notes |
+|---|---|---|
+| Glyph library | `alphabet/glyphs/`, `alphabet/source/` | Traced from her page; never redrawn. See `alphabet/README.md`. |
+| Mapping (the one source) | `alphabet/mapping.json` | Which glyph is which character, statuses, code points. |
+| Translation engine | `public/js/drift-script.mjs` | Used by the build (Node) and the browser alike. |
+| Hidden message registry | `src/data/inscriptions.mjs` | Every inscription: id, message, page, slot, discovery, visibility. |
+| Decoder interface | `src/decoder.mjs`, `public/js/decoder.mjs` | `/decoder/`: alphabet archive, decoder, message laboratory, hidden message archive, font studio. |
+| Analytics | `public/js/drift-analytics.mjs` (+ `inscriptions.mjs`, `low-way-alphabet.mjs`) | dataLayer events through GTM-NVW5WT8J. |
+| Low Way integration | `src/content/the-low-way-written-language.html`, `src/low-way-language.mjs` | Part XVI; chart and examples generated from the mapping. Also in the PDF/EPUB (`npm run book`). |
+
+The font project is in `font/` (see `font/README.md`). The site's own copy of the web font is `public/fonts/drift-glyphs.woff2`; downloads are in `public/downloads/drift-glyphs/`.
+
+**Hidden inscriptions.** Add, move, edit or hide one in `src/data/inscriptions.mjs` only; pages are never edited by hand. `slot` says where: `hero` (replaces the glyph line under the title), `end`, `footer`, `after:ID` / `before:ID` (any element with that id, e.g. a heading). `discovery`: `visible`, `hover` (faint until pointed at), `veiled` (nearly invisible until its section is hovered). `visibility`: `live` (page + Decoder archive), `page`, `archive` (Decoder only), `hidden`. The build fails if an inscription has a character with no glyph, a duplicate id, or can't be placed. The English never reaches the browser: pages and `/data/drift-inscriptions.json` carry glyphs only. Keep them off navigation and away from anything a visitor needs.
+
+Pages with inscriptions now: the threshold (foot), /the-low-way/ (beside the Coven, after "rest, joy" and "becoming yourself"), /altar/, /tarot/, /field-guide/, /drift/ (footer), /sound/, /discography/, /demos/, /artist/ (footer), /archive/, the 404 page, /decoder/. The Observatory (its own repo) and daily.noladrift.com (its own repo) have none yet.
+
+**Analytics.** Events pushed to the dataLayer (never anything a visitor types):
+
+| Event | When | Parameters |
+|---|---|---|
+| `drift_decoder_view` | /decoder/ opens | `entry` (site, outside, inscription-link) |
+| `drift_alphabet_view` | the alphabet archive is first seen | — |
+| `drift_glyph_select` | a glyph is chosen in the archive | `character_id`, `glyph_id`, `character_kind` |
+| `drift_encode` / `drift_decode` | after 1.5 s without typing, once per distinct input | `input_method`, `length_band`, `unsupported_count` / `unknown_count` |
+| `drift_message_copy` | copy glyphs / translation | `copy_type`, `copy_source` |
+| `drift_image_download` / `drift_svg_download` | laboratory downloads | `glyph_count_band`, `parchment`, `manuscript`, `alternates` |
+| `drift_archive_open` | reveal, decipher, or a correct reading in the archive | `message_id`, `interaction_type` |
+| `drift_hidden_message_found` | an inscription is found (once per inscription per visit) | `message_id`, `discovery_method`, `interaction_type` |
+| `drift_low_way_alphabet` | Part XVI of The Low Way comes into view | `arrival` |
+| `drift_font_studio_view` | the font studio is first seen | — |
+| `drift_font_preview` | first use of the studio's preview | `control` |
+| `drift_font_download` / `drift_font_package_download` | a font file / the ZIP | `file_format`, `file_name` |
+| `drift_font_install_guide` | the install guide is opened (page or PDF) | `file_format` |
+| `drift_font_specimen_download` | the alphabet reference PDF | `file_format`, `file_name` |
+
+All carry `drift_page`. **In Google Tag Manager** (once): add a trigger *Custom Event*, event name `^drift_` with *Use regex matching*; add Data Layer Variables for the parameters above; add a *Google Analytics: GA4 Event* tag with *Event Name* `{{Event}}` and those parameters, fired by that trigger; Preview, check in GA4 DebugView, Publish. The container's consent settings apply as they do to the Tarot Room's events.
+
+**Changing anything in the alphabet** follows `alphabet/README.md`: mapping → trace → `npm run font` (new version) → `npm run book` → `npm test` → `npm run check:drift` → `npm run font:test`.
+
 ## Google Tag Manager (required on every page)
 
 **Every new Nola Drift webpage must include the existing Google Tag Manager container `GTM-NVW5WT8J`. No new page is published without it.** Use that one container everywhere. Never create another container, add a second copy, or add a direct Google Analytics (`gtag.js`) tag: Analytics is configured inside the container.
