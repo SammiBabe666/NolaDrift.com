@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    NOLA DRIFT — design system
    Palette, type and motion live in the :root tokens below.
-   Motifs: the moth and the four sigils (see "The sigils" near the end,
+   Motifs: the moth, the four sigils and the glyphs (see "The sigils" and
+   "The glyphs" near the end,
    and "Design language" in MAINTENANCE_GUIDE.md).
    ═══════════════════════════════════════════════════════════ */
 
@@ -69,6 +70,7 @@ body {
   background-attachment: fixed;
   min-height: 100vh;
   overflow-x: hidden;
+  isolation: isolate; /* lets the glyph field sit behind the page (z-index: -1) */
 }
 ::selection { background: var(--violet-2); color: #fff; }
 a { color: var(--lavender); text-decoration-thickness: 1px; text-underline-offset: .2em; }
@@ -1321,3 +1323,39 @@ img.pixelated { image-rendering: pixelated; }
 .footer:hover .seal, .gate-foot:hover .seal { opacity: .75; color: var(--lavender); }
 @media (prefers-reduced-motion: reduce) { .hero-mark { animation: none; opacity: .8; } }
 @media print { .hero-sigil { display: none; } }
+
+/* ── The glyphs ───────────────────────────────────────────
+   Her hand-drawn script (src/glyphs.mjs), 52 invented characters traced from an ink page
+   on graph paper, drawn with glyph(), glyphLine() and glyphField() in lib.mjs.
+   The third motif: texture and inscription. They spell nothing, so they are always
+   decorative (aria-hidden), quiet (silver or lavender, low opacity) and slow. */
+.glyph { display: inline-block; flex: none; width: 1em; height: 1em; fill: currentColor; vertical-align: -.18em; }
+/* the drift: a still scatter behind every page, in the margins, surfacing and fading */
+.glyph-field { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; color: var(--lavender); }
+.drift-glyph { position: absolute; width: var(--s); height: var(--s); opacity: .07; transform: translate(-50%, -50%) rotate(var(--r)); animation: glyph-surface 22s ease-in-out var(--d) infinite; }
+.drift-glyph.is-stray { opacity: .04; animation-name: glyph-surface-faint; }
+@keyframes glyph-surface { 0%, 100% { opacity: .035; } 50% { opacity: .12; } }
+@keyframes glyph-surface-faint { 0%, 100% { opacity: .02; } 50% { opacity: .065; } }
+@media (max-width: 52rem) { .drift-glyph:nth-child(3n) { display: none; } .drift-glyph { --s: 1.4rem !important; } }
+/* an inscription: a line of her script */
+.glyph-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .55em; color: var(--silver-dim); }
+.glyph-line .glyph { width: 1.6em; height: 1.6em; opacity: .5; transition: opacity 1.2s var(--ease), color 1.2s var(--ease); }
+.glyph-line:hover .glyph { opacity: .8; color: var(--lavender); }
+.glyph-line:hover .glyph:nth-child(2n) { transition-delay: .15s; }
+.glyph-line:hover .glyph:nth-child(3n) { transition-delay: .3s; }
+/* under every page title */
+.hero-glyphs { margin: 2rem auto 0; font-size: clamp(.85rem, .7rem + .5vw, 1.05rem); color: var(--lavender); }
+.hero-glyphs .glyph { opacity: .42; }
+/* across the footer, above the seals */
+.footer-glyphs { max-width: 40rem; margin: 0 auto 1.8rem; font-size: .9rem; }
+.footer-glyphs .glyph { opacity: .34; }
+/* the threshold foot */
+.gate-glyphs { margin: 0 auto .5rem; font-size: .66rem; }
+.gate-glyphs .glyph { opacity: .4; }
+/* beside a section's small label */
+.eyebrow-glyph { width: 1.25em; height: 1.25em; margin-right: .55em; opacity: .7; vertical-align: -.3em; }
+@media (prefers-reduced-motion: reduce) { .drift-glyph { animation: none; } .glyph-line .glyph { transition: none; } }
+@media print { .glyph-field, .hero-glyphs { display: none; } }
+/* the threshold: the doors fill the screen, so the drift rests on top of them, at their edges */
+.gate-body .glyph-field { z-index: 2; mix-blend-mode: screen; }
+.gate-body .drift-glyph.is-stray { display: none; }

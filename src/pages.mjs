@@ -18,7 +18,7 @@ import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil,
+  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -71,6 +71,7 @@ function gateway() {
     // Links open with Enter on their own; this lets Space open the Daily Drift moth too.
     scripts: `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
     body: `<div class="grain" aria-hidden="true"></div>
+${glyphField('/', 22)}
 <main class="gate" id="main">
   <header class="gate-crest">
     ${sigil('watcher', 'sigil gate-sigil')}
@@ -124,7 +125,7 @@ function gateway() {
 
   ${whatsNew(3)}
 
-  <p class="gate-foot mono"><span class="gate-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</span>one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
+  <p class="gate-foot mono">${glyphLine('threshold', 9, 'glyph-line gate-glyphs').replace(/<(\/?)div/g, '<$1span')}<span class="gate-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</span>one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
 </main>`,
   };
 }
