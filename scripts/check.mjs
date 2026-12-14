@@ -97,6 +97,59 @@ for (const f of files) {
     walk(j);
   }
 }
+// ── Indexing: what Google may index, and how each page says so ──
+// Three kinds of page, and each must say exactly one thing:
+//   indexable   → no noindex, canonical is its own address, listed in the sitemap, linked from another page
+//   forwarding  → meta refresh to its new home, canonical = that same destination, no noindex, not in the sitemap
+//   never found → noindex, only the pages on NOINDEX_OK (add one there on purpose, never by accident)
+// (The Observatory's pages are built in their own repository; they are checked here the same way.)
+const NOINDEX_OK = ['404.html'];
+const indexing = { indexable: new Map(), forwarding: 0 };
+{
+  const preview = /Disallow: \/\s*$/m.test(existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '');
+  const canonOwners = new Map();
+  const inbound = new Map();
+  const forwards = new Set();
+  const linkers = new Map(); // target path → pages linking to it
+  for (const f of files) {
+    const html = readFileSync(f, 'utf8'), rel = relative(dist, f);
+    const ownPath = base + rel.replace(/(^|\/)index\.html$/, '$1');
+    const robots = (html.match(/<meta name="robots" content="([^"]*)"/) || [])[1] || '';
+    const canon = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
+    const refresh = (html.match(/http-equiv="refresh" content="\d+;\s*url=([^"]+)"/) || [])[1];
+    const noindex = /noindex/i.test(robots);
+    if (refresh) forwards.add(ownPath);
+    for (const m of html.matchAll(/\shref="([^"#?]+)[^"]*"/g)) {
+      const t = m[1].replace(/index\.html$/, '');
+      if (t.startsWith(base) && t !== ownPath) { inbound.set(t, (inbound.get(t) || 0) + 1); if (!refresh) (linkers.get(t) || linkers.set(t, new Set()).get(t)).add(rel); }
+    }
+    if (refresh) {
+      indexing.forwarding++;
+      const dest = refresh.replace(/&amp;/g, '&');
+      if (noindex) problems.push(`${rel}: forwarding page is marked noindex (that hides the redirect from Google; remove it)`);
+      if (canon.replace(/&amp;/g, '&') !== dest) problems.push(`${rel}: forwarding page's canonical (${canon || 'none'}) should be its destination ${dest}`);
+      continue;
+    }
+    if (noindex) {
+      if (!preview && !NOINDEX_OK.includes(rel)) problems.push(`${rel}: marked noindex, so Google will leave it out. If that's on purpose, add it to NOINDEX_OK in scripts/check.mjs`);
+      continue;
+    }
+    if (!canon) continue; // already reported above
+    let cPath; try { cPath = new URL(canon).pathname; } catch { problems.push(`${rel}: canonical "${canon}" is not a URL`); continue; }
+    if (cPath !== ownPath) problems.push(`${rel}: canonical points at ${canon}, not at this page (copied template?)`);
+    if (!/\/$|\.html$/.test(cPath)) problems.push(`${rel}: canonical ${canon} has no trailing slash`);
+    if (canonOwners.has(canon)) problems.push(`${rel}: same canonical as ${canonOwners.get(canon)}`); else canonOwners.set(canon, rel);
+    indexing.indexable.set(ownPath, { rel, canon });
+  }
+  // Internal links should go straight to a page, not through a forwarding page.
+  for (const fp of forwards) for (const r of linkers.get(fp) || []) problems.push(`${r}: links to ${fp}, which only forwards elsewhere; link to the destination instead`);
+  // Orphans: an indexable page nothing links to is hard for Google (and people) to find.
+  for (const [path, { rel }] of indexing.indexable) if (path !== base && !inbound.get(path)) problems.push(`${rel}: no other page links here (orphan page)`);
+  const smLocs = new Set([...(existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  for (const [, { rel, canon }] of indexing.indexable) if (!smLocs.has(canon)) problems.push(`${rel}: indexable but missing from sitemap.xml (or its sitemap URL differs from its canonical ${canon})`);
+  console.log(`indexing: ${indexing.indexable.size} indexable pages, each self-canonical, linked and in the sitemap · ${indexing.forwarding} forwarding pages point canonical at their destination · noindex only on ${NOINDEX_OK.join(', ')}`);
+}
+
 // sitemap: every URL is a real, indexable page on this site (a github.io preview is noindex as a whole)
 const previewBuild = /Disallow: \/\s*$/m.test(existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '');
 const sm = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '';
@@ -107,12 +160,14 @@ for (const l of locs) {
   if (!/^https:\/\//.test(l)) { problems.push(`sitemap: ${l} is not https`); continue; }
   const path = new URL(l).pathname;
   if (!exists(path)) problems.push(`sitemap: ${l} does not exist`);
-  else { const h = readFileSync(join(dist, path.slice(base.length), path.endsWith('/') ? 'index.html' : ''), 'utf8'); if (/noindex/.test(h) && !previewBuild) problems.push(`sitemap: ${l} is marked noindex`); }
+  else { const h = readFileSync(join(dist, path.slice(base.length), path.endsWith('/') ? 'index.html' : ''), 'utf8'); if (/noindex/.test(h) && !previewBuild) problems.push(`sitemap: ${l} is marked noindex`); if (/http-equiv="refresh"/.test(h)) problems.push(`sitemap: ${l} is a forwarding page`); const c = (h.match(/<link rel="canonical" href="([^"]+)"/) || [])[1]; if (c && c !== l) problems.push(`sitemap: ${l} has canonical ${c}`); }
 }
 for (const m of sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) problems.push(`sitemap: bad lastmod ${m[1]}`);
 const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '';
 if (!/User-agent: \*/.test(robots)) problems.push('robots.txt is missing');
 if (/Disallow: \/(css|js|images|fonts|audio)/.test(robots)) problems.push('robots.txt blocks site assets');
+if (!previewBuild && !/^Sitemap: https:\/\/\S+\/sitemap\.xml$/m.test(robots)) problems.push('robots.txt does not point at the sitemap');
+if (!previewBuild && /^Disallow: \/\s*$/m.test(robots)) problems.push('robots.txt blocks the whole site');
 
 // ── Counts: no page may state a number that disagrees with the shared statistics ──
 const { hubStats, musicStats, tarotStats } = await import('../src/data/stats.mjs');
