@@ -34,6 +34,35 @@ export const fxHub = {
   note: 'Unofficial fan project. The EP–2350 is a product of Teenage Engineering; the hub is not made or endorsed by them.',
 };
 
+// ─────────────────────────────────────────────────────────────
+// CREATIVE TOOLS — standalone audio tools, outside the FX Mic Hub packs.
+// They live on the FX Hub (fx.noladrift.com); this is where the main site
+// introduces them. Tools, never "instruments". Only verified release links.
+// ─────────────────────────────────────────────────────────────
+export const toolsIntro =
+  'Separate creative audio tools within the wider Nola Drift world: made for the music, then given away. Each has its own page on the FX Hub with every edition and its downloads.';
+
+export const creativeTools = [
+  {
+    id: 'loopset',
+    name: 'Offline Loopset',
+    fullName: 'Nola Drift Offline Loopset',
+    kind: 'creative audio tool · macOS · Windows · browser',
+    version: 'v1.0.1',
+    tagline: 'Prepare your own loops for the K.O.-AMP 35 looper, with the internet switched off.',
+    description:
+      'An independent, offline loop preparation tool in three editions: a macOS desktop app, a Windows desktop app and an offline-capable browser edition. Load a track, let it find the tempo and bars, choose how many bars the looper repeats, and save a 48 kHz WAV that carries its own tempo and loop point. An unofficial community project, not made or endorsed by Teenage Engineering.',
+    image: '/images/loopset',
+    imageAlt: 'The Offline Loopset: cream keys on a charcoal panel beside a green phosphor screen showing a waveform, its first loop marked in violet',
+    imageSize: [1240, 820],
+    explore: { label: 'Explore Loopset →', url: 'https://fx.noladrift.com/loopset.html' },
+    links: [
+      { label: 'Launch the browser edition', url: 'https://fx.noladrift.com/loopset/app/' },
+      { label: 'All releases on GitHub', url: 'https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases' },
+    ],
+  },
+];
+
 export const op1Intro =
   'Beyond the FX-MIC: a tarot oracle and two dark synth engines for the original Teenage Engineering OP-1, built from scratch and free to download. They are unofficial community plugins that need a modded OP-1, installed through the Hundekraft OP-1 Workshop, and are not made or endorsed by Teenage Engineering.';
 
