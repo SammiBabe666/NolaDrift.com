@@ -554,7 +554,7 @@ function workshop() {
     path: '/workshop/',
     sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/lib.mjs'],
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Offline Loopset creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
