@@ -8,7 +8,7 @@ import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
-import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro } from './data/projects.mjs';
+import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro, toolsIntro, creativeTools } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro, tenets } from './data/drift.mjs';
@@ -545,14 +545,15 @@ function workshop() {
     path: '/workshop/',
     sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/lib.mjs'],
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Offline Loopset creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
   <ol>
     <li><a href="#fx-hub"><span class="mono">i</span> FX Mic Hub</a></li>
-    <li><a href="#op-1"><span class="mono">ii</span> OP-1 creations</a></li>
-    <li><a href="#other-works"><span class="mono">iii</span> Other Works</a></li>
+    <li><a href="#tools"><span class="mono">ii</span> Creative tools</a></li>
+    <li><a href="#op-1"><span class="mono">iii</span> OP-1 creations</a></li>
+    <li><a href="#other-works"><span class="mono">iv</span> Other Works</a></li>
   </ol>
 </nav>
 <section class="band hub-feature" id="fx-hub" aria-labelledby="hub-h">
@@ -569,6 +570,11 @@ ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then
     <p>${ext(fxHub.url, 'Enter the FX Mic Hub →', 'btn btn-signal')}</p>
     <p class="small mono">${esc(fxHub.note)}</p>
   </div>
+</section>
+<section class="band" id="tools" aria-labelledby="tools-h">
+  ${heading({ eyebrow: 'part of the fx hub collection', title: 'Creative tools', id: 'tools-h', lede: esc(toolsIntro) })}
+  <div class="projects">${creativeTools.map(projectCard).join('')}</div>
+  ${creativeTools.map((t) => `<p class="center" style="margin-top:2rem">${ext(t.explore.url, esc(t.explore.label), 'btn btn-signal')}</p>`).join('')}
 </section>
 <section class="band" id="op-1" aria-labelledby="op1-h">
   ${heading({ eyebrow: 'the original op-1', title: 'OP-1 creations', id: 'op1-h', lede: esc(op1Intro) })}

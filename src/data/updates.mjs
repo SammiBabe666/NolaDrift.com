@@ -30,6 +30,15 @@ export const categories = {
 
 export const updates = [
   {
+    date: '2026-12-14',
+    title: 'Nola Drift Offline Loopset 1.0.1',
+    text: 'A new creative tool has entered the Drift: an independent offline audio tool for macOS, Windows and the browser that prepares your own tracks as 48 kHz loops for the K.O.-AMP 35 looper. Version 1.0.1 is the first release of the desktop editions.',
+    category: 'tools',
+    url: 'https://fx.noladrift.com/loopset.html',
+    image: '/images/loopset',
+    alt: 'The Offline Loopset: cream keys on a charcoal panel beside a green phosphor screen, where a waveform shows one loop marked in violet',
+  },
+  {
     date: '2026-12-13',
     title: 'The Low Way: The Parallel Manuscript',
     text: 'One philosophy, two written forms. Read The Low Way in English, in Drift Glyphs, or side by side, and take any edition with you as a PDF.',
