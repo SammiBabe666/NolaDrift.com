@@ -166,7 +166,7 @@ export function shareImage(src) {
 
 // Where a page sits in the site, for breadcrumbs: [{ name, path }, …].
 function crumbs(p) {
-  if (p.path === '/' || p.noindex) return null;
+  if (p.path === '/' || p.noindex || p.forwardTo) return null;
   const out = [{ name: 'Nola Drift', path: '/' }];
   const parts = p.path.split('/').filter(Boolean);
   let acc = '/';
@@ -198,13 +198,17 @@ function pageLD(p, desc, canonical) {
 function head(p) {
   const title = p.title ? `${p.title} · Nola Drift` : `Nola Drift — ${site.tagline.replace(/\.$/, '')}`;
   const desc = p.description || site.description;
-  const canonical = abs(p.path);
+  // A forwarding page (p.forwardTo) names its destination as canonical, so Google treats it
+  // as a redirect to that address rather than as a page of its own (GitHub Pages can't send 301s).
+  const canonical = p.forwardTo || abs(p.path);
   const img = shareImage(p.image);
   const og = abs(img.path);
   const wide = !img.size || img.size.w / img.size.h >= 1.5;
   const imgAlt = p.imageAlt || 'The Nola Drift blackletter wordmark, Nola above drift, in distressed black letters on white';
   const preview = env.siteUrl !== site.domain;
-  const robots = preview || p.noindex ? 'noindex' : 'index, follow, max-image-preview:large';
+  // noindex only for the github.io preview and pages that are never meant to be found (the 404 page).
+  // Forwarding pages carry no robots tag: a noindex there hides the redirect from Google.
+  const robots = preview || p.noindex ? 'noindex' : p.forwardTo ? '' : 'index, follow, max-image-preview:large';
   const ld = [pageLD(p, desc, canonical), ...(p.jsonld || [])].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
 <html lang="en" class="no-js">
@@ -215,7 +219,7 @@ ${gtmHead()}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
-<meta name="robots" content="${robots}">
+${robots ? `<meta name="robots" content="${robots}">` : ''}
 <meta name="theme-color" content="#09080c">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="${p.ogType || 'website'}">

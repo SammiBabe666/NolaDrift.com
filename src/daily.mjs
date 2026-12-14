@@ -27,7 +27,9 @@ export function dailyPages() {
     path,
     title,
     description: 'The Daily Drift has moved to its own home: one omen and one experiment every day from Nola Drift.',
-    noindex: true,
+    // Forwarding page: canonical is the new address, no noindex, left out of the sitemap.
+    forwardTo: dest,
+    noSitemap: true,
     head: `<meta http-equiv="refresh" content="0; url=${esc(dest)}">
 <script>location.replace(${JSON.stringify(dest)} + location.hash)</script>`,
     body: `${pageHero({ eyebrow: 'the daily drift', title: 'The Daily Drift has moved', lede: `${line} <a href="${esc(dest)}">Follow the moth to its new home →</a>`, motif: false })}`,

@@ -785,6 +785,16 @@ ${pageHero({ eyebrow: 'electronic press kit', title: 'Nola Drift — press kit',
 // Every address the FX Mic Hub used while it lived at noladrift.com.
 // After the domain switch these forward to the hub's new home.
 export const LEGACY_PAGES = ['academy.html', 'build.html', 'chain.html', 'characters.html', 'dj-booth.html', 'dream-eater.html', 'drum-bass-jungle.html', 'forge.html', 'hip-hop.html', 'house-music.html', 'industrial.html', 'lofi.html', 'medieval.html', 'nola-drift.html', 'recovery.html', 'sample-forge.html', 'share.html', 'techno.html', 'witch-house.html', 'works.html', 'index.html'];
+// Files that moved or were retired inside this site. GitHub Pages can't send a 301, so the
+// 404 page forwards visitors to the closest replacement; Google still sees the old address
+// as gone (a real 404), which is right for a file that no longer lives there.
+export const MOVED_FILES = {
+  'downloads/archive/the-low-way-2026-12-12.pdf': 'downloads/archive/Nola-Drift-The-Low-Way-v1.0.pdf',
+  'downloads/archive/the-low-way-2026-12-12.epub': 'downloads/archive/Nola-Drift-The-Low-Way-v1.0.epub',
+  // EPUBs retired 2026-12-14 (those editions are PDF only now): the same edition as a PDF.
+  'downloads/Nola-Drift-The-Low-Way-Parallel-Manuscript-v2.0.epub': 'downloads/Nola-Drift-The-Low-Way-Parallel-Manuscript-v2.0.pdf',
+  'downloads/Nola-Drift-The-Low-Way-Drift-Glyph-Edition-v2.0.epub': 'downloads/Nola-Drift-The-Low-Way-Drift-Glyph-Edition-v2.0.pdf',
+};
 export const LEGACY_DIRS = ['academy', 'assistant', 'characters', 'dj-booth', 'dream-eater', 'drum-bass-jungle', 'forge', 'hip-hop', 'house-music', 'hub', 'industrial', 'lofi', 'media', 'recovery', 'share', 'techno', 'favicon.png', 'apple-touch-icon.png'];
 
 function notFound() {
@@ -795,7 +805,7 @@ function notFound() {
     description: 'This page drifted away.',
     noSitemap: true,
     noindex: true,
-    head: `<script>(function(){var b=${JSON.stringify(env.base)},p=location.pathname;if(p.indexOf(b)===0)p=p.slice(b.length);var d=${JSON.stringify(LEGACY_DIRS)},f=${JSON.stringify(LEGACY_PAGES)},first=p.split('/')[0];if(d.indexOf(first)>-1||f.indexOf(p)>-1||/\\.zip$/i.test(p)){location.replace(${JSON.stringify(hub.url)}+p+location.search+location.hash)}})()</script>`,
+    head: `<script>(function(){var b=${JSON.stringify(env.base)},p=location.pathname;if(p.indexOf(b)===0)p=p.slice(b.length);var m=${JSON.stringify(MOVED_FILES)};if(m[p]){location.replace(b+m[p]);return}var d=${JSON.stringify(LEGACY_DIRS)},f=${JSON.stringify(LEGACY_PAGES)},first=p.split('/')[0];if(d.indexOf(first)>-1||f.indexOf(p)>-1||/\\.zip$/i.test(p)){location.replace(${JSON.stringify(hub.url)}+p+location.search+location.hash)}})()</script>`,
     body: `${pageHero({ eyebrow: '404 · lost in the static', title: 'This page drifted away', motif: 'sigil', mark: false, lede: 'Whatever was here has moved, or was never here at all. The way back is always open.' })}
 <p class="band center"><a class="btn" href="${url('/drift/')}">Return home</a> <a class="btn btn-ghost" href="${url('/')}">Back to the threshold</a> ${ext(hub.url, 'Looking for the FX Mic Hub?', 'btn btn-ghost')}</p>`,
   };
@@ -808,7 +818,7 @@ export function legacyStubs() {
       path: '/' + f,
       file: f,
       noSitemap: true,
-      wrap: (p) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to the FX Mic Hub</title><meta name="robots" content="noindex"><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body style="background:#09080c;color:#c9c6d1;font-family:system-ui;padding:2rem"><p>The FX Mic Hub has moved: <a style="color:#ff7a45" href="${esc(to)}">${esc(to)}</a></p></body></html>`,
+      wrap: (p) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to the FX Mic Hub</title><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(to)}"><script>location.replace(${JSON.stringify(to)}+location.search+location.hash)</script></head><body style="background:#09080c;color:#c9c6d1;font-family:system-ui;padding:2rem"><p>The FX Mic Hub has moved: <a style="color:#ff7a45" href="${esc(to)}">${esc(to)}</a></p></body></html>`,
     };
   });
 }
