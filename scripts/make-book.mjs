@@ -1,5 +1,5 @@
-// Make The Low Way books: the Parallel Manuscript, the English Edition and the Drift Glyph Edition,
-// each as PDF and EPUB (names in src/data/low-way-edition.mjs), plus the-low-way.pdf/.epub (= English).
+// Make The Low Way books: the Parallel Manuscript and the Drift Glyph Edition as PDF, the English
+// Edition as PDF and EPUB (names in src/data/low-way-edition.mjs), plus the-low-way.pdf/.epub (= English).
 //
 // The book is built from the same text as the website:
 //   src/content/the-low-way.html  (Parts I–VII)
@@ -70,7 +70,7 @@ const chaptersFor = (k) => {
 const legend = '<p class="legend" aria-hidden="true"><span>English</span><span>Drift Glyphs</span></p>';
 const titleFor = (k, e) => `<section class="titlepage"><p class="t">${TITLE}</p><p class="mot">${k === 'english' ? SUB : esc(e.sub)}</p>${k !== 'english' ? `<p class="ts-line">${esc(edition.line)}</p>` : ''}<p class="by">By ${esc(edition.by)}</p><p class="by">${edLine}</p></section>`;
 const tocFor = (list, href, groups = true) => `<ol class="toc-list">${list.map((c) => `${!groups ? '' : c.id === 'part-9' ? '<li class="toc-group">The Expanded Philosophy · Three Foundations</li>' : c.id === 'part-16' ? '<li class="toc-group">The Written Language</li>' : ''}<li><a href="${href(c)}"><span class="r">${c.label.replace('Part ', '')}</span>${c.title}</a></li>`).join('')}</ol>`;
-const colophonFor = (k, e) => `<section class="colophon"><p>${TITLE} · ${esc(e.name)}</p><p>${BY.replace('a living', 'A living')}.</p><p>${edLine} · © ${YEAR} Nola Drift · noladrift.com</p><p>Parts IX–XV, the three foundations, expand the original philosophy; Parts I–VIII are unchanged. Part XVI gives The Low Way its written language, the Drift Glyph Alphabet.</p>${k !== 'english' ? `<p>The Drift Glyph text is the English text, character for character, set in the Drift Glyphs typeface (Drift Glyphs — Nola Drift), which draws each letter as its approved glyph. The long dash is written with the pause mark. The separating dot (·) in labels has no glyph and is set in the ordinary type. Some reading apps do not show embedded fonts; where the glyphs appear as ordinary letters, turn on “publisher fonts” or “original fonts”, or read the PDF.</p>` : ''}<p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License)${k !== 'english' ? ' and Drift Glyphs' : ''}.</p></section>`;
+const colophonFor = (k, e) => `<section class="colophon"><p>${TITLE} · ${esc(e.name)}</p><p>${BY.replace('a living', 'A living')}.</p><p>${edLine} · © ${YEAR} Nola Drift · noladrift.com</p><p>Parts IX–XV, the three foundations, expand the original philosophy; Parts I–VIII are unchanged. Part XVI gives The Low Way its written language, the Drift Glyph Alphabet.</p>${k !== 'english' ? `<p>The Drift Glyph text is the English text, character for character, set in the Drift Glyphs typeface (Drift Glyphs — Nola Drift), which draws each letter as its approved glyph. The long dash is written with the pause mark. The separating dot (·) in labels has no glyph and is set in the ordinary type.</p>` : ''}<p>The Low Way is a philosophy to be practiced, questioned, refined, and lived. Share it freely; keep the words intact.</p><p>Set in IM Fell and Grenze Gotisch (SIL Open Font License)${k !== 'english' ? ' and Drift Glyphs' : ''}.</p></section>`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 for (const f of ['grenze-gotisch.woff', 'fell-roman.woff', 'fell-italic.woff', 'fell-sc.woff']) copyFileSync(join(root, 'public/fonts', f), join(work, 'fonts', f));
@@ -143,9 +143,14 @@ ${colophonFor(k, e)}
   pdf.setLanguage('en');
   writeFileSync(pdfPath, await pdf.save());
 
-  // ── EPUB 3 (reflowable; pairs stacked, side by side on wide screens) ──
+  // ── EPUB 3 (only editions that have one: see src/data/low-way-edition.mjs) ──
+  if (!e.epub) { report.files[k] = { pdf: e.pdf, epub: null, parts: list.length }; continue; }
   const zip = new JSZip();
   zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
+  // Apple Books shows a book's own fonts only when the book asks for them (otherwise the glyph
+  // passages fall back to ordinary letters and the text looks doubled)
+  zip.file('META-INF/com.apple.ibooks.display-options.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<display_options><platform name="*"><option name="specified-fonts">true</option></platform></display_options>`);
   zip.file('META-INF/container.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`);
   const doc = (title, inner) => `<?xml version="1.0" encoding="UTF-8"?>
@@ -169,7 +174,7 @@ ${colophonFor(k, e)}
   for (const [f] of fonts) zip.file(`OEBPS/fonts/${f}`, readFileSync(join(work, 'fonts', f)));
   const modified = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
   zip.file('OEBPS/content.opf', `<?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="en">
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="en" prefix="ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="uid">https://noladrift.com/the-low-way/#${k}-edition-${edition.number}</dc:identifier>
 <dc:title id="t">${TITLE}</dc:title>
@@ -196,6 +201,7 @@ ${k !== 'english' ? '<meta property="schema:accessMode">visual</meta>' : ''}
 <meta property="schema:accessibilityFeature">alternativeText</meta>
 <meta property="schema:accessibilityHazard">none</meta>
 <meta property="schema:accessibilitySummary">${k === 'parallel' ? 'Each passage appears in English and then in the Drift Glyph Alphabet. The glyph passages are the same English text set in a decorative typeface and are hidden from assistive technology, so the English is read once.' : k === 'glyph' ? 'The whole text is set in the Drift Glyph Alphabet, a decorative typeface; underneath, it is the English text, so assistive technology reads it in English.' : 'The full English text with headings and a table of contents.'}</meta>
+<meta property="ibooks:specified-fonts">true</meta>
 <meta property="dcterms:modified">${modified}</meta>
 <meta name="cover" content="cover-image"/>
 </metadata>
@@ -223,4 +229,4 @@ await browser.close();
 copyFileSync(join(out, editions.english.pdf), join(out, 'the-low-way.pdf'));
 copyFileSync(join(out, editions.english.epub), join(out, 'the-low-way.epub'));
 writeFileSync(join(root, 'book/.build/report.json'), JSON.stringify(report, null, 1));
-console.log(`books: edition ${edition.number} · ${Object.keys(EDS).join(', ')} × PDF + EPUB → public/downloads/ · no glyph for: ${unsupported.join(' ') || 'nothing'}`);
+console.log(`books: edition ${edition.number} · ${Object.entries(EDS).map(([k, e]) => k + (e.epub ? ' PDF+EPUB' : ' PDF')).join(', ')} → public/downloads/ · no glyph for: ${unsupported.join(' ') || 'nothing'}`);

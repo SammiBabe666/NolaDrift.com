@@ -91,7 +91,7 @@ if (existsSync(dist)) {
   const src = readFileSync(new URL('../src/content/the-low-way.html', import.meta.url), 'utf8') + readFileSync(new URL('../src/content/the-low-way-expansion.html', import.meta.url), 'utf8');
   for (const id of [...src.matchAll(/<(?:section|article)[^>]*\bid="([^"]+)"/g)].map((m) => m[1])) ok(lw.includes(`id="${id}"`), `part or chapter #${id} missing from the manuscript page`);
   ok(lw.includes('id="oath-sealed"') && lw.includes('seal-wordmark') && lw.includes('seal-sigil'), 'the sealed Oath, signature or sigil is missing');
-  for (const e of Object.values(editions)) for (const f of [e.pdf, e.epub]) { ok(existsSync(dist + 'downloads/' + f), `edition file ${f} not built`); ok(lw.includes('downloads/' + f), `edition file ${f} not linked`); }
+  for (const e of Object.values(editions)) for (const f of [e.pdf, e.epub].filter(Boolean)) { ok(existsSync(dist + 'downloads/' + f), `edition file ${f} not built`); ok(lw.includes('downloads/' + f), `edition file ${f} not linked`); }
   ok(lw.includes('GTM-NVW5WT8J'), 'The Low Way lacks GTM-NVW5WT8J');
 }
 console.log(fails.length ? `drift: ${fails.length} of ${n} checks failed\n - ${fails.join('\n - ')}` : `drift: all ${n} checks pass (${CONFIRMED.length} characters, ${inscriptions.length} inscriptions, ${live.length} placed)`);

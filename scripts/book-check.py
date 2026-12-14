@@ -57,6 +57,9 @@ oath_lines = [norm(x) for x in re.findall(r'"((?:[^"\\]|\\.)+)"', open(os.path.j
 for k, base in names.items():
     for kind in ('pdf', 'epub'):
         f = os.path.join(ROOT, 'public/downloads', f'{base}.{kind}')
+        if kind == 'epub' and k != 'english':  # PDF only (src/data/low-way-edition.mjs)
+            if os.path.exists(f): fails.append(f'{base}.epub should not be published')
+            continue
         if not os.path.exists(f): fails.append(f'{base}.{kind} missing'); continue
         if kind == 'pdf':
             txt, pages, fonts = text_of_pdf(f)

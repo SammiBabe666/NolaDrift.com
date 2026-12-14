@@ -15,12 +15,14 @@ export const edition = {
   by: 'Nola Drift — The Static Oracle',
 };
 
-// The downloadable editions of this release (in public/downloads/).
+// The downloadable editions of this release (in public/downloads/). The Parallel Manuscript and the
+// Drift Glyph Edition are PDF only: EPUB reading apps often replace a book's own font with theirs, and
+// then the glyph text shows as ordinary letters (decided by Nola Drift, 2026-12-14). epub: null = no EPUB.
 const v = edition.number;
 export const editions = {
-  parallel: { name: 'The Parallel Manuscript', note: 'English and Drift Glyphs side by side', pdf: `Nola-Drift-The-Low-Way-Parallel-Manuscript-v${v}.pdf`, epub: `Nola-Drift-The-Low-Way-Parallel-Manuscript-v${v}.epub` },
+  parallel: { name: 'The Parallel Manuscript', note: 'English and Drift Glyphs side by side', pdf: `Nola-Drift-The-Low-Way-Parallel-Manuscript-v${v}.pdf`, epub: null },
   english: { name: 'The English Edition', note: 'the original philosophy, for reading and printing', pdf: `Nola-Drift-The-Low-Way-English-Edition-v${v}.pdf`, epub: `Nola-Drift-The-Low-Way-English-Edition-v${v}.epub` },
-  glyph: { name: 'The Drift Glyph Edition', note: 'the whole philosophy in the written language of the Drift', pdf: `Nola-Drift-The-Low-Way-Drift-Glyph-Edition-v${v}.pdf`, epub: `Nola-Drift-The-Low-Way-Drift-Glyph-Edition-v${v}.epub` },
+  glyph: { name: 'The Drift Glyph Edition', note: 'the whole philosophy in the written language of the Drift', pdf: `Nola-Drift-The-Low-Way-Drift-Glyph-Edition-v${v}.pdf`, epub: null },
 };
 
 // Every edition ever published. Earlier files are kept in public/downloads/archive/.
