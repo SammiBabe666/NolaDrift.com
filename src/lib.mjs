@@ -347,7 +347,8 @@ ${p.threads === false ? '' : threadsBlock(p.path, p.threads)}
 </main>
 ${footer(p)}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>
-${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>
+<script src="${url('/js/downloads.js')}?v=${ver('/js/downloads.js')}" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`, p);
@@ -360,7 +361,8 @@ export function bare(p) {
 ${gtmBody()}
 ${sprite}
 ${p.body}
-${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>` : ''}
+${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>
+<script src="${url('/js/downloads.js')}?v=${ver('/js/downloads.js')}" defer></script>` : ''}
 ${p.scripts || ''}
 </body>
 </html>`, p);
