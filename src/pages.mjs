@@ -595,6 +595,13 @@ ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then
   <div class="ow-intro">${otherWorksIntro.map((p, i) => `<p${i === 0 ? ' class="lede"' : ''}>${esc(p)}</p>`).join('')}</div>
   <ol class="ow-index" aria-label="The four projects">${otherWorks.map((w, i) => `<li style="--accent:${w.accent}"><a href="#${w.id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><strong>${esc(w.name)}</strong><span class="mono">${esc(w.category)}</span></a></li>`).join('')}</ol>
   <div class="works">${otherWorks.map(workEntry).join('')}</div>
+</section>
+<section class="band narrow small-print" id="notice" aria-labelledby="notice-h">
+  <h2 class="mono small" id="notice-h">Notice</h2>
+  <p>Nola Drift is an independent artist. Everything in the Workshop is an unofficial, fan-made community project. Nola Drift is not affiliated with, associated with, sponsored by or endorsed by Teenage Engineering AB, and nothing here is an official Teenage Engineering product, update or service.</p>
+  <p>Teenage Engineering, OP-1, OP-XY, EP–2350, K.O. and other product names are trademarks of Teenage Engineering AB, used here only to say which instruments these works are made for. The Hundekraft OP-1 Workshop, Open-XY firmware and other third-party tools belong to their own makers. All other names and trademarks belong to their respective owners.</p>
+  <p>These works are shared free, as they are, without any warranty. Installing plugins or custom firmware, or modifying an instrument, is done at your own risk: it may void your warranty, and it can cause data loss or other problems. Back up your instrument and your work first, and follow the maker’s own instructions. Nola Drift is not responsible for any damage or loss that comes from using these works.</p>
+  <p>If you have a question about Teenage Engineering instruments themselves, please ask Teenage Engineering. For anything made here, <a href="${url('/contact/')}">get in touch</a>.</p>
 </section>`,
   };
 }
