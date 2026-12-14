@@ -49,9 +49,9 @@ export const creativeTools = [
     fullName: 'Nola Drift Offline Loopset',
     kind: 'creative audio tool · macOS · Windows · browser',
     version: 'v1.0.1',
-    tagline: 'Prepare your own loops for the K.O.-AMP 35 looper, with the internet switched off.',
+    tagline: 'Prepare your own loops for Teenage Engineering’s EP-35 USB drive, with the internet switched off.',
     description:
-      'An independent, offline loop preparation tool in three editions: a macOS desktop app, a Windows desktop app and an offline-capable browser edition. Load a track, let it find the tempo and bars, choose how many bars the looper repeats, and save a 48 kHz WAV that carries its own tempo and loop point. An unofficial community project, not made or endorsed by Teenage Engineering.',
+      'An independent, offline loop preparation tool in three editions: a macOS desktop app, a Windows desktop app and an offline-capable browser edition. Load a track, let it find the tempo and bars, choose how many bars the looper repeats, and save a 48 kHz WAV that carries its own tempo and loop point, ready to copy onto the 16GB USB drive Teenage Engineering sells for the EP-35 K.O.-AMP. An unofficial community project, not made or endorsed by Teenage Engineering.',
     image: '/images/loopset',
     imageAlt: 'The Offline Loopset: cream keys on a charcoal panel beside a green phosphor screen showing a waveform, its first loop marked in violet',
     imageSize: [1240, 820],
