@@ -7,9 +7,9 @@
 // paragraphs that start with "> ") and the six lines of The Low Way.
 //
 // Without JavaScript, the first three are shown. With it, one is shown at a
-// time: a different one each day (by the visitor's own date), and "another
-// whisper" turns to the next. It never changes by itself, so nothing moves
-// while someone is reading.
+// time: a different one on every visit, chosen at random but never the one
+// that visitor saw last time, and "another whisper" turns to the next. It
+// never changes by itself, so nothing moves while someone is reading.
 // ─────────────────────────────────────────────────────────────
 
 import { drift, tenets } from './data/drift.mjs';
@@ -50,5 +50,5 @@ export function whispers() {
 </section>`;
 }
 
-// Small and inline: picks today's whisper by the visitor's date, and turns on "another whisper".
-export const whispersScript = `<script>(function(){var s=document.querySelector('.whispers');if(!s)return;var items=[].slice.call(s.querySelectorAll('.whisper')),btn=s.querySelector('.whisper-next'),list=s.querySelector('.whisper-list');if(items.length<2)return;var d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),cur=day%items.length;list.setAttribute('aria-live','off');s.classList.add('is-single');function show(n){items.forEach(function(li,k){li.hidden=k!==n;li.classList.toggle('is-on',k===n);});}show(cur);list.setAttribute('aria-live','polite');btn.hidden=false;btn.addEventListener('click',function(){cur=(cur+1)%items.length;show(cur);});})();</script>`;
+// Small and inline: picks a whisper at random on each visit (not the last one this browser saw), and turns on "another whisper".
+export const whispersScript = `<script>(function(){var s=document.querySelector('.whispers');if(!s)return;var items=[].slice.call(s.querySelectorAll('.whisper')),btn=s.querySelector('.whisper-next'),list=s.querySelector('.whisper-list');if(items.length<2)return;var K='nd-whisper-last',last=-1;try{last=parseInt(localStorage.getItem(K),10);}catch(e){}var cur=Math.floor(Math.random()*(items.length-1));if(isNaN(last)||last<0||last>=items.length)cur=Math.floor(Math.random()*items.length);else if(cur>=last)cur++;function keep(){try{localStorage.setItem(K,String(cur));}catch(e){}}keep();list.setAttribute('aria-live','off');s.classList.add('is-single');function show(n){items.forEach(function(li,k){li.hidden=k!==n;li.classList.toggle('is-on',k===n);});}show(cur);list.setAttribute('aria-live','polite');btn.hidden=false;btn.addEventListener('click',function(){cur=(cur+1)%items.length;show(cur);keep();});})();</script>`;
