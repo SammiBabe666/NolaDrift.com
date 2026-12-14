@@ -32,7 +32,7 @@ export const updates = [
   {
     date: '2026-12-14',
     title: 'Nola Drift Offline Loopset 1.0.1',
-    text: 'A new creative tool has entered the Drift: an independent offline audio tool for macOS, Windows and the browser that prepares your own tracks as 48 kHz loops for the K.O.-AMP 35 looper. Version 1.0.1 is the first release of the desktop editions.',
+    text: 'A new creative tool has entered the Drift: an independent offline audio tool for macOS, Windows and the browser that turns your own tracks into 48 kHz loops ready to copy onto the 16GB USB drive that Teenage Engineering sells for the EP-35 K.O.-AMP, so they play and loop straight from the drive. Version 1.0.1 is the first release of the desktop editions.',
     category: 'tools',
     url: 'https://fx.noladrift.com/loopset.html',
     image: '/images/loopset',
