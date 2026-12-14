@@ -45,20 +45,20 @@ export const toolsIntro =
 export const creativeTools = [
   {
     id: 'loopset',
-    name: 'Offline Loopset',
-    fullName: 'Nola Drift Offline Loopset',
+    name: 'Ring Ritual',
+    fullName: 'Nola Drift Ring Ritual',
     kind: 'creative audio tool · macOS · Windows · browser',
-    version: 'v1.0.1',
+    version: 'v1.1.0',
     tagline: 'Prepare your own loops for Teenage Engineering’s EP-35 USB drive, with the internet switched off.',
     description:
       'An independent, offline loop preparation tool in three editions: a macOS desktop app, a Windows desktop app and an offline-capable browser edition. Load a track, let it find the tempo and bars, choose how many bars the looper repeats, and save a 48 kHz WAV that carries its own tempo and loop point, ready to copy onto the 16GB USB drive Teenage Engineering sells for the EP-35 K.O.-AMP. An unofficial community project, not made or endorsed by Teenage Engineering.',
     image: '/images/loopset',
-    imageAlt: 'The Offline Loopset: cream keys on a charcoal panel beside a green phosphor screen showing a waveform, its first loop marked in violet',
+    imageAlt: 'Ring Ritual: cream keys on a charcoal panel beside a green phosphor screen showing a waveform, its first loop marked in violet',
     imageSize: [1240, 820],
-    explore: { label: 'Explore Loopset →', url: 'https://fx.noladrift.com/loopset.html' },
+    explore: { label: 'Explore Ring Ritual →', url: 'https://fx.noladrift.com/ring-ritual.html' },
     links: [
-      { label: 'Launch the browser edition', url: 'https://fx.noladrift.com/loopset/app/' },
-      { label: 'All releases on GitHub', url: 'https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases' },
+      { label: 'Launch the browser edition', url: 'https://fx.noladrift.com/ring-ritual/app/' },
+      { label: 'All releases on GitHub', url: 'https://github.com/SammiBabe666/nola-drift-ring-ritual/releases' },
       { label: 'The EP-35 USB drive (Teenage Engineering store)', url: 'https://teenage.engineering/store/usb-drive-16gb' },
     ],
   },
