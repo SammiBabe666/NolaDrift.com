@@ -121,11 +121,12 @@ IX–XV, `src/content/the-low-way-written-language.html` XVI). From them:
 - The website (`/the-low-way/`) shows three reading modes: English (default), Parallel (side by side from 48rem,
   stacked pairs on phones) and Drift Glyphs. The choice is remembered; `?edition=parallel|glyph|english` links to
   one. Switching keeps the reader on the same passage.
-- `npm run book` (scripts/make-book.mjs) prints three PDFs and writes three EPUBs: the Parallel Manuscript (A4,
-  two columns on parchment), the English Edition (A5) and the Drift Glyph Edition (A5), named in
+- `npm run book` (scripts/make-book.mjs) prints three PDFs: the Parallel Manuscript (A4, two columns on
+  parchment), the English Edition (A5) and the Drift Glyph Edition (A5), and writes the English EPUB; names in
   `src/data/low-way-edition.mjs`; `the-low-way.pdf/.epub` are copies of the English Edition so old links work.
-  PDFs embed Drift Glyphs; EPUBs carry the TTF, stack each pair (side by side on wide readers), hide glyph
-  passages from screen readers and declare accessibility metadata.
+  PDFs embed Drift Glyphs. **No EPUB for the Parallel Manuscript or the Drift Glyph Edition** (decided
+  2026-12-14): reading apps often swap a book's own font for theirs, and the glyph text then shows as plain
+  English, twice. The generator can still make them (give the edition an `epub` name) if that changes.
 - Edition number and date: `src/data/low-way-edition.mjs` (shown on the page, title pages, colophons, metadata).
   **New edition:** change the words → raise `number`, set `date`, add a `history` line → copy the current files
   into `public/downloads/archive/` with versioned names → `npm run book` → checks below.

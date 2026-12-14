@@ -32,7 +32,7 @@ export const updates = [
   {
     date: '2026-12-13',
     title: 'The Low Way: The Parallel Manuscript',
-    text: 'One philosophy, two written forms. Read The Low Way in English, in Drift Glyphs, or side by side, and take any edition with you as a PDF or EPUB.',
+    text: 'One philosophy, two written forms. Read The Low Way in English, in Drift Glyphs, or side by side, and take any edition with you as a PDF.',
     category: 'writing',
     url: '/the-low-way/',
   },

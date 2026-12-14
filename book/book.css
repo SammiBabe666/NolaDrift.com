@@ -120,3 +120,4 @@ h2 .pg { font-size: .85em; }
   .parallel-edition [data-pair] > .pg { margin-top: 0; }
   .parallel-edition :is(td, th, dt, dd)[data-pair] { display: block; }
 }
+.font-help { border: 1px solid #c8589a; padding: .6em .9em; margin: 1.4em 0; font-size: .92em; } .font-help h2 { font-size: 1.1em; margin-top: 0; } .font-help li { margin: .3em 0; }
