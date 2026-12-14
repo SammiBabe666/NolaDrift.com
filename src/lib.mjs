@@ -7,6 +7,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 // Short content hash so browsers fetch a fresh copy whenever a file changes.
+import { rooms, threads, releaseThreads } from './data/rooms.mjs';
 export const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
 import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { linkLabels } from './data/releases.mjs';
@@ -293,10 +294,44 @@ function finish(html, p) {
     .replace('</body>', `<script type="module" src="${url('/js/inscriptions.mjs')}?v=${ver('/js/inscriptions.mjs')}"></script>\n</body>`);
 }
 
+
+// ── Rooms and threads (src/data/rooms.mjs) ───────────────────
+const roomHref = (r) => (r.href ? esc(r.href) : url(r.path));
+const roomKeyFor = (path = '') => {
+  const hit = Object.entries(rooms).find(([, r]) => !r.href && r.path === path);
+  if (hit) return hit[0];
+  if (path.startsWith('/discography/')) return 'discography';
+  if (path.startsWith('/observatory/')) return 'observatory';
+  return '';
+};
+export const threadsFor = (path = '') =>
+  threads[path] || (path.startsWith('/discography/') && path !== '/discography/' ? releaseThreads : null);
+
+// "Where this leads": the rooms a page opens onto, at its foot.
+export function threadsBlock(path, list = threadsFor(path)) {
+  if (!list || !list.length) return '';
+  return `<nav class="band leads" aria-labelledby="leads-h">
+  <p class="eyebrow mono">${glyph(glyphFor('leads' + path), 'glyph eyebrow-glyph')}threads from this room</p>
+  <h2 id="leads-h" class="leads-h">Where this leads</h2>
+  <ul class="lead-list">${list.map(({ room, why }) => {
+    const r = rooms[room];
+    return `<li><a class="lead" href="${roomHref(r)}">${sigil(r.sigil, 'sigil lead-sigil')}<span class="lead-mark mono" aria-hidden="true">${esc(r.mark)}</span><strong class="lead-name">${esc(r.name)}</strong><span class="lead-why">${esc(why)}</span><span class="lead-arrow" aria-hidden="true">→</span></a></li>`;
+  }).join('')}</ul>
+</nav>`;
+}
+
+// A grid of rooms (the threshold, the foot of /drift/).
+export const roomGrid = (keys, cls = 'room-grid') => `<ul class="${cls}">${keys.map((k) => {
+  const r = rooms[k];
+  return `<li><a class="room-door" href="${roomHref(r)}">${sigil(r.sigil, 'sigil room-sigil')}<span class="room-mark mono" aria-hidden="true">${esc(r.mark)}</span><span class="room-name">${esc(r.name)}</span><span class="room-note mono">${esc(r.note)}</span></a></li>`;
+}).join('')}</ul>`;
+
 // Full page.
 export function layout(p) {
+  const room = roomKeyFor(p.path);
+  const bodyClass = [p.bodyClass, room && 'room-' + room].filter(Boolean).join(' ');
   return finish(`${head(p)}
-<body class="${p.bodyClass || ''}">
+<body class="${bodyClass}">
 ${gtmBody()}
 ${sprite}
 <div class="grain" aria-hidden="true"></div>
@@ -304,6 +339,7 @@ ${glyphField(p.path)}
 ${header(p)}
 <main id="main" tabindex="-1">
 ${p.body}
+${p.threads === false ? '' : threadsBlock(p.path, p.threads)}
 </main>
 ${footer(p)}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>

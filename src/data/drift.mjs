@@ -6,6 +6,9 @@
 // with "> " is shown as a highlighted standalone line.
 // ─────────────────────────────────────────────────────────────
 
+// The Low Way in six lines (the strip under its section on /drift/, and whispers on the threshold).
+export const tenets = ['Darkness does not have to make you cruel.', 'Survival can become something beautiful.', 'Grief can teach grace.', 'Rest is not failure.', 'Joy can be an act of resistance.', 'Becoming yourself is an ongoing process.'];
+
 export const drift = {
   artist: {
     eyebrow: 'i · the artist',

@@ -1,5 +1,21 @@
 # Architecture changelog
 
+## 2026-12-14 · The rooms, the threads and the threshold
+
+No words were changed: every new line on the site is either her own text, repeated and linked back to where it lives, or a short label. No address changed.
+
+| Change | Files | Effect |
+|---|---|---|
+| One list of every room, with the threads between them. | new `src/data/rooms.mjs`; `src/lib.mjs` (`threadsBlock`, `roomGrid`, `layout()`) | Each room ends with "Where this leads": three or four related rooms and why. Release pages lead to the Altar, Demos, the Sound and the Low Way. |
+| The threshold gains "now playing in the drift", Whispers from the Drift and The rooms of the house, below the two doors and What's new. The doors keep the first screen. | `src/pages.mjs` (`gateway`), new `src/whispers.mjs`, `site.css` | Music, her words and every room are one scroll from the entrance. |
+| "Wander the house" on /drift/ now lists every room, Demos, the Daily Drift and the Decoder included. The Decoder joins the *Explore the Drift* menu. | `src/pages.mjs`, `src/data/site.mjs` | Overlooked rooms are easier to find. |
+| Each room has its own quiet light, and the Tarot Room, Altar, Low Way and Archive have slow drifting motes (still for reduced motion, gone in print). | `site.css` ("Room atmospheres") | The rooms feel like places, without new images or scripts. |
+| The Tarot Room: a card of the day and a reading journal kept in the visitor's own browser, with an optional reflection. | new `public/js/tarot-journal.js`; `src/pages.mjs` (`tarot`), `site.css` | |
+| The six Low Way lines moved from `pages.mjs` into `src/data/drift.mjs` (`tenets`), unchanged, so the whispers can use them too. | | |
+| The tarot-card check's test server now serves `.mjs` and `.woff2` correctly. | `scripts/tarot-card-check.mjs` | It had been reporting 5 false failures. |
+
+**Verified:** `npm test`, `npm run check:browser` (78 pages × 3 widths), `npm run check:drift`, `npm run check:tarot-cards` all pass; no sideways scrolling at 320, 375, 390, 430, 768, 1024, 1280 or 1440 px on any room; GTM-NVW5WT8J once on each of 79 pages. The journal was tested in Chromium: keep, reload, a reflection containing HTML stays escaped, forget, clear.
+
 ## 2026-12-09 · Audit and first round of fixes
 
 Full findings: `ARCHITECTURE_AUDIT.md`. No words, artwork, illustrations, animations or public addresses were changed.
