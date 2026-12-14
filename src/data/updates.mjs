@@ -31,6 +31,13 @@ export const categories = {
 export const updates = [
   {
     date: '2026-12-14',
+    title: 'Ring Ritual 1.2.0: the USB Configurator',
+    text: 'Ring Ritual now works in two stages: prepare your loops, then configure your USB with a new companion tool that writes the K.O.-AMP 35 USB drive’s playback settings file (autoplay, shuffle, playmode and volume) in plain words, no JSON needed. It makes clear these are one shared set of settings for the whole drive, not a setting per loop, and it’s out now for macOS, Windows and the browser.',
+    category: 'tools',
+    url: 'https://fx.noladrift.com/ring-ritual.html#stages',
+  },
+  {
+    date: '2026-12-14',
     title: 'Nola Drift Ring Ritual 1.1.0',
     text: 'A new creative tool has entered the Drift: Ring Ritual (first released as Offline Loopset), an independent offline audio tool for macOS, Windows and the browser that turns your own tracks into 48 kHz loops ready to copy onto the 16GB USB drive that Teenage Engineering sells for the EP-35 K.O.-AMP, so they play and loop straight from the drive. Version 1.1.0 brings its new name to the desktop editions.',
     category: 'tools',
