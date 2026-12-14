@@ -961,6 +961,9 @@ main { display: block; outline: none; }
 .chapter-after { margin-top: clamp(1rem, 3vw, 2rem); }
 .chapter-after .tenet-strip { margin: 0; text-align: center; }
 .chapter-photo img { width: 100%; aspect-ratio: 1800 / 475; object-fit: cover; border-radius: var(--r); filter: saturate(.9); }
+.space-gallery { display: grid; gap: clamp(.6rem, 1.6vw, 1rem); margin-top: clamp(.6rem, 1.6vw, 1rem); }
+@media (min-width: 40rem) { .space-gallery { grid-template-columns: 1fr 1fr; } .space-gallery figure:first-child { grid-column: 1 / -1; } }
+.space-gallery img { width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: var(--r); image-rendering: pixelated; }
 .chapter-contact .voice .beat:last-child { font-family: var(--f-black); font-style: normal; font-size: 1.9em; color: var(--lavender); }
 
 /* Album: introduction, stories, statement, closing */
