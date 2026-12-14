@@ -752,7 +752,13 @@ main { display: block; outline: none; }
   .gate:has(.door-drift:is(:hover, :focus-visible)) .door-hub,
   .gate:has(.door-hub:is(:hover, :focus-visible)) .door-drift { filter: saturate(.5) brightness(.6); }
 }
-@media (min-width: 52rem) and (max-height: 40rem) { .gate-crest img { width: 8rem; } }
+/* Start the middle line and the Daily Drift moth below the crest, so they never cover the tagline. */
+@media (min-width: 52rem) {
+  .gate-crest { z-index: 11; }
+  .gate-crest .mono { display: inline-block; padding: .3rem .8rem; background: rgba(9,8,12,.72); border-radius: 999px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .threshold { padding-top: 14.5rem; }
+}
+@media (min-width: 52rem) and (max-height: 40rem) { .gate-crest img { width: 8rem; } .threshold { padding-top: 10rem; } }
 
 /* ── Reduced motion ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
