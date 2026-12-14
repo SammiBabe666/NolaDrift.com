@@ -164,6 +164,15 @@ const chapter = (id, c, more = '', after = '') => `<section class="band chapter 
   ${after ? `<div class="chapter-after">${after}</div>` : ''}
 </section>`;
 
+// "My creative space" on /drift/: her own dithered snapshots of the desk (public/images/lowbit/).
+const creativeSpace = () => `<div class="space-gallery" aria-label="Snapshots of the creative space">${[
+  ['studio-desk-wide', 'Dithered photo in violet and grey of the whole desk: the Roland P-6, a laptop, the EP-1320 and the OP-XY side by side'],
+  ['studio-op1-and-op-xy', 'Dithered photo in violet and grey of the OP-1 at an angle, the black OP-XY and a speaker grille behind it'],
+  ['studio-ep1320-closeup', 'Dithered close-up in violet and grey of the K.O. Sidekick mixer’s knobs beside the EP-1320’s grid of pads'],
+  ['studio-p6-and-ep1320', 'Dithered photo in violet and grey of the Roland P-6 beside the EP-1320, more small machines along the desk'],
+  ['studio-low-angle', 'Dithered photo in violet and grey looking low across a white synth, cables and gear blurred behind'],
+].map(([f, alt]) => `<figure>${pic({ src: '/images/lowbit/' + f, alt, w: 1024, h: 512, cls: 'pixelated' })}</figure>`).join('')}</div>`;
+
 // Every demo is listed on /demos/ in one player (newest first, plays straight through);
 // the Drift page links there with a button.
 const demosPlayer = () => audioPlayer({ title: demosIntro.title, cover: '/images/nola-crown', tracks: demos.map((d, i) => ({ n: i + 1, title: d.title, audio: d.audio, time: d.time })) }, { compact: true });
@@ -227,7 +236,7 @@ ${chapter('sound', drift.sound, `<a class="text-link" href="${url('/sound/')}">H
   <ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul>
 </section>
 
-${chapter('altar', drift.altar, `<a class="text-link" href="${url('/altar/')}">Meet the machines →</a>`, `<figure class="chapter-photo">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h })}</figure>`)}
+${chapter('altar', drift.altar, `<a class="text-link" href="${url('/altar/')}">Meet the machines →</a>`, `<figure class="chapter-photo">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h })}</figure>${creativeSpace()}`)}
 
 ${chapter('workshop', drift.workshop, `<a class="text-link" href="${url('/workshop/')}">Enter the Workshop →</a>`, `<div class="feature-trio">
     <a class="feature" href="${url('/workshop/#fx-hub')}"><span class="mono">EP–2350</span><strong>FX Mic Hub</strong><span>${hubStats ? `${numberWord(hubStats.collections, { cap: true })} free FX collections` : 'Free FX collections'}, the Forge and the Performance Academy.</span></a>
@@ -718,13 +727,6 @@ ${pageHero({ eyebrow: 'viii · the archive', mark: 'vessel', title: 'Everything 
   <div class="gallery">
     <figure>${pic({ src: '/images/dither-p6', alt: 'Dithered photo in violet and grey of the Roland P-6 and Zoom R4 resting among plush toys', w: 960, h: 720 })}</figure>
     <figure>${pic({ src: '/images/dither-op1', alt: 'Dithered photo in violet and grey of an OP-1 keyboard at a steep angle', w: 1024, h: 512 })}</figure>
-    ${[
-      ['studio-desk-wide', 'Dithered photo in violet and grey of the whole desk: the Roland P-6, a laptop, the EP-1320 and the OP-XY side by side'],
-      ['studio-op1-and-op-xy', 'Dithered photo in violet and grey of the OP-1 at an angle, the black OP-XY and a speaker grille behind it'],
-      ['studio-ep1320-closeup', 'Dithered close-up in violet and grey of the EP-1320’s knobs and grid of pads'],
-      ['studio-p6-and-ep1320', 'Dithered photo in violet and grey of the Roland P-6 beside the EP-1320, more small machines along the desk'],
-      ['studio-low-angle', 'Dithered photo in violet and grey looking low across a white synth, cables and gear blurred behind'],
-    ].map(([f, alt]) => `<figure>${pic({ src: '/images/lowbit/' + f, alt, w: 1024, h: 512 })}</figure>`).join('\n    ')}
     ${['altar-op1-blue-dither', 'altar-ep-yellow-dither', 'altar-p6-and-mixer', 'low-way-tree-pixel-art', 'observatory-magenta-dither', 'language-glyphs', 'tarot-cards-fanned'].map((f) => `<figure>${artPic(f)}</figure>`).join('\n    ')}
   </div>
 </section>
