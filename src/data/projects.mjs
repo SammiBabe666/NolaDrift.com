@@ -59,6 +59,7 @@ export const creativeTools = [
     links: [
       { label: 'Launch the browser edition', url: 'https://fx.noladrift.com/loopset/app/' },
       { label: 'All releases on GitHub', url: 'https://github.com/SammiBabe666/ND-TE-unofficial-offline-loopset-tool-/releases' },
+      { label: 'The EP-35 USB drive (Teenage Engineering store)', url: 'https://teenage.engineering/store/usb-drive-16gb' },
     ],
   },
 ];
