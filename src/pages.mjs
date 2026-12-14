@@ -718,6 +718,13 @@ ${pageHero({ eyebrow: 'viii · the archive', mark: 'vessel', title: 'Everything 
   <div class="gallery">
     <figure>${pic({ src: '/images/dither-p6', alt: 'Dithered photo in violet and grey of the Roland P-6 and Zoom R4 resting among plush toys', w: 960, h: 720 })}</figure>
     <figure>${pic({ src: '/images/dither-op1', alt: 'Dithered photo in violet and grey of an OP-1 keyboard at a steep angle', w: 1024, h: 512 })}</figure>
+    ${[
+      ['studio-desk-wide', 'Dithered photo in violet and grey of the whole desk: the Roland P-6, a laptop, the EP-1320 and the OP-XY side by side'],
+      ['studio-op1-and-op-xy', 'Dithered photo in violet and grey of the OP-1 at an angle, the black OP-XY and a speaker grille behind it'],
+      ['studio-ep1320-closeup', 'Dithered close-up in violet and grey of the EP-1320’s knobs and grid of pads'],
+      ['studio-p6-and-ep1320', 'Dithered photo in violet and grey of the Roland P-6 beside the EP-1320, more small machines along the desk'],
+      ['studio-low-angle', 'Dithered photo in violet and grey looking low across a white synth, cables and gear blurred behind'],
+    ].map(([f, alt]) => `<figure>${pic({ src: '/images/lowbit/' + f, alt, w: 1024, h: 512 })}</figure>`).join('\n    ')}
     ${['altar-op1-blue-dither', 'altar-ep-yellow-dither', 'altar-p6-and-mixer', 'low-way-tree-pixel-art', 'observatory-magenta-dither', 'language-glyphs', 'tarot-cards-fanned'].map((f) => `<figure>${artPic(f)}</figure>`).join('\n    ')}
   </div>
 </section>
