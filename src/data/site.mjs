@@ -62,6 +62,7 @@ export const nav = [
       { path: '/tarot/', label: 'The Tarot Room', note: 'draw three cards' },
       { path: '/daily/', label: 'Daily Drift', href: dailyDrift.url, note: 'an omen a day' },
       { path: '/archive/', label: 'The Archive', note: 'everything left behind' },
+      { path: '/decoder/', label: 'The Drift Decoder', note: 'the written language' },
     ],
   },
   { path: '/contact/', label: 'Contact' },

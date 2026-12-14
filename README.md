@@ -33,6 +33,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 | The eight sections of the Drift page (her words) | `src/data/drift.mjs` |
 | Releases, track lists, album introductions, track stories, artist statements | `src/data/releases.mjs` |
 | Instruments on the Altar | `src/data/instruments.mjs` |
+| The rooms, and the "Where this leads" links at the foot of each | `src/data/rooms.mjs` |
 | FX Mic Hub + OP-1 projects | `src/data/projects.mjs` |
 | Featured YouTube video, archive shelves | `src/data/archive.mjs` |
 | The Low Way (her own text) | `src/content/the-low-way.html` |

@@ -26,6 +26,10 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Colours and fonts | the tokens at the top of `public/css/site.css` |
 | Tarot Room reading cards (the images) | `public/js/tarot-card.js`: editions (colours, fonts) in `EDITIONS`, layouts in `overviewPage`, `featurePage`, `storyPage` |
 | Tarot Room save / share panel | `public/js/tarot-save.js` (behaviour), `relicDialog()` in `src/pages.mjs` (wording), `.relic` in `site.css` |
+| The rooms list, "The rooms of the house" (threshold), "Wander the house" (/drift/) and "Where this leads" at the foot of each room | `src/data/rooms.mjs` |
+| Whispers from the Drift (threshold) | nothing to edit: gathered from the `> ` lines in `src/data/drift.mjs` and `tenets` there (`src/whispers.mjs`) |
+| Tarot Room: card of the day, reading journal | `public/js/tarot-journal.js` (behaviour), `tarot()` in `src/pages.mjs` (wording), "The Tarot Room: the card of the day, the journal" in `site.css` |
+| A room's atmosphere (its quiet light and drifting motes) | "Room atmospheres" in `site.css` (`.room-<name>`, set from `src/data/rooms.mjs`) |
 
 **Add a release:** put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `releases.mjs`, change it, and put it first. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
 
@@ -39,6 +43,12 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
 
 **The Tarot Room's reading cards.** When a reading finishes, `public/js/tarot.js` makes a frozen snapshot of it (the cards, their order, orientation, positions and the exact text shown) and hands it to `tarot-save.js`. “Save your reading” opens a panel that draws the snapshot with `tarot-card.js` on a `<canvas>`, in the visitor's browser: nothing is uploaded or stored. Two editions (I · The Midnight Oracle, II · The Forgotten Archive) and two shapes: Portrait 4:5 (1080×1350: an overview, then one image per card) and Story 9:16 (1080×1920, everything on one image). Text is never shrunk below a readable size; a page that needs more room grows taller instead. The card art is the public-domain Rider-Waite-Smith deck already in `public/images/tarot/`; the parchment and the damaged-plate look are drawn in code, and the signature is Nola Drift's own lettering (`public/images/nola-drift-blackletter.png`). Analytics events: `tarot_reading_complete`, `tarot_card_preview`, `tarot_card_save`, `tarot_card_share`, carrying only the edition, shape, page count and method, never the reading or the visitor's note. After changing any of it, run `npm run build && npm run check:tarot-cards` and look at the images it writes to `/tmp/tarot-cards`.
+
+**Rooms and threads.** Every room is listed once in `src/data/rooms.mjs`. `threads` says which rooms each page opens onto, with one short line for each; `layout()` puts them at the foot of the page as "Where this leads" (a page can pass `threads: false` to leave them out, or its own list). Every release page shares `releaseThreads`. Keep the lines true to what is on the site: never which instrument made which track, never unreleased or future work, never a typed number. `layout()` also gives each room's `<body>` a `room-<name>` class, which sets its atmosphere in `site.css`.
+
+**Whispers from the Drift** (the threshold) repeat lines already on the site and link each back to its room: the highlighted `> ` lines of the Drift page and the six Low Way lines. Change those and the whispers follow. One is shown a day (by the visitor's own date); "another whisper" turns to the next. They never change on their own, so nothing moves under someone reading. Without JavaScript the first three show.
+
+**The Tarot Room's card of the day and journal** (`public/js/tarot-journal.js`). The card of the day is chosen from the visitor's own date, so everyone on the same date meets the same card; nothing is stored. "Keep this reading in your journal" saves the finished reading and an optional reflection in the browser's own storage (`nd_tarot_journal`, the newest 40); nothing is uploaded, and each entry can be forgotten or the whole journal cleared. If the browser blocks storage the journal says so and the room works as before. Analytics: `tarot_journal_keep` with `tarot_note` (`yes`/`no`) only, never the reading or the note.
 
 **Never change a public address.** If you must, keep the old one as a forwarding page, the way `src/daily.mjs` does for the old Daily Drift addresses.
 

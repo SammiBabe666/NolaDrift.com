@@ -11,9 +11,11 @@ import { instruments, altarIntro } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
-import { drift, demos, demosIntro } from './data/drift.mjs';
+import { drift, demos, demosIntro, tenets } from './data/drift.mjs';
+import { rooms, roomOrder } from './data/rooms.mjs';
 import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
+import { whispers, whispersScript } from './whispers.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPage } from './decoder.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
@@ -22,7 +24,7 @@ import { edition, editions, history } from './data/low-way-edition.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine, ver,
+  listenRow, bandcampPlayer, roomGrid, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine, ver,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -64,7 +66,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/updates.mjs'],
+    sources: ['src/data/updates.mjs', 'src/updates.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -73,7 +75,7 @@ function gateway() {
     head: `<script>if(/(^#|&)fxshare=/.test(location.hash))location.replace(${JSON.stringify(hub.url + 'share.html')}+location.hash)</script>`,
     wrap: bare,
     // Links open with Enter on their own; this lets Space open the Daily Drift moth too.
-    scripts: `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
+    scripts: whispersScript + `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
     body: `<div class="grain" aria-hidden="true"></div>
 ${glyphField('/', 22)}
 <main class="gate" id="main">
@@ -129,6 +131,23 @@ ${glyphField('/', 22)}
 
   ${whatsNew(3)}
 
+  <section class="gate-music" aria-labelledby="gm-h"><div class="gm-inner">
+    <a class="gm-cover" href="${url(`/discography/${featured.slug}/`)}" tabindex="-1" aria-hidden="true">${pic({ src: featured.cover, alt: '', w: 700, h: 700, sizes: '(min-width: 48rem) 11rem, 7rem' })}</a>
+    <div class="gm-body">
+      <p class="wn-h mono">now playing in the drift · ${esc(featured.type.toLowerCase())}</p>
+      <h2 class="gm-title" id="gm-h"><a href="${url(`/discography/${featured.slug}/`)}">${esc(featured.title)}</a></h2>
+      <p class="gm-line">${esc(featured.summary)}</p>
+      <p class="gm-links mono"><a href="${url(`/discography/${featured.slug}/`)}">listen here <span aria-hidden="true">→</span></a>${featured.links.bandcamp ? ext(featured.links.bandcamp, 'bandcamp') : ''}<a href="${url('/discography/')}">every release</a><a href="${url('/demos/')}">demos</a></p>
+    </div>
+  </div></section>
+
+  ${whispers()}
+
+  <section class="gate-rooms" aria-labelledby="gr-h">
+    <h2 class="wn-h mono" id="gr-h">The rooms of the house</h2>
+    ${roomGrid(roomOrder, 'room-grid room-grid-gate')}
+  </section>
+
   <p class="gate-foot mono">${glyphLine('threshold', 9, 'glyph-line gate-glyphs').replace(/<(\/?)div/g, '<$1span')}<span class="gate-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</span>one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
 </main>`,
   };
@@ -153,7 +172,6 @@ const demosPlayer = () => audioPlayer({ title: demosIntro.title, cover: '/images
 // HOME — /drift/
 // ═════════════════════════════════════════════════════════════
 function home() {
-  const tenets = ['Darkness does not have to make you cruel.', 'Survival can become something beautiful.', 'Grief can teach grace.', 'Rest is not failure.', 'Joy can be an act of resistance.', 'Becoming yourself is an ongoing process.'];
   return {
     path: '/drift/',
     sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/hub-collections.json'],
@@ -225,19 +243,7 @@ ${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/
 
 <section class="band rooms" aria-labelledby="rooms-h">
   ${heading({ eyebrow: 'every room', title: 'Wander the house', id: 'rooms-h' })}
-  <ul class="room-list">
-    <li><a href="${url('/artist/')}"><span class="mono">i</span> The Artist</a></li>
-    <li><a href="${url('/the-low-way/')}"><span class="mono">ii</span> The Low Way</a></li>
-    <li><a href="${url('/field-guide/')}"><span class="mono">✦</span> The Field Guide</a></li>
-    <li><a href="${url('/observatory/')}"><span class="mono" aria-hidden="true">☉</span> The Observatory</a></li>
-    <li><a href="${url('/sound/')}"><span class="mono">iii</span> The Sound</a></li>
-    <li><a href="${url('/altar/')}"><span class="mono">iv</span> The Altar</a></li>
-    <li><a href="${url('/discography/')}"><span class="mono">v</span> Discography</a></li>
-    <li><a href="${url('/workshop/')}"><span class="mono">vi</span> The Workshop</a></li>
-    <li><a href="${url('/tarot/')}"><span class="mono">vii</span> The Tarot Room</a></li>
-    <li><a href="${url('/archive/')}"><span class="mono">viii</span> The Archive</a></li>
-    <li><a href="${url('/contact/')}"><span class="mono">ix</span> Contact</a></li>
-  </ul>
+  ${roomGrid(roomOrder, 'room-grid room-grid-drift')}
 </section>`,
   };
 }
@@ -640,8 +646,27 @@ ${pageHero({ eyebrow: 'vii · the tarot room', mark: 'watcher', title: 'Draw thr
   </div>
   <ol class="spread" aria-label="Your reading"></ol>
   <div class="reading-detail" tabindex="-1"></div>
+  <div class="journal-keep" hidden>
+    <label class="journal-label mono" for="journal-note">a reflection, if you want one <span>(stays in this browser)</span></label>
+    <textarea id="journal-note" rows="2" maxlength="1200"></textarea>
+    <div class="journal-keep-row"><button class="btn btn-ghost" type="button" data-journal="keep">Keep this reading in your journal</button><p class="journal-keep-status mono" role="status" aria-live="polite"></p></div>
+  </div>
 ${relicDialog()}
   <noscript>${placeholder('The Tarot Room needs JavaScript to shuffle the deck.')}</noscript>
+</section>
+<section class="band narrow card-of-day" aria-labelledby="cod-h" hidden>
+  <p class="eyebrow mono">${sigil('watcher', 'sigil cod-sigil')}the card of the day</p>
+  <h2 id="cod-h" class="cod-h">Today’s card</h2>
+  <div class="cod-body"></div>
+  <p class="cod-foot mono">one card for each day, the same for everyone who visits on that date · <a href="${esc(dailyDrift.url)}">today’s omen &amp; experiment, in the Daily Drift <span aria-hidden="true">→</span></a></p>
+</section>
+<section class="band narrow tarot-journal" aria-labelledby="journal-h" hidden>
+  <p class="eyebrow mono">your reading journal</p>
+  <h2 id="journal-h" class="journal-h" tabindex="-1">Readings you kept</h2>
+  <p class="journal-note small">Kept only in this browser, on this device. Nothing is sent anywhere; clearing your browser’s data clears the journal too.</p>
+  <p class="journal-empty mono">no readings kept yet · deal one above, then keep it</p>
+  <ol class="journal-list"></ol>
+  <button class="journal-clear mono" type="button" data-journal="clear" hidden>clear the journal</button>
 </section>
 <figure class="band narrow spread-small">${pic({ src: '/images/tarot-spread', alt: 'A three-card reading on a grey blanket: Ace of Wands, Judgement and The Moon, all reversed', w: 1400, h: 649 })}<figcaption class="mono">a reading from the real deck · ace of wands, judgement, the moon · all reversed</figcaption></figure>
 <figure class="band narrow art-plate">${artPic('symbols-cards-scattered')}</figure>
@@ -652,7 +677,8 @@ ${relicDialog()}
 </section>`,
     scripts: `<script src="${url('/js/tarot.js')}" defer></script>
 <script src="${url('/js/tarot-card.js')}" defer></script>
-<script src="${url('/js/tarot-save.js')}" defer></script>`,
+<script src="${url('/js/tarot-save.js')}" defer></script>
+<script src="${url('/js/tarot-journal.js')}?v=${ver('/js/tarot-journal.js')}" defer></script>`,
   };
 }
 
