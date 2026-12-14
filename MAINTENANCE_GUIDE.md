@@ -42,6 +42,8 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 
 The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
 
+**Download tracking.** `public/js/downloads.js` (on every page through `layout()` and `bare()`) sends one `nd_download` event to Google Tag Manager for every download: the PDFs and EPUBs, the Drift Glyphs font, and files made in the browser (Tarot reading cards, Decoder images). Site files send their file name; files made in the browser send only the room that made them (`tarot-room`, `drift-decoder`…), never anything a visitor typed. It is the same script as the FX Mic Hub's `hub/downloads.js`, so in Google Analytics one event covers both sites (`download_site` tells them apart).
+
 **Google indexing rules** (enforced by `npm run check`; see "Indexing" in `scripts/check.mjs`). Every built page is one of three kinds:
 - **Indexable** (almost every page): no `noindex`, its canonical is its own address with a trailing slash, it is in `sitemap.xml`, and at least one other page links to it. A new page gets all of this from `layout()` and `allPages()`; just make sure something links to it (the menu, a thread, or a card).
 - **Forwarding** (an old address that moved, like `/daily/` or the old hub `.html` files): give the page `forwardTo: '<new address>'` and `noSitemap: true`, plus the meta refresh. Its canonical becomes the destination and it carries no `noindex`, so Google treats it as a redirect. GitHub Pages can't send real 301s; this is the closest thing. Link to the destination directly, never to the forwarding page.
