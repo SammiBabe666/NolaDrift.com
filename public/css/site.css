@@ -1176,6 +1176,8 @@ main { display: block; outline: none; }
 .demo-list .drift-demo:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
 .demo-list .drift-demo-photo { width: min(100%, 34rem); }
 .drift-demo-photo figcaption { margin-top: .7rem; line-height: 1.4; font-size: .8rem; color: var(--silver-dim); text-align: center; }
+.drift-demo-photo .demo-about { margin: .9rem 0 0; line-height: 1.6; font-size: 1rem; color: var(--silver); text-align: center; }
+.drift-demo-photo .demo-notes { margin: .7rem 0 0; line-height: 1.6; font-size: .78rem; color: var(--silver-dim); text-align: center; }
 
 /* ── Menu group: Explore the Drift ─────────────────────── */
 .nav-d > summary { list-style: none; }
