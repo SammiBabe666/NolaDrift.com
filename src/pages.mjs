@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { statSync, readFileSync } from 'node:fs';
-import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
+import { site, hub, links, link, contact, dailyDrift, musicAdmin } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
@@ -18,6 +18,7 @@ import { whatsNew, updatesPage } from './updates.mjs';
 import { whispers, whispersScript } from './whispers.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPage } from './decoder.mjs';
+import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody } from './music-pages.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
 import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
 import { edition, editions, history } from './data/low-way-edition.mjs';
@@ -66,7 +67,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/updates.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs'],
+    sources: ['src/data/updates.mjs', 'src/updates.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -175,7 +176,6 @@ const creativeSpace = () => `<div class="space-gallery" aria-label="Snapshots of
 
 // Every demo is listed on /demos/ in one player (newest first, plays straight through);
 // the Drift page links there with a button.
-const demosPlayer = () => audioPlayer({ title: demosIntro.title, cover: '/images/nola-crown', tracks: demos.map((d, i) => ({ n: i + 1, title: d.title, audio: d.audio, time: d.time })) }, { compact: true });
 
 // ═════════════════════════════════════════════════════════════
 // HOME — /drift/
@@ -183,7 +183,7 @@ const demosPlayer = () => audioPlayer({ title: demosIntro.title, cover: '/images
 function home() {
   return {
     path: '/drift/',
-    sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/hub-collections.json'],
+    sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/music', 'src/data/hub-collections.json'],
     title: 'Haunted comfort music',
     description: site.description,
     jsonld: [artistLD(), albumLD(featured)],
@@ -207,16 +207,7 @@ function home() {
   </div>
 </section>
 
-<section class="band featured-release" aria-labelledby="fr-h">
-  <div class="fr-cover">${pic({ src: featured.cover, alt: featured.coverAlt, w: 700, h: 700 })}</div>
-  <div class="fr-body">
-    <p class="eyebrow mono">new ${esc(featured.type.toLowerCase())} · ${esc(fmtDate(featured.date))}</p>
-    <h2 id="fr-h">${esc(featured.title)}</h2>
-    <p class="lede">${esc(featured.summary)}</p>
-    ${audioPlayer(featured, { compact: true })}
-    ${listenRow({ bandcamp: featured.links.bandcamp, spotify: featured.links.spotify, apple: featured.links.apple, hyperfollow: featured.links.hyperfollow })}
-  </div>
-</section>
+${featuredRelease(featured)}
 
 <section class="band intro split" aria-labelledby="intro-h">
   <div>
@@ -230,11 +221,7 @@ function home() {
 ${chapter('lowway', drift.lowWay, `<a class="text-link" href="${url('/the-low-way/')}">Read the manifesto →</a><a class="text-link" href="${url('/the-low-way/#oath')}">Read the oath →</a><a class="text-link" href="${url('/field-guide/')}">Open the Field Guide →</a>`, `<ul class="tenet-strip" aria-label="The Low Way in six lines">${tenets.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`)}
 
 ${chapter('sound', drift.sound, `<a class="text-link" href="${url('/sound/')}">Hear the sound →</a><a class="text-link" href="${url('/discography/')}">The discography →</a>`)}
-<section class="band" aria-labelledby="music-h">
-  ${heading({ eyebrow: 'the archive of sound', title: 'Featured music', id: 'music-h' })}
-  <div class="release-grid">${releases.slice(0, 3).map(releaseCard).join('')}</div>
-  <ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul>
-</section>
+${featuredMusic(releases, links)}
 
 ${chapter('altar', drift.altar, `<a class="text-link" href="${url('/altar/')}">Meet the machines →</a>`, `<figure class="chapter-photo">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h })}</figure>${creativeSpace()}`)}
 
@@ -456,22 +443,13 @@ ${pageHero({ eyebrow: 'iv · the altar', mark: 'vessel', title: esc(altarIntro.m
 function demosPage() {
   return {
     path: '/demos/',
-    sources: ['src/data/drift.mjs', 'public/audio'],
+    sources: ['src/data/drift.mjs', 'src/data/music/demos.json', 'public/audio', 'public/images/demos'],
     title: 'Demos from the drift',
     description: 'Rough recordings, improvisations and sketches from Nola Drift, straight off the desk.',
     // Share preview: the photo from the newest demo that has one.
     ...(() => { const d = demos.find((x) => x.photoAlt); return d ? { image: d.cover + '-wide.jpg', imageAlt: d.photoAlt } : {}; })(),
     jsonld: [artistLD()],
-    body: `
-${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: esc(demosIntro.lede) })}
-<section class="band demo-list" aria-label="Demos, newest first">
-  <div class="drift-demo demo-player">${demosPlayer()}</div>
-  ${demos.filter((d) => d.photoAlt).map((d) => `<figure class="drift-demo drift-demo-photo" id="${esc(d.slug)}">
-    ${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}
-    <figcaption class="mono">${esc(d.title)} · ${esc(fmtDate(d.date))}</figcaption>
-  </figure>`).join('\n  ')}
-</section>
-<p class="band center"><a class="btn btn-ghost" href="${url('/drift/')}">Back home</a> <a class="btn btn-ghost" href="${url('/discography/')}">The finished releases →</a></p>`,
+    body: `${demosBody(demos, demosIntro)}`,
   };
 }
 
@@ -481,68 +459,26 @@ ${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: es
 function discography() {
   return {
     path: '/discography/',
-    sources: ['src/data/releases.mjs'],
+    sources: ['src/data/releases.mjs', 'src/data/music/releases.json'],
     title: 'Discography',
     description: 'Every Nola Drift release, with listening links, track listings and Bandcamp players.',
     jsonld: [artistLD(), ...releases.map(albumLD)],
-    body: `
-${pageHero({ eyebrow: 'v · discography', mark: 'watcher', title: 'The archive of sound', lede: 'Every release, newest first.' })}
-<section class="band"><div class="release-grid big">${releases.map(releaseCard).join('')}</div></section>
-<section class="band center disc-demos">${heading({ eyebrow: 'off the desk', title: 'Demos from the drift', cls: 'center' })}<p>Rough recordings, improvisations and sketches, unpolished and caught as they happened.</p><a class="btn btn-ghost" href="${url('/demos/')}">Listen to the demos →</a></section>
-<section class="band center">${heading({ eyebrow: 'everywhere', title: 'Listen wherever you are', cls: 'center' })}<ul class="listen-all">${links.filter((l) => l.listen).map((l) => `<li>${ext(l.url, esc(l.label), 'btn btn-ghost')}</li>`).join('')}</ul></section>`,
+    body: `${discographyBody(releases, links)}`,
   };
 }
 
 function releasePage(r) {
-  const others = releases.filter((o) => o !== r && (r.related.length ? r.related.includes(o.slug) : true)).slice(0, 3);
-  // A single's story is shown open beneath the player instead of folded inside it.
-  const single = r.tracks.length === 1 ? r.tracks[0] : null;
-  const openStory = single && Array.isArray(single.note) ? single : null;
   return {
     bodyClass: r.mood ? `mood-${r.mood}` : '',
     path: `/discography/${r.slug}/`,
-    sources: ['src/data/releases.mjs', `public/audio`],
+    sources: ['src/data/releases.mjs', 'src/data/music/releases.json', 'public/audio'],
     title: `${r.title}`,
     description: `${r.title}, ${r.type.toLowerCase()} by Nola Drift, released ${fmtDate(r.date)}. ${r.summary}`,
     image: r.cover,
     imageAlt: r.coverAlt,
     ogType: 'music.album',
     jsonld: [albumLD(r)],
-    body: `
-<section class="release-hero">
-  <figure class="release-cover">${pic({ src: r.cover, alt: r.coverAlt, w: 700, h: 700, eager: true })}</figure>
-  <div>
-    <p class="eyebrow mono">${esc(r.type)} · ${r.tracks.length} track${r.tracks.length === 1 ? '' : 's'} · released ${esc(fmtDate(r.date))}</p>
-    <h1>${esc(r.title)}</h1>
-    <p class="lede">${esc(r.summary)}</p>
-    <p class="mono tags">${r.tags.map(esc).join(' · ')}</p>
-    ${listenRow(r.links)}
-  </div>
-</section>
-${r.intro ? `<section class="band narrow release-intro" aria-label="About ${esc(r.title)}">
-  <p class="eyebrow mono">before you listen</p>
-  ${voice(r.intro, 'first')}
-</section>` : ''}
-<section class="band release-body">
-  ${heading({ eyebrow: 'listen', title: r.tracks.length > 1 ? 'Play the record' : 'Play the single', lede: !openStory && r.tracks.some((t) => Array.isArray(t.note)) ? 'Each track keeps its story folded beneath it.' : '' })}
-  ${audioPlayer(r, { compact: !!openStory }) || `<ol class="tracklist">${r.tracks.map((t) => `<li><span class="mono t-n">${String(t.n).padStart(2, '0')}</span><span class="t-title">${esc(t.title)}</span><span class="mono t-time">${esc(t.time)}</span></li>`).join('')}</ol>`}
-  ${r.bandcampId ? `<div class="bc-wrap"><p class="mono">or listen &amp; buy on bandcamp</p>${bandcampPlayer(r, 'small')}</div>` : ''}
-</section>
-${openStory ? `<section class="band narrow track-story" aria-labelledby="story-h">
-  ${heading({ eyebrow: 'the story', title: esc(openStory.storyTitle || openStory.title), id: 'story-h' })}
-  ${voice(openStory.note)}
-  ${openStory.noteSign ? `<p class="sig">${esc(openStory.noteSign)}</p>` : ''}
-</section>` : ''}
-<section class="band narrow release-statement" aria-labelledby="stmt-h">
-  ${heading({ eyebrow: r.statementTitle ? 'artist statement' : 'from the artist', title: esc(r.statementTitle || 'Artist statement'), id: 'stmt-h' })}
-  ${r.statement ? `${voice(r.statement)}${r.statementSign ? `<p class="sig">${esc(r.statementSign)}</p>` : ''}` : placeholder(`The story behind ${esc(r.title)} will be told here, in Nola Drift’s own words.`)}
-</section>
-${r.closing ? `<section class="band center release-closing" aria-label="A closing thought">
-  <blockquote class="big-quote">${[].concat(r.closing.text).map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote>
-  <p class="mono">— ${esc(r.closing.by)}</p>
-</section>` : ''}
-${others.length ? `<section class="band">${heading({ eyebrow: 'more', title: 'Related releases' })}<div class="release-grid">${others.map(releaseCard).join('')}</div></section>` : ''}
-<p class="band center release-foot"><a class="text-link" href="${url('/discography/')}">← all releases</a><a class="text-link" href="${url('/drift/')}">enter the Drift →</a></p>`,
+    body: `${releaseBody(r, releases)}`,
   };
 }
 
@@ -819,6 +755,23 @@ export const MOVED_FILES = {
 };
 export const LEGACY_DIRS = ['academy', 'assistant', 'characters', 'dj-booth', 'dream-eater', 'drum-bass-jungle', 'forge', 'hip-hop', 'house-music', 'hub', 'industrial', 'lofi', 'media', 'recovery', 'share', 'techno', 'favicon.png', 'apple-touch-icon.png'];
 
+// /admin/ — forwards to the private music admin (a separate Cloudflare Worker; see musicAdmin
+// in src/data/site.mjs). Never indexed. Nothing here is secret: the login happens over there.
+function adminForward() {
+  const to = musicAdmin.url;
+  return {
+    path: '/admin/',
+    title: 'Music admin',
+    description: 'The private Nola Drift music admin.',
+    noSitemap: true,
+    noindex: true,
+    threads: false,
+    head: `<meta name="referrer" content="no-referrer">${to ? `<script>location.replace(${JSON.stringify(to)})</script>` : ''}`,
+    body: `${pageHero({ eyebrow: 'private', title: 'Music admin', motif: 'sigil', mark: false, lede: to ? 'Taking you to the private music admin…' : 'The music admin has not been connected to this site yet.' })}
+<p class="band center">${to ? ext(to, 'Open the music admin', 'btn') : ''} <a class="btn btn-ghost" href="${url('/drift/')}">Return home</a></p>`,
+  };
+}
+
 function notFound() {
   return {
     path: '/404.html',
@@ -846,5 +799,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), decoderPage(), contactPage(), pressKit(), adminForward(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

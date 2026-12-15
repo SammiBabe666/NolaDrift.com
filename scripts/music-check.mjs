@@ -1,0 +1,182 @@
+// ─────────────────────────────────────────────────────────────
+// MUSIC CHECK — run before every deploy and every admin preview.
+//
+//   node scripts/music-check.mjs
+//
+// Checks src/data/music/releases.json and demos.json, and every file they point at:
+//   · the manifests are well-formed (ids, slugs, statuses, dates, track numbers, links)
+//   · every MP3 exists where it should (public/ for entries on the site,
+//     private-media/ for drafts and trashed entries) and really is an MP3
+//   · every cover / photo exists as both .jpg and .webp and really is that kind of image
+//   · nothing is larger than GitHub accepts
+// Exits with an error (so the site is NOT deployed) if anything is wrong.
+// No dependencies: Node 18+ only.
+// ─────────────────────────────────────────────────────────────
+
+import { existsSync, readFileSync, statSync, openSync, readSync, closeSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = new URL('..', import.meta.url).pathname;
+const problems = [];
+const warnings = [];
+const MB = 1024 * 1024;
+const HARD_LIMIT = 100 * MB; // GitHub refuses files over 100 MB
+const SOFT_LIMIT = 50 * MB; // GitHub warns over 50 MB
+
+const read = (f) => {
+  try { return JSON.parse(readFileSync(join(root, 'src/data/music', f), 'utf8')); }
+  catch (e) { problems.push(`src/data/music/${f}: cannot be read as JSON (${e.message})`); return null; }
+};
+
+const STATUSES = ['published', 'scheduled', 'draft', 'trashed'];
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const TIME = /^\d{1,3}:[0-5]\d$/;
+const onSite = (x) => x.status === 'published' || x.status === 'scheduled';
+const where = (x) => (onSite(x) ? 'public' : 'private-media');
+const realDate = (d) => DATE.test(d) && !Number.isNaN(Date.parse(d + 'T12:00:00Z')) && new Date(d + 'T12:00:00Z').toISOString().slice(0, 10) === d;
+
+function head(file, n = 16) {
+  const fd = openSync(file, 'r');
+  const b = Buffer.alloc(n);
+  readSync(fd, b, 0, n, 0);
+  closeSync(fd);
+  return b;
+}
+
+// An MP3 starts with an ID3v2 tag ("ID3") or straight away with an MPEG audio frame (11 sync bits).
+// After an ID3 tag, the first frame must follow it.
+function isMp3(file) {
+  const b = head(file, 10);
+  if (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33) {
+    const size = ((b[6] & 0x7f) << 21) | ((b[7] & 0x7f) << 14) | ((b[8] & 0x7f) << 7) | (b[9] & 0x7f);
+    const footer = b[5] & 0x10 ? 10 : 0;
+    const fd = openSync(file, 'r');
+    const f = Buffer.alloc(4096);
+    const got = readSync(fd, f, 0, 4096, 10 + size + footer);
+    closeSync(fd);
+    // allow a little padding before the first frame
+    for (let i = 0; i < got - 1; i++) if (f[i] === 0xff && (f[i + 1] & 0xe0) === 0xe0) return true;
+    return false;
+  }
+  return b[0] === 0xff && (b[1] & 0xe0) === 0xe0;
+}
+const isJpeg = (file) => { const b = head(file, 3); return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff; };
+const isWebp = (file) => { const b = head(file, 12); return b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP'; };
+
+function checkFile(label, base, path, kind) {
+  if (!path || typeof path !== 'string' || !path.startsWith('/')) { problems.push(`${label}: ${kind} path "${path}" must start with /`); return; }
+  if (/\.\.|\/\/|[^A-Za-z0-9/._-]/.test(path)) { problems.push(`${label}: ${kind} path "${path}" has characters that are not allowed`); return; }
+  // Shared site art (e.g. /images/nola-crown) always lives in public/.
+  const candidates = [join(root, base, path)];
+  if (base !== 'public') candidates.push(join(root, 'public', path));
+  const file = candidates.find(existsSync);
+  if (!file) { problems.push(`${label}: missing ${kind} ${base}${path}`); return; }
+  const size = statSync(file).size;
+  if (size === 0) problems.push(`${label}: ${kind} ${path} is empty`);
+  if (size > HARD_LIMIT) problems.push(`${label}: ${kind} ${path} is ${(size / MB).toFixed(1)} MB; GitHub refuses files over 100 MB`);
+  else if (size > SOFT_LIMIT) warnings.push(`${label}: ${kind} ${path} is ${(size / MB).toFixed(1)} MB (over GitHub's 50 MB recommendation)`);
+  if (kind === 'audio' && !isMp3(file)) problems.push(`${label}: ${path} is not an MP3 file`);
+  if (/\.jpe?g$/.test(path) && !isJpeg(file)) problems.push(`${label}: ${path} is not a JPEG image`);
+  if (/\.webp$/.test(path) && !isWebp(file)) problems.push(`${label}: ${path} is not a WebP image`);
+}
+
+const checkImage = (label, base, src, variants) => {
+  if (/\.(png|jpe?g|webp|gif|svg)$/.test(src)) { checkFile(label, base, src, 'image'); return; }
+  for (const v of variants) checkFile(label, base, src + v, 'image');
+};
+
+function checkLinks(label, links) {
+  if (links == null) return;
+  if (typeof links !== 'object' || Array.isArray(links)) { problems.push(`${label}: links must be an object`); return; }
+  for (const [k, v] of Object.entries(links)) if (typeof v !== 'string' || !/^https:\/\/[^\s"<>]+$/.test(v)) problems.push(`${label}: ${k} link "${v}" is not an https:// address`);
+}
+
+function common(label, x, ids, slugs) {
+  if (!x.id || typeof x.id !== 'string') problems.push(`${label}: has no id`);
+  else if (ids.has(x.id)) problems.push(`${label}: id ${x.id} is used twice`);
+  else ids.add(x.id);
+  if (!SLUG.test(x.slug || '')) problems.push(`${label}: slug "${x.slug}" must be lowercase letters, numbers and dashes`);
+  else if (slugs.has(x.slug)) problems.push(`${label}: slug ${x.slug} is used twice`);
+  else slugs.add(x.slug);
+  if (!STATUSES.includes(x.status)) problems.push(`${label}: status "${x.status}" must be one of ${STATUSES.join(', ')}`);
+  if (!x.title || typeof x.title !== 'string') problems.push(`${label}: needs a title`);
+  if (!realDate(x.date)) problems.push(`${label}: date "${x.date}" must be a real date, YYYY-MM-DD`);
+}
+
+const rel = read('releases.json');
+const dem = read('demos.json');
+let counts = { releases: 0, onSite: 0, tracks: 0, demos: 0, demosOnSite: 0 };
+
+if (rel) {
+  if (rel.schema !== 1 || !Array.isArray(rel.releases)) problems.push('releases.json: expected { "schema": 1, "releases": [...] }');
+  const ids = new Set(), slugs = new Set();
+  let featured = 0;
+  for (const [i, r] of (rel.releases || []).entries()) {
+    const label = `release ${r.slug || '#' + (i + 1)}`;
+    common(label, r, ids, slugs);
+    const base = where(r);
+    counts.releases++;
+    if (onSite(r)) counts.onSite++;
+    if (r.featured && onSite(r)) featured++;
+    if (!r.type || typeof r.type !== 'string') problems.push(`${label}: needs a type (Album, EP, Single…)`);
+    if (typeof r.summary !== 'string' || !r.summary.trim()) problems.push(`${label}: needs a summary (the short description)`);
+    if (!r.cover) problems.push(`${label}: needs a cover`);
+    else checkImage(label, base, r.cover, ['.jpg', '.webp']);
+    if (onSite(r) && !r.coverAlt) problems.push(`${label}: needs a description of the cover (coverAlt) for screen readers`);
+    if (!Array.isArray(r.tags)) problems.push(`${label}: tags must be a list`);
+    if (!r.links || typeof r.links !== 'object') problems.push(`${label}: needs a links object (it may be empty)`);
+    checkLinks(label, r.links);
+    if (r.bandcampId != null && !/^\d+$/.test(String(r.bandcampId))) problems.push(`${label}: bandcampId must be a number or null`);
+    if (!Array.isArray(r.related)) problems.push(`${label}: related must be a list (it may be empty)`);
+    if (!Array.isArray(r.tracks) || !r.tracks.length) problems.push(`${label}: needs at least one track`);
+    else r.tracks.forEach((t, j) => {
+      const tl = `${label} track ${j + 1}`;
+      counts.tracks++;
+      if (t.n !== j + 1) problems.push(`${tl}: is numbered ${t.n}, expected ${j + 1}`);
+      if (!t.title) problems.push(`${tl}: needs a title`);
+      if (t.time != null && t.time !== '' && !TIME.test(t.time)) problems.push(`${tl}: time "${t.time}" must look like 3:45`);
+      if (t.audio) {
+        if (!/\.mp3$/i.test(t.audio)) problems.push(`${tl}: ${t.audio} must be an .mp3`);
+        else checkFile(tl, base, t.audio, 'audio');
+      }
+    });
+  }
+  // related releases must exist
+  for (const r of rel.releases || []) for (const s of r.related || []) if (!slugs.has(s)) problems.push(`release ${r.slug}: related release "${s}" does not exist`);
+  if (featured > 1) problems.push(`releases.json: ${featured} releases are featured; only one can be`);
+}
+
+if (dem) {
+  if (dem.schema !== 1 || !Array.isArray(dem.demos)) problems.push('demos.json: expected { "schema": 1, "demos": [...] }');
+  const ids = new Set(), slugs = new Set();
+  for (const [i, d] of (dem.demos || []).entries()) {
+    const label = `demo ${d.slug || '#' + (i + 1)}`;
+    common(label, d, ids, slugs);
+    const base = where(d);
+    counts.demos++;
+    if (onSite(d)) counts.demosOnSite++;
+    if (!d.audio) problems.push(`${label}: needs an MP3`);
+    else if (!/\.mp3$/i.test(d.audio)) problems.push(`${label}: ${d.audio} must be an .mp3`);
+    else checkFile(label, base, d.audio, 'audio');
+    if (d.time != null && d.time !== '' && !TIME.test(d.time)) problems.push(`${label}: time "${d.time}" must look like 1:45`);
+    if (!d.cover) problems.push(`${label}: needs a cover (use /images/nola-crown when there is no photo)`);
+    else checkImage(label, base, d.cover, d.photoAlt ? ['.jpg', '.webp', '-wide.jpg', '-wide.webp'] : ['.jpg', '.webp']);
+    if (d.tags != null && (!Array.isArray(d.tags) || d.tags.some((t) => typeof t !== 'string'))) problems.push(`${label}: tags must be a list of words`);
+  }
+}
+
+// Two entries must never share one file unless they are the same entry.
+{
+  const owner = new Map();
+  const claim = (who, p) => { if (!p) return; const o = owner.get(p); if (o && o !== who) problems.push(`${p} is used by both ${o} and ${who}`); owner.set(p, who); };
+  for (const r of rel?.releases || []) { for (const t of r.tracks || []) claim(`release ${r.slug}`, t.audio); }
+  for (const d of dem?.demos || []) claim(`demo ${d.slug}`, d.audio);
+}
+
+for (const w of warnings) console.warn('warning: ' + w);
+if (problems.length) {
+  console.error(`music check: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n  ` + problems.join('\n  '));
+  process.exit(1);
+}
+console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), every file present and valid`);

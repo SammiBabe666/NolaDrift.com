@@ -15,6 +15,13 @@ export const site = {
   ogImage: '/images/og-nola-drift.jpg',
 };
 
+// The private music admin (separate Cloudflare Worker, repository nd-music-website-adder-tool).
+// noladrift.com/admin/ forwards there. Set `url` to the admin's address once it is deployed,
+// e.g. 'https://nd-admin.yourname.workers.dev/'. While it is null, /admin/ says so.
+export const musicAdmin = {
+  url: null,
+};
+
 // The FX Mic Hub (separate site, separate repository).
 export const hub = {
   name: 'EP–2350 FX Mic Hub',
