@@ -3,7 +3,7 @@
 //
 //   node scripts/music-check.mjs
 //
-// Checks src/data/music/releases.json and demos.json, and every file they point at:
+// Checks src/data/music/releases.json, demos.json and src/data/updates.json, and every file they point at:
 //   · the manifests are well-formed (ids, slugs, statuses, dates, track numbers, links)
 //   · every MP3 exists where it should (public/ for entries on the site,
 //     private-media/ for drafts and trashed entries) and really is an MP3
@@ -166,6 +166,27 @@ if (dem) {
   }
 }
 
+// What's new (src/data/updates.json): written by the admin too.
+let upd = null;
+try { upd = JSON.parse(readFileSync(join(root, 'src/data/updates.json'), 'utf8')); }
+catch (e) { problems.push(`src/data/updates.json: cannot be read as JSON (${e.message})`); }
+if (upd) {
+  const { categories } = await import('../src/data/update-categories.mjs');
+  if (upd.schema !== 1 || !Array.isArray(upd.updates)) problems.push('updates.json: expected { "schema": 1, "updates": [...] }');
+  const ids = new Set();
+  for (const [i, u] of (upd.updates || []).entries()) {
+    const label = `update "${u.title || '#' + (i + 1)}"`;
+    if (!u.id || ids.has(u.id)) problems.push(`${label}: needs a unique id`);
+    ids.add(u.id);
+    if (!realDate(u.date)) problems.push(`${label}: bad date ${u.date}`);
+    if (!categories[u.category]) problems.push(`${label}: unknown category ${u.category}`);
+    if (!u.title || !u.text || !u.url) problems.push(`${label}: needs a title, text and link`);
+    if (u.url && !/^(https:\/\/[^\s"<>]+|\/[^\s"<>]*)$/.test(u.url)) problems.push(`${label}: link "${u.url}" must be a site path or an https:// address`);
+    if (u.image) { checkImage(label, 'public', u.image, ['.jpg', '.webp']); if (!u.alt) problems.push(`${label}: the picture needs a description`); }
+  }
+  counts.updates = (upd.updates || []).length;
+}
+
 // Two entries must never share one file unless they are the same entry.
 {
   const owner = new Map();
@@ -179,4 +200,4 @@ if (problems.length) {
   console.error(`music check: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n  ` + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), every file present and valid`);
+console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates; every file present and valid`);
