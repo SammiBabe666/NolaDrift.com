@@ -163,3 +163,7 @@ Music, words, photographs and artwork by Nola Drift. Fonts: Grenze Gotisch and I
 The Daily Drift (one omen and one experiment a day, 999 of each) lives in its own repository, **`the-daily-drift-tool`**, at https://daily.noladrift.com/ (its old github.io address forwards there). Its content, rotation rules and tests are there.
 
 This site only links to it (`dailyDrift.url` in `src/data/site.mjs`) and keeps the old addresses `/daily/`, `/omen/`, `/omen/archive/`, `/experiment/` and `/experiment/archive/` as forwarding pages (`src/daily.mjs`), so old links still arrive. The older 365-entry version that used to live here was removed in December 2026; see `CHANGELOG_ARCHITECTURE.md`.
+
+## Compliance
+
+Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
