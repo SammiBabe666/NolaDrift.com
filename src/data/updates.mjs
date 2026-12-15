@@ -31,6 +31,13 @@ export const categories = {
 export const updates = [
   {
     date: '2026-12-14',
+    title: 'Ring Ritual 1.2.1: written from scratch',
+    text: 'After a self-audit, the parts of Ring Ritual that followed Teenage Engineering’s own loop tool too closely have been rewritten from scratch, so it now holds no TE code or wording, with its own rules for counting bars and suggesting loops. Your loop files come out exactly the same as before.',
+    category: 'tools',
+    url: 'https://github.com/SammiBabe666/nola-drift-ring-ritual/blob/main/COMPLIANCE.md',
+  },
+  {
+    date: '2026-12-14',
     title: 'Ring Ritual 1.2.0: the USB Configurator',
     text: 'Ring Ritual now works in two stages: prepare your loops, then configure your USB with a new companion tool that writes the K.O.-AMP 35 USB drive’s playback settings file (autoplay, shuffle, playmode and volume) in plain words, no JSON needed. It makes clear these are one shared set of settings for the whole drive, not a setting per loop, and it’s out now for macOS, Windows and the browser.',
     category: 'tools',

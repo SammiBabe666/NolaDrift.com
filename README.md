@@ -167,3 +167,5 @@ This site only links to it (`dailyDrift.url` in `src/data/site.mjs`) and keeps t
 ## Compliance
 
 Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
+
+Ring Ritual, which this site introduces, was audited separately for Teenage Engineering code and rewritten from scratch where needed (1.2.1): see [COMPLIANCE-RING-RITUAL.md](COMPLIANCE-RING-RITUAL.md).
