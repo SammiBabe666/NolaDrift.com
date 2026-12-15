@@ -40,6 +40,12 @@ jobs:
       - name: Refresh FX Mic Hub figures
         run: node scripts/sync-hub-stats.mjs
 
+      # The music manifests (written by the music admin) and every MP3 and cover they point
+      # at. If anything is missing or broken the site is not deployed and the live site
+      # stays exactly as it was.
+      - name: Check music (manifests, MP3s, artwork)
+        run: node scripts/music-check.mjs
+
       - name: Build
         run: node build.mjs
         env:
@@ -50,6 +56,14 @@ jobs:
         run: node scripts/check.mjs
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      # The admin previews releases with the modules published at /_admin/; prove they
+      # still render the music sections exactly as built.
+      - name: Check admin preview modules
+        run: node scripts/admin-preview-check.mjs
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.origin }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

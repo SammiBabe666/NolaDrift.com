@@ -103,7 +103,7 @@ for (const f of files) {
 //   forwarding  → meta refresh to its new home, canonical = that same destination, no noindex, not in the sitemap
 //   never found → noindex, only the pages on NOINDEX_OK (add one there on purpose, never by accident)
 // (The Observatory's pages are built in their own repository; they are checked here the same way.)
-const NOINDEX_OK = ['404.html'];
+const NOINDEX_OK = ['404.html', 'admin/index.html'];
 const indexing = { indexable: new Map(), forwarding: 0 };
 {
   const preview = /Disallow: \/\s*$/m.test(existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '');
