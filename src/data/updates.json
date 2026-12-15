@@ -2,6 +2,18 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-15-hollow-reel",
+      "date": "2026-12-15",
+      "title": "New demo: Hollow Reel",
+      "text": "A loose reel pulled straight from the machines: unfinished, a little haunted, and left the way it first came out. A glimpse into the drift before it becomes a song.",
+      "category": "music",
+      "url": "/demos/#hollow-reel",
+      "image": "/images/demos/hollow-reel",
+      "alt": "OP-XY and OP-1 on a rack",
+      "about": "demo-hollow-reel",
+      "createdAt": "2026-12-15T21:38:24.286Z"
+    },
+    {
       "id": "upd-2026-12-14-ring-ritual-1-2-1-written-from-scratch",
       "date": "2026-12-14",
       "title": "Ring Ritual 1.2.1: written from scratch",

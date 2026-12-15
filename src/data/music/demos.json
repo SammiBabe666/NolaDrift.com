@@ -2,6 +2,28 @@
   "schema": 1,
   "demos": [
     {
+      "id": "demo-hollow-reel",
+      "status": "published",
+      "slug": "hollow-reel",
+      "title": "Hollow Reel",
+      "date": "2026-12-15",
+      "audio": "/audio/demos/hollow-reel.mp3",
+      "time": "2:05",
+      "cover": "/images/demos/hollow-reel",
+      "photoAlt": "OP-XY and OP-1 on a rack",
+      "artworkOriginal": "/originals/demos/hollow-reel.jpg",
+      "description": "A loose reel pulled straight from the machines: unfinished, a little haunted, and left the way it first came out. A glimpse into the drift before it becomes a song.",
+      "genre": "Improv, Witch House",
+      "tags": [
+        "op-xy",
+        "op-1"
+      ],
+      "notes": "Hollow Reel is a raw demo, recorded on the OP-1 and OP-XY in one sitting and kept close to how it first arrived. It's built from loops that circle back on themselves, with space left open like an empty room still holding an echo. It's not finished and isn't trying to be. It's a field recording of the in-between, where a song is still deciding what it wants to become.",
+      "everPublished": true,
+      "createdAt": "2026-12-15T21:38:24.286Z",
+      "updatedAt": "2026-12-15T21:38:24.286Z"
+    },
+    {
       "id": "demo-december-12-session-mix",
       "status": "published",
       "slug": "december-12-session-mix",
