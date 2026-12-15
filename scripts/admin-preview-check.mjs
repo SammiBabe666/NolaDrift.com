@@ -35,8 +35,15 @@ if (rel.length) {
   same('/drift/ featured release', page('drift'), mp.featuredRelease(rel.find((r) => r.featured) || rel[0]));
   same('/drift/ featured music', page('drift'), mp.featuredMusic(rel, links));
 }
+{
+  const ur = await import(join(admin, 'updates-render.mjs'));
+  const { updates } = await import('../src/data/updates.mjs');
+  const list = ur.sortUpdates(updates);
+  same('/ what’s new', readFileSync(join(dist, 'index.html'), 'utf8'), ur.whatsNewSection(list, 3));
+  same('/updates/ list', page('updates'), ur.updatesList(list));
+}
 if (problems.length) {
   console.error(`admin preview check: the /_admin/ modules no longer match the built pages for:\n  ${problems.join('\n  ')}\nMusic templates must live in src/music-pages.mjs / src/render-core.mjs, not in pages.mjs.`);
   process.exit(1);
 }
-console.log(`admin preview: /_admin/ modules reproduce ${rel.length + 4} music sections exactly`);
+console.log(`admin preview: /_admin/ modules reproduce ${rel.length + 6} music and what’s-new sections exactly`);
