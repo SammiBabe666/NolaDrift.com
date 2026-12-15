@@ -16,6 +16,8 @@ const norm = (b) => ('/' + (b || '').replace(/^\/+|\/+$/g, '') + '/').replace(/\
 env.base = norm(process.env.BASE_PATH);
 // Only the origin is used; the path part comes from BASE_PATH.
 env.siteUrl = new URL(process.env.SITE_URL || site.domain).origin.replace('http://', 'https://');
+// NO_GTM=1 leaves Google Tag Manager out (private admin previews must not count as visits).
+if (process.env.NO_GTM === '1') env.gtm = null;
 
 const { allPages, legacyStubs } = await import('./src/pages.mjs');
 
@@ -40,6 +42,29 @@ for (const p of pages) {
   mkdirSync(join(out, 'data'), { recursive: true });
   writeFileSync(join(out, 'data', 'drift-alphabet.json'), JSON.stringify(browserData()));
   writeFileSync(join(out, 'data', 'drift-inscriptions.json'), JSON.stringify(publicRegistry()));
+}
+
+// The music admin's preview: the site's own music templates, published as plain browser
+// modules so the private admin can render a release exactly as the site will before it is
+// published. Only data-free template code goes here (no manifests, nothing private).
+{
+  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
+  for (const f of files) {
+    const dest = join(out, '_admin', f);
+    mkdirSync(dirname(dest), { recursive: true });
+    cpSync(new URL('./src/' + f, import.meta.url).pathname, dest);
+  }
+  const { ver } = await import('./src/lib.mjs');
+  const { demosIntro } = await import('./src/data/drift.mjs');
+  const sprites = ['/images/sigils/sigils.svg', '/images/glyphs/glyphs.svg'];
+  writeFileSync(join(out, '_admin', 'render-env.json'), JSON.stringify({
+    schema: 1,
+    built: new Date().toISOString(),
+    ver: Object.fromEntries(sprites.map((p) => [p, ver(p)])),
+    demosIntro,
+    // Pages the admin preview swaps its rendering into (their header, footer and styles are kept).
+    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/' },
+  }));
 }
 
 // sitemap.xml + robots.txt
