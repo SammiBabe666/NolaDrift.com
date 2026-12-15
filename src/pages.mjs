@@ -18,7 +18,8 @@ import { whatsNew, updatesPage } from './updates.mjs';
 import { whispers, whispersScript } from './whispers.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPage } from './decoder.mjs';
-import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody } from './music-pages.mjs';
+import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody, nowPlayingSection, resolveNowPlaying } from './music-pages.mjs';
+import { nowPlaying } from './data/music.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
 import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
 import { edition, editions, history } from './data/low-way-edition.mjs';
@@ -67,7 +68,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json'],
+    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -132,15 +133,7 @@ ${glyphField('/', 22)}
 
   ${whatsNew(3)}
 
-  <section class="gate-music" aria-labelledby="gm-h"><div class="gm-inner">
-    <a class="gm-cover" href="${url(`/discography/${featured.slug}/`)}" tabindex="-1" aria-hidden="true">${pic({ src: featured.cover, alt: '', w: 700, h: 700, sizes: '(min-width: 48rem) 11rem, 7rem' })}</a>
-    <div class="gm-body">
-      <p class="wn-h mono">now playing in the drift · ${esc(featured.type.toLowerCase())}</p>
-      <h2 class="gm-title" id="gm-h"><a href="${url(`/discography/${featured.slug}/`)}">${esc(featured.title)}</a></h2>
-      <p class="gm-line">${esc(featured.summary)}</p>
-      <p class="gm-links mono"><a href="${url(`/discography/${featured.slug}/`)}">listen here <span aria-hidden="true">→</span></a>${featured.links.bandcamp ? ext(featured.links.bandcamp, 'bandcamp') : ''}<a href="${url('/discography/')}">every release</a><a href="${url('/demos/')}">demos</a></p>
-    </div>
-  </div></section>
+  ${(() => { const np = resolveNowPlaying(nowPlaying, releases, demos); return np ? nowPlayingSection(np) : ''; })()}
 
   ${whispers()}
 

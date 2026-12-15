@@ -187,6 +187,19 @@ if (upd) {
   counts.updates = (upd.updates || []).length;
 }
 
+// "Now playing in the drift" (src/data/now-playing.json)
+try {
+  const np = JSON.parse(readFileSync(join(root, 'src/data/now-playing.json'), 'utf8'));
+  if (!['featured', 'release', 'demo'].includes(np.source)) problems.push(`now-playing.json: source must be featured, release or demo`);
+  if (np.source !== 'featured') {
+    const list = np.source === 'release' ? rel?.releases : dem?.demos;
+    const x = (list || []).find((e) => e.id === np.id);
+    if (!x) problems.push(`now-playing.json: there is no ${np.source} with id ${np.id}`);
+    else if (!onSite(x)) warnings.push(`now-playing.json: ${np.source} ${np.id} is not on the site, so the featured release is shown instead`);
+  }
+  if (np.line != null && typeof np.line !== 'string') problems.push('now-playing.json: line must be text');
+} catch (e) { problems.push(`src/data/now-playing.json: cannot be read (${e.message})`); }
+
 // Two entries must never share one file unless they are the same entry.
 {
   const owner = new Map();

@@ -4,6 +4,9 @@
 //   src/data/music/releases.json  → the discography (/discography/, release pages,
 //                                    the featured release on /drift/)
 //   src/data/music/demos.json     → Demos from the Drift (/demos/)
+//   src/data/now-playing.json     → "Now playing in the drift" on the threshold (/):
+//                                    source 'featured' (the featured release), 'release' or 'demo'
+//                                    with its id, and an optional `line` in place of its description
 //
 // These files are written by the Nola Drift music admin (the private dashboard).
 // They can still be edited by hand: they are plain JSON, newest first.
@@ -34,6 +37,8 @@ export const onSite = (x) =>
   x.status === 'published' || (x.status === 'scheduled' && (process.env.MUSIC_SHOW_SCHEDULED === '1' || String(x.date) <= today()));
 
 export const releaseManifest = read('releases.json');
+// "Now playing in the drift" on the threshold: which release or demo, and an optional line.
+export const nowPlaying = JSON.parse(readFileSync(new URL('./now-playing.json', import.meta.url), 'utf8'));
 export const demoManifest = read('demos.json');
 
 export const allReleases = releaseManifest.releases;
