@@ -1,3 +1,4 @@
+import { visibleDemos } from './music.mjs';
 // ─────────────────────────────────────────────────────────────
 // THE DRIFT — the eight sections of the home page (/drift/),
 // in Nola Drift's own words.
@@ -122,13 +123,12 @@ export const drift = {
 // DEMOS FROM THE DRIFT — rough recordings, all in one player on /demos/.
 // The Drift page links there with a "Demos from the drift" button
 // under the "Listen" and "Walk The Low Way" buttons.
-// To add one: put the MP3 in public/audio/, the photo in
-// public/images/demos/ (name.jpg + name.webp at 700×700, and
-// name-wide.jpg + name-wide.webp at 1200×900), then add an entry
-// at the TOP of the list below (newest first): it becomes track 01
-// of the one player. Demos with a photo (photoAlt set) also show it
-// beneath the player. No photo? Leave out photoAlt and point cover
-// at '/images/nola-crown'.
+// The demos themselves are in src/data/music/demos.json (newest first: the top one
+// is track 01 of the one player), written by the Nola Drift music admin.
+// Each demo's photo lives in public/images/demos/ (name.jpg + name.webp at 700×700,
+// and name-wide.jpg + name-wide.webp at 1200×900). Demos with a photo (photoAlt set)
+// also show it beneath the player, with their description, tags and notes if given.
+// No photo? Leave out photoAlt and point cover at '/images/nola-crown'.
 // ─────────────────────────────────────────────────────────────
 
 export const demosIntro = {
@@ -137,39 +137,4 @@ export const demosIntro = {
   lede: 'Rough recordings, improvisations and sketches straight off the desk: unpolished, unmastered, caught as they happened.',
 };
 
-export const demos = [
-  {
-    slug: 'december-12-session-mix',
-    title: 'December 12 session mix',
-    date: '2026-12-12',
-    audio: '/audio/december-12-session-mix.mp3',
-    time: '1:28',
-    cover: '/images/demos/december-12-session-mix',
-    photoAlt: 'The desk in the dark during the December 12 session: a sampler with medieval keycaps, a K.O. Sidekick stereo mixer with its screen glowing, the OP-XY lit up blue, and a small white pocket unit, with cables piled behind',
-  },
-  {
-    slug: 'dec-11-sound-experiment',
-    title: 'Dec 11 sound experiment',
-    date: '2026-12-11',
-    audio: '/audio/dec-11-sound-experiment.mp3',
-    time: '1:57',
-    cover: '/images/nola-crown',
-  },
-  {
-    slug: 'dec-11-sound-exploration',
-    title: 'Dec 11 sound exploration',
-    date: '2026-12-11',
-    audio: '/audio/dec-11-sound-exploration.mp3',
-    time: '1:46',
-    cover: '/images/nola-crown',
-  },
-  {
-    slug: 'december-8th-improv-session',
-    title: 'December 8th improv session',
-    date: '2026-12-08',
-    audio: '/audio/december-8th-improv-session.mp3',
-    time: '0:58',
-    cover: '/images/demos/december-8th-improv-session',
-    photoAlt: 'The desk mid-session: a Roland P-6 glowing red, two K.O. Sidekick mixers either side of the EP-2350 Medieval edition, an OP-XY and OP-1 on a stand, and a tangle of cables',
-  },
-];
+export const demos = visibleDemos;

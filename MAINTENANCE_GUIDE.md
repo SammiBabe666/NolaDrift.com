@@ -17,7 +17,9 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Menu, social links, contact email, the Daily Drift link | `src/data/site.mjs` |
 | Biography | `src/data/artist.mjs` |
 | The Drift page | `src/data/drift.mjs` |
-| Releases and tracks | `src/data/releases.mjs` (newest first) |
+| Releases and tracks | `src/data/music/releases.json` (newest first; written by the music admin) |
+| Demos from the Drift | `src/data/music/demos.json` (newest first; written by the music admin) |
+| "Now playing in the drift" on the threshold | `src/data/now-playing.json` (set in the music admin; `featured` follows the featured release) |
 | The Altar | `src/data/instruments.mjs` |
 | The Workshop (FX Mic Hub card, OP-1 creations, Other Works) | `src/data/projects.mjs` |
 | The Archive | `src/data/archive.mjs` |
@@ -31,9 +33,11 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Tarot Room: card of the day, reading journal | `public/js/tarot-journal.js` (behaviour), `tarot()` in `src/pages.mjs` (wording), "The Tarot Room: the card of the day, the journal" in `site.css` |
 | A room's atmosphere (its quiet light and drifting motes) | "Room atmospheres" in `site.css` (`.room-<name>`, set from `src/data/rooms.mjs`) |
 
-**Add a release:** put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `releases.mjs`, change it, and put it first. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
+**Add a release:** use the music admin (its address is kept private, not linked from this site). By hand: put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `src/data/music/releases.json`, give it a new `id` and `slug`, change it, and put it first.
 
-**Add a "What's new" update:** open `src/data/updates.mjs`, copy one of the blocks and change it: `date` (the day it went live, `YYYY-MM-DD`), `title`, `text` (one sentence), `category` (one of the keys at the top of that file), `url` (a path like `/demos/` or a full address) and, if you like, `image` (a picture in `public/images/` with both `.jpg` and `.webp`, written without the extension) with `alt`. Order doesn't matter: the threshold shows the three newest and `/updates/` lists them all, newest first. Only add things that are already live. `npm test` fails on a bad date, an unknown category, a missing picture or a link that leads nowhere. To add a new kind of update, add it to `categories` (a label and a small symbol) and give it a colour in `public/css/site.css` next to `.wn-music`.
+**Music templates:** the release, discography, demos and featured-music markup lives in `src/music-pages.mjs` and `src/render-core.mjs`, which must stay free of `node:` imports: the build publishes them at `/_admin/` for the admin's preview, and `scripts/admin-preview-check.mjs` fails the deploy if they stop matching the built pages. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
+
+**Add a "What's new" update:** use the music admin's What's New section (or tick "Also post to What's New" when publishing music). By hand: open `src/data/updates.json`, copy one of the entries, give it a new `id`, and change it: `date` (the day it went live, `YYYY-MM-DD`), `title`, `text` (one sentence), `category` (one of the keys at the top of that file), `url` (a path like `/demos/` or a full address) and, if you like, `image` (a picture in `public/images/` with both `.jpg` and `.webp`, written without the extension) with `alt`. Order doesn't matter: the threshold shows the three newest and `/updates/` lists them all, newest first. Only add things that are already live. `npm test` fails on a bad date, an unknown category, a missing picture or a link that leads nowhere. To add a new kind of update, add it to `categories` (a label and a small symbol) and give it a colour in `public/css/site.css` next to `.wn-music`.
 
 **Add a page:**
 1. Write a function in `src/pages.mjs` that returns `{ path, title, description, body, sources }`. Build `body` from the helpers in `src/lib.mjs` (`pageHero`, `pic`, cards, `audioPlayer`, `video`…) so it matches the rest of the site.

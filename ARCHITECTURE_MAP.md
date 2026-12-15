@@ -32,7 +32,8 @@ src/
     site.mjs         tagline, links, menu (nav), contact, Daily Drift address
     artist.mjs       biography
     drift.mjs        the eight sections of the Drift page
-    releases.mjs     releases, track lists, stories, statements
+    releases.mjs     releases (loaded from music/releases.json)
+    music/           releases.json + demos.json: the music manifests the admin writes
     instruments.mjs  the Altar
     projects.mjs     FX Mic Hub card, OP-1 creations, Other Works
     archive.mjs      featured video, archive shelves

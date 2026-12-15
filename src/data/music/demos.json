@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "demos": [
+    {
+      "id": "demo-december-12-session-mix",
+      "status": "published",
+      "slug": "december-12-session-mix",
+      "title": "December 12 session mix",
+      "date": "2026-12-12",
+      "audio": "/audio/december-12-session-mix.mp3",
+      "time": "1:28",
+      "cover": "/images/demos/december-12-session-mix",
+      "photoAlt": "The desk in the dark during the December 12 session: a sampler with medieval keycaps, a K.O. Sidekick stereo mixer with its screen glowing, the OP-XY lit up blue, and a small white pocket unit, with cables piled behind"
+    },
+    {
+      "id": "demo-dec-11-sound-experiment",
+      "status": "published",
+      "slug": "dec-11-sound-experiment",
+      "title": "Dec 11 sound experiment",
+      "date": "2026-12-11",
+      "audio": "/audio/dec-11-sound-experiment.mp3",
+      "time": "1:57",
+      "cover": "/images/nola-crown"
+    },
+    {
+      "id": "demo-dec-11-sound-exploration",
+      "status": "published",
+      "slug": "dec-11-sound-exploration",
+      "title": "Dec 11 sound exploration",
+      "date": "2026-12-11",
+      "audio": "/audio/dec-11-sound-exploration.mp3",
+      "time": "1:46",
+      "cover": "/images/nola-crown"
+    },
+    {
+      "id": "demo-december-8th-improv-session",
+      "status": "published",
+      "slug": "december-8th-improv-session",
+      "title": "December 8th improv session",
+      "date": "2026-12-08",
+      "audio": "/audio/december-8th-improv-session.mp3",
+      "time": "0:58",
+      "cover": "/images/demos/december-8th-improv-session",
+      "photoAlt": "The desk mid-session: a Roland P-6 glowing red, two K.O. Sidekick mixers either side of the EP-2350 Medieval edition, an OP-XY and OP-1 on a stand, and a tangle of cables"
+    }
+  ]
+}
