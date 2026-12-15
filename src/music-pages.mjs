@@ -96,3 +96,29 @@ ${r.closing ? `<section class="band center release-closing" aria-label="A closin
 ${others.length ? `<section class="band">${heading({ eyebrow: 'more', title: 'Related releases' })}<div class="release-grid">${others.map(releaseCard).join('')}</div></section>` : ''}
 <p class="band center release-foot"><a class="text-link" href="${url('/discography/')}">← all releases</a><a class="text-link" href="${url('/drift/')}">enter the Drift →</a></p>`;
 }
+
+// "Now playing in the drift" on the threshold (/). `np` comes from resolveNowPlaying().
+export const nowPlayingSection = (np) => `<section class="gate-music" aria-labelledby="gm-h"><div class="gm-inner">
+    <a class="gm-cover" href="${url(np.href)}" tabindex="-1" aria-hidden="true">${pic({ src: np.cover, alt: '', w: 700, h: 700, sizes: '(min-width: 48rem) 11rem, 7rem' })}</a>
+    <div class="gm-body">
+      <p class="wn-h mono">now playing in the drift · ${esc(np.kind)}</p>
+      <h2 class="gm-title" id="gm-h"><a href="${url(np.href)}">${esc(np.title)}</a></h2>
+      <p class="gm-line">${esc(np.line)}</p>
+      <p class="gm-links mono"><a href="${url(np.href)}">listen here <span aria-hidden="true">→</span></a>${np.bandcamp ? ext(np.bandcamp, 'bandcamp') : ''}<a href="${url('/discography/')}">every release</a><a href="${url('/demos/')}">demos</a></p>
+    </div>
+  </div></section>`;
+
+// What "Now playing" shows. setting: src/data/now-playing.json. Falls back to the featured
+// release whenever the chosen release or demo is not on the site, so the threshold never breaks.
+export function resolveNowPlaying(setting, releases, demos) {
+  const featured = releases.find((r) => r.featured) || releases[0];
+  const s = setting || {};
+  const fromRelease = (r) => ({ kind: r.type.toLowerCase(), title: r.title, line: s.line || r.summary, href: `/discography/${r.slug}/`, cover: r.cover, bandcamp: r.links.bandcamp || '' });
+  if (s.source === 'release') { const r = releases.find((x) => x.id === s.id); if (r) return fromRelease(r); }
+  if (s.source === 'demo') {
+    const d = demos.find((x) => x.id === s.id);
+    if (d) return { kind: 'demo', title: d.title, line: s.line || d.description || 'A rough recording, straight off the desk.', href: d.photoAlt ? `/demos/#${d.slug}` : '/demos/', cover: d.cover, bandcamp: '' };
+  }
+  if (!featured) return null;
+  return { ...fromRelease(featured), line: s.source === 'featured' && s.line ? s.line : featured.summary };
+}
