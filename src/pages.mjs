@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 
 import { statSync, readFileSync } from 'node:fs';
-import { site, hub, links, link, contact, dailyDrift, musicAdmin } from './data/site.mjs';
+import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
@@ -748,23 +748,6 @@ export const MOVED_FILES = {
 };
 export const LEGACY_DIRS = ['academy', 'assistant', 'characters', 'dj-booth', 'dream-eater', 'drum-bass-jungle', 'forge', 'hip-hop', 'house-music', 'hub', 'industrial', 'lofi', 'media', 'recovery', 'share', 'techno', 'favicon.png', 'apple-touch-icon.png'];
 
-// /admin/ — forwards to the private music admin (a separate Cloudflare Worker; see musicAdmin
-// in src/data/site.mjs). Never indexed. Nothing here is secret: the login happens over there.
-function adminForward() {
-  const to = musicAdmin.url;
-  return {
-    path: '/admin/',
-    title: 'Music admin',
-    description: 'The private Nola Drift music admin.',
-    noSitemap: true,
-    noindex: true,
-    threads: false,
-    head: `<meta name="referrer" content="no-referrer">${to ? `<script>location.replace(${JSON.stringify(to)})</script>` : ''}`,
-    body: `${pageHero({ eyebrow: 'private', title: 'Music admin', motif: 'sigil', mark: false, lede: to ? 'Taking you to the private music admin…' : 'The music admin has not been connected to this site yet.' })}
-<p class="band center">${to ? ext(to, 'Open the music admin', 'btn') : ''} <a class="btn btn-ghost" href="${url('/drift/')}">Return home</a></p>`,
-  };
-}
-
 function notFound() {
   return {
     path: '/404.html',
@@ -792,5 +775,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), decoderPage(), contactPage(), pressKit(), adminForward(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

@@ -44,7 +44,7 @@ Everything lives in **`src/data/`**. Edit a file, push to `main`, and the site r
 
 ### Add a new release or demo
 
-Use the **music admin** (noladrift.com/admin/ forwards to it). It uploads the MP3s and artwork, writes `src/data/music/releases.json` / `demos.json`, previews the pages with the site's own templates, and publishes everything in one commit. See the `nd-music-website-adder-tool` repository for setup.
+Use the **music admin** (its address is private; it is not linked from this site). It uploads the MP3s and artwork, writes `src/data/music/releases.json` / `demos.json`, previews the pages with the site's own templates, and publishes everything in one commit. See the `nd-music-website-adder-tool` repository for setup.
 
 By hand, if ever needed:
 

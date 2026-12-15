@@ -33,7 +33,7 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Tarot Room: card of the day, reading journal | `public/js/tarot-journal.js` (behaviour), `tarot()` in `src/pages.mjs` (wording), "The Tarot Room: the card of the day, the journal" in `site.css` |
 | A room's atmosphere (its quiet light and drifting motes) | "Room atmospheres" in `site.css` (`.room-<name>`, set from `src/data/rooms.mjs`) |
 
-**Add a release:** use the music admin (noladrift.com/admin/). By hand: put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `src/data/music/releases.json`, give it a new `id` and `slug`, change it, and put it first.
+**Add a release:** use the music admin (its address is kept private, not linked from this site). By hand: put the cover in `public/images/` as `<name>.webp` and `<name>.jpg` (700×700), and the MP3s in `public/audio/`. Then copy a release in `src/data/music/releases.json`, give it a new `id` and `slug`, change it, and put it first.
 
 **Music templates:** the release, discography, demos and featured-music markup lives in `src/music-pages.mjs` and `src/render-core.mjs`, which must stay free of `node:` imports: the build publishes them at `/_admin/` for the admin's preview, and `scripts/admin-preview-check.mjs` fails the deploy if they stop matching the built pages. Its page appears at `/discography/<slug>/`. The README has the ffmpeg line for making MP3s without personal metadata.
 
