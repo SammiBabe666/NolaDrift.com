@@ -591,6 +591,11 @@ main { display: block; outline: none; }
 /* ── Archive ───────────────────────────────────────────── */
 .video { position: relative; aspect-ratio: 16/9; border: 1px solid var(--line-2); background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.featured-video { margin: clamp(2.5rem, 6vw, 4.5rem) auto 2rem; max-width: 52rem; display: grid; gap: .8rem; }
+.featured-video h3 { margin: 0; }
+.featured-video > p:not(.eyebrow) { color: var(--silver-dim); max-width: 44rem; }
+.featured-video .video { box-shadow: 0 0 0 1px rgba(184,160,255,.08), 0 0 2.5rem rgba(120,80,200,.12); }
+.featured-video figcaption { color: var(--silver-dim); }
 .video-empty { display: grid; place-content: center; justify-items: center; gap: 1rem; background: radial-gradient(60% 60% at 50% 50%, rgba(58,43,86,.6), #050407); }
 .video-empty .moth { width: 4.5rem; color: var(--lavender); opacity: .7; }
 .shelves { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }

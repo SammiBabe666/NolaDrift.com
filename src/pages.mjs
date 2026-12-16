@@ -8,7 +8,7 @@ import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
 import { instruments, altarIntro } from './data/instruments.mjs';
-import { fxHub, op1Intro, op1Projects, hundekraft, otherWorks, otherWorksIntro, toolsIntro, creativeTools } from './data/projects.mjs';
+import { fxHub, op1Intro, op1Projects, op1FeaturedVideo, hundekraft, otherWorks, otherWorksIntro, toolsIntro, creativeTools } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro, tenets } from './data/drift.mjs';
@@ -478,12 +478,25 @@ function releasePage(r) {
 // ═════════════════════════════════════════════════════════════
 // THE WORKSHOP
 // ═════════════════════════════════════════════════════════════
+// A community video featuring Nola Drift's OP-1 plugins (data: op1FeaturedVideo).
+// Privacy-enhanced embed, no autoplay, starts at v.start, with a plain link to YouTube.
+function featuredVideoBlock(v) {
+  const t = v.start ? `?start=${v.start}` : '';
+  return `<figure class="featured-video" id="${esc(v.id)}" aria-labelledby="${esc(v.id)}-h">
+    <p class="eyebrow mono">featured · from the community</p>
+    <h3 id="${esc(v.id)}-h">${esc(v.title)}</h3>
+    <p>${esc(v.description)}</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(v.videoId)}${t}" title="${esc(v.title)}: “${esc(v.videoTitle)}” by ${esc(v.channel)} on YouTube" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <figcaption class="small">Featuring <strong>Bloodmoon</strong> and <strong>Hollow Saint</strong>, OP-1 plugins by Nola Drift. Video: “${esc(v.videoTitle)}” by ${esc(v.channel)}. ${ext(v.url, 'Watch on YouTube from 0:38 ↗', 'text-link')}</figcaption>
+  </figure>`;
+}
+
 function workshop() {
   return {
     path: '/workshop/',
     sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/lib.mjs'],
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle (with a featured community video), and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
@@ -517,6 +530,7 @@ ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then
 <section class="band" id="op-1" aria-labelledby="op1-h">
   ${heading({ eyebrow: 'the original op-1', title: 'OP-1 creations', id: 'op1-h', lede: esc(op1Intro) })}
   <div class="projects">${op1Projects.map(projectCard).join('')}</div>
+  ${featuredVideoBlock(op1FeaturedVideo)}
   <p class="center">${ext(hundekraft.url, `Install through the ${esc(hundekraft.label)} ↗`, 'text-link')}</p>
 </section>
 <section class="band other-works" id="other-works" aria-labelledby="ow-h">
