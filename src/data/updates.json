@@ -2,6 +2,15 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-16-bloodmoon-hollow-saint-featured-by-flipiris",
+      "date": "2026-12-16",
+      "title": "Bloodmoon & Hollow Saint, featured by Flipiris",
+      "text": "Bloodmoon and Hollow Saint turned up in Flipiris’s OP-1 video “OP-1 Got an Update It Was NEVER Supposed to Get”, and it now plays in the Workshop and on the FX Hub, starting right where they come in.",
+      "category": "project",
+      "url": "/workshop/#featured-video",
+      "createdAt": "2026-12-16T11:49:26.106Z"
+    },
+    {
       "id": "upd-2026-12-15-hollow-reel",
       "date": "2026-12-15",
       "title": "New demo: Hollow Reel",
