@@ -132,6 +132,24 @@ export const op1Projects = [
   },
 ];
 
+// ─────────────────────────────────────────────────────────────
+// FEATURED VIDEO — one community video, shown in the OP-1 section of the
+// Workshop and on the FX Hub's works page (fx.noladrift.com/works.html).
+// Keep the title, credits and wording the same in both places.
+// The video was made by Flipiris, not by Nola Drift; it features her plugins.
+// ─────────────────────────────────────────────────────────────
+export const op1FeaturedVideo = {
+  id: 'featured-video',
+  videoId: 'grZdSbll9Wk',
+  start: 38, // seconds: playback begins at 0:38
+  title: 'Bloodmoon & Hollow Saint — Featured Performance',
+  videoTitle: 'OP-1 Got an Update It Was NEVER Supposed to Get',
+  channel: 'Flipiris',
+  description:
+    'Featuring Bloodmoon and Hollow Saint. A glimpse into the creative community, experimentation and sonic possibilities surrounding the Nola Drift workshop and the OP-1 plugins made here.',
+  url: 'https://youtu.be/grZdSbll9Wk?t=38',
+};
+
 export const hundekraft = { label: 'Hundekraft OP-1 Workshop', url: 'https://hundekraft.github.io/op1-workshop/' };
 
 // ─────────────────────────────────────────────────────────────
