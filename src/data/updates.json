@@ -2,6 +2,15 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-16-ring-ritual-1-2-2-playback-json",
+      "date": "2026-12-16",
+      "title": "Ring Ritual 1.2.2: the USB Configurator now makes playback.json",
+      "text": "Thanks to real-world reports from the r/teenageengineering community, the USB Configurator now always saves the K.O.-AMP 35 drive’s settings file as playback.json, ready for the root of the drive, so there’s no file name to hunt for (TE’s guide doesn’t print one). It also explains loop, oneshot and normal in plain words, shows what your drive will do as you change settings, sets out how looper prep differs from USB playback, and adds a “Why wasn’t my USB playing correctly?” checklist.",
+      "category": "tools",
+      "url": "https://fx.noladrift.com/ring-ritual/app/usb/",
+      "createdAt": "2026-12-16T22:10:00.000Z"
+    },
+    {
       "id": "upd-2026-12-16-bloodmoon-hollow-saint-featured-by-flipiris",
       "date": "2026-12-16",
       "title": "Bloodmoon & Hollow Saint, featured by Flipiris",
