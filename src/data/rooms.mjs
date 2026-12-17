@@ -29,12 +29,13 @@ export const rooms = {
   observatory: { path: '/observatory/', name: 'The Observatory', mark: '☉', sigil: 'radiant', note: 'the living map' },
   decoder: { path: '/decoder/', name: 'The Drift Decoder', mark: '᛭', sigil: 'vessel', note: 'the written language' },
   daily: { path: '/daily/', href: dailyDrift.url, name: 'The Daily Drift', mark: '☾', sigil: 'watcher', note: 'an omen a day' },
+  journal: { path: '/journal/', name: 'The Journal', mark: '❦', sigil: 'vessel', note: 'a living book' },
   contact: { path: '/contact/', name: 'Contact', mark: 'ix', sigil: 'vessel', note: 'an invitation' },
   hub: { path: '/workshop/#fx-hub', href: hub.url, name: 'The FX Mic Hub', mark: 'ii', sigil: 'descent', note: 'the machines' },
 };
 
 // The order rooms are listed in on the threshold and at the foot of /drift/.
-export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'daily', 'archive', 'decoder', 'contact'];
+export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'daily', 'journal', 'archive', 'decoder', 'contact'];
 
 // Threads: from a room (by path) to the rooms it opens onto.
 const t = (room, why) => ({ room, why });
@@ -51,6 +52,7 @@ export const threads = {
   '/archive/': [t('demos', 'unpolished, unmastered'), t('discography', 'the releases'), t('observatory', 'where everything connects')],
   '/decoder/': [t('lowWay', 'Part XVI: the written language'), t('fieldGuide', 'the Language chapter'), t('observatory', 'the living map')],
   '/contact/': [t('artist', 'who you are writing to'), t('workshop', 'projects open to collaboration'), t('discography', 'the music')],
+  '/journal/': [t('lowWay', 'the philosophy underneath the writing'), t('artist', 'who is writing'), t('demos', 'what the desk sounds like'), t('daily', 'one omen and one experiment, every day')],
   '/updates/': [t('observatory', 'the living map'), t('daily', 'today’s omen and experiment'), t('discography', 'the music')],
 };
 // Every release page shares one set.

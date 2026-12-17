@@ -48,7 +48,7 @@ for (const p of pages) {
 // modules so the private admin can render a release exactly as the site will before it is
 // published. Only data-free template code goes here (no manifests, nothing private).
 {
-  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
+  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
   for (const f of files) {
     const dest = join(out, '_admin', f);
     mkdirSync(dirname(dest), { recursive: true });
@@ -63,7 +63,7 @@ for (const p of pages) {
     ver: Object.fromEntries(sprites.map((p) => [p, ver(p)])),
     demosIntro,
     // Pages the admin preview swaps its rendering into (their header, footer and styles are kept).
-    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/' },
+    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/', journal: '/journal/' },
   }));
 }
 
@@ -81,7 +81,7 @@ const gitDate = (paths) => {
   return gitDates[k];
 };
 const TEMPLATE = ['src/pages.mjs', 'src/lib.mjs', 'src/data/site.mjs'];
-const lastmod = (p) => gitDate([...TEMPLATE, ...(p.sources || [])]);
+const lastmod = (p) => p.lastmod || gitDate([...TEMPLATE, ...(p.sources || [])]);
 const abs = (p) => env.siteUrl + env.base + p.replace(/^\//, '');
 const urls = pages.filter((p) => !p.noSitemap && !p.noindex).map((p) => { const d = lastmod(p); return `  <url><loc>${abs(p.path)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; });
 // The Observatory is built in its own repository and copied into public/observatory/
@@ -93,7 +93,8 @@ try {
 } catch { /* no Observatory in this build */ }
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 const preview = env.siteUrl !== site.domain;
-writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`);
+// /_admin/ holds only template code for the private admin's previews (no pages): kept out of search.
+writeFileSync(join(out, 'robots.txt'), preview ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /_admin/\n\nSitemap: ${abs('/sitemap.xml')}\n`);
 writeFileSync(join(out, '.nojekyll'), '');
 
 console.log(`built ${pages.length} pages → dist/  (base ${env.base}, site ${env.siteUrl}${preview ? ', preview: noindex' : ''})`);

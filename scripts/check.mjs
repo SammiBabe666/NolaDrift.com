@@ -215,6 +215,46 @@ for (const u of updates) {
   if (updates.length > 3 && !exists(base + 'updates/')) problems.push('updates/: missing, but the threshold links to it');
 }
 
+// ── The Journal: only published entries in the manifest, clean writing, one page each, in the sitemap ──
+{
+  const { allJournal, journal } = await import('../src/data/journal.mjs');
+  const { cleanJournalHtml } = await import('../src/journal-html.mjs');
+  const { entryPath } = await import('../src/journal-render.mjs');
+  const smap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '';
+  const ids = new Set(), slugs = new Set();
+  for (const e of allJournal) {
+    const where = `journal ${e.id || '(no id)'}`;
+    if (!/^ND-J-\d{3,}$/.test(e.id || '')) problems.push(`${where}: id must look like ND-J-001`);
+    else if (Number(e.id.slice(5)) !== e.number) problems.push(`${where}: number ${e.number} does not match its id`);
+    if (ids.has(e.id)) problems.push(`${where}: duplicate id`); ids.add(e.id);
+    // drafts, unpublished and trashed entries belong in the private vault, never in this public repository
+    if (!['published', 'scheduled'].includes(e.status)) problems.push(`${where}: status "${e.status}" must never be in src/data/journal.json (this repository is public)`);
+    for (const sl of [e.slug, ...(e.formerSlugs || [])]) { if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sl || '')) problems.push(`${where}: bad address "${sl}"`); if (slugs.has(sl)) problems.push(`${where}: the address /journal/${sl}/ is used twice`); slugs.add(sl); }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date || '') || new Date(e.date + 'T12:00:00Z').toISOString().slice(0, 10) !== e.date) problems.push(`${where}: bad date ${e.date}`);
+    if (!e.title || !e.content) problems.push(`${where}: needs a title and its writing`);
+    if (cleanJournalHtml(e.content) !== e.content) problems.push(`${where}: the writing contains markup that is not allowed`);
+    if (e.image) { for (const x of ['.jpg', '.webp']) if (!existsSync(join(dist, e.image.replace(/^\//, '') + x))) problems.push(`${where}: featured picture ${e.image}${x} is missing`); if (!e.imageAlt) problems.push(`${where}: the featured picture needs a description`); }
+    if (e.socialImage && !existsSync(join(dist, e.socialImage.replace(/^\//, '')))) problems.push(`${where}: sharing picture ${e.socialImage} is missing`);
+  }
+  for (const e of journal) {
+    const path = entryPath(e), file = join(dist, path, 'index.html');
+    if (!existsSync(file)) { problems.push(`journal ${e.id}: ${path} was not built`); continue; }
+    const h = readFileSync(file, 'utf8');
+    if (!smap.includes(`${base.replace(/\/$/, "")}${path}</loc>`)) problems.push(`journal ${e.id}: ${path} is not in the sitemap`);
+    if (!h.includes('"@type":"BlogPosting"')) problems.push(`journal ${e.id}: missing BlogPosting structured data`);
+    if (!h.includes('<meta property="og:type" content="article">')) problems.push(`journal ${e.id}: og:type should be article`);
+    if (!h.includes(`"journal_entry_id":"${e.id}"`)) problems.push(`journal ${e.id}: the page view does not name the entry`);
+    if (/noindex/.test(h)) problems.push(`journal ${e.id}: a published entry must be indexable`);
+    const ann = updates.filter((u) => u.about === e.id);
+    if (ann.length > 1) problems.push(`journal ${e.id}: ${ann.length} What's new announcements (there should be one)`);
+    for (const u of ann) if (u.url !== path) problems.push(`journal ${e.id}: its What's new announcement links to ${u.url}, not ${path}`);
+  }
+  // an announcement about an entry that is not on the site would lead nowhere
+  for (const u of updates) if (u.category === 'journal' && u.about && !journal.some((e) => e.id === u.about)) problems.push(`updates: "${u.title}" announces ${u.about}, which is not on the site`);
+  if (!existsSync(join(dist, 'journal/index.html'))) problems.push('journal/: missing');
+  console.log(`journal: ${journal.length} entr${journal.length === 1 ? 'y' : 'ies'} on the site, each built, indexable, in the sitemap and announced once; nothing private in the public manifest`);
+}
+
 // ── The Field Guide: synced files untouched, the page's words exactly the manuscript, cross-links land ──
 {
   const { createHash } = await import('node:crypto');

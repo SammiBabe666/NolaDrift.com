@@ -206,3 +206,15 @@
     });
   });
 })();
+
+// The Journal: which way a reader came into an entry (What's new, the contents, the newest
+// page). One dataLayer event per click for Google Tag Manager; only the entry's id and where
+// the link was, never anything the reader typed. No extra page view is sent.
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-journal-from]');
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'journal_open', journal_from: a.getAttribute('data-journal-from'), journal_entry_id: a.getAttribute('data-journal-id') || '' });
+  });
+})();
