@@ -183,6 +183,22 @@
       seek.style.setProperty('--fill', seek.value / 10 + '%');
       if (audio.duration) cur.textContent = fmt((seek.value / 1000) * audio.duration);
     });
+    // A link like /demos/#stay-strange lands on that demo in the player and starts it.
+    // If the browser won't start sound by itself, the demo waits, cued, with play glowing.
+    function cueFromHash() {
+      var slug = decodeURIComponent(location.hash.slice(1));
+      if (!slug) return;
+      var k = links.findIndex(function (l) { return l.dataset.slug === slug; });
+      if (k < 0) return;
+      load(k, false);
+      root.scrollIntoView({ block: 'center' });
+      audio.play().catch(function () { root.classList.add('cued'); play.focus({ preventScroll: true }); });
+    }
+    audio.addEventListener('play', function () { root.classList.remove('cued'); });
+    if (links.some(function (l) { return l.dataset.slug; })) {
+      window.addEventListener('hashchange', cueFromHash);
+      if (document.readyState === 'complete') cueFromHash(); else window.addEventListener('load', cueFromHash);
+    }
     seek.addEventListener('change', function () {
       seeking = false;
       if (i < 0) { load(0, false); audio.addEventListener('loadedmetadata', function once() { audio.currentTime = (seek.value / 1000) * audio.duration; audio.removeEventListener('loadedmetadata', once); }); audio.load(); return; }
