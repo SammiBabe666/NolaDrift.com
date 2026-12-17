@@ -9,4 +9,5 @@ export const categories = {
   writing: { label: 'the low way', glyph: '✠' },
   tools: { label: 'tools & experiments', glyph: '⚙' },
   site: { label: 'website', glyph: '◇' },
+  journal: { label: 'the journal', glyph: '❦' },
 };

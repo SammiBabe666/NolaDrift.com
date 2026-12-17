@@ -50,6 +50,7 @@ export const nav = [
   { path: '/sound/', label: 'The Sound' },
   { path: '/discography/', label: 'Discography' },
   { path: '/demos/', label: 'Demos' },
+  { path: '/journal/', label: 'The Journal' },
   {
     id: 'explore',
     label: 'Explore the Drift',
