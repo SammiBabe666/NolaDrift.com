@@ -2,6 +2,28 @@
   "schema": 1,
   "demos": [
     {
+      "id": "demo-stay-strange",
+      "status": "published",
+      "slug": "stay-strange",
+      "title": "Stay Strange",
+      "date": "2026-12-16",
+      "audio": "/audio/demos/stay-strange.mp3",
+      "time": "4:05",
+      "cover": "/images/demos/stay-strange",
+      "photoAlt": "The original OP-1 up close in low light, its white keys and coloured knobs fading into shadow beneath the Nola Drift logo",
+      "description": "The odd one in the demos: off-kilter, a little crooked, and somehow still right at home in the drift.",
+      "genre": "Experimental",
+      "tags": [
+        "op-1",
+        "ko-sidekick",
+        "ep-2350"
+      ],
+      "notes": "Stay Strange was made with the OP-1, the K.O. Sidekick and the EP-2350 FX Mic. It wanders further from the path than the other demos, leaning into the strange corners of the machines, but it still carries the same haunted comfort at its core. Proof that the drift has room for every odd thing it finds.",
+      "everPublished": true,
+      "createdAt": "2026-12-17T02:05:00.000Z",
+      "updatedAt": "2026-12-17T02:05:00.000Z"
+    },
+    {
       "id": "demo-hollow-reel",
       "status": "published",
       "slug": "hollow-reel",
