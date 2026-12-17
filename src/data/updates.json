@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-002",
+      "date": "2026-12-17",
+      "title": "Artist First. Worker Second.",
+      "text": "A reflection on being an artist first and a worker second, navigating the frustrations of traditional employment, and remembering that our jobs are not our identities. Sometimes the best response to a frustrating day is to give yourself grace, make something beautiful, and return to the things that make you feel alive.",
+      "category": "journal",
+      "url": "/journal/artist-first-worker-second/",
+      "about": "ND-J-002",
+      "createdAt": "2026-12-17T19:31:14.000Z"
+    },
+    {
       "id": "upd-journal-nd-j-001",
       "date": "2026-12-16",
       "title": "A Life I Once Dreamed Of",
