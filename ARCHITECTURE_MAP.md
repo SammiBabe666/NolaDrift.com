@@ -46,6 +46,8 @@ src/
   pages.mjs        one function per page, all composed from lib.mjs + data
   daily.mjs        forwarding pages for the old Daily Drift addresses
   updates.mjs      What's new in the drift: the strip on the threshold and /updates/ (content: data/updates.mjs)
+  journal.mjs      The Journal: /journal/ and /journal/<slug>/ (content: data/journal.json, written by the admin's
+                   Journal Manager; templates: journal-render.mjs; allowed writing: journal-html.mjs)
 public/            copied as is: css/site.css, js/site.js (menu, player),
                    js/tarot.js, data/tarot.json, images/, audio/, video/,
                    fonts/, downloads/ (the Low Way PDF + EPUB), CNAME
