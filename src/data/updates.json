@@ -2,6 +2,18 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-17-december-17-op-xy-mix",
+      "date": "2026-12-17",
+      "title": "New demo: December 17 OP-XY mix",
+      "text": "A new demo, made on the OP-XY tonight.",
+      "category": "music",
+      "url": "/demos/#december-17-op-xy-mix",
+      "image": "/images/demos/december-17-op-xy-mix",
+      "alt": "The OP-XY glowing blue in low light beneath the OP-1",
+      "about": "demo-december-17-op-xy-mix",
+      "createdAt": "2026-12-17T22:27:49.000Z"
+    },
+    {
       "id": "upd-journal-nd-j-002",
       "date": "2026-12-17",
       "title": "Artist First. Worker Second.",
