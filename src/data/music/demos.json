@@ -2,6 +2,24 @@
   "schema": 1,
   "demos": [
     {
+      "id": "demo-december-17-op-xy-mix",
+      "status": "published",
+      "slug": "december-17-op-xy-mix",
+      "title": "December 17 OP-XY mix",
+      "date": "2026-12-17",
+      "audio": "/audio/demos/december-17-op-xy-mix.mp3",
+      "time": "2:03",
+      "cover": "/images/demos/december-17-op-xy-mix",
+      "photoAlt": "The OP-XY glowing blue in low light, its screen lit and its rows of grey and white keys fading into shadow, with the OP-1 tucked beneath it",
+      "description": "A new demo made on the OP-XY on the evening of December 17.",
+      "tags": [
+        "op-xy"
+      ],
+      "everPublished": true,
+      "createdAt": "2026-12-17T22:27:49.000Z",
+      "updatedAt": "2026-12-17T22:27:49.000Z"
+    },
+    {
       "id": "demo-stay-strange",
       "status": "published",
       "slug": "stay-strange",
