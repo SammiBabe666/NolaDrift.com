@@ -17,7 +17,7 @@ export const sortUpdates = (list) =>
 export function updateItem(u, { image = false, level = 3 } = {}) {
   const c = cat(u);
   return `<li class="wn-item wn-${esc(u.category)}">
-  <a class="wn-link" href="${esc(url(u.url))}">
+  <a class="wn-link" href="${esc(url(u.url))}"${u.category === 'journal' && u.about ? ` data-journal-from="whats-new" data-journal-id="${esc(u.about)}"` : ''}>
     ${image && u.image ? `<span class="wn-thumb">${pic({ src: u.image, alt: u.alt || '', w: 700, h: 700 })}</span>` : ''}
     <span class="wn-body">
       <span class="wn-meta mono"><span class="wn-glyph" aria-hidden="true">${c.glyph}</span> ${esc(c.label)} · <time datetime="${esc(u.date)}">${esc(shortDate(u.date))}</time></span>

@@ -45,6 +45,15 @@ if (rel.length) {
   const np = mp.resolveNowPlaying(nowPlaying, rel, dem);
   if (np) same('/ now playing', readFileSync(join(dist, 'index.html'), 'utf8'), mp.nowPlayingSection(np));
 }
+{
+  const jr = await import(join(admin, 'journal-render.mjs'));
+  const { journal } = await import('../src/data/journal.mjs');
+  same('/journal/ contents', page('journal'), jr.journalIndexBody(journal));
+  same('/journal/ cover', page('journal'), jr.journalCover());
+  for (const e of journal) same(`/journal/${e.slug}/`, page(`journal/${e.slug}`), jr.journalEntryBody(e, journal));
+  const a = readFileSync(join(admin, 'journal-html.mjs'), 'utf8'), b = readFileSync(join(root, 'src/journal-html.mjs'), 'utf8');
+  if (a !== b) problems.push('/_admin/journal-html.mjs');
+}
 if (problems.length) {
   console.error(`admin preview check: the /_admin/ modules no longer match the built pages for:\n  ${problems.join('\n  ')}\nMusic templates must live in src/music-pages.mjs / src/render-core.mjs, not in pages.mjs.`);
   process.exit(1);

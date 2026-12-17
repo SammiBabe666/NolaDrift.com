@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-001",
+      "date": "2026-12-16",
+      "title": "A Life I Once Dreamed Of",
+      "text": "The first entry in The Journal: on finding joy in the life I’m creating, a studio that feels like home, Christmas warmth, and a little dream of a room just for the machines.",
+      "category": "journal",
+      "url": "/journal/a-life-i-once-dreamed-of/",
+      "about": "ND-J-001",
+      "createdAt": "2026-12-17T03:29:00.000Z"
+    },
+    {
       "id": "upd-2026-12-16-stay-strange",
       "date": "2026-12-16",
       "title": "New demo: Stay Strange",

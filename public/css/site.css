@@ -718,6 +718,7 @@ main { display: block; outline: none; }
 .wn-tools { --wn: #ff8a5c; }
 .wn-project { --wn: #b9d0cc; }
 .wn-writing { --wn: #e3c3cf; }
+.wn-journal { --wn: #d9c08f; }
 .wn-link { display: flex; gap: .9rem; height: 100%; padding: .65rem .9rem; border: 1px solid var(--line); border-left: 2px solid var(--wn); border-radius: var(--r); background: rgba(22, 20, 27, .55); color: var(--silver); text-decoration: none; transition: border-color .3s var(--ease), background .3s var(--ease); }
 .wn-link:hover, .wn-link:focus-visible { border-color: var(--line-2); border-left-color: var(--wn); background: rgba(36, 26, 54, .45); }
 .wn-link:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
@@ -1780,3 +1781,141 @@ body[class*="room-"]::before { content: ""; position: fixed; inset: 0; z-index: 
 .journal-forget:hover, .journal-clear:hover, .journal-forget:focus-visible, .journal-clear:focus-visible { color: #fff; border-color: var(--lavender); }
 .journal-clear { margin-top: 1rem; }
 @media print { .journal-keep, .journal-forget, .journal-clear { display: none !important; } }
+
+/* ═══════════════════════════════════════════════════════════
+   THE JOURNAL — /journal/ and /journal/<slug>/
+   A manuscript page made from Nola Drift's own parchment image (public/images/journal/
+   parchment-tile.*: the middle of her image, mirrored four ways so it tiles without a seam).
+   It is shown at its own pixel size and repeated, never stretched, so the texture stays
+   true on every screen. The weathering at the edges is light and shadow, not a picture.
+   Ink: #24170d on the parchment is about 12:1 (WCAG AAA) even on its darkest stains.
+   Templates: src/journal-render.mjs.
+   ═══════════════════════════════════════════════════════════ */
+.parchment {
+  --ink: #24170d; --ink-soft: #4a3320; --ink-red: #6e1d1a; --ink-faint: rgba(74, 51, 32, .55);
+  position: relative; isolation: isolate;
+  color: var(--ink);
+  background-color: #e4cfa2;
+  background-image: url("../images/journal/parchment-tile.jpg");
+  background-image: image-set(url("../images/journal/parchment-tile.webp") type("image/webp"), url("../images/journal/parchment-tile.jpg") type("image/jpeg"));
+  background-size: 406px auto; background-repeat: repeat; background-position: center top;
+  border-radius: 3px 5px 4px 3px;
+  box-shadow:
+    inset 0 0 2.2rem rgba(120, 72, 28, .42),
+    inset 0 0 .6rem rgba(96, 56, 20, .45),
+    0 0 0 1px rgba(60, 36, 14, .35),
+    6px 6px 0 -1px #cdb68a, 6px 6px 0 0 rgba(60, 36, 14, .3),
+    11px 11px 0 -2px #bda679, 11px 11px 0 -1px rgba(60, 36, 14, .25),
+    0 2.2rem 4.5rem rgba(0, 0, 0, .6);
+}
+/* weathered corners and a faint water stain, over the paper and under the writing */
+.parchment::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(ellipse 22% 16% at 0 0, rgba(92, 52, 18, .38), transparent 70%),
+    radial-gradient(ellipse 20% 14% at 100% 0, rgba(92, 52, 18, .3), transparent 70%),
+    radial-gradient(ellipse 26% 14% at 100% 100%, rgba(92, 52, 18, .36), transparent 70%),
+    radial-gradient(ellipse 18% 18% at 0 100%, rgba(92, 52, 18, .3), transparent 70%),
+    radial-gradient(circle at 78% 22%, rgba(140, 96, 48, .1) 0 3.5rem, transparent 3.6rem 4.1rem, rgba(140, 96, 48, .08) 4.2rem, transparent 6rem);
+}
+/* a ruled margin, as on a manuscript page */
+.manuscript::after { content: ""; position: absolute; inset: clamp(.55rem, 1.6vw, 1rem); border: 1px solid rgba(90, 56, 22, .22); outline: 1px solid rgba(90, 56, 22, .1); outline-offset: 3px; pointer-events: none; border-radius: 2px; }
+.parchment a { color: var(--ink-red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.parchment a:hover, .parchment a:focus-visible { color: #3d0d0c; text-decoration-thickness: 2px; }
+.parchment a:focus-visible { outline: 2px dashed var(--ink-red); outline-offset: 3px; }
+.parchment .mono { color: var(--ink-soft); }
+.parchment ::selection { background: rgba(110, 29, 26, .25); color: var(--ink); }
+
+/* ornaments: one of her sigils between fine rules, in faded ink */
+.j-orn { display: flex; align-items: center; justify-content: center; gap: .9rem; color: var(--ink-faint); margin: 1.4rem auto 0; max-width: 20rem; }
+.j-orn-rule { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor 30%, currentColor 70%, transparent); }
+.j-orn-sigil { width: 1.5rem; height: 1.9rem; color: var(--ink-soft); opacity: .7; flex: none; }
+
+/* ── The cover of /journal/: her notebook ─────────────────── */
+.j-cover { max-width: var(--w); margin: 0 auto; padding: clamp(2.2rem, 7vw, 5rem) var(--gut) clamp(2rem, 5vw, 3.5rem); display: grid; gap: clamp(1.6rem, 4vw, 3.5rem); align-items: center; justify-items: center; text-align: center; }
+.j-notebook { width: min(19rem, 68vw); transform: rotate(-2.2deg); filter: drop-shadow(0 1.6rem 2.4rem rgba(0, 0, 0, .6)); }
+.j-notebook img { border-radius: 4px; box-shadow: 0 0 0 1px rgba(207, 204, 216, .12); }
+.j-cover-title { font-family: var(--f-black); font-weight: 500; font-size: clamp(3rem, 2rem + 6vw, 5.6rem); letter-spacing: .01em; margin: .5rem 0 0; color: #eeebf4; }
+.j-cover .lede { max-width: 34rem; margin: 1.1rem auto 0; color: var(--silver); }
+.j-cover .hero-glyphs { justify-content: center; margin-top: 1.6rem; }
+@media (min-width: 50rem) {
+  .j-cover { grid-template-columns: auto 1fr; text-align: left; justify-items: start; }
+  .j-cover .lede { margin-left: 0; }
+  .j-cover .hero-glyphs { justify-content: flex-start; }
+}
+
+/* ── The newest page and the contents ─────────────────────── */
+.j-latest-band, .j-contents-band { padding-inline: var(--gut); }
+.j-latest { max-width: 40rem; margin: 0 auto; padding: clamp(1.6rem, 5vw, 2.6rem) clamp(1.4rem, 6vw, 3rem); transform: rotate(.5deg); }
+.j-latest-title { font-family: var(--f-black); font-weight: 500; font-size: clamp(2rem, 1.4rem + 3vw, 2.9rem); line-height: 1.05; margin-top: .7rem; color: var(--ink); }
+.j-latest-title a { color: inherit; text-decoration: none; }
+.j-latest-title a:hover, .j-latest-title a:focus-visible { color: var(--ink-red); }
+.j-latest-sum { font-family: var(--f-serif); font-size: 1.15rem; line-height: 1.6; margin-top: .8rem; }
+.j-open { margin-top: 1.1rem; }
+.j-open-link { font-family: var(--f-sc); font-size: 1.1rem; letter-spacing: .04em; }
+.j-pos { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.j-of { opacity: .8; }
+
+.j-contents { max-width: 46rem; margin: clamp(2rem, 6vw, 3.5rem) auto 0; padding: clamp(2rem, 6vw, 3.6rem) clamp(1.5rem, 7vw, 4rem); }
+.j-contents-h { font-family: var(--f-black); font-weight: 500; font-size: clamp(2rem, 1.5rem + 2.5vw, 2.8rem); text-align: center; color: var(--ink); }
+.j-toc { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.4rem; }
+.j-toc-link { display: grid; grid-template-columns: 2.6rem 1fr; gap: .15rem .6rem; align-items: baseline; color: var(--ink); text-decoration: none; }
+.j-toc-n { grid-row: span 2; font-size: .8rem; letter-spacing: .1em; color: var(--ink-red) !important; }
+.j-toc-t { font-family: var(--f-serif); font-size: 1.3rem; line-height: 1.25; }
+.j-toc-sub { display: block; font-style: italic; font-size: 1rem; color: var(--ink-soft); }
+.j-toc-dots { display: none; }
+.j-toc-d { font-size: .72rem; letter-spacing: .08em; }
+.j-toc-link:hover .j-toc-t, .j-toc-link:focus-visible .j-toc-t { color: var(--ink-red); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.j-toc-sum { margin: .35rem 0 0 3.2rem; font-family: var(--f-serif); font-size: 1.02rem; line-height: 1.55; color: var(--ink-soft); }
+@media (min-width: 40rem) {
+  .j-toc-link { grid-template-columns: 2.6rem auto 1fr auto; }
+  .j-toc-n { grid-row: auto; }
+  .j-toc-dots { display: block; align-self: end; margin-bottom: .45rem; border-bottom: 2px dotted rgba(74, 51, 32, .4); min-width: 1.5rem; }
+}
+.j-blank { margin-top: 1.6rem; text-align: center; font-family: var(--f-serif); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); }
+
+/* ── One entry: the manuscript page ───────────────────────── */
+.journal-page main > .j-entry { margin: clamp(1.5rem, 5vw, 4rem) auto 0; }
+.j-entry { width: min(46rem, calc(100% - 2 * var(--gut))); padding: clamp(2.2rem, 7vw, 4.6rem) clamp(1.35rem, 7.5vw, 4.8rem) clamp(2rem, 6vw, 3.6rem); }
+.j-head { text-align: center; }
+.j-title { font-family: var(--f-black); font-weight: 500; font-size: clamp(2.3rem, 1.5rem + 4.2vw, 3.9rem); line-height: 1.02; letter-spacing: .005em; color: var(--ink); margin: .9rem auto 0; max-width: 16ch; text-shadow: 0 0 1px rgba(36, 23, 13, .25); }
+.j-sub { font-family: var(--f-serif); font-style: italic; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); line-height: 1.4; color: var(--ink-soft); margin-top: .7rem; }
+.j-plate { margin: 2rem auto 0; padding: .45rem; background: rgba(255, 248, 230, .35); box-shadow: 0 0 0 1px rgba(60, 36, 14, .3), 0 .6rem 1.2rem rgba(60, 36, 14, .25); max-width: 40rem; }
+.j-plate img { width: 100%; filter: sepia(.12) saturate(.92); }
+.j-text { margin: clamp(1.8rem, 5vw, 2.6rem) auto 0; max-width: 36rem; font-family: var(--f-serif); font-size: clamp(1.12rem, 1.04rem + .35vw, 1.27rem); line-height: 1.78; color: var(--ink); hyphens: manual; overflow-wrap: break-word; }
+.j-text > * + * { margin-top: 1.05em; }
+.j-text > p:first-child::first-letter { font-family: var(--f-black); float: left; font-size: 3.6em; line-height: .78; padding: .08em .1em 0 0; color: var(--ink-red); }
+.j-text h2, .j-text h3, .j-text h4 { font-family: var(--f-sc); color: var(--ink); line-height: 1.2; margin-top: 1.8em; }
+.j-text h2 { font-size: 1.55em; }
+.j-text h3 { font-size: 1.3em; }
+.j-text h4 { font-size: 1.1em; letter-spacing: .03em; }
+.j-text h2 + *, .j-text h3 + *, .j-text h4 + * { margin-top: .55em; }
+.j-text blockquote { margin-inline: 0; padding: .2em 0 .2em 1.2em; border-left: 2px solid rgba(110, 29, 26, .55); font-style: italic; color: var(--ink-soft); }
+.j-text blockquote > * + * { margin-top: .8em; }
+.j-text ul, .j-text ol { padding-left: 1.4em; }
+.j-text li + li { margin-top: .4em; }
+.j-text li::marker { color: var(--ink-red); }
+.j-text hr { border: 0; height: 1.4em; margin: 1.8em 0; text-align: center; }
+.j-text hr::after { content: "⁂"; color: var(--ink-faint); font-size: 1.2em; }
+.j-text strong { font-weight: 700; }
+.j-end { margin-top: 2.4rem; text-align: center; }
+.j-tags { margin-top: 1.1rem; font-size: .7rem; letter-spacing: .12em; text-transform: lowercase; }
+.j-id { margin-top: .5rem; font-size: .62rem; letter-spacing: .2em; opacity: .75; }
+
+/* turning the page */
+.j-pager { max-width: 46rem; margin: 0 auto; padding-top: 2rem; }
+.j-pager ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: .6rem; }
+.j-pager li > * { display: grid; gap: .2rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: rgba(22, 20, 27, .55); text-decoration: none; color: var(--silver); height: 100%; }
+.j-pager a:hover, .j-pager a:focus-visible { border-color: var(--line-2); background: rgba(36, 26, 54, .45); color: #fff; }
+.j-pager .mono { font-size: .68rem; letter-spacing: .14em; color: var(--silver-dim); }
+.j-pager-t { font-family: var(--f-serif); font-size: 1.1rem; line-height: 1.25; color: inherit; }
+.j-pager .dim { opacity: .6; }
+@media (min-width: 40rem) {
+  .j-pager ul { grid-template-columns: 1fr auto 1fr; }
+  .j-next > * { text-align: right; }
+  .j-home > * { text-align: center; }
+}
+@media print {
+  .parchment { background: #fff !important; box-shadow: none !important; color: #000; }
+  .parchment::before, .manuscript::after, .j-pager, .j-notebook { display: none; }
+}
