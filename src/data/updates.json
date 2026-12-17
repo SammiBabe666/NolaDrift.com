@@ -2,6 +2,18 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-16-stay-strange",
+      "date": "2026-12-16",
+      "title": "New demo: Stay Strange",
+      "text": "An eccentric entry in the demos and in my world, made with the OP-1, the K.O. Sidekick and the EP-2350 FX Mic: stranger than the rest, but it still feels right at home in the drift.",
+      "category": "music",
+      "url": "/demos/#stay-strange",
+      "image": "/images/demos/stay-strange",
+      "alt": "The original OP-1 up close in low light beneath the Nola Drift logo",
+      "about": "demo-stay-strange",
+      "createdAt": "2026-12-17T02:05:00.000Z"
+    },
+    {
       "id": "upd-2026-12-16-ring-ritual-1-2-2-playback-json",
       "date": "2026-12-16",
       "title": "Ring Ritual 1.2.2: the USB Configurator now makes playback.json",
