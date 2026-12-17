@@ -135,7 +135,7 @@ export const audioPlayer = (r, { compact = false } = {}) => {
     <span class="mono np-dur">${esc(tracks[0].time)}</span>
   </div>
   <ol class="np-list">${tracks
-    .map((t, i) => `<li><a class="np-track" href="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></a>${
+    .map((t, i) => `<li${t.slug ? ` id="${esc(t.slug)}"` : ''}><a class="np-track" href="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"${t.slug ? ` data-slug="${esc(t.slug)}"` : ''}><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></a>${
       !compact ? (t.note ? trackStory(t) : `<div class="t-note">${placeholder('The story behind this track, in the artist’s words, is coming.')}</div>`) : ''
     }</li>`)
     .join('')}</ol>

@@ -30,15 +30,16 @@ export const featuredMusic = (releases, links) => `<section class="band" aria-la
 </section>`;
 
 // Every demo is listed on /demos/ in one player (newest first, plays straight through);
+// /demos/#<slug> lands on that demo's row in the player and starts it (see site.js);
 // the Drift page links there with a button.
-const demosPlayer = (demos, demosIntro) => audioPlayer({ title: demosIntro.title, cover: '/images/nola-crown', tracks: demos.map((d, i) => ({ n: i + 1, title: d.title, audio: d.audio, time: d.time })) }, { compact: true });
+const demosPlayer = (demos, demosIntro) => audioPlayer({ title: demosIntro.title, cover: '/images/nola-crown', tracks: demos.map((d, i) => ({ n: i + 1, title: d.title, audio: d.audio, time: d.time, slug: d.slug })) }, { compact: true });
 
 // The body of /demos/.
 export const demosBody = (demos, demosIntro) => `
 ${pageHero({ eyebrow: demosIntro.eyebrow, title: esc(demosIntro.title), lede: esc(demosIntro.lede) })}
 <section class="band demo-list" aria-label="Demos, newest first">
   <div class="drift-demo demo-player">${demosPlayer(demos, demosIntro)}</div>
-  ${demos.filter((d) => d.photoAlt).map((d) => `<figure class="drift-demo drift-demo-photo" id="${esc(d.slug)}">
+  ${demos.filter((d) => d.photoAlt).map((d) => `<figure class="drift-demo drift-demo-photo" id="${esc(d.slug)}-notes">
     ${pic({ src: d.cover + '-wide', alt: d.photoAlt, w: 1200, h: 900 })}
     <figcaption class="mono">${esc(d.title)} · ${esc(fmtDate(d.date))}${d.genre ? ` · ${esc(d.genre)}` : ''}${d.tags && d.tags.length ? ` · ${d.tags.map(esc).join(', ')}` : ''}</figcaption>${d.description ? `
     <p class="demo-about">${esc(d.description)}</p>` : ''}${d.notes ? `
@@ -117,7 +118,7 @@ export function resolveNowPlaying(setting, releases, demos) {
   if (s.source === 'release') { const r = releases.find((x) => x.id === s.id); if (r) return fromRelease(r); }
   if (s.source === 'demo') {
     const d = demos.find((x) => x.id === s.id);
-    if (d) return { kind: 'demo', title: d.title, line: s.line || d.description || 'A rough recording, straight off the desk.', href: d.photoAlt ? `/demos/#${d.slug}` : '/demos/', cover: d.cover, bandcamp: '' };
+    if (d) return { kind: 'demo', title: d.title, line: s.line || d.description || 'A rough recording, straight off the desk.', href: `/demos/#${d.slug}`, cover: d.cover, bandcamp: '' };
   }
   if (!featured) return null;
   return { ...fromRelease(featured), line: s.source === 'featured' && s.line ? s.line : featured.summary };
