@@ -32,7 +32,10 @@ export const consentDefaults = () => `<!-- Consent defaults: must run before Goo
 gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
 gtag('consent','default',{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
 (function(m){if(m){var v=m[1];gtag('consent','update',{analytics_storage:v,ad_storage:v,ad_user_data:v,ad_personalization:v});}})(document.cookie.match(/(?:^|;\\s*)nd_consent=(granted|denied)/));</script>`;
-export const gtmHead = () => (env.gtm ? `${consentDefaults()}
+// Page facts for the GTM page view (e.g. which Journal entry this is), pushed before the container
+// loads so the one page view carries them; never anything private.
+const pageData = (d) => (d ? `\n<script>dataLayer.push(${JSON.stringify(d).replace(/</g, '\\u003c')});</script>` : '');
+export const gtmHead = (p = {}) => (env.gtm ? `${consentDefaults()}${pageData(p.dataLayer)}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -165,7 +168,7 @@ function head(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-${gtmHead()}
+${gtmHead(p)}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
