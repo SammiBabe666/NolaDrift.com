@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-18-holiday-reel",
+      "date": "2026-12-18",
+      "title": "New demo: Holiday Reel",
+      "text": "Haunting the holiday Nola’s way. A little seasonal reel for the drift: the lights are on, the shadows stay close, and it still feels like home.",
+      "category": "music",
+      "url": "/demos/#holiday-reel",
+      "about": "demo-holiday-reel",
+      "createdAt": "2026-12-18T20:55:00.000Z"
+    },
+    {
       "id": "upd-journal-nd-j-004",
       "date": "2026-12-18",
       "title": "I’ve Been Here All Along",

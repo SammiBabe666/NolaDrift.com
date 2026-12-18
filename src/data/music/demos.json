@@ -2,6 +2,20 @@
   "schema": 1,
   "demos": [
     {
+      "id": "demo-holiday-reel",
+      "status": "published",
+      "slug": "holiday-reel",
+      "title": "Holiday Reel",
+      "date": "2026-12-18",
+      "audio": "/audio/demos/holiday-reel.mp3",
+      "time": "1:36",
+      "cover": "/images/nola-crown",
+      "description": "Haunting the holiday Nola’s way: a little seasonal reel, wrapped in shadow and still warm at its heart.",
+      "everPublished": true,
+      "createdAt": "2026-12-18T20:55:00.000Z",
+      "updatedAt": "2026-12-18T20:55:00.000Z"
+    },
+    {
       "id": "demo-december-17-op-xy-mix",
       "status": "published",
       "slug": "december-17-op-xy-mix",
