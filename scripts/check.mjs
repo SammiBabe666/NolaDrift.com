@@ -255,6 +255,36 @@ for (const u of updates) {
   console.log(`journal: ${journal.length} entr${journal.length === 1 ? 'y' : 'ies'} on the site, each built, indexable, in the sitemap and announced once; nothing private in the public manifest`);
 }
 
+// ── The Gallery of the Drift: only published photos in the manifest, every file present, shown in order with its caption ──
+{
+  const { allGallery, gallery } = await import('../src/data/gallery.mjs');
+  const { photoAnchor, smallSize } = await import('../src/gallery-render.mjs');
+  const drift = readFileSync(join(dist, 'drift/index.html'), 'utf8');
+  const ids = new Set();
+  for (const ph of allGallery) {
+    const where = `gallery ${ph.id || '(no id)'}`;
+    if (!/^ND-G-\d{3,}$/.test(ph.id || '')) problems.push(`${where}: id must look like ND-G-001`);
+    if (ids.has(ph.id)) problems.push(`${where}: duplicate id`); ids.add(ph.id);
+    // drafts and trashed photographs belong in the private vault, never in this public repository
+    if (ph.status !== 'published') problems.push(`${where}: status "${ph.status}" must never be in src/data/gallery.json (this repository is public)`);
+    if (!/^\/images\/gallery\/[a-z0-9-]+$/.test(ph.image || '')) problems.push(`${where}: image "${ph.image}" must be /images/gallery/<name> without an ending`);
+    if (!(Number.isInteger(ph.width) && Number.isInteger(ph.height) && ph.width > 0 && ph.height > 0)) problems.push(`${where}: needs its width and height`);
+    if (!String(ph.caption || '').trim()) problems.push(`${where}: needs its caption`);
+    for (const x of ['.jpg', '.webp', '-sm.jpg', '-sm.webp']) if (!existsSync(join(dist, String(ph.image).replace(/^\//, '') + x))) problems.push(`${where}: ${ph.image}${x} is missing`);
+  }
+  if (!drift.includes('id="gallery"')) problems.push('drift/: the Gallery of the Drift section is missing');
+  let at = -1;
+  for (const ph of gallery) {
+    const i = drift.indexOf(`id="${photoAnchor(ph)}"`);
+    if (i < 0) { problems.push(`gallery ${ph.id}: not shown on /drift/`); continue; }
+    if (i < at) problems.push(`gallery ${ph.id}: shown out of order on /drift/`);
+    at = i;
+    const s = smallSize(ph);
+    if (!drift.slice(i, i + 3000).includes(`width="${s.w}" height="${s.h}"`)) problems.push(`gallery ${ph.id}: its size is not reserved (the page would jump as it loads)`);
+  }
+  console.log(`gallery: ${gallery.length} photograph${gallery.length === 1 ? '' : 's'} on /drift/, in order, every size present; nothing private in the public manifest`);
+}
+
 // ── The Field Guide: synced files untouched, the page's words exactly the manuscript, cross-links land ──
 {
   const { createHash } = await import('node:crypto');
