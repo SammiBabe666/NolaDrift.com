@@ -168,6 +168,18 @@
       "date": "2026-12-17",
       "createdAt": "2026-12-17T22:00:00.000Z",
       "updatedAt": "2026-12-17T22:00:00.000Z"
+    },
+    {
+      "id": "ND-G-015",
+      "status": "published",
+      "image": "/images/gallery/soft-teeth",
+      "width": 2000,
+      "height": 1500,
+      "caption": "A mouth of soft felt teeth, grinning in the violet hour.\nEven the monsters here were made to be held.",
+      "alt": "A plush monster head with jagged fabric teeth and hollow eye holes, glowing purple and pink in violet light",
+      "date": "2026-12-17",
+      "createdAt": "2026-12-18T03:45:00.000Z",
+      "updatedAt": "2026-12-18T03:45:00.000Z"
     }
   ]
 }
