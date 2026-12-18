@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-003",
+      "date": "2026-12-18",
+      "title": "Making Today a Good Day",
+      "text": "A lighter day after a hard one: letting yesterday go, wandering toward a creative afternoon of arpeggios and play, and a thank-you to the people who love me and to every drifter who listens.",
+      "category": "journal",
+      "url": "/journal/making-today-a-good-day/",
+      "about": "ND-J-003",
+      "createdAt": "2026-12-18T14:11:30.000Z"
+    },
+    {
       "id": "upd-2026-12-17-gallery-of-the-drift",
       "date": "2026-12-17",
       "title": "New room: the Gallery of the Drift",
