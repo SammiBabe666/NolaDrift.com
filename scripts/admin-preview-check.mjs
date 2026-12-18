@@ -54,6 +54,11 @@ if (rel.length) {
   const a = readFileSync(join(admin, 'journal-html.mjs'), 'utf8'), b = readFileSync(join(root, 'src/journal-html.mjs'), 'utf8');
   if (a !== b) problems.push('/_admin/journal-html.mjs');
 }
+{
+  const gr = await import(join(admin, 'gallery-render.mjs'));
+  const { gallery } = await import('../src/data/gallery.mjs');
+  same('/drift/ gallery', page('drift'), gr.gallerySection(gallery));
+}
 if (problems.length) {
   console.error(`admin preview check: the /_admin/ modules no longer match the built pages for:\n  ${problems.join('\n  ')}\nMusic templates must live in src/music-pages.mjs / src/render-core.mjs, not in pages.mjs.`);
   process.exit(1);
