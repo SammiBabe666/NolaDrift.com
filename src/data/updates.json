@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-004",
+      "date": "2026-12-18",
+      "title": "I’ve Been Here All Along",
+      "text": "A busy shift that didn’t follow me home, a growing excitement for Christmas, and the quiet healing of letting the little girl inside me finally enjoy the season. After so much time becoming, I’m beginning to enjoy being.",
+      "category": "journal",
+      "url": "/journal/ive-been-here-all-along/",
+      "about": "ND-J-004",
+      "createdAt": "2026-12-18T19:08:37.000Z"
+    },
+    {
       "id": "upd-journal-nd-j-003",
       "date": "2026-12-18",
       "title": "Making Today a Good Day",
