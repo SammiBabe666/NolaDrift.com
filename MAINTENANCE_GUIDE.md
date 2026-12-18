@@ -86,6 +86,16 @@ A file that moved inside the site (a renamed PDF, say) goes in `MOVED_FILES` in 
 - To publish changes made there: clone it next to this repo (`../Nola-Drift-Observatory-`), pull, then run `npm run sync-observatory` here. It builds the Observatory through this site's own layout (`src/lib.mjs`), so its header, menu and footer always match, and copies the result into `public/observatory/`. Then `npm test`, commit and push.
 - Its pages are added to `sitemap.xml` automatically from `public/observatory/data/routes.json`.
 
+## The Gallery of the Drift
+
+The gallery section on **/drift/** (`#gallery`, after the Contact chapter) shows her photographs in the order she sets, each with its own caption.
+
+* **Add, caption, replace, reorder, unpublish or delete photos in the music admin → Gallery Manager.** It writes `src/data/gallery.json` and the files in `public/images/gallery/` in one commit.
+* **What is public:** `src/data/gallery.json` only ever holds *published* photos. Drafts, trashed photos and the full-size originals stay in the private vault (`drafts/gallery.json`, `media/images/gallery/…`, `originals/gallery/…`). `scripts/check.mjs` stops the deploy if anything else appears here.
+* **Files per photo:** `<name>.jpg/.webp` (at most 2000 px on the long side, opened in the lightbox) and `<name>-sm.jpg/.webp` (at most 800 px wide, shown in the gallery). Nothing is cropped. The admin makes them in the browser and strips every bit of metadata (location, camera, dates) first.
+* **Code:** `src/gallery-render.mjs` (the section, shared with the admin preview at `/_admin/`), `src/data/gallery.mjs` (loads the manifest), `public/js/gallery.js` (the lightbox; photos still open without it), styles under "Gallery of the Drift" at the end of `public/css/site.css`.
+* **Checks:** `scripts/music-check.mjs` (every size exists and is a real JPEG/WebP), `scripts/check.mjs` (only published photos, shown in order, sizes reserved), `scripts/admin-preview-check.mjs` (the admin preview matches the built page).
+
 ## Design language
 
 The look of noladrift.com rests on a few things that repeat everywhere. Keep new pages inside them.

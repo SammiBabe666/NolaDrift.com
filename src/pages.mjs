@@ -24,6 +24,8 @@ import { writtenLanguageSection } from './low-way-language.mjs';
 import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
 import { edition, editions, history } from './data/low-way-edition.mjs';
 import { journalPages } from './journal.mjs';
+import { gallery } from './data/gallery.mjs';
+import { gallerySection, galleryLD } from './gallery-render.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -177,11 +179,13 @@ const creativeSpace = () => `<div class="space-gallery" aria-label="Snapshots of
 function home() {
   return {
     path: '/drift/',
-    sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/music', 'src/data/hub-collections.json'],
+    sources: ['src/data/drift.mjs', 'src/data/releases.mjs', 'src/data/music', 'src/data/hub-collections.json', 'src/data/gallery.json', 'src/gallery-render.mjs'],
     title: 'Haunted comfort music',
     description: site.description,
-    jsonld: [artistLD(), albumLD(featured)],
+    jsonld: [artistLD(), albumLD(featured), galleryLD(gallery)].filter(Boolean),
     bodyClass: 'home',
+    // the Gallery of the Drift's lightbox (the photos open without it too)
+    scripts: `<script src="${url('/js/gallery.js')}?v=${ver('/js/gallery.js')}" defer></script>`,
     body: `
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
@@ -230,6 +234,8 @@ ${chapter('tarot', drift.tarot, `<a class="text-link" href="${url('/tarot/')}">D
 ${chapter('archive', drift.archive, `<a class="text-link" href="${url('/archive/')}">Open the Archive →</a>`)}
 
 ${chapter('contact', drift.contact, `<a class="text-link" href="${url('/contact/')}">Say hello →</a>${contact.email ? `<a class="text-link" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>` : ''}`)}
+
+${gallerySection(gallery)}
 
 <section class="band rooms" aria-labelledby="rooms-h">
   ${heading({ eyebrow: 'every room', title: 'Wander the house', id: 'rooms-h' })}
