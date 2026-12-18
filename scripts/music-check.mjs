@@ -200,6 +200,20 @@ try {
   if (np.line != null && typeof np.line !== 'string') problems.push('now-playing.json: line must be text');
 } catch (e) { problems.push(`src/data/now-playing.json: cannot be read (${e.message})`); }
 
+// The Gallery of the Drift (src/data/gallery.json): written by the admin too. Every size is a real image.
+try {
+  const gal = JSON.parse(readFileSync(join(root, 'src/data/gallery.json'), 'utf8'));
+  if (gal.schema !== 1 || !Array.isArray(gal.photos)) problems.push('gallery.json: expected { "schema": 1, "photos": [...] }');
+  for (const [i, ph] of (gal.photos || []).entries()) {
+    const label = `gallery photo ${ph.id || '#' + (i + 1)}`;
+    if (ph.status !== 'published') problems.push(`${label}: only published photographs belong in gallery.json (drafts stay in the private vault)`);
+    if (!ph.image) problems.push(`${label}: needs an image`);
+    else checkImage(label, 'public', ph.image, ['.jpg', '.webp', '-sm.jpg', '-sm.webp']);
+    if (!String(ph.caption || '').trim()) problems.push(`${label}: needs a caption`);
+  }
+  counts.gallery = (gal.photos || []).length;
+} catch (e) { if (existsSync(join(root, 'src/data/gallery.json'))) problems.push(`src/data/gallery.json: cannot be read (${e.message})`); }
+
 // Two entries must never share one file unless they are the same entry.
 {
   const owner = new Map();
@@ -213,4 +227,4 @@ if (problems.length) {
   console.error(`music check: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n  ` + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates; every file present and valid`);
+console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates, ${counts.gallery || 0} gallery photographs; every file present and valid`);

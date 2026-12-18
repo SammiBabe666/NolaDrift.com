@@ -1919,3 +1919,43 @@ body[class*="room-"]::before { content: ""; position: fixed; inset: 0; z-index: 
   .parchment { background: #fff !important; box-shadow: none !important; color: #000; }
   .parchment::before, .manuscript::after, .j-pager, .j-notebook { display: none; }
 }
+
+/* ── Gallery of the Drift (on /drift/; templates in src/gallery-render.mjs, lightbox in js/gallery.js) ──
+   Photos keep their own shape: each takes width in proportion to its aspect ratio (--r), so rows
+   read left to right in her order and nothing is cropped. Captions sit beneath like notes in a journal. */
+.drift-gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2.4vw, 2rem); margin: 0; }
+.gal-item { flex: var(--r) 1 calc(var(--r) * 13rem); max-width: min(100%, calc(var(--r) * 26rem)); }
+.gal-item figure { display: grid; gap: .85rem; }
+.gal-open { display: block; position: relative; border-radius: var(--r); overflow: hidden; background: var(--char); outline: 1px solid var(--line); outline-offset: 5px; transition: outline-color .5s var(--ease); }
+.gal-open img { width: 100%; height: auto; filter: saturate(.92) brightness(.94); transition: filter .7s var(--ease), transform 1.2s var(--ease); }
+.gal-open::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 3rem rgba(9, 8, 12, .55); transition: opacity .7s var(--ease); }
+.gal-open:hover, .gal-open:focus-visible { outline-color: var(--lavender); }
+.gal-open:hover img, .gal-open:focus-visible img { filter: none; transform: scale(1.015); }
+.gal-open:hover::after, .gal-open:focus-visible::after { opacity: .4; }
+.gal-caption { font-family: var(--f-serif); font-style: italic; font-size: 1.06rem; line-height: 1.5; color: #e2deea; padding-left: .9rem; border-left: 1px solid var(--crimson-lit); text-wrap: pretty; }
+.gal-caption p + p { margin-top: .6em; }
+.gal-missing .gal-open { aspect-ratio: var(--r); }
+.gal-missing .gal-open img { opacity: 0; }
+.gal-missing .gal-open::before { content: "photograph unavailable"; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--f-mono); font-size: .75rem; letter-spacing: .1em; color: var(--silver-dim); }
+@media (max-width: 30rem) { .gal-item { flex-basis: 100%; max-width: min(100%, calc(var(--r) * 30rem)); } }
+
+.gal-lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(9, 8, 12, .94); color: var(--silver); }
+.gal-lightbox::backdrop { background: rgba(9, 8, 12, .6); backdrop-filter: blur(4px); }
+.gal-lightbox[open] { animation: gal-in .45s var(--ease); }
+@keyframes gal-in { from { opacity: 0; } }
+.gal-lb-inner { position: relative; height: 100%; display: grid; place-items: center; padding: clamp(3.2rem, 6vh, 4.5rem) clamp(.8rem, 6vw, 5rem) clamp(1.2rem, 4vh, 2.5rem); }
+.gal-lb-fig { display: grid; gap: 1rem; justify-items: center; width: 100%; min-width: 0; }
+.gal-lb-frame { --room: calc(100dvh - 12rem); width: min(100%, calc(var(--room) * var(--lr, 1))); background: center / contain no-repeat; }
+.gal-lb-frame img { width: 100%; height: 100%; object-fit: contain; }
+.gal-lb-nav[hidden], .gal-lb-count:empty { display: none; }
+.gal-lb-failed img { visibility: hidden; }
+.gal-lb-caption { max-width: 40rem; max-height: 6.5rem; overflow: auto; font-size: 1.12rem; }
+.gal-lb-close, .gal-lb-nav { position: absolute; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line-2); border-radius: 50%; background: rgba(9, 8, 12, .6); color: var(--silver); font-family: var(--f-serif); font-size: 1.7rem; line-height: 1; cursor: pointer; transition: border-color .3s, color .3s; }
+.gal-lb-close:hover, .gal-lb-nav:hover, .gal-lb-close:focus-visible, .gal-lb-nav:focus-visible { border-color: var(--lavender); color: #fff; }
+.gal-lb-close { top: .9rem; right: .9rem; }
+.gal-lb-nav { top: 50%; transform: translateY(-50%); }
+.gal-lb-prev { left: clamp(.4rem, 2vw, 1.5rem); }
+.gal-lb-next { right: clamp(.4rem, 2vw, 1.5rem); }
+.gal-lb-count { position: absolute; top: 1.4rem; left: 1.2rem; }
+@media (max-width: 40rem) { .gal-lb-nav { top: auto; bottom: .8rem; transform: none; } .gal-lb-frame { --room: calc(100dvh - 14rem); } }
+@media (prefers-reduced-motion: reduce) { .gal-open img, .gal-open::after { transition: none; } .gal-open:hover img { transform: none; } .gal-lightbox[open] { animation: none; } }

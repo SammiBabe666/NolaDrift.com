@@ -48,7 +48,7 @@ for (const p of pages) {
 // modules so the private admin can render a release exactly as the site will before it is
 // published. Only data-free template code goes here (no manifests, nothing private).
 {
-  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
+  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'gallery-render.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
   for (const f of files) {
     const dest = join(out, '_admin', f);
     mkdirSync(dirname(dest), { recursive: true });

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "photos": [
+    {
+      "id": "ND-G-001",
+      "status": "published",
+      "image": "/images/gallery/mothra-plushie",
+      "width": 1500,
+      "height": 2000,
+      "caption": "Mothra is one of my favorite plushies",
+      "alt": "Nola Drift smiling softly in violet and pink light, holding her Mothra plush close: fuzzy white body, big blue eyes, dark wings marked with orange and red rings",
+      "date": "2026-12-17",
+      "createdAt": "2026-12-17T22:00:00.000Z",
+      "updatedAt": "2026-12-17T22:00:00.000Z"
+    }
+  ]
+}
