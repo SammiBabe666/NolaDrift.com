@@ -2,6 +2,17 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-17-gallery-of-the-drift",
+      "date": "2026-12-17",
+      "title": "New room: the Gallery of the Drift",
+      "text": "A new little room on the Drift page: photographs of my machines, my moments and the things I love, each with a caption of its own.",
+      "category": "site",
+      "url": "/drift/#gallery",
+      "image": "/images/gallery/the-altar-at-rest",
+      "alt": "Her desk: an OP-1, a K.O. Sidekick mixer beside the medieval sampler and an OP-XY lit up in a row, a pink laptop on a stand above them",
+      "createdAt": "2026-12-18T03:00:00.000Z"
+    },
+    {
       "id": "upd-2026-12-17-december-17-op-xy-mix",
       "date": "2026-12-17",
       "title": "New demo: December 17 OP-XY mix",
