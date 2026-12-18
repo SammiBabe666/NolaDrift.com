@@ -30,12 +30,13 @@ export const rooms = {
   decoder: { path: '/decoder/', name: 'The Drift Decoder', mark: '᛭', sigil: 'vessel', note: 'the written language' },
   daily: { path: '/daily/', href: dailyDrift.url, name: 'The Daily Drift', mark: '☾', sigil: 'watcher', note: 'an omen a day' },
   journal: { path: '/journal/', name: 'The Journal', mark: '❦', sigil: 'vessel', note: 'a living book' },
+  gallery: { path: '/drift/#gallery', name: 'The Gallery of the Drift', mark: 'x', sigil: 'watcher', note: 'moments and curiosities' },
   contact: { path: '/contact/', name: 'Contact', mark: 'ix', sigil: 'vessel', note: 'an invitation' },
   hub: { path: '/workshop/#fx-hub', href: hub.url, name: 'The FX Mic Hub', mark: 'ii', sigil: 'descent', note: 'the machines' },
 };
 
 // The order rooms are listed in on the threshold and at the foot of /drift/.
-export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'daily', 'journal', 'archive', 'decoder', 'contact'];
+export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'daily', 'journal', 'gallery', 'archive', 'decoder', 'contact'];
 
 // Threads: from a room (by path) to the rooms it opens onto.
 const t = (room, why) => ({ room, why });
