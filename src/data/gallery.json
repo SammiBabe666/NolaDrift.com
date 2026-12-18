@@ -156,6 +156,18 @@
       "date": "2026-12-17",
       "createdAt": "2026-12-17T22:00:00.000Z",
       "updatedAt": "2026-12-17T22:00:00.000Z"
+    },
+    {
+      "id": "ND-G-014",
+      "status": "published",
+      "image": "/images/gallery/red-bass-resting",
+      "width": 1500,
+      "height": 2000,
+      "caption": "A red bass resting between songs,\nits low strings humming the house to sleep.",
+      "alt": "A red four-string bass guitar standing on a black stand in front of a grey sofa, sunlight pouring through the window behind it",
+      "date": "2026-12-17",
+      "createdAt": "2026-12-17T22:00:00.000Z",
+      "updatedAt": "2026-12-17T22:00:00.000Z"
     }
   ]
 }
