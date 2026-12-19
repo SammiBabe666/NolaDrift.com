@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-005",
+      "date": "2026-12-19",
+      "title": "A Little Crush, A Little Rest, and the Things That Make Me Feel Alive",
+      "text": "A sweet little workplace crush, a trade of a breakfast burrito for chocolate chip cookies, a taxing shift, plans for an EP and an album after the holidays, and an unexplained excitement for Christmas.",
+      "category": "journal",
+      "url": "/journal/a-little-crush-a-little-rest/",
+      "about": "ND-J-005",
+      "createdAt": "2026-12-19T19:19:25.000Z"
+    },
+    {
       "id": "upd-2026-12-18-holiday-reel",
       "date": "2026-12-18",
       "title": "New demo: Holiday Reel",
