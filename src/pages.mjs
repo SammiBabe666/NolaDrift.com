@@ -71,7 +71,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json'],
+    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/whispers-render.mjs', 'src/data/whispers.json', 'src/data/journal.json', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
