@@ -1,54 +1,69 @@
 // ─────────────────────────────────────────────────────────────
 // WHISPERS FROM THE DRIFT — on the threshold
 //
-// Short lines that are already on the site, each linked back to the room
-// it comes from. Nothing here is new writing: the whispers are gathered
-// from the highlighted lines of the Drift page (src/data/drift.mjs, the
-// paragraphs that start with "> ") and the six lines of The Low Way.
+// Short lines of hers, each linked back to where it comes from. Two sources, one list:
+//   · the built-in lines, already on the site: the highlighted lines of the Drift page
+//     (src/data/drift.mjs, the paragraphs that start with "> ") and the six lines of The Low Way;
+//   · the archive (src/data/whispers.json): passages from her Journal and lines she added herself,
+//     curated in the Whispers Manager of the music admin. It grows; nothing here rewrites it.
+// The built-in lines come first, so without JavaScript the same first three are shown.
+// The same words are never listed twice.
 //
-// Without JavaScript, the first three are shown. With it, one is shown at a
-// time: a different one on every visit, chosen at random but never the one
-// that visitor saw last time, and "another whisper" turns to the next. It
-// never changes by itself, so nothing moves while someone is reading.
+// With JavaScript one is shown at a time, chosen at random from those that browser hasn't seen
+// lately, and "another whisper" does the same. It never changes by itself, so nothing moves while
+// someone is reading. Templates and the script: src/whispers-render.mjs.
 // ─────────────────────────────────────────────────────────────
 
 import { drift, tenets } from './data/drift.mjs';
 import { rooms } from './data/rooms.mjs';
-import { esc, url, glyphLine, sigil } from './lib.mjs';
+import { journal } from './data/journal.mjs';
+import { archiveWhispers } from './data/whispers.mjs';
+import { whispersSection, whispersScript } from './whispers-render.mjs';
+
+export { whispersScript };
 
 // Which room each section of the Drift page belongs to.
 const from = { artist: 'artist', lowWay: 'lowWay', sound: 'sound', altar: 'altar', workshop: 'workshop', tarot: 'tarot', archive: 'archive' };
+const roomLine = (key) => { const r = rooms[key]; return { href: r.path, from: r.name.replace(/^The /, 'the ').toLowerCase() }; };
 
-export function whisperList() {
+// Words compared without case, punctuation or curly/straight quote differences.
+export const sameWords = (t) => String(t).toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+function builtIn() {
   const out = [];
   for (const [section, room] of Object.entries(from)) {
     const lines = drift[section].text.filter((t) => t.startsWith('> ')).map((t) => t.slice(2));
     // Consecutive highlighted lines belong together (The Low Way closes with two).
-    if (lines.length) out.push({ text: lines.join(' '), room });
+    if (lines.length) out.push({ text: lines.join(' '), ...roomLine(room) });
   }
-  for (const t of tenets) out.push({ text: t, room: 'lowWay' });
+  for (const t of tenets) out.push({ text: t, ...roomLine('lowWay') });
   return out;
 }
 
-export function whispers() {
-  const list = whisperList();
-  const item = (w, i) => {
-    const r = rooms[w.room];
-    return `<li class="whisper" data-n="${i}"${i > 2 ? ' data-later' : ''}>
-      <blockquote class="whisper-q"><p>${esc(w.text)}</p></blockquote>
-      <a class="whisper-from mono" href="${url(r.path)}">from ${esc(r.name.replace(/^The /, 'the ').toLowerCase())} <span aria-hidden="true">→</span></a>
-    </li>`;
-  };
-  return `<section class="whispers" aria-labelledby="wh-h">
-  <div class="whispers-frame">
-    ${sigil('vessel', 'sigil whispers-sigil')}
-    <h2 class="wn-h mono" id="wh-h">Whispers from the drift</h2>
-    <ul class="whisper-list" aria-live="polite">${list.map(item).join('')}</ul>
-    <button class="whisper-next mono" type="button" hidden>another whisper <span aria-hidden="true">✧</span></button>
-    ${glyphLine('whispers', 5, 'glyph-line whispers-glyphs')}
-  </div>
-</section>`;
+// One whisper from the archive, ready for the templates; null if it can't be shown properly.
+export function fromArchive(w, entries = journal) {
+  const text = String(w.text || '').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  let href = w.url || '', label = w.source || '';
+  if (w.origin === 'journal' || w.entry) {
+    const e = entries.find((x) => x.id === w.entry);
+    if (!e) return null; // its entry is not on the site (the admin rests such whispers; this is a safeguard)
+    href ||= `/journal/${e.slug}/`;
+    label ||= `the journal, “${e.title}”`;
+  }
+  return { text, href, from: label || 'nola drift', edited: !!w.edited, id: w.id };
 }
 
-// Small and inline: picks a whisper at random on each visit (not the last one this browser saw), and turns on "another whisper".
-export const whispersScript = `<script>(function(){var s=document.querySelector('.whispers');if(!s)return;var items=[].slice.call(s.querySelectorAll('.whisper')),btn=s.querySelector('.whisper-next'),list=s.querySelector('.whisper-list');if(items.length<2)return;var K='nd-whisper-last',last=-1;try{last=parseInt(localStorage.getItem(K),10);}catch(e){}var cur=Math.floor(Math.random()*(items.length-1));if(isNaN(last)||last<0||last>=items.length)cur=Math.floor(Math.random()*items.length);else if(cur>=last)cur++;function keep(){try{localStorage.setItem(K,String(cur));}catch(e){}}keep();list.setAttribute('aria-live','off');s.classList.add('is-single');function show(n){items.forEach(function(li,k){li.hidden=k!==n;li.classList.toggle('is-on',k===n);});}show(cur);list.setAttribute('aria-live','polite');btn.hidden=false;btn.addEventListener('click',function(){cur=(cur+1)%items.length;show(cur);keep();});})();</script>`;
+export function whisperList() {
+  const out = builtIn();
+  const have = new Set(out.map((w) => sameWords(w.text)));
+  for (const w of archiveWhispers) {
+    const item = fromArchive(w);
+    if (!item || have.has(sameWords(item.text))) continue;
+    have.add(sameWords(item.text));
+    out.push(item);
+  }
+  return out;
+}
+
+export const whispers = () => whispersSection(whisperList());
