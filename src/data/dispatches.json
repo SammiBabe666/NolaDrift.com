@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "posts": [
+    {
+      "id": "ND-D-001",
+      "status": "published",
+      "text": "No demo posted today. Today, the music can wait a little. I’m choosing rest, letting myself enjoy the moment, and heading out to a concert. 🎵\nEven the Static Oracle needs to step away from the altar sometimes. Not every day has to produce something. Sometimes living a little is part of the art, too. 🖤",
+      "images": [],
+      "publishedAt": "2026-12-19T21:36:00.000Z",
+      "createdAt": "2026-12-19T21:36:00.000Z",
+      "updatedAt": "2026-12-19T21:36:00.000Z"
+    }
+  ]
+}

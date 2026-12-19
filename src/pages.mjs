@@ -26,6 +26,8 @@ import { edition, editions, history } from './data/low-way-edition.mjs';
 import { journalPages } from './journal.mjs';
 import { gallery } from './data/gallery.mjs';
 import { gallerySection, galleryLD } from './gallery-render.mjs';
+import { dispatches } from './data/dispatches.mjs';
+import { dispatchesSection, timelineBody, timelineLD, timelineIntro, TIMELINE_PATH } from './dispatches-render.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -71,7 +73,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json'],
+    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json', 'src/data/dispatches.json', 'src/dispatches-render.mjs'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -80,7 +82,7 @@ function gateway() {
     head: `<script>if(/(^#|&)fxshare=/.test(location.hash))location.replace(${JSON.stringify(hub.url + 'share.html')}+location.hash)</script>`,
     wrap: bare,
     // Links open with Enter on their own; this lets Space open the Daily Drift moth too.
-    scripts: whispersScript + `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
+    scripts: `<script src="${url('/js/dispatches.js')}?v=${ver('/js/dispatches.js')}" defer></script>` + whispersScript + `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
     body: `<div class="grain" aria-hidden="true"></div>
 ${glyphField('/', 22)}
 <main class="gate" id="main">
@@ -133,6 +135,8 @@ ${glyphField('/', 22)}
       <span class="door-cta">ENTER THE FX MIC HUB <span aria-hidden="true">→</span></span>
     </span>
   </a>
+
+  ${dispatchesSection(dispatches)}
 
   ${whatsNew(3)}
 
@@ -783,6 +787,31 @@ function notFound() {
   };
 }
 
+// ═════════════════════════════════════════════════════════════
+// THE TIMELINE — /timeline/: every dispatch, newest first
+// ═════════════════════════════════════════════════════════════
+function timelinePage() {
+  const last = dispatches.map((d) => d.updatedAt || d.publishedAt).sort().pop();
+  return {
+    path: TIMELINE_PATH,
+    sources: ['src/data/dispatches.json', 'src/data/dispatches.mjs', 'src/dispatches-render.mjs'],
+    lastmod: last ? last.slice(0, 10) : undefined,
+    title: 'The Timeline · Dispatches from the Drift',
+    ogTitle: timelineIntro.title,
+    crumb: timelineIntro.title,
+    description: 'Dispatches from the Drift: every little transmission from Nola Drift, the Static Oracle. Thoughts, moments, photographs, and things worth leaving behind, newest first.',
+    jsonld: [timelineLD(dispatches)].filter(Boolean),
+    dataLayer: { content_group: 'dispatches' },
+    bodyClass: 'timeline-page',
+    threads: false,
+    scripts: `<script src="${url('/js/dispatches.js')}?v=${ver('/js/dispatches.js')}" defer></script>`,
+    body: `
+${pageHero({ eyebrow: 'dispatches from the drift', title: esc(timelineIntro.title), lede: esc(timelineIntro.text), path: TIMELINE_PATH })}
+${timelineBody(dispatches)}
+<p class="band center"><a class="btn" href="${url('/')}">Back to the threshold</a> <a class="btn btn-ghost" href="${url('/drift/')}">Enter the Drift</a></p>`,
+  };
+}
+
 export function legacyStubs() {
   return LEGACY_PAGES.filter((f) => f !== 'index.html').map((f) => {
     const to = hub.url + f;
@@ -796,5 +825,5 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), ...journalPages(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
 }

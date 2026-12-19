@@ -285,6 +285,49 @@ for (const u of updates) {
   console.log(`gallery: ${gallery.length} photograph${gallery.length === 1 ? '' : 's'} on /drift/, in order, every size present; nothing private in the public manifest`);
 }
 
+// ── Dispatches from the Drift: only published posts in the manifest, the newest on the threshold, every post on /timeline/ in order ──
+{
+  const { allDispatches, dispatches } = await import('../src/data/dispatches.mjs');
+  const { postAnchor, smallSize, dispatchTextHtml } = await import('../src/dispatches-render.mjs');
+  const gate = readFileSync(join(dist, 'index.html'), 'utf8');
+  const tlFile = join(dist, 'timeline/index.html');
+  const tl = existsSync(tlFile) ? readFileSync(tlFile, 'utf8') : '';
+  if (!tl) problems.push('timeline/: missing');
+  const ids = new Set();
+  for (const d of allDispatches) {
+    const where = `dispatch ${d.id || '(no id)'}`;
+    if (!/^ND-D-\d{3,}$/.test(d.id || '')) problems.push(`${where}: id must look like ND-D-001`);
+    if (ids.has(d.id)) problems.push(`${where}: duplicate id`); ids.add(d.id);
+    if (d.status !== 'published') problems.push(`${where}: status "${d.status}" must never be in src/data/dispatches.json (this repository is public)`);
+    if (!(d.publishedAt && !isNaN(Date.parse(d.publishedAt)))) problems.push(`${where}: needs its publishedAt time`);
+    if ((d.images || []).length > 10) problems.push(`${where}: at most ten photographs`);
+    for (const p of d.images || []) {
+      if (!/^\/images\/dispatches\/[a-z0-9-]+$/.test(p.image || '')) problems.push(`${where}: image "${p.image}" must be /images/dispatches/<name> without an ending`);
+      if (!(Number.isInteger(p.width) && Number.isInteger(p.height) && p.width > 0 && p.height > 0)) problems.push(`${where}: a photograph needs its width and height`);
+      for (const x of ['.jpg', '.webp', '-sm.jpg', '-sm.webp']) if (!existsSync(join(dist, String(p.image).replace(/^\//, '') + x))) problems.push(`${where}: ${p.image}${x} is missing`);
+    }
+  }
+  // the threshold: the section sits above What's new and shows the newest post, whole
+  const ds = gate.indexOf('id="dispatches"'), wn = gate.indexOf('class="whatsnew"');
+  if (ds < 0) problems.push('/: the Dispatches from the Drift section is missing');
+  else if (wn >= 0 && ds > wn) problems.push('/: Dispatches from the Drift must come before What’s new in the drift');
+  if (!gate.includes(`href="${base}timeline/"`)) problems.push('/: no link to the Timeline');
+  if (dispatches[0]) {
+    if (!gate.includes(`id="${postAnchor(dispatches[0])}"`)) problems.push(`/: the newest dispatch ${dispatches[0].id} is not shown`);
+    if (dispatches[0].text && !gate.includes(dispatchTextHtml(dispatches[0].text))) problems.push(`/: the words of ${dispatches[0].id} are not all there`);
+  }
+  let at = -1;
+  for (const d of dispatches) {
+    const i = tl.indexOf(`id="${postAnchor(d)}"`);
+    if (i < 0) { problems.push(`timeline: ${d.id} is not shown`); continue; }
+    if (i < at) problems.push(`timeline: ${d.id} is shown out of order`);
+    at = i;
+    if (d.text && !tl.includes(dispatchTextHtml(d.text))) problems.push(`timeline: the words of ${d.id} are not all there`);
+    for (const p of d.images || []) { const s = smallSize(p); if (!tl.slice(i).includes(`width="${s.w}" height="${s.h}"`)) problems.push(`timeline: a photograph of ${d.id} has no reserved size`); }
+  }
+  console.log(`dispatches: ${dispatches.length} on /timeline/ in order, the newest on the threshold above What’s new; nothing private in the public manifest`);
+}
+
 // ── The Field Guide: synced files untouched, the page's words exactly the manuscript, cross-links land ──
 {
   const { createHash } = await import('node:crypto');
