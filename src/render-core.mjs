@@ -111,7 +111,9 @@ export const bandcampPlayer = (r, size = 'large') =>
 const trackStory = (t) =>
   `<details class="t-note t-story"><summary><span class="mono">the story</span><span class="t-sub">${esc(t.subtitle || t.title)}</span><span class="vh"> · ${esc(t.title)}</span></summary>${voice(t.note)}</details>`;
 
-// Site audio player. Without JavaScript the track list is plain links to the MP3s.
+// Site audio player: for listening only. Tracks are play buttons, not links to the MP3s, so the
+// site never offers the music as a download (no "Save link as…", no file opening on its own).
+// Without JavaScript nothing plays; the note points to the streaming services instead.
 // `compact` hides the track notes (home page / sound page).
 export const audioPlayer = (r, { compact = false } = {}) => {
   const tracks = r.tracks.filter((t) => t.audio);
@@ -135,11 +137,12 @@ export const audioPlayer = (r, { compact = false } = {}) => {
     <span class="mono np-dur">${esc(tracks[0].time)}</span>
   </div>
   <ol class="np-list">${tracks
-    .map((t, i) => `<li${t.slug ? ` id="${esc(t.slug)}"` : ''}><a class="np-track" href="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"${t.slug ? ` data-slug="${esc(t.slug)}"` : ''}><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></a>${
+    .map((t, i) => `<li${t.slug ? ` id="${esc(t.slug)}"` : ''}><button type="button" class="np-track" data-src="${url(t.audio)}" data-i="${i}" data-title="${esc(t.title)}"${t.slug ? ` data-slug="${esc(t.slug)}"` : ''}><span class="mono np-n">${String(t.n).padStart(2, '0')}</span><span class="np-t">${esc(t.title)}</span><span class="np-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="mono np-time">${esc(t.time)}</span></button>${
       !compact ? (t.note ? trackStory(t) : `<div class="t-note">${placeholder('The story behind this track, in the artist’s words, is coming.')}</div>`) : ''
     }</li>`)
     .join('')}</ol>
-  <audio preload="none"></audio>
+  <audio preload="none" controlslist="nodownload noplaybackrate"></audio>
+  <noscript><p class="np-noscript mono">Turn on JavaScript to listen here, or listen on Bandcamp, Spotify or Apple Music.</p></noscript>
 </div>`;
 };
 

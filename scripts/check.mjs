@@ -285,6 +285,15 @@ for (const u of updates) {
   console.log(`gallery: ${gallery.length} photograph${gallery.length === 1 ? '' : 's'} on /drift/, in order, every size present; nothing private in the public manifest`);
 }
 
+// ── Music is for listening only: no page may link to an MP3 (so the site never offers one as a download) ──
+{
+  const { readdirSync, statSync } = await import('node:fs');
+  const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : []; });
+  const bad = walk(dist).filter((f) => /<a\b[^>]*\bhref="[^"]*\.mp3(?:[?#][^"]*)?"|\bdownload\b[^>]*\.mp3|\.mp3"[^>]*\bdownload\b/i.test(readFileSync(f, 'utf8')));
+  for (const f of bad) problems.push(`${f.slice(dist.length)}: links to an MP3; music is listen-only (use the site player, never a link to the file)`);
+  console.log(`listen-only: no page links to an MP3 (${bad.length} found)`);
+}
+
 // ── Dispatches from the Drift: only published posts in the manifest, the newest on the threshold, every post on /timeline/ in order ──
 {
   const { allDispatches, dispatches } = await import('../src/data/dispatches.mjs');

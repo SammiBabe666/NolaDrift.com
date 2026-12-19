@@ -125,11 +125,14 @@
     var i = -1, seeking = false;
     root.classList.add('ready');
     players.push(audio);
+    // listening only: no "Save audio as…" menu on the player
+    root.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    audio.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
     function load(n, autoplay) {
       i = (n + links.length) % links.length;
       var a = links[i];
-      audio.src = a.getAttribute('href');
+      audio.src = a.getAttribute('data-src');
       title.textContent = '';
       var num = document.createElement('span'); num.className = 'np-num'; num.textContent = String(i + 1).padStart(2, '0') + ' · ';
       title.appendChild(num); title.appendChild(document.createTextNode(a.dataset.title));
