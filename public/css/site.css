@@ -850,6 +850,9 @@ main { display: block; outline: none; }
 .np-list li:last-child { border-bottom: 0; }
 .np-track { display: grid; grid-template-columns: 2.2rem 1fr auto auto; gap: .8rem; align-items: center; padding: .85rem 1.1rem; min-height: 3rem; text-decoration: none; color: var(--silver); transition: background .3s, color .3s; }
 .np-track:hover { background: rgba(179,166,201,.07); color: #fff; }
+button.np-track { width: 100%; margin: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; -webkit-touch-callout: none; }
+button.np-track:focus-visible { outline: 2px solid var(--lavender); outline-offset: -2px; }
+.np-noscript { margin: 0; padding: .7rem 1.1rem; font-size: .75rem; color: var(--silver-dim); }
 .np-t { font-family: var(--f-serif); font-size: 1.15rem; }
 .np-time { text-transform: none; }
 .np-track.current { color: #fff; background: rgba(58,43,86,.45); }
