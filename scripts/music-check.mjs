@@ -214,6 +214,23 @@ try {
   counts.gallery = (gal.photos || []).length;
 } catch (e) { if (existsSync(join(root, 'src/data/gallery.json'))) problems.push(`src/data/gallery.json: cannot be read (${e.message})`); }
 
+// Dispatches from the Drift (src/data/dispatches.json): written by the admin too. Every size is a real image.
+try {
+  const dsp = JSON.parse(readFileSync(join(root, 'src/data/dispatches.json'), 'utf8'));
+  if (dsp.schema !== 1 || !Array.isArray(dsp.posts)) problems.push('dispatches.json: expected { "schema": 1, "posts": [...] }');
+  for (const [i, d] of (dsp.posts || []).entries()) {
+    const label = `dispatch ${d.id || '#' + (i + 1)}`;
+    if (d.status !== 'published') problems.push(`${label}: only published dispatches belong in dispatches.json (drafts stay in the private vault)`);
+    if (!Array.isArray(d.images)) problems.push(`${label}: images must be a list (empty when there are none)`);
+    if (!String(d.text || '').trim() && !(d.images || []).length) problems.push(`${label}: needs its words or at least one photograph`);
+    for (const p of d.images || []) {
+      if (!p.image) problems.push(`${label}: a photograph has no image`);
+      else checkImage(label, 'public', p.image, ['.jpg', '.webp', '-sm.jpg', '-sm.webp']);
+    }
+  }
+  counts.dispatches = (dsp.posts || []).length;
+} catch (e) { if (existsSync(join(root, 'src/data/dispatches.json'))) problems.push(`src/data/dispatches.json: cannot be read (${e.message})`); }
+
 // Two entries must never share one file unless they are the same entry.
 {
   const owner = new Map();
@@ -227,4 +244,4 @@ if (problems.length) {
   console.error(`music check: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n  ` + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates, ${counts.gallery || 0} gallery photographs; every file present and valid`);
+console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates, ${counts.gallery || 0} gallery photographs, ${counts.dispatches || 0} dispatches; every file present and valid`);
