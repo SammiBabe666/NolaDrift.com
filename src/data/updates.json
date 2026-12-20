@@ -2,6 +2,18 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-20-experiment-12-20",
+      "date": "2026-12-20",
+      "title": "New demo: Experiment-12-20",
+      "text": "A winter experiment from the Drift. Enjoy the lingering strings.",
+      "category": "music",
+      "url": "/demos/#experiment-12-20",
+      "image": "/images/demos/experiment-12-20",
+      "alt": "The OP-XY",
+      "about": "demo-experiment-12-20",
+      "createdAt": "2026-12-20T18:58:47.046Z"
+    },
+    {
       "id": "upd-journal-nd-j-005",
       "date": "2026-12-19",
       "title": "A Little Crush, A Little Rest, and the Things That Make Me Feel Alive",
