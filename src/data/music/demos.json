@@ -2,6 +2,27 @@
   "schema": 1,
   "demos": [
     {
+      "id": "demo-experiment-12-20",
+      "status": "published",
+      "slug": "experiment-12-20",
+      "title": "Experiment-12-20",
+      "date": "2026-12-20",
+      "audio": "/audio/demos/experiment-12-20.mp3",
+      "time": "1:37",
+      "cover": "/images/demos/experiment-12-20",
+      "photoAlt": "The OP-XY",
+      "artworkOriginal": "/originals/demos/experiment-12-20.jpg",
+      "description": "A winter experiment from the Drift.",
+      "genre": "improvisation",
+      "tags": [
+        "op-xy"
+      ],
+      "notes": "Only the OP-XY was used to produce this.",
+      "everPublished": true,
+      "createdAt": "2026-12-20T18:58:47.046Z",
+      "updatedAt": "2026-12-20T18:58:47.046Z"
+    },
+    {
       "id": "demo-holiday-reel",
       "status": "published",
       "slug": "holiday-reel",
