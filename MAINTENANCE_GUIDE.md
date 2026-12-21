@@ -285,3 +285,15 @@ node tests/browser-e2e.js                      # and the other *-e2e.js: real Ch
 | The Daily Drift shows yesterday | Before about 01:20 Eastern the new day may not be published yet, or GitHub skipped several hourly runs. | The page corrects itself in the browser (on opening, and whenever the tab comes back into view). If it persists without JavaScript, re-run the workflow from the Actions tab (Run workflow); `daily.noladrift.com/data/built.json` shows the day that is live. |
 | The noladrift.com or fx.noladrift.com domain stops working | The Pages custom domain or the DNS record changed. | See "Moving noladrift.com" in the README. Don't apply Squarespace's "defaults" preset. |
 | The Daily Drift's sharing links or sitemap contain the folder name twice | `SITE_URL` handling regressed. | `npm run check` in that repo fails on this; see `src/build.mjs` near `ORIGIN`. |
+
+## The House Builder
+
+Rooms and pages made in the admin's House Builder are data, never code: `src/data/house/` (`index.json`, `pages/<id>.json`, `media.json`) and their files in `public/{images,audio,video,downloads}/house/`. Only published pages are ever here; drafts, versions and unused files are in the private vault. Don't edit these by hand; if you must, the build refuses anything `src/house-schema.mjs` would not write itself.
+
+* `src/house-schema.mjs`: what a page may contain (the same file as the admin's `public/js/house-schema.js`; keep them identical).
+* `src/house-render.mjs` + `public/css/house.css`: how every page and block is drawn. Also published at `/_admin/` for the admin's preview.
+* `src/data/house.mjs`: loads and checks the data. `src/house.mjs`: pages, forwarding addresses, links that follow moved pages, and the additions to the ready-made Observatory (`dressObservatory`, done on the built copy only).
+* `src/lib.mjs` and `src/pages.mjs` add her rooms to the menus, the room tiles and the foot of older rooms. With no House data, every page is exactly as it was without the House Builder.
+* `scripts/house-check.mjs` (run by `check.mjs`): each page built, listed or hidden as chosen, every file real.
+
+A new kind of block needs three things: a line in `BLOCKS` (schema), a function in `DRAW` (render), and its form in the admin's `house-blocks.js`. A room added in `rooms.mjs` can hold House Builder pages automatically.
