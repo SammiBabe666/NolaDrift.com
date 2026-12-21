@@ -11,6 +11,8 @@ import { rooms, threads, releaseThreads } from './data/rooms.mjs';
 export const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
 import { site, nav, navLinks, links, hub } from './data/site.mjs';
 import { GLYPH_COUNT } from './glyphs.mjs';
+import * as house from './data/house.mjs';
+import { houseDoors, symbolSvg } from './house-render.mjs';
 import { env, esc, url, abs, ext, fmtDate, moth, sigil, sigilFor, glyph, seeded, pickGlyphs, glyphFor, glyphLine, heading, pageHero, pic, voice, placeholder, listenRow, bandcampPlayer, audioPlayer, releaseCard } from './render-core.mjs';
 
 // The template helpers that need no files live in render-core.mjs; re-exported here.
@@ -127,7 +129,7 @@ function crumbs(p) {
     acc += seg + '/';
     const last = i === parts.length - 1;
     const n = navLinks.find((x) => x.path === acc);
-    out.push({ name: last ? p.crumb || p.title || site.name : n ? n.label : seg.replace(/-/g, ' '), path: acc });
+    out.push({ name: last ? p.crumb || p.title || site.name : n ? n.label : house.nameAt(acc) || seg.replace(/-/g, ' '), path: acc });
   });
   return out;
 }
@@ -202,10 +204,21 @@ ${p.head || ''}
 }
 
 // ── Navigation ───────────────────────────────────────────────
+// Rooms made in the House Builder join the menu wherever she chose to show them: under
+// Explore the Drift, or in the main menu just before Contact.
+function fullNav() {
+  const explore = house.shown('explore'), menu = house.shown('menu');
+  if (!explore.length && !menu.length) return nav;
+  const item = (n) => ({ path: n.path, label: n.title, note: n.subtitle && n.subtitle.length <= 34 ? n.subtitle : '' });
+  const out = nav.map((n) => (n.id === 'explore' ? { ...n, items: [...n.items, ...explore.map(item)] } : n));
+  const at = out.findIndex((n) => n.path === '/contact/');
+  out.splice(at < 0 ? out.length : at, 0, ...menu.map((n) => ({ path: n.path, label: n.title })));
+  return out;
+}
 function header(p) {
   const isCur = (n) => !n.href && (p.path === n.path || (n.path !== '/drift/' && p.path.startsWith(n.path)));
   const item = (n) => `<li><a href="${n.href ? esc(n.href) : url(n.path)}"${isCur(n) ? ' aria-current="page"' : ''}>${esc(n.label)}${n.note ? `<span class="nav-note">${esc(n.note)}</span>` : ''}</a></li>`;
-  const items = nav
+  const items = fullNav()
     .map((n) => {
       if (!n.items) return item(n);
       const here = n.items.some(isCur);
@@ -245,6 +258,8 @@ function footer(p = {}) {
 // a page that has one also gets the Drift Glyphs font preloaded and the script that notices them.
 function finish(html, p) {
   html = placeInscriptions(html, p.path, env.base);
+  // the House Builder's styles, only on pages that show something from it
+  if (html.includes('class="hs') || html.includes(' hs-')) html = html.replace('</head>', `<link rel="stylesheet" href="${url('/css/house.css')}?v=${ver('/css/house.css')}">\n</head>`);
   if (!html.includes('data-inscription=')) return html;
   return html
     .replace('</head>', `<link rel="preload" href="${url('/fonts/drift-glyphs.woff2')}?v=${ver('/fonts/drift-glyphs.woff2')}" as="font" type="font/woff2" crossorigin>\n</head>`)
@@ -280,8 +295,15 @@ export function threadsBlock(path, list = threadsFor(path)) {
 // A grid of rooms (the threshold, the foot of /drift/).
 export const roomGrid = (keys, cls = 'room-grid') => `<ul class="${cls}">${keys.map((k) => {
   const r = rooms[k];
+  if (!r) return houseTile(house.houseRoom(k));
   return `<li><a class="room-door" href="${roomHref(r)}">${sigil(r.sigil, 'sigil room-sigil')}<span class="room-mark mono" aria-hidden="true">${esc(r.mark)}</span><span class="room-name">${esc(r.name)}</span><span class="room-note mono">${esc(r.note)}</span></a></li>`;
 }).join('')}</ul>`;
+
+// The same tile for a room made in the House Builder, with the symbol she gave it.
+const houseTile = (r) => (r ? `<li><a class="room-door" href="${url(r.path)}">${r.symbol?.startsWith('sigil:') ? symbolSvg(r.symbol, 'room-sigil') : sigil(sigilFor(r.path), 'sigil room-sigil')}<span class="room-mark mono" aria-hidden="true">${r.symbol && !r.symbol.startsWith('sigil:') ? symbolSvg(r.symbol, 'hs-mark', { media: house.houseMedia }) : '✧'}</span><span class="room-name">${esc(r.name)}</span><span class="room-note mono">${esc(r.note.length > 44 ? r.note.slice(0, 42).replace(/\s+\S*$/, '') + '…' : r.note)}</span></a></li>` : '');
+
+// Pages she has added inside one of the older rooms, listed at its foot (nothing when there are none).
+const roomPages = (path) => houseDoors(house.insideRoom(path), { media: house.houseMedia }, { title: 'Further into this room' });
 
 // Full page.
 export function layout(p) {
@@ -296,7 +318,7 @@ ${glyphField(p.path)}
 ${header(p)}
 <main id="main" tabindex="-1">
 ${p.body}
-${p.threads === false ? '' : threadsBlock(p.path, p.threads)}
+${roomPages(p.path)}${p.threads === false ? '' : threadsBlock(p.path, p.threads)}
 </main>
 ${footer(p)}
 <script src="${url('/js/site.js')}?v=${ver('/js/site.js')}" defer></script>

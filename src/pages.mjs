@@ -12,7 +12,9 @@ import { fxHub, op1Intro, op1Projects, op1FeaturedVideo, hundekraft, otherWorks,
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro, tenets } from './data/drift.mjs';
-import { rooms, roomOrder } from './data/rooms.mjs';
+import { rooms } from './data/rooms.mjs';
+import { allRoomKeys } from './data/house.mjs';
+import { housePages } from './house.mjs';
 import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
 import { whispers, whispersScript } from './whispers.mjs';
@@ -73,7 +75,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json', 'src/data/dispatches.json', 'src/dispatches-render.mjs'],
+    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/house/index.json', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json', 'src/data/dispatches.json', 'src/dispatches-render.mjs'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -146,7 +148,7 @@ ${glyphField('/', 22)}
 
   <section class="gate-rooms" aria-labelledby="gr-h">
     <h2 class="wn-h mono" id="gr-h">The rooms of the house</h2>
-    ${roomGrid(roomOrder, 'room-grid room-grid-gate')}
+    ${roomGrid(allRoomKeys(), 'room-grid room-grid-gate')}
   </section>
 
   <p class="gate-foot mono">${glyphLine('threshold', 9, 'glyph-line gate-glyphs').replace(/<(\/?)div/g, '<$1span')}<span class="gate-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</span>one entrance leads into the artist · the other into the machines · both belong to the same world<br><a class="gate-obs" href="${url('/observatory/')}">or wander the observatory: a living map of everything between the two doors</a><br><a class="gate-privacy" href="#" data-consent-open>privacy choices</a></p>
@@ -243,7 +245,7 @@ ${gallerySection(gallery)}
 
 <section class="band rooms" aria-labelledby="rooms-h">
   ${heading({ eyebrow: 'every room', title: 'Wander the house', id: 'rooms-h' })}
-  ${roomGrid(roomOrder, 'room-grid room-grid-drift')}
+  ${roomGrid(allRoomKeys(), 'room-grid room-grid-drift')}
 </section>`,
   };
 }
@@ -825,5 +827,7 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  return [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), decoderPage(), contactPage(), pressKit(), notFound()].map((p) => ({ wrap: layout, ...p }));
+  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), decoderPage(), contactPage(), pressKit(), notFound()];
+  // rooms and pages made in the House Builder (src/house.mjs)
+  return [...made, ...housePages(made)].map((p) => ({ wrap: layout, ...p }));
 }

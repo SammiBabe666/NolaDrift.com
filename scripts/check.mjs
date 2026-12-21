@@ -103,7 +103,9 @@ for (const f of files) {
 //   forwarding  → meta refresh to its new home, canonical = that same destination, no noindex, not in the sitemap
 //   never found → noindex, only the pages on NOINDEX_OK (add one there on purpose, never by accident)
 // (The Observatory's pages are built in their own repository; they are checked here the same way.)
-const NOINDEX_OK = ['404.html'];
+const { hiddenPaths, paths: housePaths } = await import('../src/data/house.mjs');
+// …and rooms she keeps hidden (House Builder → Where it appears): only their address finds them
+const NOINDEX_OK = ['404.html', ...hiddenPaths.map((p) => p.slice(1) + 'index.html')];
 const indexing = { indexable: new Map(), forwarding: 0 };
 {
   const preview = /Disallow: \/\s*$/m.test(existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : '');
@@ -147,7 +149,7 @@ const indexing = { indexable: new Map(), forwarding: 0 };
   for (const [path, { rel }] of indexing.indexable) if (path !== base && !inbound.get(path)) problems.push(`${rel}: no other page links here (orphan page)`);
   const smLocs = new Set([...(existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : '').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   for (const [, { rel, canon }] of indexing.indexable) if (!smLocs.has(canon)) problems.push(`${rel}: indexable but missing from sitemap.xml (or its sitemap URL differs from its canonical ${canon})`);
-  console.log(`indexing: ${indexing.indexable.size} indexable pages, each self-canonical, linked and in the sitemap · ${indexing.forwarding} forwarding pages point canonical at their destination · noindex only on ${NOINDEX_OK.join(', ')}`);
+  console.log(`indexing: ${indexing.indexable.size} indexable pages, each self-canonical, linked and in the sitemap · ${indexing.forwarding} forwarding pages point canonical at their destination · noindex only on 404.html${hiddenPaths.length ? ` and ${hiddenPaths.length} hidden room${hiddenPaths.length === 1 ? '' : 's'}` : ''}`);
 }
 
 // sitemap: every URL is a real, indexable page on this site (a github.io preview is noindex as a whole)
@@ -178,6 +180,7 @@ const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/
 const NUM = `(\\d+|${W.join('|')})`;
 for (const f of files) {
   const rel = relative(dist, f), t = text(readFileSync(f, 'utf8'));
+  if ([...housePaths.values()].includes('/' + rel.replace(/index\.html$/, ''))) continue; // her own words, not site figures
   if (hubStats) for (const m of t.matchAll(new RegExp(`\\b${NUM} (?:free )?(?:fx[- ]mic |fx |ep[–-]2350 )?collections\\b`, 'gi')))
     if (num(m[1]) !== hubStats.collections) problems.push(`${rel}: says "${m[0]}" but the FX Mic Hub has ${hubStats.collections} collections`);
   if (tarotStats.cards) for (const m of t.matchAll(new RegExp(`\\b${NUM}[ -]cards?\\b`, 'gi')))
@@ -293,6 +296,9 @@ for (const u of updates) {
   for (const f of bad) problems.push(`${f.slice(dist.length)}: links to an MP3; music is listen-only (use the site player, never a link to the file)`);
   console.log(`listen-only: no page links to an MP3 (${bad.length} found)`);
 }
+
+// ── The House Builder: every published room and page built, reachable as she chose, files present ──
+problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base));
 
 // ── Dispatches from the Drift: only published posts in the manifest, the newest on the threshold, every post on /timeline/ in order ──
 {

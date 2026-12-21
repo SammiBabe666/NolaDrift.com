@@ -6,7 +6,7 @@
 //
 // No dependencies: Node 18+ only.
 
-import { rmSync, mkdirSync, cpSync, writeFileSync, readFileSync } from 'node:fs';
+import { rmSync, mkdirSync, cpSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { env } from './src/lib.mjs';
@@ -26,13 +26,17 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(new URL('./public/', import.meta.url).pathname, out, { recursive: true });
 
+const { checkConflicts, linkFixer, dressObservatory } = await import('./src/house.mjs');
 const pages = [...allPages(), ...legacyStubs()];
+checkConflicts(pages, out); // a House Builder room can never replace something that exists
+const fixLinks = linkFixer(pages, out);
 for (const p of pages) {
   const file = p.file || join(p.path.replace(/^\//, ''), 'index.html');
   const dest = join(out, file);
   mkdirSync(dirname(dest), { recursive: true });
-  writeFileSync(dest, p.wrap(p));
+  writeFileSync(dest, fixLinks(p.wrap(p), p));
 }
+dressObservatory(out);
 
 // The Drift Glyph Alphabet for the browser, from the one mapping (alphabet/mapping.json),
 // and the hidden inscriptions without their English (src/data/inscriptions.mjs).
@@ -48,7 +52,7 @@ for (const p of pages) {
 // modules so the private admin can render a release exactly as the site will before it is
 // published. Only data-free template code goes here (no manifests, nothing private).
 {
-  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'gallery-render.mjs', 'dispatches-render.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
+  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'gallery-render.mjs', 'dispatches-render.mjs', 'house-render.mjs', 'house-schema.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
   for (const f of files) {
     const dest = join(out, '_admin', f);
     mkdirSync(dirname(dest), { recursive: true });
@@ -63,7 +67,19 @@ for (const p of pages) {
     ver: Object.fromEntries(sprites.map((p) => [p, ver(p)])),
     demosIntro,
     // Pages the admin preview swaps its rendering into (their header, footer and styles are kept).
-    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/', journal: '/journal/', timeline: '/timeline/' },
+    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/', journal: '/journal/', timeline: '/timeline/', house: '/updates/' },
+  }));
+  // What the House Builder needs to know about the rest of the site: the rooms that can hold
+  // pages, the order of all the rooms, and every address already in use.
+  const h = await import('./src/data/house.mjs');
+  const { rooms, roomOrder } = await import('./src/data/rooms.mjs');
+  const top = readdirSync(new URL('./public/', import.meta.url).pathname).map((f) => `/${f.replace(/\.[a-z0-9]+$/i, '')}/`);
+  writeFileSync(join(out, '_admin', 'house-env.json'), JSON.stringify({
+    schema: 1,
+    css: `/css/house.css?v=${ver('/css/house.css')}`,
+    hosts: h.hostRooms,
+    rooms: roomOrder.map((k) => ({ key: k, name: rooms[k].name, path: rooms[k].href || rooms[k].path, note: rooms[k].note })),
+    taken: [...new Set([...pages.filter((p) => !p.house && p.path && !p.file).map((p) => p.path), ...top, '/_admin/'])].filter((p) => p !== '/'),
   }));
 }
 
