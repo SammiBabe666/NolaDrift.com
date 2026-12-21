@@ -26,7 +26,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(new URL('./public/', import.meta.url).pathname, out, { recursive: true });
 
-const { checkConflicts, linkFixer, dressObservatory } = await import('./src/house.mjs');
+const { checkConflicts, linkFixer, dressObservatory, supportObservatory } = await import('./src/house.mjs');
 const pages = [...allPages(), ...legacyStubs()];
 checkConflicts(pages, out); // a House Builder room can never replace something that exists
 const fixLinks = linkFixer(pages, out);
@@ -37,6 +37,7 @@ for (const p of pages) {
   writeFileSync(dest, fixLinks(p.wrap(p), p));
 }
 dressObservatory(out);
+supportObservatory(out);
 
 // The Drift Glyph Alphabet for the browser, from the one mapping (alphabet/mapping.json),
 // and the hidden inscriptions without their English (src/data/inscriptions.mjs).

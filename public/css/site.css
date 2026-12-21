@@ -2030,3 +2030,13 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 .j-text > .j-film { margin: 2em 0; }
 .j-film video { padding: .45rem; background: rgba(255, 248, 230, .35); box-shadow: 0 0 0 1px rgba(60, 36, 14, .3), 0 .6rem 1.2rem rgba(60, 36, 14, .25); aspect-ratio: auto; }
 .j-film figcaption { font-style: italic; font-size: .92em; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+
+/* ── Support: at the foot of every page ── */
+.support { position: relative; z-index: 4; display: grid; justify-items: center; gap: 1rem; padding: clamp(2rem, 5vw, 3rem) var(--gut); text-align: center; border-top: 1px solid var(--line); background: radial-gradient(60% 130% at 50% 100%, rgba(58, 43, 86, .4), transparent 72%), #0b0a0f; }
+.support-t { font-family: var(--f-serif); font-size: clamp(1.35rem, 1.2rem + .7vw, 1.7rem); line-height: 1.2; color: #f1eef6; }
+.support-btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.4rem; padding: .8rem 1.9rem; border-radius: 999px; background: #e3c887; color: #17121d; font-family: var(--f-serif); font-size: 1.3rem; line-height: 1.1; text-decoration: none; box-shadow: 0 0 2rem rgba(227, 200, 135, .2); transition: background .3s var(--ease), box-shadow .4s var(--ease); }
+.support-btn svg { width: 1.7rem; height: 1.7rem; flex: none; }
+.support-btn:hover { background: #f4dfa9; color: #17121d; box-shadow: 0 0 2.6rem rgba(227, 200, 135, .4); }
+.support-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media print { .support { display: none; } }
+.support + .footer { margin-top: 0; }
