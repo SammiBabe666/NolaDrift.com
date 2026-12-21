@@ -7,7 +7,7 @@
 // parchment-tile.*, made from Nola Drift's own parchment image), ink-coloured type, a
 // blackletter title, ornaments from her sigils and glyphs. Styles: "The Journal" in site.css.
 // ─────────────────────────────────────────────────────────────
-import { esc, url, pic, glyph, glyphFor, glyphLine, sigil, fmtDate } from './render-core.mjs';
+import { esc, url, pic, glyph, glyphFor, glyphLine, sigil, fmtDate, film } from './render-core.mjs';
 
 // The introduction at the top of /journal/ (one place to change it).
 export const journalIntro = 'A personal collection of writings, observations, creative discoveries, reflections and records from the world of Nola Drift. Open the book anywhere: every page keeps its place.';
@@ -40,6 +40,9 @@ const tagLine = (e) => {
   return bits.length ? `<p class="j-tags mono"><span class="vh">Filed under: </span>${bits.map((t) => `<span>${esc(t)}</span>`).join('<span aria-hidden="true"> · </span>')}</p>` : '';
 };
 
+// Her writing, with each video where she placed it.
+const writing = (e) => String(e.content || '').replace(/<hr data-film="([a-z0-9-]+)">/g, (_, n) => { const v = (e.videos || []).find((x) => x.src === '/video/journal/' + n); return v ? film(v, 'j-film', `A video in “${e.title}”`) : ''; });
+
 // One entry, as its own manuscript page. `list` is every entry on the site, in book order.
 export function journalEntryBody(e, list) {
   const i = list.findIndex((x) => x.id === e.id);
@@ -56,7 +59,7 @@ export function journalEntryBody(e, list) {
   </header>
   ${featured(e, true)}
   <div class="j-text">
-${e.content}
+${writing(e)}
   </div>
   <footer class="j-end">
     ${ornament(e.id + ':end', 'j-orn-end')}

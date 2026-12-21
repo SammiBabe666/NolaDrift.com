@@ -297,6 +297,24 @@ for (const u of updates) {
   console.log(`listen-only: no page links to an MP3 (${bad.length} found)`);
 }
 
+// ── Her videos: in dispatches (up to 30 seconds) and in the Journal, each a real MP4 with its still, each placed ──
+{
+  const { dispatches } = await import('../src/data/dispatches.mjs');
+  const { journal } = await import('../src/data/journal.mjs');
+  const { filmsIn } = await import('../src/journal-html.mjs');
+  const films = [...dispatches.filter((d) => d.video).map((d) => [`dispatch ${d.id}`, d.video, 'dispatches', 'timeline/index.html']), ...journal.flatMap((e) => (e.videos || []).map((v) => [`journal ${e.id}`, v, 'journal', `journal/${e.slug}/index.html`]))];
+  for (const [where, v, dir, page] of films) {
+    if (!new RegExp(`^/video/${dir}/[a-z0-9-]+$`).test(v.src || '') || !(v.width > 0 && v.height > 0)) { problems.push(`${where}: its video has no proper address or size`); continue; }
+    const at = (x) => join(dist, v.src.slice(1) + x);
+    if (!existsSync(at('.mp4')) || readFileSync(at('.mp4')).toString('latin1', 4, 8) !== 'ftyp') problems.push(`${where}: ${v.src}.mp4 is missing or not a real MP4`);
+    if (!existsSync(at('.jpg')) || readFileSync(at('.jpg'))[0] !== 0xff) problems.push(`${where}: ${v.src}.jpg (its still picture) is missing or not a real JPG`);
+    if (dir === 'dispatches' && v.seconds > 31) problems.push(`${where}: a dispatch's video is at most 30 seconds`);
+    if (!readFileSync(join(dist, page), 'utf8').includes(`${v.src}.mp4"`)) problems.push(`${where}: its video is not on the page`);
+  }
+  for (const e of journal) for (const n of filmsIn(e.content)) if (!(e.videos || []).some((v) => v.src === '/video/journal/' + n)) problems.push(`journal ${e.id}: the writing has a place for a video (${n}) that is not there`);
+  console.log(`videos: ${films.length} in dispatches and the Journal, each a real MP4 with its still`);
+}
+
 // ── The House Builder: every published room and page built, reachable as she chose, files present ──
 problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base));
 

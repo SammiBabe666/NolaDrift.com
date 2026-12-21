@@ -222,7 +222,7 @@ try {
     const label = `dispatch ${d.id || '#' + (i + 1)}`;
     if (d.status !== 'published') problems.push(`${label}: only published dispatches belong in dispatches.json (drafts stay in the private vault)`);
     if (!Array.isArray(d.images)) problems.push(`${label}: images must be a list (empty when there are none)`);
-    if (!String(d.text || '').trim() && !(d.images || []).length) problems.push(`${label}: needs its words or at least one photograph`);
+    if (!String(d.text || '').trim() && !(d.images || []).length && !d.video) problems.push(`${label}: needs its words, a photograph or a video`);
     for (const p of d.images || []) {
       if (!p.image) problems.push(`${label}: a photograph has no image`);
       else checkImage(label, 'public', p.image, ['.jpg', '.webp', '-sm.jpg', '-sm.webp']);

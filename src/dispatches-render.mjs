@@ -7,7 +7,7 @@
 // with exactly these templates before it goes live. Keep it free of node: imports.
 //
 // A dispatch is her own words (line breaks and emojis kept exactly), with up to ten photographs,
-// each with an optional caption. Every photograph has two sizes (made by the admin, never cropped):
+// each with an optional caption, and one short video (up to 30 seconds). Every photograph has two sizes (made by the admin, never cropped):
 //   <image>-sm.jpg / -sm.webp   at most 800 px wide: what the post shows
 //   <image>.jpg / .webp         at most 2000 px on the long side: what opens when it is pressed
 // The full text is always in the page. public/js/dispatches.js folds long posts behind
@@ -15,7 +15,7 @@
 // The Timeline ten posts at a time. Without it, everything is simply shown.
 // Styles: "Dispatches from the Drift" in site.css.
 // ─────────────────────────────────────────────────────────────
-import { esc, url, abs, moth, placeholder, glyphLine } from './render-core.mjs';
+import { esc, url, abs, moth, placeholder, glyphLine, film } from './render-core.mjs';
 
 export const dispatchesIntro = {
   title: 'Dispatches from the Drift',
@@ -75,6 +75,7 @@ export function dispatchPost(d, { level = 3, fold = false } = {}) {
   </header>
   ${d.text ? `<div class="dsp-text${long ? ' dsp-long' : ''}" id="${postAnchor(d)}-x">${dispatchTextHtml(d.text)}</div>` : ''}
   ${imgs.length ? `<ul class="dsp-photos dsp-n${Math.min(imgs.length, 3)}" aria-label="${imgs.length === 1 ? 'Photograph' : `${imgs.length} photographs`}">${imgs.map((p, i) => photo(p, d, i, imgs.length)).join('')}</ul>` : ''}
+  ${d.video ? film(d.video, 'dsp-film', 'A video from a dispatch') : ''}
   <p class="dsp-sign mono"><span aria-hidden="true">✧</span> Nola Drift · the static oracle</p>
 </article>`;
 }
