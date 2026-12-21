@@ -20,6 +20,8 @@
 //                 'veiled'        almost invisible until its section is hovered or focused
 //   visibility  'live' (on its page and in the Decoder's archive) · 'page' (on its page only)
 //               · 'archive' (only in the Decoder's archive) · 'hidden' (nowhere; kept for later)
+//   script      'northern' writes it in the Northern dialect and keeps it in that decoder's archive
+//               ({start} {line} {cross} {hang} instead of the marks above); left out: the first script
 //   hint        optional: where the archive says it was found (shown in the Decoder)
 // ─────────────────────────────────────────────────────────────
 
@@ -44,4 +46,12 @@ export const inscriptions = [
   { id: 'archive-begun', message: 'If you can read this, you have already begun.', visibility: 'archive', hint: 'Kept in the archive.' },
   { id: 'archive-static', message: 'The static is listening. Say something kind.', visibility: 'archive', hint: 'Kept in the archive.' },
   { id: 'archive-oracle', message: '{open} The oracle does not predict. It reflects. {close}', visibility: 'archive', hint: 'Kept in the archive.' },
+  // In the Northern dialect: the archive of /decoder/northern/. The words are from The Low Way.
+  { id: 'northern-welcome', script: 'northern', message: 'Welcome, reader.', page: '/decoder/northern/', slot: 'hero', discovery: 'visible', visibility: 'page' },
+  { id: 'northern-flame', script: 'northern', message: 'A small flame is still a flame.', visibility: 'archive', hint: 'Kept in the north.' },
+  { id: 'northern-roots', script: 'northern', message: 'Roots do not need an audience.', visibility: 'archive', hint: 'Kept in the north.' },
+  { id: 'northern-kindness', script: 'northern', message: 'Never confuse kindness with surrender.', visibility: 'archive', hint: 'Kept in the north.' },
+  { id: 'northern-curious', script: 'northern', message: 'Remain curious.', visibility: 'archive', hint: 'Kept in the north.' },
+  { id: 'northern-patience', script: 'northern', message: 'Some things deserve patience.', visibility: 'archive', hint: 'Kept in the north.' },
+  { id: 'northern-return', script: 'northern', message: '{start} Return to yourself.', visibility: 'archive', hint: 'Kept in the north.' },
 ];

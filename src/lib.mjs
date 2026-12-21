@@ -268,14 +268,15 @@ function footer(p = {}) {
 }
 
 // The hidden inscriptions (src/data/inscriptions.mjs) go in last, wherever the registry says;
-// a page that has one also gets the Drift Glyphs font preloaded and the script that notices them.
+// a page that has one also gets its glyph font preloaded and the script that notices them.
 function finish(html, p) {
   html = placeInscriptions(html, p.path, env.base);
   // the House Builder's styles, only on pages that show something from it
   if (html.includes('class="hs') || html.includes(' hs-')) html = html.replace('</head>', `<link rel="stylesheet" href="${url('/css/house.css')}?v=${ver('/css/house.css')}">\n</head>`);
   if (!html.includes('data-inscription=')) return html;
+  const font = html.includes('dg-north insc-glyphs') ? '/fonts/northern-drift-glyphs.woff2' : '/fonts/drift-glyphs.woff2';
   return html
-    .replace('</head>', `<link rel="preload" href="${url('/fonts/drift-glyphs.woff2')}?v=${ver('/fonts/drift-glyphs.woff2')}" as="font" type="font/woff2" crossorigin>\n</head>`)
+    .replace('</head>', `<link rel="preload" href="${url(font)}?v=${ver(font)}" as="font" type="font/woff2" crossorigin>\n</head>`)
     .replace('</body>', `<script type="module" src="${url('/js/inscriptions.mjs')}?v=${ver('/js/inscriptions.mjs')}"></script>\n</body>`);
 }
 
@@ -287,6 +288,7 @@ const roomKeyFor = (path = '') => {
   if (hit) return hit[0];
   if (path.startsWith('/discography/')) return 'discography';
   if (path.startsWith('/observatory/')) return 'observatory';
+  if (path.startsWith('/decoder/')) return 'decoder';
   return '';
 };
 export const threadsFor = (path = '') =>

@@ -10,6 +10,7 @@ The installable typeface of the Drift Glyph Alphabet. One source: `alphabet/mapp
 | `exports/v1.0.0/` | The released files. Kept forever. |
 | `documentation/`, `specimens/` | Generated docs, PDFs, specimen and typing photos. |
 | `tests/` | `test_font.py` (structure, mapping, OTS validation, ZIP), `test-typing.mjs` (real typing in a browser, widths measured), `REPORT.md`. |
+| `northern/` | The Northern dialect’s own font, same layout: `npm run font:northern`, `npm run font:northern:test`. |
 
 ```
 pip install fonttools brotli opentype-sanitizer

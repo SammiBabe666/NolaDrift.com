@@ -1,0 +1,19 @@
+{
+  "familyName": "Northern Drift Glyphs",
+  "styleName": "Regular",
+  "fullName": "Northern Drift Glyphs — Nola Drift",
+  "postScriptName": "NorthernDriftGlyphs-Regular",
+  "zipBase": "Nola-Drift-Northern-Drift-Glyphs-Font",
+  "docBase": "Northern-Drift-Glyphs",
+  "version": "1.0.0",
+  "designer": "Nola Drift",
+  "designerURL": "https://noladrift.com/",
+  "vendorURL": "https://noladrift.com/decoder/northern/",
+  "copyright": "Copyright © 2026 Nola Drift",
+  "description": "The Northern dialect of the Drift: a second hand-written script by Nola Drift, tall and angular, first written in marker.",
+  "license": "Free to install and use for your own personal and creative work. Please do not sell the font itself or redistribute it as your own.",
+  "unitsPerEm": 1000,
+  "ascender": 1250,
+  "descender": -300,
+  "spaceWidth": 420
+}

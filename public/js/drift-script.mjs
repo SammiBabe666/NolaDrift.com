@@ -2,7 +2,8 @@
 // The translation engine of the Drift Glyph Alphabet.
 // One engine for the whole site: the build (Node) and the browser both import this file,
 // and both feed it the same data, made from alphabet/mapping.json (the one authoritative
-// mapping). Nothing here knows any letter by heart.
+// mapping), or from alphabet/northern/mapping.json for the Northern dialect.
+// Nothing here knows any letter by heart.
 //
 // How text becomes glyphs: every glyph has its own Private Use Area code point (U+E000…),
 // so a message in glyphs is real text: it can be selected, copied, pasted and decoded,
@@ -20,7 +21,7 @@ export function createScript(data) {
   const fromGlyph = new Map(); // PUA character -> ordinary character or {token}
   const byPua = new Map();     // PUA character -> { char, glyph, alternate }
   for (const c of chars) {
-    const key = c.latin ?? `{${c.id.replace(/^dg-/, '')}}`;
+    const key = c.latin ?? `{${c.id.replace(/^(dg|nd)-/, '')}}`;
     const main = cp(c.pua);
     toGlyph.set(key, main);
     fromGlyph.set(main, key);

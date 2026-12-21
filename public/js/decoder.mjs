@@ -1,4 +1,5 @@
-// The Drift Decoder (/decoder/): the alphabet archive, the decoder, the message laboratory,
+// The Drift Decoder (/decoder/, and /decoder/northern/ for the Northern dialect; the page says
+// which alphabet to load in data-alphabet on .decoder): the alphabet archive, the decoder, the message laboratory,
 // the hidden message archive and the font studio. The alphabet comes from
 // /data/drift-alphabet.json (made from alphabet/mapping.json at build), translating from
 // drift-script.mjs, events from drift-analytics.mjs. Nothing a visitor types is ever sent.
@@ -9,12 +10,14 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const base = document.querySelector('link[rel=stylesheet]').getAttribute('href').replace(/css\/site\.css.*$/, '');
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const room = $('.decoder').dataset; // which script this page is for
+const token = (c) => `{${c.id.slice(3)}}`;
 const cp = (u) => String.fromCodePoint(parseInt(u.slice(2), 16));
 
 trackOnce('drift_decoder_view', { entry: new URLSearchParams(location.search).get('read') ? 'inscription-link' : document.referrer.includes(location.host) ? 'site' : 'outside' });
 
 const [data, registry] = await Promise.all([
-  fetch(base + 'data/drift-alphabet.json').then((r) => r.json()),
+  fetch(base + room.alphabet).then((r) => r.json()),
   fetch(base + 'data/drift-inscriptions.json').then((r) => r.json()).catch(() => []),
 ]);
 const S = createScript(data);
@@ -27,11 +30,11 @@ once($('#font-studio'), () => trackOnce('drift_font_studio_view'));
 
 // ── i · the alphabet archive ────────────────────────────────
 const examples = ['THE DRIFT REMEMBERS', 'CARRY IT DIFFERENTLY', 'TEND THE EMBER', 'PROTECT WHAT IS BECOMING', 'MAKE YOUR OWN NOISE', 'BECOME YOURSELF', 'KEEP WALKING', 'JOY IS AN ACT OF RESISTANCE', 'A QUIET HAZE', 'EXHALE SLOWLY', 'PART 1 OF 12', '3 CARDS, 7 NIGHTS', '0 TO 9: 4 5 6 8', 'REST IS NOT SURRENDER.', 'GRIEF CAN TEACH GRACE, CAN IT NOT?', 'KEEP WALKING!', "IT'S YOURS", 'HALF-LIT', 'ONE THING: BREATHE', 'LOW; SLOW', '"BECOME"'];
-const exampleFor = (c) => c.latin ? examples.find((e) => e.includes(c.latin)) || c.latin : `{${c.id.replace('dg-', '')}} THE DRIFT {close}`;
+const exampleFor = (c) => c.latin ? examples.find((e) => e.includes(c.latin)) || c.latin : `${token(c)} THE DRIFT${S.supported.includes('{close}') ? ' {close}' : ''}`;
 const reading = (c) => c.kind === 'letter' ? `No sound of its own has been established. Read it as the letter ${c.latin}.`
   : c.kind === 'number' ? `Read it as the number ${c.latin}.`
   : c.kind === 'punctuation' ? `Used where you would write ${c.latin === '"' ? 'a quotation mark' : `“${c.latin}”`}.`
-  : `A ceremonial mark with no letter. Write {${c.id.replace('dg-', '')}} to place it. What it means is still being shaped.`;
+  : `A ${S.supported.includes('{close}') ? 'ceremonial mark' : 'mark'} with no letter. Write ${token(c)} to place it. What it means is still being shaped.`;
 function showChar(id, focus) {
   const c = byId.get(id); if (!c) return;
   const g = data.glyphs[c.glyph];
@@ -42,12 +45,12 @@ function showChar(id, focus) {
     <dt>name</dt><dd>${esc(c.name)}</dd>
     <dt>character id</dt><dd class="mono">${esc(c.id)}</dd>
     <dt>code point</dt><dd class="mono">${esc(c.pua)}</dd>
-    <dt>from the page</dt><dd><span class="mono">${esc(c.glyph)}</span> · row ${g.row}, glyph ${g.col}${g.pinkMarked ? ' · one she marked in pink' : ''}</dd>
+    ${g.row ? `<dt>from the page</dt><dd><span class="mono">${esc(c.glyph)}</span> · row ${g.row}, glyph ${g.col}${g.pinkMarked ? ' · one she marked in pink' : ''}</dd>` : `<dt>drawn from</dt><dd>${g.line ? `line ${g.line} of her writing` : 'the dots and ticks of her writing'}</dd>`}
     <dt>reading</dt><dd>${esc(reading(c))}</dd>
     ${c.alternates.length ? `<dt>second hand</dt><dd><span class="dg abc-alt" aria-hidden="true">${c.alternates.map((a) => cp(a.pua)).join(' ')}</span> <span class="mono">${c.alternates.map((a) => esc(a.glyph)).join(', ')}</span></dd>` : ''}
     <dt>in use</dt><dd><span class="dg abc-ex" aria-hidden="true">${esc(S.encode(ex).glyphText)}</span><span class="abc-ex-t">${esc(ex)}</span></dd>
   </dl>
-  <button type="button" class="abc-write" data-write="${esc(c.latin ?? `{${c.id.replace('dg-', '')}}`)}">Write with it in the decoder ↓</button>`;
+  <button type="button" class="abc-write" data-write="${esc(c.latin ?? token(c))}">Write with it in the decoder ↓</button>`;
   $$('.abc-key').forEach((b) => b.setAttribute('aria-pressed', b.dataset.char === id));
   if (focus && matchMedia('(max-width: 52rem)').matches) $('#abc-card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   track('drift_glyph_select', { character_id: c.id, glyph_id: c.glyph, character_kind: c.kind });
@@ -64,7 +67,7 @@ function setMode(m) {
   $('#dc-pad').hidden = m !== 'decode';
   input.classList.toggle('dg', m === 'decode');
   $('#dc-in-label').textContent = m === 'encode' ? 'your words' : 'glyphs (paste them, or tap below)';
-  $('#dc-out-label').textContent = m === 'encode' ? 'in the Drift script' : 'in English';
+  $('#dc-out-label').textContent = m === 'encode' ? room.inScript : 'in English';
   out.classList.toggle('dg', m === 'encode');
   input.setAttribute('autocapitalize', m === 'encode' ? 'characters' : 'off');
 }
@@ -122,7 +125,7 @@ else { setMode('encode'); run('typed'); lastTracked = 'encode|' + input.value; }
 const lab = { in: $('#lab-in'), size: $('#lab-size'), gap: $('#lab-gap'), lead: $('#lab-lead'), parch: $('#lab-parch'), ms: $('#lab-ms'), alt: $('#lab-alt'), sig: $('#lab-sig') };
 const glyphOf = new Map(data.characters.flatMap((c) => [[cp(c.pua), c.glyph], ...c.alternates.map((a) => [cp(a.pua), a.glyph])]));
 function composeSvg() {
-  const { glyphText, unsupported } = S.encode(lab.in.value, { alternates: lab.alt.checked });
+  const { glyphText, unsupported } = S.encode(lab.in.value, { alternates: !!lab.alt?.checked });
   const gap = +lab.gap.value, space = data.units.space + gap, maxW = 9000;
   // lay out words into lines (units), wrapping long lines
   const lines = [];
@@ -152,7 +155,7 @@ function composeSvg() {
   const W = Math.round(maxX + pad * 2), H = Math.round(contentH + pad * 2 + sigH);
   const scale = (+lab.size.value) / 1000;
   const border = lab.ms.checked ? `<rect x="180" y="180" width="${W - 360}" height="${H - 360}" fill="none" stroke="${lab.parch.checked ? '#7a2a5a' : '#c8589a'}" stroke-width="16" opacity=".55"/><rect x="260" y="260" width="${W - 520}" height="${H - 520}" fill="none" stroke="${ink}" stroke-width="6" opacity=".35"/>` : '';
-  const sig = lab.sig.checked ? `<text x="${W / 2}" y="${H - pad + 140}" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="190" fill="${ink}" opacity=".55">written in the Drift script · noladrift.com/decoder</text>` : '';
+  const sig = lab.sig.checked ? `<text x="${W / 2}" y="${H - pad + 140}" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="190" fill="${ink}" opacity=".55">${esc(room.signature)}</text>` : '';
   const texture = lab.parch.checked ? `<filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".0035" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><rect width="${W}" height="${H}" filter="url(#p)" fill="#fff"/>` : '';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${Math.round(W * scale)}" height="${Math.round(H * scale)}"><rect width="${W}" height="${H}" fill="${ground}"/>${texture}${border}<g fill="${ink}" transform="translate(${pad} ${pad})">${paths.join('')}</g>${sig}</svg>`;
   return { svg, W, H, scale, unsupported, count: paths.length };
@@ -163,10 +166,10 @@ function drawLab() {
   $('#lab-view').innerHTML = current.svg;
   $('#lab-note').textContent = current.unsupported.length ? `No glyph for ${current.unsupported.map((c) => `“${c}”`).join(' ')}: left out of the image.` : '';
 }
-Object.values(lab).forEach((el) => el.addEventListener('input', drawLab));
+Object.values(lab).filter(Boolean).forEach((el) => el.addEventListener('input', drawLab));
 const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); };
-const labParams = () => ({ glyph_count_band: lengthBand(current.count), parchment: lab.parch.checked, manuscript: lab.ms.checked, alternates: lab.alt.checked });
-$('#lab-svg').addEventListener('click', () => { drawLab(); save(new Blob([current.svg], { type: 'image/svg+xml' }), 'drift-message.svg'); track('drift_svg_download', labParams()); });
+const labParams = () => ({ glyph_count_band: lengthBand(current.count), parchment: lab.parch.checked, manuscript: lab.ms.checked, alternates: !!lab.alt?.checked });
+$('#lab-svg').addEventListener('click', () => { drawLab(); save(new Blob([current.svg], { type: 'image/svg+xml' }), room.slug + '-message.svg'); track('drift_svg_download', labParams()); });
 // Saving the image where each device keeps pictures:
 //   iPhone / iPad — the share sheet with the image only, so it offers "Save Image" (to Photos);
 //                   without file sharing, the image is shown to press and hold ("Save to Photos").
@@ -188,19 +191,19 @@ function makePng() {
     img.onload = () => {
       const c = document.createElement('canvas'); c.width = px; c.height = Math.round(px * current.H / current.W);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob((bl) => { if (!bl) return reject(new Error('no image')); png = new File([bl], 'drift-message.png', { type: 'image/png' }); pngFor = key; resolve(png); }, 'image/png');
+      c.toBlob((bl) => { if (!bl) return reject(new Error('no image')); png = new File([bl], room.slug + '-message.png', { type: 'image/png' }); pngFor = key; resolve(png); }, 'image/png');
     };
     img.onerror = () => reject(new Error('no image'));
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   });
 }
 const prepare = () => { clearTimeout(pngTimer); png = null; pngTimer = setTimeout(() => makePng().catch(() => {}), 350); };
-Object.values(lab).forEach((el) => el.addEventListener('input', prepare));
+Object.values(lab).filter(Boolean).forEach((el) => el.addEventListener('input', prepare));
 const canShareFile = (f) => { try { return !!(f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })); } catch { return false; } };
 function holdToSave(f) {
   if (holdUrl) URL.revokeObjectURL(holdUrl);
   holdUrl = URL.createObjectURL(f);
-  hold.innerHTML = `<p>Press and hold the picture, then tap <b>${device === 'ios' ? '“Save to Photos”' : '“Download image”'}</b>.</p><img src="${holdUrl}" alt="Your message in the Drift script, ready to save"><p><a href="${holdUrl}" target="_blank" rel="noopener">Open the picture on its own</a></p>`;
+  hold.innerHTML = `<p>Press and hold the picture, then tap <b>${device === 'ios' ? '“Save to Photos”' : '“Download image”'}</b>.</p><img src="${holdUrl}" alt="Your message ${esc(room.inScript)}, ready to save"><p><a href="${holdUrl}" target="_blank" rel="noopener">Open the picture on its own</a></p>`;
   hold.hidden = false;
   hold.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   track('drift_image_download', { ...labParams(), save_method: 'hold-to-save', device });
@@ -213,7 +216,7 @@ pngBtn.addEventListener('click', () => {
       if (canShareFile(f)) return navigator.share({ files: [f] }).then(() => { $('#lab-note').textContent = 'Saved or shared. In the sheet, “Save Image” puts it in Photos.'; track('drift_image_download', { ...labParams(), save_method: 'share-sheet', device }); }, (e) => { if (e && e.name !== 'AbortError') holdToSave(f); });
       return holdToSave(f);
     }
-    save(f, 'drift-message.png');
+    save(f, room.slug + '-message.png');
     if (device === 'android') $('#lab-note').textContent = 'Saved to your Downloads; it shows in your Photos or Gallery app. Or use Share to send it somewhere.';
     track('drift_image_download', { ...labParams(), save_method: 'download', device });
   };
@@ -224,7 +227,7 @@ pngBtn.addEventListener('click', () => {
 if (navigator.share && device !== 'desktop') {
   shareBtn.hidden = false;
   shareBtn.addEventListener('click', () => {
-    const go = (f) => (canShareFile(f) ? navigator.share({ files: [f], title: 'A message in the Drift script' }) : navigator.share({ title: 'The Drift Decoder', url: location.origin + location.pathname + '#laboratory' }))
+    const go = (f) => (canShareFile(f) ? navigator.share({ files: [f], title: `A message ${room.inScript}` }) : navigator.share({ title: 'The Drift Decoder', url: location.origin + location.pathname + '#laboratory' }))
       .then(() => track('drift_image_download', { ...labParams(), save_method: 'share', device }), () => {});
     if (png && pngFor === current.svg + current.scale) go(png); else makePng().then(go, fail);
   });

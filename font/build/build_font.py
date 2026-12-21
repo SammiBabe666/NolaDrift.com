@@ -6,6 +6,7 @@ and alphabet/glyphs/*.svg (the traced glyphs). Font details: font/source/fontinf
     pip install fonttools brotli
     python3 font/build/build_font.py            # builds font/exports/v<version>/
     python3 font/build/build_font.py --force    # rebuild a version that already exists
+    python3 font/build/build_font.py --northern # the Northern dialect: alphabet/northern/, font/northern/
 
 A released version is never overwritten without --force: raise "version" in fontinfo.json
 for a new release. The site copies of the WOFF2 (public/fonts/) and the downloads
@@ -26,12 +27,15 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-info = json.load(open(os.path.join(ROOT, 'font/source/fontinfo.json')))
-mapping = json.load(open(os.path.join(ROOT, 'alphabet/mapping.json')))
+NORTH = '--northern' in sys.argv
+ABC = os.path.join(ROOT, 'alphabet/northern' if NORTH else 'alphabet')
+FONT = os.path.join(ROOT, 'font/northern' if NORTH else 'font')
+info = json.load(open(os.path.join(FONT, 'source/fontinfo.json')))
+mapping = json.load(open(os.path.join(ABC, 'mapping.json')))
 VERSION = info['version']
-OUT = os.path.join(ROOT, 'font/exports', f'v{VERSION}')
+OUT = os.path.join(FONT, 'exports', f'v{VERSION}')
 if os.path.exists(OUT) and '--force' not in sys.argv:
-    sys.exit(f'font/exports/v{VERSION} already exists. Raise "version" in font/source/fontinfo.json for a new release, or pass --force.')
+    sys.exit(f'{os.path.relpath(OUT, ROOT)} already exists. Raise "version" in {os.path.relpath(FONT, ROOT)}/source/fontinfo.json for a new release, or pass --force.')
 os.makedirs(OUT, exist_ok=True)
 
 confirmed = [c for c in mapping['characters'] if c['status'] == 'confirmed']
@@ -44,7 +48,7 @@ def gname(cid):
 
 def outline(gid):
     """The glyph's outline as recorded pen commands, y flipped to font space, and its advance."""
-    svg = open(os.path.join(ROOT, 'alphabet/glyphs', f'{gid}.svg')).read()
+    svg = open(os.path.join(ABC, 'glyphs', f'{gid}.svg')).read()
     d = re.search(r' d="([^"]+)"', svg).group(1)
     adv = int(re.search(r'data-advance="(\d+)"', svg).group(1))
     rec = RecordingPen()
@@ -144,4 +148,4 @@ for flavor in ('woff2', 'woff'):
     f = TTFont(base + '.ttf'); f.flavor = flavor; f.save(f'{base}.{flavor}')
 json.dump({'version': VERSION, 'glyphs': len(order), 'codepoints': len(cmap), 'alternates': len(alternates), 'leftOut': skipped},
           open(os.path.join(OUT, 'build.json'), 'w'), indent=1)
-print(f'built Drift Glyphs v{VERSION}: {len(order)} glyphs, {len(cmap)} code points, {len(alternates)} alternates → font/exports/v{VERSION}/')
+print(f'built {info["familyName"]} v{VERSION}: {len(order)} glyphs, {len(cmap)} code points, {len(alternates)} alternates → {os.path.relpath(OUT, ROOT)}/')

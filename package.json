@@ -21,6 +21,8 @@
     "sync-observatory": "node scripts/sync-observatory.mjs",
     "font": "python3 font/build/build_font.py && node font/build/package.mjs",
     "font:test": "python3 font/tests/test_font.py && node font/tests/test-typing.mjs",
+    "font:northern": "python3 alphabet/northern/tools/draw_northern.py && python3 font/build/build_font.py --northern && node font/northern/package.mjs",
+    "font:northern:test": "python3 font/tests/test_font.py --northern && node font/tests/test-typing.mjs --northern",
     "check:drift": "node scripts/drift-check.mjs",
     "check:music": "node scripts/music-check.mjs",
     "check:admin-preview": "node scripts/admin-preview-check.mjs"

@@ -52,6 +52,7 @@ export const threads = {
   '/tarot/': [t('daily', 'a daily tarot beside the omen'), t('lowWay', 'a way of moving through the world'), t('fieldGuide', 'the Tarot Room chapter'), t('observatory', 'the Tarot Oracle on the map')],
   '/archive/': [t('demos', 'unpolished, unmastered'), t('discography', 'the releases'), t('observatory', 'where everything connects')],
   '/decoder/': [t('lowWay', 'Part XVI: the written language'), t('fieldGuide', 'the Language chapter'), t('observatory', 'the living map')],
+  '/decoder/northern/': [t('decoder', 'the first script of the Drift'), t('lowWay', 'Part XVI: the written language'), t('observatory', 'the living map')],
   '/contact/': [t('artist', 'who you are writing to'), t('workshop', 'projects open to collaboration'), t('discography', 'the music')],
   '/journal/': [t('lowWay', 'the philosophy underneath the writing'), t('artist', 'who is writing'), t('demos', 'what the desk sounds like'), t('daily', 'one omen and one experiment, every day')],
   '/updates/': [t('observatory', 'the living map'), t('daily', 'today’s omen and experiment'), t('discography', 'the music')],

@@ -1,0 +1,21 @@
+{
+ "version": "1.0.0",
+ "formats": {
+  "otf": {
+   "typedCharacters": 71,
+   "widthsChecked": 120,
+   "widthMismatches": 0
+  },
+  "ttf": {
+   "typedCharacters": 71,
+   "widthsChecked": 120,
+   "widthMismatches": 0
+  },
+  "woff2": {
+   "typedCharacters": 71,
+   "widthsChecked": 120,
+   "widthMismatches": 0
+  }
+ },
+ "failures": []
+}

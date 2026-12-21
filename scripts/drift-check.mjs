@@ -1,7 +1,8 @@
 // Checks the Drift Glyph Alphabet end to end:   npm run check:drift   (after npm run build)
 // mapping → engine round trips, every inscription, the built pages and the Decoder's data.
 import { readFileSync, existsSync } from 'node:fs';
-import { ALPHABET, CONFIRMED, PROVISIONAL, script, puaChar, GLYPHS } from '../src/drift.mjs';
+import { ALPHABET, CONFIRMED, PROVISIONAL, script, puaChar, GLYPHS, NORTHERN } from '../src/drift.mjs';
+import { scriptOf } from '../src/inscriptions.mjs';
 import { inscriptions } from '../src/data/inscriptions.mjs';
 
 const fails = []; let n = 0;
@@ -45,23 +46,24 @@ ok(script.decode('').unknown.length === 1, 'an unknown private-use glyph is n
 const live = inscriptions.filter((m) => ['live', 'page'].includes(m.visibility));
 const pageFile = (p) => dist + (p.endsWith('/') ? p + 'index.html' : p.replace(/^\//, ''));
 for (const m of inscriptions) {
-  ok(rt(m.message) === script.normalize(m.message), `inscription ${m.id} does not decode to its message`);
-  ok(!/\{(?!open|close|seal|pause)/.test(m.message), `inscription ${m.id} has an unknown {mark}`);
+  const s = scriptOf(m);
+  ok(s.decode(s.encode(m.message).glyphText).text === s.normalize(m.message), `inscription ${m.id} does not decode to its message`);
+  ok(!(m.script === 'northern' ? /\{(?!start|line|cross|hang)/ : /\{(?!open|close|seal|pause)/).test(m.message), `inscription ${m.id} has an unknown {mark}`);
 }
-const msgs = inscriptions.map((m) => script.normalize(m.message));
+const msgs = inscriptions.map((m) => (m.script || '') + scriptOf(m).normalize(m.message));
 ok(new Set(msgs).size === msgs.length, 'the same message is used twice');
 if (existsSync(dist)) {
   for (const m of live) {
     const f = pageFile(m.page);
     const html = existsSync(f) ? readFileSync(f, 'utf8') : '';
     ok(html.includes(`data-inscription="${m.id}"`), `inscription ${m.id} is missing from ${m.page}`);
-    ok(html.includes(`decoder/?read=${m.id}#decoder`), `inscription ${m.id} has no link to the decoder`);
+    ok(html.includes(`decoder/${m.script === 'northern' ? 'northern/' : ''}?read=${m.id}#decoder`), `inscription ${m.id} has no link to the decoder`);
     ok(!html.includes(m.message), `the English of ${m.id} appears on ${m.page}`);
     ok(html.includes('drift-glyphs.woff2') && html.includes('/js/inscriptions.mjs'), `${m.page} lacks the font preload or the inscription script`);
   }
   const reg = JSON.parse(readFileSync(dist + 'data/drift-inscriptions.json', 'utf8'));
   ok(reg.every((r) => !('message' in r)), 'the public registry contains English');
-  ok(live.every((m) => reg.some((r) => r.id === m.id && script.decode(r.glyphs).text === script.normalize(m.message))), 'the public registry does not match the inscriptions');
+  ok(live.every((m) => reg.some((r) => r.id === m.id && scriptOf(m).decode(r.glyphs).text === scriptOf(m).normalize(m.message))), 'the public registry does not match the inscriptions');
   const data = JSON.parse(readFileSync(dist + 'data/drift-alphabet.json', 'utf8'));
   ok(data.characters.length === CONFIRMED.length && data.characters.every((c) => c.status === 'confirmed'), 'the Decoder data holds unconfirmed characters');
   const dec = readFileSync(dist + 'decoder/index.html', 'utf8');
@@ -71,6 +73,24 @@ if (existsSync(dist)) {
   const lw = readFileSync(dist + 'the-low-way/index.html', 'utf8');
   ok(lw.includes('id="written-language"') && lw.includes('href="#written-language"'), 'The Low Way lacks Part XVI or its contents entry');
   ok((lw.match(/class="wl-cell"/g) || []).length === ALPHABET.characters.length, 'The Low Way chart does not show every character');
+}
+// The Northern dialect: whole, apart from the first script, and built with everything it links to
+{
+  const N = NORTHERN, s = N.script, there = (t) => s.decode(s.encode(t).glyphText).text;
+  const first = new Set(ALPHABET.characters.flatMap((c) => [c.pua, ...c.alternates.map((a) => a.pua)]));
+  ok(new Set(N.alphabet.characters.map((c) => c.pua)).size === N.alphabet.characters.length, 'Northern: a code point is used twice');
+  ok(N.confirmed.every((c) => !first.has(c.pua)), 'Northern: shares a code point with the first script');
+  for (const ch of letters + `0123456789.,?!'-:;"`) ok(there(ch) === ch && there(ch.toLowerCase()) === ch, `Northern: ${ch} does not survive a round trip`);
+  for (const c of N.confirmed) ok(N.glyphs[c.glyph]?.d.length > 20, `Northern: ${c.id} has no outline`);
+  ok(new Set(N.confirmed.map((c) => N.glyphs[c.glyph].d)).size === N.confirmed.length, 'Northern: two characters share one shape');
+  ok(script.decode(s.encode('A').glyphText).unknown.length === 1, 'the first decoder reads a Northern glyph as its own');
+  if (existsSync(dist)) {
+    const html = readFileSync(dist + 'decoder/northern/index.html', 'utf8');
+    for (const m of html.matchAll(/href="(\/downloads\/northern-drift-glyphs\/[^"]+)"/g)) ok(existsSync(dist + m[1].slice(1)), `Northern: ${m[1]} not built`);
+    ok((html.match(/\/downloads\/northern-drift-glyphs\//g) || []).length === 7, 'Northern: the seven downloads are not all linked');
+    ok(html.includes('GTM-NVW5WT8J') && existsSync(dist + 'data/northern-alphabet.json') && existsSync(dist + 'fonts/northern-drift-glyphs.woff2'), 'Northern: tag manager, data or web font missing');
+    ok(readFileSync(dist + 'decoder/index.html', 'utf8').includes('href="/decoder/northern/"'), 'the Decoder does not link to the Northern dialect');
+  }
 }
 // The Parallel Manuscript: every passage paired with an identical glyph twin; every part present; every edition built
 if (existsSync(dist)) {

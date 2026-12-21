@@ -196,6 +196,18 @@ Nola Drift's alphabet, chosen and approved by her from her hand-drawn page of gl
 | Analytics | `public/js/drift-analytics.mjs` (+ `inscriptions.mjs`, `low-way-alphabet.mjs`) | dataLayer events through GTM-NVW5WT8J. |
 | Low Way integration | `src/content/the-low-way-written-language.html`, `src/low-way-language.mjs` | Part XVI; chart and examples generated from the mapping. Also in the PDF/EPUB (`npm run book`). |
 
+**The Northern dialect** is her second script, written in marker, with its own decoder at `/decoder/northern/`. It uses the same engine, page code and behaviour as the first; each script is described once in `SCRIPTS` in `src/decoder.mjs`.
+
+| Part | Where |
+|---|---|
+| Strokes and mapping | `alphabet/northern/strokes.json`, `alphabet/northern/mapping.json` (code points U+E200 to U+E230, apart from the first script) |
+| Outlines | `alphabet/northern/glyphs/`, drawn by `alphabet/northern/tools/draw_northern.py` |
+| Font | `font/northern/` (`npm run font:northern`, then `npm run font:northern:test`); raise `version` in its `source/fontinfo.json` for a new release |
+| Messages | `src/data/inscriptions.mjs`, entries with `script: 'northern'` |
+| Downloads | `public/downloads/northern-drift-glyphs/`, web font `public/fonts/northern-drift-glyphs.woff2` |
+
+To swap two letters, swap their `glyph` values in `alphabet/northern/mapping.json`. To redraw one, change its strokes. Then rebuild the font.
+
 The font project is in `font/` (see `font/README.md`). The site's own copy of the web font is `public/fonts/drift-glyphs.woff2`; downloads are in `public/downloads/drift-glyphs/`.
 
 **Hidden inscriptions.** Add, move, edit or hide one in `src/data/inscriptions.mjs` only; pages are never edited by hand. `slot` says where: `hero` (replaces the glyph line under the title), `end`, `footer`, `after:ID` / `before:ID` (any element with that id, e.g. a heading). `discovery`: `visible`, `hover` (faint until pointed at), `veiled` (nearly invisible until its section is hovered). `visibility`: `live` (page + Decoder archive), `page`, `archive` (Decoder only), `hidden`. The build fails if an inscription has a character with no glyph, a duplicate id, or can't be placed. The English never reaches the browser: pages and `/data/drift-inscriptions.json` carry glyphs only. Keep them off navigation and away from anything a visitor needs.
@@ -206,7 +218,7 @@ Pages with inscriptions now: the threshold (foot), /the-low-way/ (beside the Cov
 
 | Event | When | Parameters |
 |---|---|---|
-| `drift_decoder_view` | /decoder/ opens | `entry` (site, outside, inscription-link) |
+| `drift_decoder_view` | /decoder/ or /decoder/northern/ opens (`drift_page` says which) | `entry` (site, outside, inscription-link) |
 | `drift_alphabet_view` | the alphabet archive is first seen | — |
 | `drift_glyph_select` | a glyph is chosen in the archive | `character_id`, `glyph_id`, `character_kind` |
 | `drift_encode` / `drift_decode` | after 1.5 s without typing, once per distinct input | `input_method`, `length_band`, `unsupported_count` / `unknown_count` |

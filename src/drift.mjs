@@ -9,26 +9,36 @@ import { readFileSync } from 'node:fs';
 import { createScript } from '../public/js/drift-script.mjs';
 
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-export const ALPHABET = JSON.parse(read('alphabet/mapping.json'));
 
-// Glyph outlines in font units: { advance, top, bottom, d } (y is stored as -height).
-export const GLYPHS = Object.fromEntries(Object.keys(ALPHABET.glyphs).map((id) => {
-  const s = read(`alphabet/glyphs/${id}.svg`);
-  const n = (a) => Number(s.match(new RegExp(`data-${a}="(-?\\d+)"`))[1]);
-  return [id, { advance: n('advance'), top: n('top'), bottom: n('bottom'), d: s.match(/ d="([^"]+)"/)[1] }];
-}));
-
-export const script = createScript(ALPHABET);
-export const CONFIRMED = ALPHABET.characters.filter((c) => c.status === 'confirmed');
-export const PROVISIONAL = ALPHABET.characters.filter((c) => c.status !== 'confirmed');
 export const puaChar = (u) => String.fromCodePoint(parseInt(u.slice(2), 16));
 
-// The data the browser needs (characters, aliases, outlines), written to /data/drift-alphabet.json.
-export const browserData = () => ({
-  name: ALPHABET.name, version: ALPHABET.version, aliases: ALPHABET.aliases,
-  characters: CONFIRMED.map(({ id, latin, name, kind, glyph, pua, alternates, status }) => ({ id, latin, name, kind, glyph, pua, alternates, status })),
-  glyphs: Object.fromEntries(Object.entries(GLYPHS).map(([id, g]) => [id, { ...g, row: ALPHABET.glyphs[id].row, col: ALPHABET.glyphs[id].col, pinkMarked: ALPHABET.glyphs[id].pinkMarked }])), units: { em: 1000, ascender: 1250, descender: -300, space: 420 },
-});
+// One script from its folder: the mapping, the outlines, the engine and the browser's data.
+function loadScript(dir) {
+  const alphabet = JSON.parse(read(`${dir}/mapping.json`));
+  // Glyph outlines in font units: { advance, top, bottom, d } (y is stored as -height).
+  const glyphs = Object.fromEntries(Object.keys(alphabet.glyphs).map((id) => {
+    const s = read(`${dir}/glyphs/${id}.svg`);
+    const n = (a) => Number(s.match(new RegExp(`data-${a}="(-?\\d+)"`))[1]);
+    return [id, { advance: n('advance'), top: n('top'), bottom: n('bottom'), d: s.match(/ d="([^"]+)"/)[1] }];
+  }));
+  const confirmed = alphabet.characters.filter((c) => c.status === 'confirmed');
+  return {
+    alphabet, glyphs, confirmed,
+    provisional: alphabet.characters.filter((c) => c.status !== 'confirmed'),
+    script: createScript(alphabet),
+    // The data the browser needs (characters, aliases, outlines, where each glyph comes from).
+    browserData: () => ({
+      name: alphabet.name, version: alphabet.version, aliases: alphabet.aliases,
+      characters: confirmed.map(({ id, latin, name, kind, glyph, pua, alternates, status }) => ({ id, latin, name, kind, glyph, pua, alternates, status })),
+      glyphs: Object.fromEntries(Object.entries(glyphs).map(([id, g]) => { const { row, col, pinkMarked, line } = alphabet.glyphs[id]; return [id, { ...g, row, col, pinkMarked, line }]; })), units: { em: 1000, ascender: 1250, descender: -300, space: 420 },
+    }),
+  };
+}
+
+// The first script (alphabet/) and the Northern dialect (alphabet/northern/).
+export const DRIFT = loadScript('alphabet');
+export const NORTHERN = loadScript('alphabet/northern');
+export const { alphabet: ALPHABET, glyphs: GLYPHS, confirmed: CONFIRMED, provisional: PROVISIONAL, script, browserData } = DRIFT;
 
 const glyphOfPua = new Map(CONFIRMED.flatMap((c) => [[puaChar(c.pua), c.glyph], ...c.alternates.map((a) => [puaChar(a.pua), a.glyph])]));
 
