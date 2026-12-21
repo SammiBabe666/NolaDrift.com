@@ -315,6 +315,13 @@ for (const u of updates) {
   console.log(`videos: ${films.length} in dispatches and the Journal, each a real MP4 with its still`);
 }
 
+// ── The support button: once on every page a visitor can stay on ──
+{
+  let n = 0;
+  for (const f of files) { const h = readFileSync(f, 'utf8'); if (/http-equiv="refresh"/.test(h)) continue; const k = (h.match(/class="support-btn"/g) || []).length; if (k !== 1) problems.push(`${relative(dist, f)}: the support button appears ${k} times (needs exactly 1)`); n++; }
+  console.log(`support: the Buy Me a Coffee button once on each of ${n} pages`);
+}
+
 // ── The House Builder: every published room and page built, reachable as she chose, files present ──
 problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base));
 

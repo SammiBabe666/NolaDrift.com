@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 // Short content hash so browsers fetch a fresh copy whenever a file changes.
 import { rooms, threads, releaseThreads } from './data/rooms.mjs';
 export const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
-import { site, nav, navLinks, links, hub } from './data/site.mjs';
+import { site, nav, navLinks, links, link, hub } from './data/site.mjs';
 import { GLYPH_COUNT } from './glyphs.mjs';
 import * as house from './data/house.mjs';
 import { houseDoors, symbolSvg } from './house-render.mjs';
@@ -242,9 +242,17 @@ function header(p) {
 </header>`;
 }
 
+// The way to support her, at the foot of every page (the threshold, every room, the Observatory
+// and everything made in the House Builder). Its address is the "coffee" link in data/site.mjs.
+export const support = () => `<aside class="support" aria-label="Support Nola Drift">
+  <p class="support-t">Support Nola Drift</p>
+  <a class="support-btn" href="${esc(link('coffee').url)}" rel="noopener" target="_blank"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM23 15h2a3.5 3.5 0 0 1 0 7h-2.4M11 9c-2-2 2-3 0-5M17.5 9c-2-2 2-3 0-5"/></g></svg>Buy me a coffee<span class="vh"> (opens in a new tab)</span></a>
+</aside>`;
+
 function footer(p = {}) {
   const soc = links.map((l) => `<li>${ext(l.url, esc(l.label))}</li>`).join('');
-  return `<footer class="footer">
+  return `${support()}
+<footer class="footer">
   ${glyphLine('footer' + (p.path || ''), 11, 'glyph-line footer-glyphs')}
   <div class="footer-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}<span class="footer-moth">${moth()}</span>${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</div>
   <p class="footer-motto">Darkness does not have to make you cruel.</p>
@@ -336,6 +344,7 @@ export function bare(p) {
 ${gtmBody()}
 ${sprite}
 ${p.body}
+${support()}
 ${env.gtm ? `<script src="${url('/js/consent.js')}?v=${ver('/js/consent.js')}" data-theme="dark" defer></script>
 <script src="${url('/js/downloads.js')}?v=${ver('/js/downloads.js')}" defer></script>` : ''}
 ${p.scripts || ''}

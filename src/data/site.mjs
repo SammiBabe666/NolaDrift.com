@@ -34,7 +34,7 @@ export const links = [
   { id: 'apple', label: 'Apple Music', url: 'https://music.apple.com/us/artist/nola-drift/6781670661', listen: true },
   { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@noladrift666', listen: true },
   { id: 'github', label: 'GitHub', url: 'https://github.com/SammiBabe666' },
-  { id: 'coffee', label: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/sammibabe666' },
+  { id: 'coffee', label: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/SammiBabe666' },
 ];
 export const link = (id) => links.find((l) => l.id === id);
 

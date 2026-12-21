@@ -4,7 +4,7 @@
 // ─────────────────────────────────────────────────────────────
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { abs, esc, url, env, pageHero } from './lib.mjs';
+import { abs, esc, url, env, pageHero, support, ver } from './lib.mjs';
 import { describe } from './journal.mjs';
 import { houseBody, describeDoc } from './house-render.mjs';
 import * as house from './data/house.mjs';
@@ -158,5 +158,19 @@ export function dressObservatory(dist) {
   if (!h.includes(`id="ix-${cat}"`) || !h.includes(`data-filter="${cat}"`)) throw new Error('house: the Observatory page has changed shape, so rooms could not be added to its map (src/house.mjs, dressObservatory).');
   writeFileSync(page, h);
   return stars.length;
+}
+// The support button on the Observatory's ready-made pages, with the current stylesheet.
+export function supportObservatory(dist) {
+  const root = join(dist, 'observatory');
+  if (!existsSync(root)) return;
+  (function walk(dir) {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!p.endsWith('.html')) continue;
+      const h = readFileSync(p, 'utf8');
+      if (!h.includes('class="support"') && h.includes('<footer class="footer">')) writeFileSync(p, h.replace('<footer class="footer">', () => `${support()}\n<footer class="footer">`).replace(/(\/css\/site\.css)\?v=[0-9a-f]+/, `$1?v=${ver('/css/site.css')}`));
+    }
+  })(root);
 }
 export const navNote = (n) => { const s = n.subtitle || ''; return s.length <= 34 ? s : ''; };
