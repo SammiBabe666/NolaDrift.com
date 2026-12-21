@@ -94,6 +94,9 @@ export const voice = (paras, cls = '') =>
     .map((p) => (p.startsWith('> ') ? `<p class="beat">${esc(p.slice(2))}</p>` : `<p>${esc(p)}</p>`))
     .join('')}</div>`;
 
+// One of her own videos (made ready by the admin: MP4 and a still). Nothing loads until play.
+export const film = (v, cls, label) => `<figure class="${cls}"><video controls playsinline preload="none" poster="${url(v.src + '.jpg')}" width="${v.width}" height="${v.height}" style="--r:${(v.width / v.height).toFixed(4)}" aria-label="${esc(v.caption || label)}"><source src="${url(v.src + '.mp4')}" type="video/mp4"></video>${v.caption ? `<figcaption>${esc(v.caption)}</figcaption>` : ''}</figure>`;
+
 export const placeholder = (text) => `<p class="placeholder mono" role="note"><span aria-hidden="true">✧</span> ${text}</p>`;
 
 export const listenRow = (l, cls = '') =>

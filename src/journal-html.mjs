@@ -5,7 +5,7 @@
 // stored as HTML in src/data/journal.json. Only these elements survive, everything else is
 // reduced to its text:
 //   paragraphs, headings (h2–h4), bold, italic, block quotes, links, bulleted and numbered
-//   lists, line breaks, and a plain section break (hr).
+//   lists, line breaks, a plain section break (hr), and the place of a video (hr data-film).
 // Links keep only their address (https://, http://, mailto:, a path on the site, or #anchor).
 //
 // The SAME file is used by the admin (public/js/journal-html.js there: it cleans writing
@@ -18,6 +18,9 @@ const BLOCK = new Set(['p', 'h2', 'h3', 'h4', 'blockquote', 'ul', 'ol', 'li', 'h
 const INLINE = new Set(['strong', 'em', 'a', 'br']);
 const RENAME = { b: 'strong', i: 'em', h1: 'h2', h5: 'h4', h6: 'h4', div: 'p', section: 'p', article: 'p', header: 'p', footer: 'p', pre: 'p', address: 'p', figure: 'p', figcaption: 'p', dt: 'p', dd: 'p' };
 const VOID = new Set(['br', 'hr']);
+export const FILM = /^[a-z0-9]+(?:-[a-z0-9]+){0,30}$/;
+// The videos placed in an entry's writing, by name, in order.
+export const filmsIn = (html) => [...new Set([...String(html || '').matchAll(/<hr data-film="([a-z0-9-]+)">/g)].map((m) => m[1]))];
 // dropped together with everything inside them
 const DROP = /<(script|style|iframe|object|embed|template|svg|math|noscript|textarea|select|button|title|head|video|audio|canvas|form)\b[\s\S]*?<\/\1\s*>/gi;
 const ENTITY = /&(?:#\d{1,7}|#x[0-9a-f]{1,6}|[a-z][a-z0-9]{1,31});/gi;
@@ -111,7 +114,10 @@ export function cleanJournalHtml(input) {
       continue;
     }
     if (tag === 'br') { if (stack.length && (top() === 'p' || top() === 'li' || /^h[2-4]$/.test(top()) || INLINE.has(top()))) out.push('<br>'); else { ensureFlow(); out.push('<br>'); } continue; }
-    if (tag === 'hr') { startBlock('hr'); out.push('<hr>'); continue; }
+    if (tag === 'hr') { // a section break, or (with data-film) the place of one of the entry's videos
+      const film = attrOf(m[3], 'data-film');
+      startBlock('hr'); out.push(film && FILM.test(film) ? `<hr data-film="${film}">` : '<hr>'); continue;
+    }
     if (INLINE.has(tag)) {
       if (tag === 'a') {
         if (open('a')) close('a');
@@ -142,7 +148,7 @@ export function cleanJournalHtml(input) {
       .replace(/<(p|h[2-4]|li)>\s+/g, '<$1>')
       .replace(/(?:\s|<br>)+<\/(p|h[2-4]|li)>/g, '</$1>');
   }
-  html = html.replace(/ {2,}/g, ' ').replace(/<\/(p|h[2-4]|ul|ol|blockquote|li)>\s*/g, '</$1>\n').replace(/<hr>\s*/g, '<hr>\n').replace(/\s*<(p|h[2-4]|ul|ol|blockquote|li|hr)>/g, '\n<$1>').replace(/\n{2,}/g, '\n').trim();
+  html = html.replace(/ {2,}/g, ' ').replace(/<\/(p|h[2-4]|ul|ol|blockquote|li)>\s*/g, '</$1>\n').replace(/(<hr(?: data-film="[a-z0-9-]+")?>)\s*/g, '$1\n').replace(/\s*<(p|h[2-4]|ul|ol|blockquote|li|hr(?: data-film="[a-z0-9-]+")?)>/g, '\n<$1>').replace(/\n{2,}/g, '\n').trim();
   return html;
 }
 

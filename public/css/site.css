@@ -2021,3 +2021,12 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 @keyframes dsp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dsp-open img { transition: none; } .dsp-open:hover img { transform: none; } }
 @media print { .dsp-text.is-folded { max-height: none; -webkit-mask-image: none; mask-image: none; } .dsp-fold, .dsp-more { display: none; } }
+
+/* ── Her own videos: in a dispatch, and in the Journal ── */
+.dsp-film, .j-film { margin: 0; display: grid; gap: .5rem; justify-items: center; }
+.dsp-film video, .j-film video { display: block; width: min(100%, calc(var(--r) * 34rem)); height: auto; aspect-ratio: var(--r); background: #000; }
+.dsp-film video { border: 1px solid var(--line-2); border-radius: var(--r-film, 2px); }
+.dsp-film figcaption { justify-self: start; font-family: var(--f-serif); font-style: italic; font-size: .95rem; line-height: 1.45; color: var(--silver-dim); padding-left: .7rem; border-left: 1px solid var(--crimson-lit); }
+.j-text > .j-film { margin: 2em 0; }
+.j-film video { padding: .45rem; background: rgba(255, 248, 230, .35); box-shadow: 0 0 0 1px rgba(60, 36, 14, .3), 0 .6rem 1.2rem rgba(60, 36, 14, .25); aspect-ratio: auto; }
+.j-film figcaption { font-style: italic; font-size: .92em; line-height: 1.5; color: var(--ink-soft); text-align: center; }
