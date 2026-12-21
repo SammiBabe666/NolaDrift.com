@@ -2,6 +2,23 @@
   "schema": 1,
   "posts": [
     {
+      "id": "ND-D-004",
+      "status": "published",
+      "text": "Thank you Drifters for allowing this test of the system",
+      "images": [],
+      "publishedAt": "2026-12-21T15:35:05.859Z",
+      "createdAt": "2026-12-21T15:35:05.859Z",
+      "updatedAt": "2026-12-21T15:35:05.859Z",
+      "video": {
+        "src": "/video/dispatches/film-mxxfotic",
+        "width": 1280,
+        "height": 1280,
+        "seconds": 12.4,
+        "caption": "Testing 1.. 2.. 3.."
+      },
+      "everPublished": true
+    },
+    {
       "id": "ND-D-003",
       "status": "published",
       "text": "Not gonna lie. My back is killing me for some reason. Gonna take it easy today. Love yall so much. Enjoy the new demo!",
