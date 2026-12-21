@@ -2,6 +2,17 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-21-ko-sample-forge",
+      "date": "2026-12-21",
+      "title": "New tool: K.O. Sample Forge",
+      "text": "Turn your samples into something strange and beautiful: convert, trim, split songs into stems, chop breaks onto pads, and pack sample sets for the EP-133 K.O. II, EP-1320 Medieval and EP-40 Riddim. It’s free, it runs in your browser, and your sounds never leave your device.",
+      "category": "tools",
+      "url": "https://fx.noladrift.com/ko-sample-forge/",
+      "image": "/images/ko-sample-forge",
+      "alt": "K.O. Sample Forge in worn blackletter, rose and bone white, over a grid of dark sampler pads with three of them glowing",
+      "createdAt": "2026-12-21T20:05:23.000Z"
+    },
+    {
       "id": "upd-2026-12-20-experiment-12-20",
       "date": "2026-12-20",
       "title": "New demo: Experiment-12-20",
