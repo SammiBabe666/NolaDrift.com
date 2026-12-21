@@ -1,0 +1,715 @@
+{
+ "name": "The Northern Drift Glyph Dialect",
+ "version": "1.0.0",
+ "approved": "2026-12-21",
+ "approvedBy": "Nola Drift",
+ "source": {
+  "note": "A second script of Nola Drift’s own, seven lines written by hand in marker. \"line\" is the line of that writing a glyph was taken from; 0 means it was put together from her marks (dots, ticks, a stem) to complete the punctuation."
+ },
+ "rules": {
+  "case": "Upper- and lowercase letters share one glyph.",
+  "space": "A space is a space.",
+  "unsupported": "Characters with no glyph are left as they are and flagged; nothing is ever swapped for a look-alike.",
+  "pua": "U+E200 to U+E230: kept apart from the first alphabet (U+E000 to U+E113), so the two scripts are never mistaken for each other.",
+  "aliases": "Curly quotes and the typographic hyphen are read as the plain quote, apostrophe and hyphen. The long dash (—) is written with the long line."
+ },
+ "characters": [
+  {
+   "id": "nd-a",
+   "latin": "A",
+   "name": "letter A",
+   "kind": "letter",
+   "glyph": "ND-A",
+   "pua": "U+E200",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-b",
+   "latin": "B",
+   "name": "letter B",
+   "kind": "letter",
+   "glyph": "ND-B",
+   "pua": "U+E201",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-c",
+   "latin": "C",
+   "name": "letter C",
+   "kind": "letter",
+   "glyph": "ND-C",
+   "pua": "U+E202",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-d",
+   "latin": "D",
+   "name": "letter D",
+   "kind": "letter",
+   "glyph": "ND-D",
+   "pua": "U+E203",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-e",
+   "latin": "E",
+   "name": "letter E",
+   "kind": "letter",
+   "glyph": "ND-E",
+   "pua": "U+E204",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-f",
+   "latin": "F",
+   "name": "letter F",
+   "kind": "letter",
+   "glyph": "ND-F",
+   "pua": "U+E205",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-g",
+   "latin": "G",
+   "name": "letter G",
+   "kind": "letter",
+   "glyph": "ND-G",
+   "pua": "U+E206",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-h",
+   "latin": "H",
+   "name": "letter H",
+   "kind": "letter",
+   "glyph": "ND-H",
+   "pua": "U+E207",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-i",
+   "latin": "I",
+   "name": "letter I",
+   "kind": "letter",
+   "glyph": "ND-I",
+   "pua": "U+E208",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-j",
+   "latin": "J",
+   "name": "letter J",
+   "kind": "letter",
+   "glyph": "ND-J",
+   "pua": "U+E209",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-k",
+   "latin": "K",
+   "name": "letter K",
+   "kind": "letter",
+   "glyph": "ND-K",
+   "pua": "U+E20A",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-l",
+   "latin": "L",
+   "name": "letter L",
+   "kind": "letter",
+   "glyph": "ND-L",
+   "pua": "U+E20B",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-m",
+   "latin": "M",
+   "name": "letter M",
+   "kind": "letter",
+   "glyph": "ND-M",
+   "pua": "U+E20C",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-n",
+   "latin": "N",
+   "name": "letter N",
+   "kind": "letter",
+   "glyph": "ND-N",
+   "pua": "U+E20D",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-o",
+   "latin": "O",
+   "name": "letter O",
+   "kind": "letter",
+   "glyph": "ND-O",
+   "pua": "U+E20E",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-p",
+   "latin": "P",
+   "name": "letter P",
+   "kind": "letter",
+   "glyph": "ND-P",
+   "pua": "U+E20F",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-q",
+   "latin": "Q",
+   "name": "letter Q",
+   "kind": "letter",
+   "glyph": "ND-Q",
+   "pua": "U+E210",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-r",
+   "latin": "R",
+   "name": "letter R",
+   "kind": "letter",
+   "glyph": "ND-R",
+   "pua": "U+E211",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-s",
+   "latin": "S",
+   "name": "letter S",
+   "kind": "letter",
+   "glyph": "ND-S",
+   "pua": "U+E212",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-t",
+   "latin": "T",
+   "name": "letter T",
+   "kind": "letter",
+   "glyph": "ND-T",
+   "pua": "U+E213",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-u",
+   "latin": "U",
+   "name": "letter U",
+   "kind": "letter",
+   "glyph": "ND-U",
+   "pua": "U+E214",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-v",
+   "latin": "V",
+   "name": "letter V",
+   "kind": "letter",
+   "glyph": "ND-V",
+   "pua": "U+E215",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-w",
+   "latin": "W",
+   "name": "letter W",
+   "kind": "letter",
+   "glyph": "ND-W",
+   "pua": "U+E216",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-x",
+   "latin": "X",
+   "name": "letter X",
+   "kind": "letter",
+   "glyph": "ND-X",
+   "pua": "U+E217",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-y",
+   "latin": "Y",
+   "name": "letter Y",
+   "kind": "letter",
+   "glyph": "ND-Y",
+   "pua": "U+E218",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-z",
+   "latin": "Z",
+   "name": "letter Z",
+   "kind": "letter",
+   "glyph": "ND-Z",
+   "pua": "U+E219",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-0",
+   "latin": "0",
+   "name": "number 0",
+   "kind": "number",
+   "glyph": "ND-0",
+   "pua": "U+E21A",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-1",
+   "latin": "1",
+   "name": "number 1",
+   "kind": "number",
+   "glyph": "ND-1",
+   "pua": "U+E21B",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-2",
+   "latin": "2",
+   "name": "number 2",
+   "kind": "number",
+   "glyph": "ND-2",
+   "pua": "U+E21C",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-3",
+   "latin": "3",
+   "name": "number 3",
+   "kind": "number",
+   "glyph": "ND-3",
+   "pua": "U+E21D",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-4",
+   "latin": "4",
+   "name": "number 4",
+   "kind": "number",
+   "glyph": "ND-4",
+   "pua": "U+E21E",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-5",
+   "latin": "5",
+   "name": "number 5",
+   "kind": "number",
+   "glyph": "ND-5",
+   "pua": "U+E21F",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-6",
+   "latin": "6",
+   "name": "number 6",
+   "kind": "number",
+   "glyph": "ND-6",
+   "pua": "U+E220",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-7",
+   "latin": "7",
+   "name": "number 7",
+   "kind": "number",
+   "glyph": "ND-7",
+   "pua": "U+E221",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-8",
+   "latin": "8",
+   "name": "number 8",
+   "kind": "number",
+   "glyph": "ND-8",
+   "pua": "U+E222",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-9",
+   "latin": "9",
+   "name": "number 9",
+   "kind": "number",
+   "glyph": "ND-9",
+   "pua": "U+E223",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-period",
+   "latin": ".",
+   "name": "period",
+   "kind": "punctuation",
+   "glyph": "ND-PERIOD",
+   "pua": "U+E224",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-comma",
+   "latin": ",",
+   "name": "comma",
+   "kind": "punctuation",
+   "glyph": "ND-COMMA",
+   "pua": "U+E225",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-question",
+   "latin": "?",
+   "name": "question mark",
+   "kind": "punctuation",
+   "glyph": "ND-QUESTION",
+   "pua": "U+E226",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-exclamation",
+   "latin": "!",
+   "name": "exclamation mark",
+   "kind": "punctuation",
+   "glyph": "ND-EXCLAMATION",
+   "pua": "U+E227",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-apostrophe",
+   "latin": "'",
+   "name": "apostrophe",
+   "kind": "punctuation",
+   "glyph": "ND-APOSTROPHE",
+   "pua": "U+E228",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-hyphen",
+   "latin": "-",
+   "name": "hyphen",
+   "kind": "punctuation",
+   "glyph": "ND-HYPHEN",
+   "pua": "U+E229",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-colon",
+   "latin": ":",
+   "name": "colon",
+   "kind": "punctuation",
+   "glyph": "ND-COLON",
+   "pua": "U+E22A",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-semicolon",
+   "latin": ";",
+   "name": "semicolon",
+   "kind": "punctuation",
+   "glyph": "ND-SEMICOLON",
+   "pua": "U+E22B",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-quote",
+   "latin": "\"",
+   "name": "quotation mark",
+   "kind": "punctuation",
+   "glyph": "ND-QUOTE",
+   "pua": "U+E22C",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-start",
+   "latin": null,
+   "name": "the start mark",
+   "kind": "ceremonial",
+   "glyph": "ND-START",
+   "pua": "U+E22D",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-line",
+   "latin": null,
+   "name": "the long line",
+   "kind": "ceremonial",
+   "glyph": "ND-LINE",
+   "pua": "U+E22E",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-cross",
+   "latin": null,
+   "name": "the crossed line",
+   "kind": "ceremonial",
+   "glyph": "ND-CROSS",
+   "pua": "U+E22F",
+   "alternates": [],
+   "status": "confirmed"
+  },
+  {
+   "id": "nd-hang",
+   "latin": null,
+   "name": "the hanging line",
+   "kind": "ceremonial",
+   "glyph": "ND-HANG",
+   "pua": "U+E230",
+   "alternates": [],
+   "status": "confirmed"
+  }
+ ],
+ "aliases": {
+  "U+2018": "'",
+  "U+2019": "'",
+  "U+201C": "\"",
+  "U+201D": "\"",
+  "U+2010": "-",
+  "U+2011": "-",
+  "U+2014": "{line}"
+ },
+ "glyphs": {
+  "ND-A": {
+   "stroke": "A",
+   "line": 5
+  },
+  "ND-B": {
+   "stroke": "B",
+   "line": 7
+  },
+  "ND-C": {
+   "stroke": "C",
+   "line": 3
+  },
+  "ND-D": {
+   "stroke": "D",
+   "line": 6
+  },
+  "ND-E": {
+   "stroke": "E",
+   "line": 4
+  },
+  "ND-F": {
+   "stroke": "F",
+   "line": 2
+  },
+  "ND-G": {
+   "stroke": "G",
+   "line": 5
+  },
+  "ND-H": {
+   "stroke": "H",
+   "line": 5
+  },
+  "ND-I": {
+   "stroke": "I",
+   "line": 6
+  },
+  "ND-J": {
+   "stroke": "J",
+   "line": 3
+  },
+  "ND-K": {
+   "stroke": "K",
+   "line": 5
+  },
+  "ND-L": {
+   "stroke": "L",
+   "line": 7
+  },
+  "ND-M": {
+   "stroke": "M",
+   "line": 3
+  },
+  "ND-N": {
+   "stroke": "N",
+   "line": 7
+  },
+  "ND-O": {
+   "stroke": "O",
+   "line": 2
+  },
+  "ND-P": {
+   "stroke": "P",
+   "line": 2
+  },
+  "ND-Q": {
+   "stroke": "Q",
+   "line": 4
+  },
+  "ND-R": {
+   "stroke": "R",
+   "line": 4
+  },
+  "ND-S": {
+   "stroke": "S",
+   "line": 1
+  },
+  "ND-T": {
+   "stroke": "T",
+   "line": 5
+  },
+  "ND-U": {
+   "stroke": "U",
+   "line": 3
+  },
+  "ND-V": {
+   "stroke": "V",
+   "line": 1
+  },
+  "ND-W": {
+   "stroke": "W",
+   "line": 6
+  },
+  "ND-X": {
+   "stroke": "X",
+   "line": 3
+  },
+  "ND-Y": {
+   "stroke": "Y",
+   "line": 5
+  },
+  "ND-Z": {
+   "stroke": "Z",
+   "line": 4
+  },
+  "ND-0": {
+   "stroke": "0",
+   "line": 2
+  },
+  "ND-1": {
+   "stroke": "1",
+   "line": 5
+  },
+  "ND-2": {
+   "stroke": "2",
+   "line": 5
+  },
+  "ND-3": {
+   "stroke": "3",
+   "line": 3
+  },
+  "ND-4": {
+   "stroke": "4",
+   "line": 5
+  },
+  "ND-5": {
+   "stroke": "5",
+   "line": 3
+  },
+  "ND-6": {
+   "stroke": "6",
+   "line": 7
+  },
+  "ND-7": {
+   "stroke": "7",
+   "line": 2
+  },
+  "ND-8": {
+   "stroke": "8",
+   "line": 2
+  },
+  "ND-9": {
+   "stroke": "9",
+   "line": 2
+  },
+  "ND-PERIOD": {
+   "stroke": "period",
+   "line": 1
+  },
+  "ND-COMMA": {
+   "stroke": "comma",
+   "line": 3
+  },
+  "ND-QUESTION": {
+   "stroke": "question",
+   "line": 0
+  },
+  "ND-EXCLAMATION": {
+   "stroke": "exclamation",
+   "line": 0
+  },
+  "ND-APOSTROPHE": {
+   "stroke": "apostrophe",
+   "line": 1
+  },
+  "ND-HYPHEN": {
+   "stroke": "hyphen",
+   "line": 2
+  },
+  "ND-COLON": {
+   "stroke": "colon",
+   "line": 0
+  },
+  "ND-SEMICOLON": {
+   "stroke": "semicolon",
+   "line": 0
+  },
+  "ND-QUOTE": {
+   "stroke": "quote",
+   "line": 0
+  },
+  "ND-START": {
+   "stroke": "start",
+   "line": 1
+  },
+  "ND-LINE": {
+   "stroke": "line",
+   "line": 4
+  },
+  "ND-CROSS": {
+   "stroke": "cross",
+   "line": 1
+  },
+  "ND-HANG": {
+   "stroke": "hang",
+   "line": 4
+  }
+ }
+}

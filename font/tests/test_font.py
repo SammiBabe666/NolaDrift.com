@@ -1,4 +1,4 @@
-"""Technical tests for Drift Glyphs:   python3 font/tests/test_font.py
+"""Technical tests for Drift Glyphs:   python3 font/tests/test_font.py   (--northern: the Northern dialect)
 Checks every export of the current version against alphabet/mapping.json, validates it with
 OTS (the sanitiser browsers use), and checks the ZIP. Writes font/tests/results-font.json."""
 import json, os, sys, zipfile
@@ -8,9 +8,12 @@ from fontTools.pens.areaPen import AreaPen
 import ots
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-info = json.load(open(os.path.join(ROOT, 'font/source/fontinfo.json')))
-mapping = json.load(open(os.path.join(ROOT, 'alphabet/mapping.json')))
-V = info['version']; EXP = os.path.join(ROOT, 'font/exports', f'v{V}'); PS = info['postScriptName']
+NORTH = '--northern' in sys.argv
+FONT = os.path.join(ROOT, 'font/northern' if NORTH else 'font')
+info = json.load(open(os.path.join(FONT, 'source/fontinfo.json')))
+mapping = json.load(open(os.path.join(ROOT, 'alphabet/northern/mapping.json' if NORTH else 'alphabet/mapping.json')))
+DOC, ZIP = info.get('docBase', 'Drift-Glyphs'), info.get('zipBase', 'Nola-Drift-Drift-Glyphs-Font')
+V = info['version']; EXP = os.path.join(FONT, 'exports', f'v{V}'); PS = info['postScriptName']
 chars = [c for c in mapping['characters'] if c['status'] == 'confirmed']
 fails, passed = [], 0
 
@@ -56,24 +59,25 @@ for ext in ('otf', 'ttf', 'woff', 'woff2'):
     # ss01 feature
     gsub = f['GSUB'].table if 'GSUB' in f else None
     tags = [fr.FeatureTag for fr in gsub.FeatureList.FeatureRecord] if gsub else []
-    check('ss01' in tags and 'salt' in tags, f'{ext}: ss01/salt missing')
+    if any(c['alternates'] for c in chars): check('ss01' in tags and 'salt' in tags, f'{ext}: ss01/salt missing')
     os2 = f['OS/2']; hhea = f['hhea']
     check(os2.usWinAscent >= ymax and os2.usWinDescent >= -ymin, f'{ext}: win metrics would clip glyphs')
     check(hhea.ascent == info['ascender'] and hhea.descent == info['descender'], f'{ext}: hhea metrics differ from fontinfo')
     check(os2.fsType == 0, f'{ext}: embedding restricted (fsType {os2.fsType})')
 
-zp = os.path.join(EXP, f'Nola-Drift-Drift-Glyphs-Font-v{".".join(V.split(".")[:2])}.zip')
+zp = os.path.join(EXP, f'{ZIP}-v{".".join(V.split(".")[:2])}.zip')
 check(os.path.exists(zp), 'zip: missing')
 if os.path.exists(zp):
     z = zipfile.ZipFile(zp); check(z.testzip() is None, 'zip: corrupt member')
     names = [os.path.basename(n) for n in z.namelist()]
-    for need in [f'{PS}.otf', f'{PS}.ttf', f'{PS}.woff2', f'{PS}.woff', 'README.md', 'LICENSE.txt', 'CHARACTER-MAP.md', 'Drift-Glyphs-Character-Map.csv', 'Drift-Glyphs-Installation-Guide.pdf', 'Drift-Glyphs-Alphabet-Reference.pdf']:
+    for need in [f'{PS}.otf', f'{PS}.ttf', f'{PS}.woff2', f'{PS}.woff', 'README.md', 'LICENSE.txt', 'CHARACTER-MAP.md', f'{DOC}-Character-Map.csv', f'{DOC}-Installation-Guide.pdf', f'{DOC}-Alphabet-Reference.pdf']:
         check(need in names, f'zip: lacks {need}')
     for n in z.namelist():
         if n.endswith(('.otf', '.ttf', '.woff2')):
             check(z.read(n) == open(os.path.join(EXP, os.path.basename(n)), 'rb').read(), f'zip: {n} differs from the export')
 
+os.makedirs(os.path.join(FONT, 'tests'), exist_ok=True)
 res = {'version': V, 'passed': passed, 'failed': len(fails), 'failures': fails}
-json.dump(res, open(os.path.join(ROOT, 'font/tests/results-font.json'), 'w'), indent=1)
+json.dump(res, open(os.path.join(FONT, 'tests/results-font.json'), 'w'), indent=1)
 print(f'font: {passed} checks pass' + (f', {len(fails)} FAIL:\n - ' + '\n - '.join(fails) if fails else ' (otf, ttf, woff, woff2, zip)'))
 sys.exit(1 if fails else 0)

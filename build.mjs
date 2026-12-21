@@ -42,10 +42,11 @@ supportObservatory(out);
 // The Drift Glyph Alphabet for the browser, from the one mapping (alphabet/mapping.json),
 // and the hidden inscriptions without their English (src/data/inscriptions.mjs).
 {
-  const { browserData } = await import('./src/drift.mjs');
+  const { browserData, NORTHERN } = await import('./src/drift.mjs');
   const { publicRegistry } = await import('./src/inscriptions.mjs');
   mkdirSync(join(out, 'data'), { recursive: true });
   writeFileSync(join(out, 'data', 'drift-alphabet.json'), JSON.stringify(browserData()));
+  writeFileSync(join(out, 'data', 'northern-alphabet.json'), JSON.stringify(NORTHERN.browserData())); // the Northern dialect
   writeFileSync(join(out, 'data', 'drift-inscriptions.json'), JSON.stringify(publicRegistry()));
 }
 

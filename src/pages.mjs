@@ -19,7 +19,7 @@ import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
 import { whispers, whispersScript } from './whispers.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
-import { decoderPage } from './decoder.mjs';
+import { decoderPages } from './decoder.mjs';
 import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody, nowPlayingSection, resolveNowPlaying } from './music-pages.mjs';
 import { nowPlaying } from './data/music.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
@@ -827,7 +827,7 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), decoderPage(), contactPage(), pressKit(), notFound()];
+  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), ...decoderPages(), contactPage(), pressKit(), notFound()];
   // rooms and pages made in the House Builder (src/house.mjs)
   return [...made, ...housePages(made)].map((p) => ({ wrap: layout, ...p }));
 }
