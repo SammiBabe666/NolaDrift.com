@@ -2034,9 +2034,16 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 /* ── Support: at the foot of every page ── */
 .support { position: relative; z-index: 4; display: grid; justify-items: center; gap: 1rem; padding: clamp(2rem, 5vw, 3rem) var(--gut); text-align: center; border-top: 1px solid var(--line); background: radial-gradient(60% 130% at 50% 100%, rgba(58, 43, 86, .4), transparent 72%), #0b0a0f; }
 .support-t { font-family: var(--f-serif); font-size: clamp(1.35rem, 1.2rem + .7vw, 1.7rem); line-height: 1.2; color: #f1eef6; }
-.support-btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.4rem; padding: .8rem 1.9rem; border-radius: 999px; background: #e3c887; color: #17121d; font-family: var(--f-serif); font-size: 1.3rem; line-height: 1.1; text-decoration: none; box-shadow: 0 0 2rem rgba(227, 200, 135, .2); transition: background .3s var(--ease), box-shadow .4s var(--ease); }
-.support-btn svg { width: 1.7rem; height: 1.7rem; flex: none; }
+.support-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1rem; }
+.support-btn, .support-pay-btn { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 3.4rem; padding: .8rem 1.9rem; border-radius: 999px; background: #e3c887; color: #17121d; font-family: var(--f-serif); font-size: 1.3rem; line-height: 1.1; text-decoration: none; box-shadow: 0 0 2rem rgba(227, 200, 135, .2); transition: background .3s var(--ease), box-shadow .4s var(--ease); }
+.support-pay-btn { border: 1px solid #e3c887; background: transparent; color: #f1dca6; box-shadow: none; cursor: pointer; }
+.support-pay-btn[hidden] { display: none; }
+.support-pay-btn:hover, .support-pay-btn[aria-expanded="true"] { background: rgba(227, 200, 135, .14); color: #fff; }
+.support-btn svg, .support-pay-btn svg { width: 1.7rem; height: 1.7rem; flex: none; }
 .support-btn:hover { background: #f4dfa9; color: #17121d; box-shadow: 0 0 2.6rem rgba(227, 200, 135, .4); }
-.support-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.support-btn:focus-visible, .support-pay-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.support-pay { width: min(100%, 24rem); } .support-pay[hidden] { display: none; }
+.support-pay-note { color: var(--silver); }
+.support-pay iframe { color-scheme: light; max-width: none; } /* no white corners on PayPal's buttons */
 @media print { .support { display: none; } }
 .support + .footer { margin-top: 0; }

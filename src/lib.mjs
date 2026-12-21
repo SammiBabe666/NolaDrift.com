@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 // Short content hash so browsers fetch a fresh copy whenever a file changes.
 import { rooms, threads, releaseThreads } from './data/rooms.mjs';
 export const ver = (rel) => { try { return createHash('sha1').update(readFileSync(new URL('../public' + rel, import.meta.url))).digest('hex').slice(0, 8); } catch { return '1'; } };
-import { site, nav, navLinks, links, link, hub } from './data/site.mjs';
+import { site, nav, navLinks, links, link, paypal, hub } from './data/site.mjs';
 import { GLYPH_COUNT } from './glyphs.mjs';
 import * as house from './data/house.mjs';
 import { houseDoors, symbolSvg } from './house-render.mjs';
@@ -246,7 +246,12 @@ function header(p) {
 // and everything made in the House Builder). Its address is the "coffee" link in data/site.mjs.
 export const support = () => `<aside class="support" aria-label="Support Nola Drift">
   <p class="support-t">Support Nola Drift</p>
+  <div class="support-ways">
   <a class="support-btn" href="${esc(link('coffee').url)}" rel="noopener" target="_blank"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7zM23 15h2a3.5 3.5 0 0 1 0 7h-2.4M11 9c-2-2 2-3 0-5M17.5 9c-2-2 2-3 0-5"/></g></svg>Buy me a coffee<span class="vh"> (opens in a new tab)</span></a>
+  <button type="button" class="support-pay-btn" data-button="${paypal.button}" data-client="${paypal.client}" aria-expanded="false" aria-controls="support-pay" hidden><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 27C7 20.5 4.5 16 4.5 11.8A6 6 0 0 1 16 9a6 6 0 0 1 11.5 2.800C27.5 16 25 20.5 16 27z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>PayPal or Venmo</button>
+  </div>
+  <div class="support-pay" id="support-pay" hidden><p class="support-pay-note" role="status"></p><div id="paypal-container-${paypal.button}"></div></div>
+  <script src="${url('/js/support.js')}?v=${ver('/js/support.js')}" defer></script>
 </aside>`;
 
 function footer(p = {}) {

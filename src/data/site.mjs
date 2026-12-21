@@ -36,6 +36,9 @@ export const links = [
   { id: 'github', label: 'GitHub', url: 'https://github.com/SammiBabe666' },
   { id: 'coffee', label: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/SammiBabe666' },
 ];
+// Her PayPal button (made in her PayPal account; both values are public by design). To change it,
+// make a new button at PayPal and put its ids here.
+export const paypal = { button: '646ZAWXJUWMAG', client: 'BAAJPhItroehFGSiwIZJryddRn8QpDhbJkC-fCoFq5bcHtLgu7FZzjb3BQbvdvUSdYMIrdRgyRx-cqoNPg' };
 export const link = (id) => links.find((l) => l.id === id);
 
 // The Daily Drift (its own site; the old /daily/, /omen/ and /experiment/ pages forward there).
