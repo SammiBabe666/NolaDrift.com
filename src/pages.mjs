@@ -733,6 +733,28 @@ ${pageHero({ eyebrow: 'ix · contact', mark: 'radiant', title: 'Send a signal', 
   };
 }
 
+// What the site counts and what it doesn't. Keep it true: change it whenever what the site does changes
+// (public/js/consent.js, public/js/viewing.js, src/data/site.mjs → paypal).
+function privacyPage() {
+  const part = (h, html) => `<section class="band narrow press-section"><h2>${h}</h2><p>${html}</p></section>`;
+  return {
+    path: '/privacy/',
+    title: 'Privacy',
+    description: 'What noladrift.com counts and what it doesn’t: visits, video plays, other services, and how to change your mind.',
+    bodyClass: 'press',
+    threads: false,
+    body: `
+${pageHero({ eyebrow: 'what is counted here', title: 'Privacy', lede: 'Nola Drift is one artist’s website. This page says, plainly, what is counted here and what isn’t.', motif: false })}
+${part('Visits', 'Google Analytics counts which pages are read, using cookies. In the EU, the UK and Switzerland those cookies stay off until you accept. Elsewhere they are on unless you decline. You can change your mind at any time with <a href="#" data-consent-open>privacy choices</a> at the bottom of any page.')}
+${part('Video plays', 'This site counts how its videos are watched: which one, for how long, and how far. No names or IP addresses are kept. Outside Europe, a random number in your browser tells one person watching twice from two people; the copy we keep is scrambled and removed after 13 months. If you decline, your plays aren’t counted.')}
+${part('What stays with you', 'A few features, such as the tarot journal, save things in your own browser. They are not sent to us.')}
+${part('Other services', 'YouTube and Bandcamp players, PayPal and Buy Me a Coffee follow their own privacy policies when you use them.')}
+${part('Nola Drift’s own YouTube statistics', `A private tool used only by Nola Drift reads her own channel’s statistics through YouTube API Services, with read-only access. They are stored privately and never sold or shared. Access can be removed at any time in ${ext('https://myaccount.google.com/connections', 'Google’s security settings', 'text-link')}. See the ${ext('https://www.youtube.com/t/terms', 'YouTube Terms of Service', 'text-link')} and the ${ext('https://policies.google.com/privacy', 'Google Privacy Policy', 'text-link')}.`)}
+${part('Your data', `We don’t sell it. Questions, or want something removed? Write to <a class="text-link" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>.`)}
+<p class="center small">Last changed December 22, 2026</p>`,
+  };
+}
+
 function pressKit() {
   const dl = (href, label, meta) => `<li><a href="${url(href)}" download>${esc(label)}</a> <span class="mono">${esc(meta)}</span></li>`;
   return {
@@ -832,7 +854,7 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), ...decoderPages(), contactPage(), pressKit(), notFound()];
+  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), ...decoderPages(), contactPage(), privacyPage(), pressKit(), notFound()];
   // rooms and pages made in the House Builder (src/house.mjs)
   return [...made, ...housePages(made)].map((p) => ({ wrap: layout, ...p }));
 }
