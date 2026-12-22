@@ -3,6 +3,8 @@
 // Content comes from src/data/ — edit there, not here.
 // ─────────────────────────────────────────────────────────────
 
+import { op1ArchiveSection } from './op1-render.mjs';
+import { op1Manifest, op1Resources, op1Bundles } from './data/op1.mjs';
 import { statSync, readFileSync } from 'node:fs';
 import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
@@ -507,9 +509,10 @@ function featuredVideoBlock(v) {
 function workshop() {
   return {
     path: '/workshop/',
-    sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/lib.mjs'],
+    sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/data/op1-archive.json', 'src/op1-render.mjs', 'src/lib.mjs'],
+    scripts: `<script src="${url('/js/op1-archive.js')}?v=${ver('/js/op1-archive.js')}" defer></script>`,
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle (with a featured community video), and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, the OP-1 Archive of downloadable sounds, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
@@ -517,7 +520,8 @@ ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then
     <li><a href="#fx-hub"><span class="mono">i</span> FX Mic Hub</a></li>
     <li><a href="#tools"><span class="mono">ii</span> Creative tools</a></li>
     <li><a href="#op-1"><span class="mono">iii</span> OP-1 creations</a></li>
-    <li><a href="#other-works"><span class="mono">iv</span> Other Works</a></li>
+    <li><a href="#op-1-archive"><span class="mono">iv</span> The OP-1 Archive</a></li>
+    <li><a href="#other-works"><span class="mono">v</span> Other Works</a></li>
   </ol>
 </nav>
 <section class="band hub-feature" id="fx-hub" aria-labelledby="hub-h">
@@ -546,6 +550,7 @@ ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then
   ${featuredVideoBlock(op1FeaturedVideo)}
   <p class="center">${ext(hundekraft.url, `Install through the ${esc(hundekraft.label)} ↗`, 'text-link')}</p>
 </section>
+${op1ArchiveSection(op1Manifest, op1Resources, op1Bundles)}
 <section class="band other-works" id="other-works" aria-labelledby="ow-h">
   ${heading({ eyebrow: 'beyond the releases · instrument development', title: 'Other Works', id: 'ow-h' })}
   <div class="ow-intro">${otherWorksIntro.map((p, i) => `<p${i === 0 ? ' class="lede"' : ''}>${esc(p)}</p>`).join('')}</div>

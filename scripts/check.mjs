@@ -201,6 +201,7 @@ for (const u of updates) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(u.date) || Number.isNaN(Date.parse(u.date + 'T12:00:00Z')) || new Date(u.date + 'T12:00:00Z').toISOString().slice(0, 10) !== u.date) problems.push(`${where}: bad date ${u.date}`);
   if (!categories[u.category]) problems.push(`${where}: unknown category ${u.category}`);
   if (!u.title || !u.text || !u.url) problems.push(`${where}: needs a title, text and url`);
+  for (const l of u.links || []) if (!l.label || !(/^https:\/\//.test(l.url || '') || exists(base + String(l.url).split('#')[0].replace(/^\//, '')))) problems.push(`${where}: button "${l.label}" leads nowhere (${l.url})`);
   if (u.image && !(existsSync(join(dist, u.image.replace(/^\//, '') + '.jpg')) && existsSync(join(dist, u.image.replace(/^\//, '') + '.webp')))) problems.push(`${where}: image ${u.image} needs .jpg and .webp`);
   if (u.image && !u.alt) problems.push(`${where}: image needs alt text`);
   if (u.url && !/^https:\/\//.test(u.url)) {
@@ -314,6 +315,9 @@ for (const u of updates) {
   for (const e of journal) for (const n of filmsIn(e.content)) if (!(e.videos || []).some((v) => v.src === '/video/journal/' + n)) problems.push(`journal ${e.id}: the writing has a place for a video (${n}) that is not there`);
   console.log(`videos: ${films.length} in dispatches and the Journal, each a real MP4 with its still`);
 }
+
+// ── The OP-1 Archive: every file is the original, every listing leads somewhere, only SAMMIBABE's page ──
+problems.push(...await (await import('./op1-check.mjs')).op1Check(dist, base));
 
 // ── The support button: once on every page a visitor can stay on ──
 {

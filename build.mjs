@@ -50,6 +50,25 @@ supportObservatory(out);
   writeFileSync(join(out, 'data', 'drift-inscriptions.json'), JSON.stringify(publicRegistry()));
 }
 
+// The OP-1 Archive's ZIP bundles, made here from the original files so they can never fall behind.
+{
+  const { op1Bundles, op1Manifest } = await import('./src/data/op1.mjs');
+  const { zip } = await import('./src/zip.mjs');
+  const catName = new Map(op1Manifest.categories.map((c) => [c.id, c.name.replace(/[\\/:*?"<>|]/g, '-')]));
+  for (const b of op1Bundles) {
+    const used = new Set(), list = [];
+    for (const r of b.resources) for (const f of r.files) {
+      const dir = b.one ? '' : `${catName.get(r.category) || 'Other'}/`;
+      let name = dir + f.name;
+      if (used.has(name)) name = `${dir}${r.slug}/${f.name}`;
+      used.add(name);
+      list.push({ name, data: readFileSync(new URL('./public' + f.path, import.meta.url)) });
+    }
+    const readme = ['The OP-1 Archive - SAMMIBABE Collection', 'by Nola Drift - https://noladrift.com/workshop/', '', ...b.resources.map((r) => `${r.files.map((f) => f.name).join(', ')}\n  ${r.title} by ${r.creator}${r.sourceUrl ? `\n  ${r.sourceUrl}` : ''}`), ''].join('\n');
+    writeFileSync(join(out, b.path), zip([...list, { name: 'READ ME.txt', data: Buffer.from(readme) }]));
+  }
+}
+
 // The music admin's preview: the site's own music templates, published as plain browser
 // modules so the private admin can render a release exactly as the site will before it is
 // published. Only data-free template code goes here (no manifests, nothing private).
