@@ -146,6 +146,8 @@ export const tools = {
       apps: [
         { name: 'Reel', maker: '24bit Studio', what: 'A four-track recorder that behaves like a tape machine, with a big reel to spin by hand.', url: store('6760545075') },
         { name: 'Koala Sampler', maker: 'elf audio', what: 'A pocket sampler: record any sound, play it on pads, build a beat from it.', url: store('1449584007') },
+        { name: 'PunchKit', maker: 'Kristaps Dreija', what: 'A companion for the EP-1320: build kits, record it, add effects and keep backups.', url: store('6785249847') },
+        { name: 'Best Friend', maker: 'Brian Holt', what: 'A second screen for the EP-1320: see its pads, edit samples and load new ones.', url: store('6782250723') },
         { name: 'Voice Memos', maker: 'Apple', what: 'The fastest way to catch a sound or a melody before it disappears.', url: store('1069512134') },
       ],
     },
