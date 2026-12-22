@@ -144,7 +144,6 @@ export const tools = {
     {
       name: 'Sound',
       apps: [
-        { name: 'Studio Field', maker: 'Studio Field', what: 'A pocket sound lab: drum machine, bass synth, ambient synth and a microphone sampler.', url: store('6790190192') },
         { name: 'Reel', maker: '24bit Studio', what: 'A four-track recorder that behaves like a tape machine, with a big reel to spin by hand.', url: store('6760545075') },
         { name: 'Koala Sampler', maker: 'elf audio', what: 'A pocket sampler: record any sound, play it on pads, build a beat from it.', url: store('1449584007') },
         { name: 'Voice Memos', maker: 'Apple', what: 'The fastest way to catch a sound or a melody before it disappears.', url: store('1069512134') },
