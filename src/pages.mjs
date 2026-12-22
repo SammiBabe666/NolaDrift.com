@@ -764,6 +764,7 @@ ${part('Video plays', 'This site counts how its videos are watched: which one, f
 ${part('What stays with you', 'A few features, such as the tarot journal, save things in your own browser. They are not sent to us.')}
 ${part('Other services', 'YouTube and Bandcamp players, PayPal and Buy Me a Coffee follow their own privacy policies when you use them.')}
 ${part('Nola Drift’s own YouTube statistics', `A private tool used only by Nola Drift reads her own channel’s statistics through YouTube API Services, with read-only access. They are stored privately and never sold or shared. Access can be removed at any time in ${ext('https://myaccount.google.com/connections', 'Google’s security settings', 'text-link')}. See the ${ext('https://www.youtube.com/t/terms', 'YouTube Terms of Service', 'text-link')} and the ${ext('https://policies.google.com/privacy', 'Google Privacy Policy', 'text-link')}.`)}
+${part('Nola Drift’s own Facebook statistics', 'The same private dashboard also reads statistics from Nola Drift’s own Facebook Page, such as views, followers and reactions. It is read-only and is never shared or sold.')}
 ${part('Your data', `We don’t sell it. Questions, or want something removed? Write to <a class="text-link" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>.`)}
 <p class="center small">Last changed December 22, 2026</p>`,
   };
