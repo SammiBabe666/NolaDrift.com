@@ -427,7 +427,7 @@ ${pageHero({ eyebrow: 'iii · the sound', mark: 'descent', title: 'Haunted comfo
 // ═════════════════════════════════════════════════════════════
 // Tools of the trade: the devices and apps, from `tools` in src/data/instruments.mjs
 function toolsSection() {
-  const app = (a) => `<li class="tool"><h4>${esc(a.name)}</h4><p class="mono dim">${esc(a.maker)}</p><p>${esc(a.what)}</p><p class="tool-get">${ext(a.url, `<span class="vh">${esc(a.name)} on the </span>App Store ↗`, 'text-link')}</p></li>`;
+  const app = (a) => `<li class="tool"><div class="tool-top">${a.icon ? `<img src="${url(`/images/altar/apps/${a.icon}.webp`)}" alt="" width="144" height="144" loading="lazy" decoding="async">` : ''}<div><h4>${esc(a.name)}</h4><p class="mono dim">${esc(a.maker)}</p></div></div><p>${esc(a.what)}</p><p class="tool-get">${ext(a.url, `<span class="vh">${esc(a.name)} on the </span>App Store ↗`, 'text-link')}</p></li>`;
   return `<section class="band tools" id="tools" aria-labelledby="tools-h">
   ${heading({ eyebrow: 'in the bag', title: esc(tools.title), id: 'tools-h' })}
   <div class="prose">${tools.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
