@@ -96,6 +96,18 @@ The gallery section on **/drift/** (`#gallery`, after the Contact chapter) shows
 * **Code:** `src/gallery-render.mjs` (the section, shared with the admin preview at `/_admin/`), `src/data/gallery.mjs` (loads the manifest), `public/js/gallery.js` (the lightbox; photos still open without it), styles under "Gallery of the Drift" at the end of `public/css/site.css`.
 * **Checks:** `scripts/music-check.mjs` (every size exists and is a real JPEG/WebP), `scripts/check.mjs` (only published photos, shown in order, sizes reserved), `scripts/admin-preview-check.mjs` (the admin preview matches the built page).
 
+## The OP-1 Archive
+
+The SAMMIBABE Collection in the Workshop (`/workshop/#op-1-archive`). **Run it from the music admin → OP-1 Archive.** It writes `src/data/op1-archive.json` and the files.
+
+* **Files:** `public/downloads/op1/<name>/` (the originals, never changed), previews in `public/audio/op1/`, pictures in `public/images/op1/`. The ZIPs are made by `build.mjs` at every build and never committed.
+* **Hosted or external:** a resource with files is hosted here; one without links to its OP-1.fun page and says so. Only host sounds that are hers to give away.
+* **Links:** every resource has its own, `/workshop/#op1-<name>`. The FX Mic hub's works page links to a few of these and to `/downloads/op1/sammibabe-op-1-archive.zip`.
+* **Code:** `src/data/op1.mjs` (data and bundles), `src/op1-render.mjs` (the section), `public/js/op1-archive.js` (search, filters, previews), styles under "The OP-1 Archive" in `site.css`.
+* **Check:** `scripts/op1-check.mjs` compares every file with its recorded fingerprint, opens each ZIP and accepts only OP-1.fun links on the SAMMIBABE profile. The deploy stops if anything is off.
+
+A *What's new* entry with `links` (buttons) is shown as a longer announcement: its text may have paragraphs, with a blank line between them.
+
 ## Design language
 
 The look of noladrift.com rests on a few things that repeat everywhere. Keep new pages inside them.
