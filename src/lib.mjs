@@ -263,7 +263,7 @@ function footer(p = {}) {
   <div class="footer-seals" aria-hidden="true">${sigil('radiant', 'sigil seal')}${sigil('descent', 'sigil seal')}<span class="footer-moth">${moth()}</span>${sigil('vessel', 'sigil seal')}${sigil('watcher', 'sigil seal')}</div>
   <p class="footer-motto">Darkness does not have to make you cruel.</p>
   <ul class="footer-links" aria-label="Elsewhere">${soc}<li>${ext(hub.url, 'FX Mic Hub')}</li></ul>
-  <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a> · <a href="#" data-consent-open>privacy choices</a></p>
+  <p class="footer-meta mono">Nola Drift · ${esc(site.location)} · <a href="${url('/contact/')}">contact</a> · <a href="${url('/press-kit/')}">press kit</a> · <a href="${url('/privacy/')}">privacy</a> · <a href="#" data-consent-open>privacy choices</a></p>
   <p class="footer-meta mono small">© <span data-year>${new Date().getFullYear()}</span> Nola Drift. Music, words and images by the artist.</p>
 </footer>`;
 }
