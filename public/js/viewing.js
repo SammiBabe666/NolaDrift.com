@@ -107,12 +107,29 @@
     if (!tools[src]) tools[src] = new Promise(function (yes) { ready(yes); var s = document.createElement('script'); s.src = src; s.async = true; document.head.appendChild(s); });
     return tools[src];
   }
+  // YouTube's player tells the page what it is doing, but only the first tool to attach gets an answer,
+  // and Google Tag Manager is often first. So: listen to the player's own messages, whoever woke it, and
+  // wake it with YouTube's official tool only if it is still silent after a moment.
   function youtube(f, id) {
-    tool('https://www.youtube.com/iframe_api', function (yes) { var before = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function () { if (before) before(); yes(); }; if (window.YT && window.YT.Player) yes(); }).then(function () {
-      var p, get = function (n, d) { try { return p[n]() || d; } catch (e) { return d; } };
-      var w = Watch('youtube:' + id, { time: function () { return get('getCurrentTime', 0); }, length: function () { return get('getDuration', 0); }, rate: function () { return get('getPlaybackRate', 1); } });
-      p = new window.YT.Player(f, { events: { onStateChange: function (e) { if (e.data === 1) w.playing(); else if (e.data === 2) w.paused(); else if (e.data === 0) w.ended(); } } });
+    var time = 0, long = 0, rate = 1, heard = false;
+    var w = Watch('youtube:' + id, { time: function () { return time; }, length: function () { return long; }, rate: function () { return rate; } });
+    window.addEventListener('message', function (e) {
+      if (e.source !== f.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+      var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!m || !m.event) return;
+      heard = true;
+      var i = m.event === 'onStateChange' ? { playerState: m.info } : /^(initial|info)Delivery$/.test(m.event) && m.info || {};
+      if (isFinite(i.duration) && i.duration > 0) long = +i.duration;
+      if (isFinite(i.playbackRate) && i.playbackRate > 0) rate = +i.playbackRate;
+      if (typeof i.currentTime === 'number') time = i.currentTime;
+      if (i.playerState === 1) w.playing(); else if (i.playerState === 2) w.paused(); else if (i.playerState === 0) w.ended();
     });
+    return function () {
+      setTimeout(function () {
+        if (heard) return;
+        tool('https://www.youtube.com/iframe_api', function (yes) { var before = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function () { if (before) before(); yes(); }; if (window.YT && window.YT.Player) yes(); }).then(function () { if (!heard) new window.YT.Player(f); });
+      }, 3000);
+    };
   }
   function vimeo(f, id) {
     tool('https://player.vimeo.com/api/player.js', function (yes) { var t = setInterval(function () { if (window.Vimeo && window.Vimeo.Player) { clearInterval(t); yes(); } }, 200); }).then(function () {
@@ -133,7 +150,7 @@
       var y = f.src.match(/^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]{11})/), m = f.src.match(/^https:\/\/player\.vimeo\.com\/video\/(\d+)/);
       if (!y && !m) return;
       f.ndWatched = true;
-      f.ndGo = function () { if (y) youtube(f, y[1]); else vimeo(f, m[1]); };
+      f.ndGo = y ? youtube(f, y[1]) : function () { vimeo(f, m[1]); };
       if (near) near.observe(f); else f.ndGo();
     });
   }
