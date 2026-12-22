@@ -2129,3 +2129,17 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
   .whatsnew .wn-long { grid-column: 1 / -1; }
 }
 .op1a-body dd .text-link { text-transform: none; letter-spacing: .02em; } /* original filenames, exactly as they are */
+
+/* ── The Altar: tools of the trade (devices and apps) ── */
+.tools h3 { margin: 2.6rem 0 1rem; font-size: 1.5rem; }
+.tools ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.tools li { margin: 0; padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r); background: rgba(22, 20, 27, .55); }
+.tool-devices li { display: grid; gap: .25rem; border-left: 2px solid var(--gold); }
+.tool-devices strong { font-family: var(--f-serif); font-size: 1.3rem; font-weight: 400; color: #fff; }
+.tool { display: flex; flex-direction: column; }
+.tool h4 { margin: 0; font-family: var(--f-serif); font-size: 1.3rem; font-weight: 400; color: #fff; }
+.tool p { margin: .25rem 0 0; }
+.tool .mono, .tool-devices .mono { font-size: .75rem; }
+.tool p.tool-get { margin-top: auto; padding-top: .7rem; }
+@media (min-width: 40rem) { .tool-devices { grid-template-columns: repeat(3, 1fr); } .tool-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 62rem) { .tool-list { grid-template-columns: repeat(4, 1fr); } }
