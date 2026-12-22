@@ -2139,6 +2139,8 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 .tool { display: flex; flex-direction: column; }
 .tool h4 { margin: 0; font-family: var(--f-serif); font-size: 1.3rem; font-weight: 400; color: #fff; }
 .tool p { margin: .25rem 0 0; }
+.tool-top { display: flex; align-items: center; gap: .9rem; margin-bottom: .5rem; }
+.tool-top img { flex: none; width: 3.5rem; height: 3.5rem; }
 .tool .mono, .tool-devices .mono { font-size: .75rem; }
 .tool p.tool-get { margin-top: auto; padding-top: .7rem; }
 @media (min-width: 40rem) { .tool-devices { grid-template-columns: repeat(3, 1fr); } .tool-list { grid-template-columns: repeat(2, 1fr); } }

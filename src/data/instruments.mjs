@@ -125,6 +125,7 @@ export const instruments = [
 // ─────────────────────────────────────────────────────────────
 // TOOLS OF THE TRADE — the devices and apps around the instruments (/altar/#tools)
 // Each app: name, maker, what it does, and its App Store link (the number is Apple's id for the app).
+// `icon`: a square picture, 144 × 144, saved as public/images/altar/apps/<icon>.webp. Leave it out and the card shows no icon.
 // To add an app, copy a line into the right group. To add a device, copy a line in `devices`.
 // ─────────────────────────────────────────────────────────────
 const store = (id) => `https://apps.apple.com/app/id${id}`;
@@ -144,34 +145,34 @@ export const tools = {
     {
       name: 'Sound',
       apps: [
-        { name: 'Reel', maker: '24bit Studio', what: 'A four-track recorder that behaves like a tape machine, with a big reel to spin by hand.', url: store('6760545075') },
-        { name: 'Koala Sampler', maker: 'elf audio', what: 'A pocket sampler: record any sound, play it on pads, build a beat from it.', url: store('1449584007') },
-        { name: 'PunchKit', maker: 'Kristaps Dreija', what: 'A companion for the EP-1320: build kits, record it, add effects and keep backups.', url: store('6785249847') },
-        { name: 'Best Friend', maker: 'Brian Holt', what: 'A second screen for the EP-1320: see its pads, edit samples and load new ones.', url: store('6782250723') },
-        { name: 'Voice Memos', maker: 'Apple', what: 'The fastest way to catch a sound or a melody before it disappears.', url: store('1069512134') },
+        { name: 'Reel', icon: 'reel', maker: '24bit Studio', what: 'A four-track recorder that behaves like a tape machine, with a big reel to spin by hand.', url: store('6760545075') },
+        { name: 'Koala Sampler', icon: 'koala-sampler', maker: 'elf audio', what: 'A pocket sampler: record any sound, play it on pads, build a beat from it.', url: store('1449584007') },
+        { name: 'PunchKit', icon: 'punchkit', maker: 'Kristaps Dreija', what: 'A companion for the EP-1320: build kits, record it, add effects and keep backups.', url: store('6785249847') },
+        { name: 'Best Friend', icon: 'best-friend', maker: 'Brian Holt', what: 'A second screen for the EP-1320: see its pads, edit samples and load new ones.', url: store('6782250723') },
+        { name: 'Voice Memos', icon: 'voice-memos', maker: 'Apple', what: 'The fastest way to catch a sound or a melody before it disappears.', url: store('1069512134') },
       ],
     },
     {
       name: 'Video',
       apps: [
-        { name: 'VLLO', maker: 'Vimosoft', what: 'A video editor for cutting clips and adding music, text and effects.', url: store('952050883') },
-        { name: 'GoPro Quik', maker: 'GoPro', what: 'Brings in footage and turns it into edits that move with the music.', url: store('561350520') },
+        { name: 'VLLO', icon: 'vllo', maker: 'Vimosoft', what: 'A video editor for cutting clips and adding music, text and effects.', url: store('952050883') },
+        { name: 'GoPro Quik', icon: 'gopro-quik', maker: 'GoPro', what: 'Brings in footage and turns it into edits that move with the music.', url: store('561350520') },
       ],
     },
     {
       name: 'Art',
       apps: [
-        { name: 'Procreate', maker: 'Savage Interactive', what: 'A whole art studio on the iPad, for sketching, painting and drawing.', url: store('425073498') },
+        { name: 'Procreate', icon: 'procreate', maker: 'Savage Interactive', what: 'A whole art studio on the iPad, for sketching, painting and drawing.', url: store('425073498') },
       ],
     },
     {
       name: 'Words & keeping track',
       apps: [
-        { name: 'Journal', maker: 'Apple', what: 'A private place for daily thoughts, photos and moments.', url: store('6447391597') },
-        { name: 'Notes', maker: 'Apple', what: 'Quick thoughts, lists and sketches, all in one place.', url: store('1110145109') },
-        { name: 'Pages', maker: 'Apple', what: 'For longer writing and laid-out documents.', url: store('361309726') },
-        { name: 'Reminders', maker: 'Apple', what: 'To-do lists, so nothing gets lost in the fog.', url: store('1108187841') },
-        { name: 'Files', maker: 'Apple', what: 'Where recordings, artwork and documents are kept and moved around.', url: store('1232058109') },
+        { name: 'Journal', icon: 'journal', maker: 'Apple', what: 'A private place for daily thoughts, photos and moments.', url: store('6447391597') },
+        { name: 'Notes', icon: 'notes', maker: 'Apple', what: 'Quick thoughts, lists and sketches, all in one place.', url: store('1110145109') },
+        { name: 'Pages', icon: 'pages', maker: 'Apple', what: 'For longer writing and laid-out documents.', url: store('361309726') },
+        { name: 'Reminders', icon: 'reminders', maker: 'Apple', what: 'To-do lists, so nothing gets lost in the fog.', url: store('1108187841') },
+        { name: 'Files', icon: 'files', maker: 'Apple', what: 'Where recordings, artwork and documents are kept and moved around.', url: store('1232058109') },
       ],
     },
   ],
