@@ -16,6 +16,8 @@
 //   image     optional: a picture in public/images/, without .jpg/.webp, that has
 //             both versions (e.g. '/images/demos/december-8th-improv-session')
 //   alt       describe the picture if there is one
+//   links     optional, for a longer announcement: [{ label, url }], shown as buttons. Its text
+//             may then have several paragraphs, with a blank line between them
 //
 // Only list things that are really live. Run `npm test` afterwards: the check
 // fails on a bad date, an unknown category, or a link that leads nowhere.

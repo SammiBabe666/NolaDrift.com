@@ -2,6 +2,25 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-21-the-op-1-archive-has-arrived",
+      "date": "2026-12-21",
+      "title": "The OP-1 Archive Has Arrived",
+      "text": "The Drift is gathering its sounds.\n\nI’ve been collecting and organizing the resources from my SAMMIBABE profile on OP-1.fun into a new downloadable archive inside the Nola Drift Workshop.\n\nExplore the collection, discover new sounds, and bring a little more magic into your own instruments.\n\nThis is another little room in the Drift, built from things I’ve created and shared along the way.\n\nCome wander, explore, and take something with you.",
+      "category": "project",
+      "url": "/workshop/#op-1-archive",
+      "links": [
+        {
+          "label": "Explore the OP-1 Archive",
+          "url": "/workshop/#op-1-archive"
+        },
+        {
+          "label": "View Works",
+          "url": "https://fx.noladrift.com/works.html#op-1-resources"
+        }
+      ],
+      "createdAt": "2026-12-22T04:14:30.000Z"
+    },
+    {
       "id": "upd-2026-12-21-the-northern-dialect",
       "date": "2026-12-21",
       "title": "The Northern Dialect, a second script of the Drift",

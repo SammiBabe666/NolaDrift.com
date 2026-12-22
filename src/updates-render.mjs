@@ -13,9 +13,22 @@ const cat = (u) => categories[u.category] || { label: u.category, glyph: '◇' }
 export const sortUpdates = (list) =>
   list.map((u, i) => ({ u, i })).sort((a, b) => b.u.date.localeCompare(a.u.date) || a.i - b.i).map((x) => x.u);
 
+// A longer announcement (one with `links`): its paragraphs (split on blank lines) and its buttons.
+function longItem(u, c, level) {
+  return `<li class="wn-item wn-long wn-${esc(u.category)}">
+  <div class="wn-box">
+    <span class="wn-meta mono"><span class="wn-glyph" aria-hidden="true">${c.glyph}</span> ${esc(c.label)} · <time datetime="${esc(u.date)}">${esc(shortDate(u.date))}</time></span>
+    <h${level} class="wn-title">${esc(u.title)}</h${level}>
+    <div class="wn-paras">${u.text.split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <p class="wn-btns">${u.links.map((l, i) => `<a class="btn${i ? ' btn-ghost' : ''}" href="${esc(url(l.url))}">${esc(l.label)}</a>`).join('')}</p>
+  </div>
+</li>`;
+}
+
 // One update: date, category sigil, title, a line of text. The whole item is one link.
 export function updateItem(u, { image = false, level = 3 } = {}) {
   const c = cat(u);
+  if (u.links?.length) return longItem(u, c, level);
   return `<li class="wn-item wn-${esc(u.category)}">
   <a class="wn-link" href="${esc(url(u.url))}"${u.category === 'journal' && u.about ? ` data-journal-from="whats-new" data-journal-id="${esc(u.about)}"` : ''}>
     ${image && u.image ? `<span class="wn-thumb">${pic({ src: u.image, alt: u.alt || '', w: 700, h: 700 })}</span>` : ''}

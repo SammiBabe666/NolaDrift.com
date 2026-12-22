@@ -1,0 +1,1597 @@
+{
+  "schema": 1,
+  "categories": [
+    {
+      "id": "drums",
+      "name": "Drum kits & percussion"
+    },
+    {
+      "id": "synths",
+      "name": "Synths & pads"
+    },
+    {
+      "id": "arps",
+      "name": "Arpeggios"
+    },
+    {
+      "id": "keys",
+      "name": "Keys, bells & mallets"
+    },
+    {
+      "id": "strings",
+      "name": "Strings & plucks"
+    },
+    {
+      "id": "winds",
+      "name": "Winds, horns & reeds"
+    },
+    {
+      "id": "voices",
+      "name": "Voices & choirs"
+    }
+  ],
+  "collections": [
+    {
+      "id": "loose-sounds",
+      "name": "Loose sounds"
+    },
+    {
+      "id": "occult-pack",
+      "name": "Occult pack",
+      "url": "https://op1.fun/users/sammibabe/packs/occult-pack"
+    },
+    {
+      "id": "eerie-tape-pack",
+      "name": "Eerie tape pack",
+      "url": "https://op1.fun/users/sammibabe/packs/eerie_tape_pack"
+    },
+    {
+      "id": "ep-1320-pack",
+      "name": "EP-1320 pack",
+      "url": "https://op1.fun/users/sammibabe/packs/ep-1320-pack"
+    },
+    {
+      "id": "ep-40-pack",
+      "name": "EP-40 pack",
+      "url": "https://op1.fun/users/sammibabe/packs/ep-40-pack"
+    }
+  ],
+  "resources": [
+    {
+      "id": "ND-O-001",
+      "slug": "tapeacousticdrum",
+      "status": "published",
+      "title": "TapeAcousticDrum",
+      "description": "An OP-1 drum kit, 11.91 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/tapeacousticdrum",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-04-15",
+      "seconds": 11.91,
+      "files": [
+        {
+          "path": "/downloads/op1/tapeacousticdrum/TapeAcousticDrums.aif",
+          "name": "TapeAcousticDrums.aif",
+          "format": "AIF",
+          "size": 1051618,
+          "sha256": "2b0df38792575574aa30aef340cffd717a91df0dbdef1747a8aa376d2023b6a6"
+        }
+      ],
+      "preview": "/audio/op1/tapeacousticdrum.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-002",
+      "slug": "witch-housekit",
+      "status": "published",
+      "title": "Witch-Housekit",
+      "description": "An OP-1 drum kit, 11.97 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/witch-housekit",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-05-29",
+      "seconds": 11.97,
+      "files": [
+        {
+          "path": "/downloads/op1/witch-housekit/Witch-Housekit.aif",
+          "name": "Witch-Housekit.aif",
+          "format": "AIF",
+          "size": 1057276,
+          "sha256": "b06d47cc443d7af4a1755a8edd6f3b61defdc7bff2f85ce6db82fa79b5224f2d"
+        }
+      ],
+      "preview": "/audio/op1/witch-housekit.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-003",
+      "slug": "lofi2026",
+      "status": "published",
+      "title": "LOFI2026",
+      "description": "An OP-1 drum kit, 6.36 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/lofi2026",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-04-14",
+      "seconds": 6.36,
+      "files": [
+        {
+          "path": "/downloads/op1/lofi2026/LOFI2026.aif",
+          "name": "LOFI2026.aif",
+          "format": "AIF",
+          "size": 561996,
+          "sha256": "8201b26abbc17784a7e92c7b03dd1387741532d270291795ad1d8bbf2ce7fdaf"
+        }
+      ],
+      "preview": "/audio/op1/lofi2026.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-004",
+      "slug": "americanrobin",
+      "status": "published",
+      "title": "AmericanRobin",
+      "description": "This is something I edited because I super wanted it",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/amrican_robin_dr",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-03-28",
+      "seconds": 5.63,
+      "files": [
+        {
+          "path": "/downloads/op1/americanrobin/Amrican_Robin_Drum_kit.aif",
+          "name": "Amrican_Robin_Drum_kit.aif",
+          "format": "AIF",
+          "size": 497578,
+          "sha256": "e9d789e01fadde08e7987448ee659b4bfc4622ebfd808ff7ee98eb531b4f135d"
+        }
+      ],
+      "preview": "/audio/op1/americanrobin.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-005",
+      "slug": "naturaldrums",
+      "status": "published",
+      "title": "NaturalDrums",
+      "description": "An OP-1 drum kit, 6.38 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/naturaldrums",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-04-24",
+      "seconds": 6.38,
+      "files": [
+        {
+          "path": "/downloads/op1/naturaldrums/NaturalDrums.aif",
+          "name": "NaturalDrums.aif",
+          "format": "AIF",
+          "size": 564278,
+          "sha256": "6a69b842c9bd47c9d25a8b0a1bdc8ce19c4a53add3da1b732d125fbe1d5637e1"
+        }
+      ],
+      "preview": "/audio/op1/naturaldrums.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-006",
+      "slug": "lifeofdrum",
+      "status": "published",
+      "title": "lifeofdrum",
+      "description": "An OP-1 drum kit, 11.62 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/lifeofdrum",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-04-16",
+      "seconds": 11.62,
+      "files": [
+        {
+          "path": "/downloads/op1/lifeofdrum/lifeofdrum.aif",
+          "name": "lifeofdrum.aif",
+          "format": "AIF",
+          "size": 1026176,
+          "sha256": "164cc3007b59fea6f9fe7b6b2beaf2f0268fd1ce1d185538096c77d1ed944599"
+        }
+      ],
+      "preview": "/audio/op1/lifeofdrum.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-007",
+      "slug": "whatstheratio",
+      "status": "published",
+      "title": "Whatstheratio",
+      "description": "An OP-1 drum kit, 9.95 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/whats_the_ratio_",
+      "hosting": "hosted",
+      "kind": "drum kit",
+      "date": "2026-03-25",
+      "seconds": 9.95,
+      "files": [
+        {
+          "path": "/downloads/op1/whatstheratio/Whats_the_ratio_kit.aif",
+          "name": "Whats_the_ratio_kit.aif",
+          "format": "AIF",
+          "size": 878700,
+          "sha256": "d9a695a587ebbbdbf50bbf442b1b68a8b1e2816c54c3ad008a5aaf080b41e232"
+        }
+      ],
+      "preview": "/audio/op1/whatstheratio.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-008",
+      "slug": "vocalchordc",
+      "status": "published",
+      "title": "vocalchordC",
+      "description": "A sampler patch for the OP-1, 0.41 seconds long.",
+      "category": "voices",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/vocalchordc",
+      "hosting": "hosted",
+      "kind": "sampler patch",
+      "date": "2026-04-16",
+      "seconds": 0.41,
+      "files": [
+        {
+          "path": "/downloads/op1/vocalchordc/vocalchordC.aiff",
+          "name": "vocalchordC.aiff",
+          "format": "AIFF",
+          "size": 73050,
+          "sha256": "089ce0dea097f188bb7a66ec0bee14f75d360c19b490a1b53b0eb3f5edda876f"
+        }
+      ],
+      "preview": "/audio/op1/vocalchordc.mp3",
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-009",
+      "slug": "chord",
+      "status": "published",
+      "title": "chord",
+      "description": "A sampler patch for the OP-1, 4.75 seconds long.",
+      "category": "synths",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s-b62c15c3-c3f6-4d8b-9f6e-4130202757e4",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 4.75,
+      "external": {
+        "name": "shs_eerie_tape_shot_chord_Pond_F.aiff",
+        "format": "AIFF",
+        "size": "1.2 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-010",
+      "slug": "evolve-f-m",
+      "status": "published",
+      "title": "evolve_F#m",
+      "description": "A sampler patch for the OP-1, 8.47 seconds long.",
+      "category": "voices",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/os_757_vocal_cho",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-18",
+      "seconds": 8.47,
+      "external": {
+        "name": "OS_757_vocal_choir_evolve_F_m.aiff",
+        "format": "AIFF",
+        "size": "2.33 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-011",
+      "slug": "chroma-chord-79",
+      "status": "published",
+      "title": "Chroma Chord 79",
+      "description": "A sampler patch for the OP-1, 1.26 seconds long.",
+      "category": "keys",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/electric_piano_c-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-13",
+      "seconds": 1.26,
+      "external": {
+        "name": "electric_piano_Chroma_Chord_79_Synths_Travis_Stewart_one_shot.aiff",
+        "format": "AIFF",
+        "size": "217 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-012",
+      "slug": "electric-piano",
+      "status": "published",
+      "title": "electric_piano",
+      "description": "A sampler patch for the OP-1, 7.63 seconds long.",
+      "category": "keys",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/electric_piano_c",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-13",
+      "seconds": 7.63,
+      "external": {
+        "name": "electric_piano_Chroma_Chord_13_Synths_Travis_Stewart_one_shot.aiff",
+        "format": "AIFF",
+        "size": "1.28 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-013",
+      "slug": "voxplaystation",
+      "status": "published",
+      "title": "VOXplaystation",
+      "description": "A sampler patch for the OP-1, 3.65 seconds long.",
+      "category": "voices",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/voxplaystationta",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-15",
+      "seconds": 3.65,
+      "external": {
+        "name": "VOXplaystationtailCmaj.aiff",
+        "format": "AIFF",
+        "size": "628 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-014",
+      "slug": "quena",
+      "status": "published",
+      "title": "quena",
+      "description": "A sampler patch for the OP-1, 8.88 seconds long.",
+      "category": "winds",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/quena",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-05",
+      "seconds": 8.88,
+      "external": {
+        "name": "quena.aiff",
+        "format": "AIFF",
+        "size": "1.49 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-015",
+      "slug": "eerie-tape-drums",
+      "status": "published",
+      "title": "Eerie_tape_drums",
+      "description": "An OP-1 drum kit, 11.97 seconds long.",
+      "category": "drums",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/eerie_tape_drums",
+      "hosting": "external",
+      "kind": "drum kit",
+      "date": "2026-05-08",
+      "seconds": 11.97,
+      "external": {
+        "name": "Eerie_tape_drums.aif",
+        "format": "AIF",
+        "size": "1.01 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-016",
+      "slug": "occultarp2",
+      "status": "published",
+      "title": "Occultarp2",
+      "description": "A sampler patch for the OP-1, 4 seconds long.",
+      "category": "arps",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_100_a-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 4,
+      "external": {
+        "name": "KMRBI_VBOE_100_arp_one_shot_synth_happiness_C_m11.aiff",
+        "format": "AIFF",
+        "size": "1.01 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-017",
+      "slug": "occultarp1",
+      "status": "published",
+      "title": "Occultarp1",
+      "description": "A sampler patch for the OP-1, 4.59 seconds long.",
+      "category": "arps",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_100_a",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 4.59,
+      "external": {
+        "name": "KMRBI_VBOE_100_arp_one_shot_bells_sparkle_A_sus4.aiff",
+        "format": "AIFF",
+        "size": "1.16 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-018",
+      "slug": "pad-festering-f",
+      "status": "published",
+      "title": "pad_Festering_F",
+      "description": "A sampler patch for the OP-1, 12.85 seconds long.",
+      "category": "synths",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 12.85,
+      "external": {
+        "name": "shs_eerie_tape_shot_atmos_pad_Festering_F.aiff",
+        "format": "AIFF",
+        "size": "3.25 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-019",
+      "slug": "sustained-clarin",
+      "status": "published",
+      "title": "sustained-clarin",
+      "description": "A sampler patch for the OP-1, 3.43 seconds long.",
+      "category": "winds",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/sustained-clarin",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-05",
+      "seconds": 3.43,
+      "external": {
+        "name": "sustained-clarinet.aiff",
+        "format": "AIFF",
+        "size": "591 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-020",
+      "slug": "occultarp5",
+      "status": "published",
+      "title": "Occultarp5",
+      "description": "A sampler patch for the OP-1, 5.24 seconds long.",
+      "category": "arps",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_160_a-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 5.24,
+      "external": {
+        "name": "KMRBI_VBOE_160_arp_one_shot_synth_scifi_Csus4.aiff",
+        "format": "AIFF",
+        "size": "1.33 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-021",
+      "slug": "pad-curtains-dm",
+      "status": "published",
+      "title": "pad_Curtains_Dm",
+      "description": "A sampler patch for the OP-1, 10.52 seconds long.",
+      "category": "synths",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 10.52,
+      "external": {
+        "name": "shs_eerie_tape_shot_atmos_pad_Curtains_Dm.aiff",
+        "format": "AIFF",
+        "size": "2.66 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-022",
+      "slug": "occultarp4",
+      "status": "published",
+      "title": "Occultarp4",
+      "description": "A sampler patch for the OP-1, 4 seconds long.",
+      "category": "arps",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_160_a",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 4,
+      "external": {
+        "name": "KMRBI_VBOE_160_arp_one_shot_acoustic_guitar_F7sus4.aiff",
+        "format": "AIFF",
+        "size": "1.01 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-023",
+      "slug": "bell-c",
+      "status": "published",
+      "title": "bell c",
+      "description": "A sampler patch for the OP-1, 8.91 seconds long.",
+      "category": "keys",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s-sampler-59693",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 8.91,
+      "external": {
+        "name": "shs_eerie_tape_shot_bell_Arrival_C.aiff",
+        "format": "AIFF",
+        "size": "2.25 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-024",
+      "slug": "eerie-synth",
+      "status": "published",
+      "title": "eerie synth",
+      "description": "A sampler patch for the OP-1, 6.01 seconds long.",
+      "category": "synths",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s-1ea38d1a-34db-406a-8f85-292c0b0fb746",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 6.01,
+      "external": {
+        "name": "shs_eerie_tape_shot_synth_Pledge_C_.aiff",
+        "format": "AIFF",
+        "size": "1.52 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-025",
+      "slug": "khaen-thai",
+      "status": "published",
+      "title": "khaen-thai",
+      "description": "A sampler patch for the OP-1, 6.27 seconds long.",
+      "category": "winds",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/khaen-thai-isaan",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-28",
+      "seconds": 6.27,
+      "external": {
+        "name": "khaen-thai-isaan-woodwind_A.aiff",
+        "format": "AIFF",
+        "size": "588 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-026",
+      "slug": "piano-far-ep40",
+      "status": "published",
+      "title": "piano_far_ep40",
+      "description": "A sampler patch for the OP-1, 3.21 seconds long.",
+      "category": "keys",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/piano_far_ep40",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 3.21,
+      "external": {
+        "name": "piano_far_ep40.aiff",
+        "format": "AIFF",
+        "size": "277 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-027",
+      "slug": "mouth-harp",
+      "status": "published",
+      "title": "MOUTH_HARP",
+      "description": "From the EP 1320",
+      "category": "winds",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/mouth_harp",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-07",
+      "seconds": 1.87,
+      "external": {
+        "name": "MOUTH_HARP.aiff",
+        "format": "AIFF",
+        "size": "176 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-028",
+      "slug": "occultsynth6",
+      "status": "published",
+      "title": "Occultsynth6",
+      "description": "A sampler patch for the OP-1, 2 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_170_s",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 2,
+      "external": {
+        "name": "KMRBI_VBOE_170_synth_one_shot_patek_A_.aiff",
+        "format": "AIFF",
+        "size": "521 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-029",
+      "slug": "occultsynth7",
+      "status": "published",
+      "title": "Occultsynth7",
+      "description": "A sampler patch for the OP-1, 5 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-5ccec232-57ad-43d9-8639-f3a2922388bd",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 5,
+      "external": {
+        "name": "KMRBI_VBOE_synth_one_shot_horror_warped_C.aiff",
+        "format": "AIFF",
+        "size": "1.27 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-030",
+      "slug": "shout",
+      "status": "published",
+      "title": "shout",
+      "description": "A sampler patch for the OP-1, 7.39 seconds long.",
+      "category": "voices",
+      "collection": "eerie-tape-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/shs_eerie_tape_s-e46ad464-e8bd-4ceb-afa7-7c744b38efb7",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-08",
+      "seconds": 7.39,
+      "external": {
+        "name": "shs_eerie_tape_shot_choir_Rancid_F.aiff",
+        "format": "AIFF",
+        "size": "1.87 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-031",
+      "slug": "occultdrums",
+      "status": "published",
+      "title": "OccultDrums",
+      "description": "An OP-1 drum kit, 9.15 seconds long.",
+      "category": "drums",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/occultdrums",
+      "hosting": "external",
+      "kind": "drum kit",
+      "date": "2026-04-23",
+      "seconds": 9.15,
+      "external": {
+        "name": "OccultDrums.aif",
+        "format": "AIF",
+        "size": "789 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-032",
+      "slug": "occultsynth8",
+      "status": "published",
+      "title": "Occultsynth8",
+      "description": "A sampler patch for the OP-1, 5 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-cbfebe5d-96a4-4ee9-85b4-a1ae395f2193",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 5,
+      "external": {
+        "name": "KMRBI_VBOE_synth_one_shot_latebloom_smooth_C.aiff",
+        "format": "AIFF",
+        "size": "1.27 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-033",
+      "slug": "ep1320-drums",
+      "status": "published",
+      "title": "EP1320 drums",
+      "description": "From the ep 1320",
+      "category": "drums",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/ep1320proper",
+      "hosting": "external",
+      "kind": "drum kit",
+      "date": "2026-03-25",
+      "seconds": 11.69,
+      "external": {
+        "name": "EP1320proper.aif",
+        "format": "AIF",
+        "size": "1010 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-034",
+      "slug": "occultsynth9",
+      "status": "published",
+      "title": "Occultsynth9",
+      "description": "A sampler patch for the OP-1, 2.37 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-365c8abe-31ea-4117-9fa0-7898f993810b",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 2.37,
+      "external": {
+        "name": "KMRBI_VBOE_synth_one_shot_moonphase_reverb_B.aiff",
+        "format": "AIFF",
+        "size": "618 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-035",
+      "slug": "gregorianvox1320",
+      "status": "published",
+      "title": "GREGORIANVOX1320",
+      "description": "This is from the EP 1320",
+      "category": "voices",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/gregorian_vox132",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-03-28",
+      "seconds": 5.17,
+      "external": {
+        "name": "GREGORIAN_VOX1320.aiff",
+        "format": "AIFF",
+        "size": "485 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-036",
+      "slug": "hornskank40",
+      "status": "published",
+      "title": "hornskank40",
+      "description": "A sampler patch for the OP-1, 0.65 seconds long.",
+      "category": "winds",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/618_horn_skank_g",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 0.65,
+      "external": {
+        "name": "618_horn_skank_gmaj.aiff",
+        "format": "AIFF",
+        "size": "56.4 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-037",
+      "slug": "bagpipe-bass1320",
+      "status": "published",
+      "title": "BAGPIPE_BASS1320",
+      "description": "From the ep1320",
+      "category": "winds",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/bagpipe_bass_132",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-07",
+      "seconds": 1.64,
+      "external": {
+        "name": "BAGPIPE_BASS_1320.aiff",
+        "format": "AIFF",
+        "size": "154 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-038",
+      "slug": "occultsynth5",
+      "status": "published",
+      "title": "Occultsynth5",
+      "description": "A sampler patch for the OP-1, 10 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-f426ec80-d1ff-496f-8dd8-edc932250828",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 10,
+      "external": {
+        "name": "KMRBI_VBOE_synth_pad_one_shot_sloggy_C.aiff",
+        "format": "AIFF",
+        "size": "2.53 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-039",
+      "slug": "ep-1320-flute",
+      "status": "published",
+      "title": "ep-1320_flute",
+      "description": "From the EP-1320",
+      "category": "winds",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/glute_1320_flute",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-03-25",
+      "seconds": 4.65,
+      "external": {
+        "name": "GLUTE_1320_flute.aiff",
+        "format": "AIFF",
+        "size": "436 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-040",
+      "slug": "occultelect2",
+      "status": "published",
+      "title": "Occultelect2",
+      "description": "A sampler patch for the OP-1, 8 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_elect-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 8,
+      "external": {
+        "name": "KMRBI_VBOE_electric_piano_one_shot_wavey_C.aiff",
+        "format": "AIFF",
+        "size": "2.02 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-041",
+      "slug": "occultsynth4",
+      "status": "published",
+      "title": "Occultsynth4",
+      "description": "A sampler patch for the OP-1, 10 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-f96d5429-4f96-48e6-a2df-b94e5539aba4",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 10,
+      "external": {
+        "name": "KMRBI_VBOE_synth_pad_one_shot_meditate_C.aiff",
+        "format": "AIFF",
+        "size": "2.53 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-042",
+      "slug": "occultsynth1",
+      "status": "published",
+      "title": "Occultsynth1",
+      "description": "A sampler patch for the OP-1, 10 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 10,
+      "external": {
+        "name": "KMRBI_VBOE_synth_pad_one_shot_choirboy_C.aiff",
+        "format": "AIFF",
+        "size": "2.53 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-043",
+      "slug": "pianchrdcmiep40",
+      "status": "published",
+      "title": "pianchrdcmiep40",
+      "description": "A sampler patch for the OP-1, 0.44 seconds long.",
+      "category": "keys",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/620_pianchrd_cmi",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 0.44,
+      "external": {
+        "name": "620_pianchrd_cmin.aiff",
+        "format": "AIFF",
+        "size": "75.3 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-044",
+      "slug": "pluck-koto",
+      "status": "published",
+      "title": "pluck-koto",
+      "description": "A sampler patch for the OP-1, 3.75 seconds long.",
+      "category": "strings",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/pluck-koto",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-05",
+      "seconds": 3.75,
+      "external": {
+        "name": "pluck-koto.aiff",
+        "format": "AIFF",
+        "size": "646 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-045",
+      "slug": "occultsynth2",
+      "status": "published",
+      "title": "Occultsynth2",
+      "description": "A sampler patch for the OP-1, 14 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-sampler",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 14,
+      "external": {
+        "name": "KMRBI_VBOE_synth_pad_one_shot_daytona_C.aiff",
+        "format": "AIFF",
+        "size": "3.54 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-046",
+      "slug": "ep-40-drums",
+      "status": "published",
+      "title": "EP-40_drums",
+      "description": "An OP-1 drum kit, 11.95 seconds long.",
+      "category": "drums",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/ep-40_drums",
+      "hosting": "external",
+      "kind": "drum kit",
+      "date": "2026-04-20",
+      "seconds": 11.95,
+      "external": {
+        "name": "EP-40_drums.aif",
+        "format": "AIF",
+        "size": "1.01 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-047",
+      "slug": "occultxylo2",
+      "status": "published",
+      "title": "Occultxylo2",
+      "description": "A sampler patch for the OP-1, 8 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_key_x",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 8,
+      "external": {
+        "name": "KMRBI_VBOE_key_xylo_one_shot_outerspace_C.aiff",
+        "format": "AIFF",
+        "size": "2.02 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-048",
+      "slug": "citole-1320",
+      "status": "published",
+      "title": "CITOLE_1320",
+      "description": "From the ep 1320",
+      "category": "strings",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/citole_1320",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-03-25",
+      "seconds": 1.61,
+      "external": {
+        "name": "CITOLE_1320.aiff",
+        "format": "AIFF",
+        "size": "151 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-049",
+      "slug": "occultkallim",
+      "status": "published",
+      "title": "OccultKallim",
+      "description": "A sampler patch for the OP-1, 4.37 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_150_k",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 4.37,
+      "external": {
+        "name": "KMRBI_VBOE_150_kalimba_one_shot_ork_C.aiff",
+        "format": "AIFF",
+        "size": "1.11 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-050",
+      "slug": "occultelect",
+      "status": "published",
+      "title": "occultelect",
+      "description": "A sampler patch for the OP-1, 8 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_elect",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 8,
+      "external": {
+        "name": "KMRBI_VBOE_electric_piano_one_shot_godess_C.aiff",
+        "format": "AIFF",
+        "size": "2.02 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-051",
+      "slug": "flutesustain",
+      "status": "published",
+      "title": "flutesustain",
+      "description": "A sampler patch for the OP-1, 3.69 seconds long.",
+      "category": "winds",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/flutesustain",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-05",
+      "seconds": 3.69,
+      "external": {
+        "name": "flutesustain.aiff",
+        "format": "AIFF",
+        "size": "636 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-052",
+      "slug": "accordion-c",
+      "status": "published",
+      "title": "accordion c",
+      "description": "A sampler patch for the OP-1, 0.98 seconds long.",
+      "category": "winds",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/accordion-single",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-05-28",
+      "seconds": 0.98,
+      "external": {
+        "name": "accordion-single-note-key-c.aiff",
+        "format": "AIFF",
+        "size": "84.3 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-053",
+      "slug": "occultarp3",
+      "status": "published",
+      "title": "Occultarp3",
+      "description": "A sampler patch for the OP-1, 5.24 seconds long.",
+      "category": "arps",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_120_a",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 5.24,
+      "external": {
+        "name": "KMRBI_VBOE_120_arp_one_shot_synth_retro_C.aiff",
+        "format": "AIFF",
+        "size": "1.33 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-054",
+      "slug": "bongo-ep40",
+      "status": "published",
+      "title": "bongo_ep40",
+      "description": "A sampler patch for the OP-1, 0.12 seconds long.",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/bongo_ep40",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 0.12,
+      "external": {
+        "name": "bongo_ep40.aiff",
+        "format": "AIFF",
+        "size": "10.2 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-055",
+      "slug": "clav-wah-ep40",
+      "status": "published",
+      "title": "clav_wah ep40",
+      "description": "A sampler patch for the OP-1, 0.74 seconds long.",
+      "category": "keys",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/505_clav_wah",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 0.74,
+      "external": {
+        "name": "505_clav_wah.aiff",
+        "format": "AIFF",
+        "size": "63.4 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-056",
+      "slug": "occultbell",
+      "status": "published",
+      "title": "Occultbell",
+      "description": "A sampler patch for the OP-1, 2.57 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_bell_",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 2.57,
+      "external": {
+        "name": "KMRBI_VBOE_bell_one_shot_wahwahwah_C.aiff",
+        "format": "AIFF",
+        "size": "667 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-057",
+      "slug": "occultxylo",
+      "status": "published",
+      "title": "Occultxylo",
+      "description": "A sampler patch for the OP-1, 5.24 seconds long.",
+      "category": "keys",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_138_k",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 5.24,
+      "external": {
+        "name": "KMRBI_VBOE_138_keys_xylo_one_shot_faded_C.aiff",
+        "format": "AIFF",
+        "size": "1.33 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-058",
+      "slug": "plucky-ep40",
+      "status": "published",
+      "title": "plucky ep40",
+      "description": "A sampler patch for the OP-1, 1 seconds long.",
+      "category": "strings",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/513_plucky",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 1,
+      "external": {
+        "name": "513_plucky.aiff",
+        "format": "AIFF",
+        "size": "85.9 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-059",
+      "slug": "hurdy-gurdy-1320",
+      "status": "published",
+      "title": "HURDY_GURDY_1320",
+      "description": "From the ep 1320",
+      "category": "strings",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/hurdy_gurdy_1320",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-03-25",
+      "seconds": 5.87,
+      "external": {
+        "name": "HURDY_GURDY_1320.aiff",
+        "format": "AIFF",
+        "size": "550 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-060",
+      "slug": "occultsynth3",
+      "status": "published",
+      "title": "Occultsynth3",
+      "description": "A sampler patch for the OP-1, 12 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-sampler-59693",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 12,
+      "external": {
+        "name": "KMRBI_VBOE_synth_pad_one_shot_death_C.aiff",
+        "format": "AIFF",
+        "size": "3.03 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-061",
+      "slug": "beethree-gmaep40",
+      "status": "published",
+      "title": "beethree_gmaep40",
+      "description": "A sampler patch for the OP-1, 0.23 seconds long.",
+      "category": "keys",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/605_beethree_gma",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 0.23,
+      "external": {
+        "name": "605_beethree_gmaj_b.aiff",
+        "format": "AIFF",
+        "size": "19.4 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-062",
+      "slug": "occultsynth10",
+      "status": "published",
+      "title": "Occultsynth10",
+      "description": "A sampler patch for the OP-1, 8 seconds long.",
+      "category": "synths",
+      "collection": "occult-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/kmrbi_vboe_synth-9aa62b03-a632-47ed-856d-4f298ce5a578",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-23",
+      "seconds": 8,
+      "external": {
+        "name": "KMRBI_VBOE_synth_one_shot_vomit_layered_C.aiff",
+        "format": "AIFF",
+        "size": "2.02 MB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-063",
+      "slug": "steel-drum",
+      "status": "published",
+      "title": "steel-drum",
+      "description": "Tropical sounding drum synth patch",
+      "category": "keys",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/tropical-steel-d",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-03",
+      "seconds": 2,
+      "external": {
+        "name": "tropical-steel-drum-hit_C_major.aiff",
+        "format": "AIFF",
+        "size": "345 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-064",
+      "slug": "bloodborne-drum",
+      "status": "published",
+      "title": "Bloodborne_drum",
+      "description": "FromSoft samples ready to use",
+      "category": "drums",
+      "collection": "loose-sounds",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/bloodborne_drum_",
+      "hosting": "external",
+      "kind": "drum kit",
+      "date": "2026-12-22",
+      "seconds": 11.33,
+      "external": {
+        "name": "Bloodborne_drum_kit.aif",
+        "format": "AIF",
+        "size": "977 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-065",
+      "slug": "bagpipe-1320",
+      "status": "published",
+      "title": "BAGPIPE_1320",
+      "description": "From the ep1320",
+      "category": "winds",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/bagpipe_1320",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-07",
+      "seconds": 2.9,
+      "external": {
+        "name": "BAGPIPE_1320.aiff",
+        "format": "AIFF",
+        "size": "272 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-066",
+      "slug": "foghorn-ep40",
+      "status": "published",
+      "title": "foghorn ep40",
+      "description": "A sampler patch for the OP-1, 4.21 seconds long.",
+      "category": "winds",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/735_foghorn",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 4.21,
+      "external": {
+        "name": "735_foghorn.aiff",
+        "format": "AIFF",
+        "size": "183 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-067",
+      "slug": "horn-lead-ep40",
+      "status": "published",
+      "title": "horn_lead ep40",
+      "description": "A sampler patch for the OP-1, 2.61 seconds long.",
+      "category": "winds",
+      "collection": "ep-40-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/508_horn_lead",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-04-20",
+      "seconds": 2.61,
+      "external": {
+        "name": "508_horn_lead.aiff",
+        "format": "AIFF",
+        "size": "450 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    },
+    {
+      "id": "ND-O-068",
+      "slug": "gitrn-c-1320",
+      "status": "published",
+      "title": "GITRN C 1320",
+      "description": "From te ep 1320",
+      "category": "strings",
+      "collection": "ep-1320-pack",
+      "creator": "SAMMIBABE",
+      "sourceUrl": "https://op1.fun/users/sammibabe/patches/gitrn_chrd_c_132",
+      "hosting": "external",
+      "kind": "sampler patch",
+      "date": "2026-03-25",
+      "seconds": 2.16,
+      "external": {
+        "name": "GITRN_CHRD_C_1320.aiff",
+        "format": "AIFF",
+        "size": "202 KB"
+      },
+      "createdAt": "2026-12-22T04:20:00.000Z",
+      "updatedAt": "2026-12-22T04:20:00.000Z"
+    }
+  ]
+}
