@@ -73,6 +73,21 @@ for (const f of files) {
   console.log(`google tag manager: ${GTM} once on each of ${tagged} pages (consent defaults first, head script, noscript after <body>, privacy banner)`);
 }
 
+// ── The Viewing Room: every page with a video has its counter exactly once, no other page has it, and
+//    videos.json names every video on the pages people can find ──
+{
+  const { hasVideo } = await import('../src/viewing.mjs');
+  const listed = new Set(JSON.parse(readFileSync(join(dist, 'videos.json'), 'utf8')).videos.map((v) => v.id));
+  let n = 0;
+  for (const f of files) {
+    const html = readFileSync(f, 'utf8'), rel = f.slice(dist.length), k = (html.match(/\/js\/viewing\.js\?v=/g) || []).length, want = hasVideo(html) ? 1 : 0;
+    if (html.includes('gtm.js?id=') && k !== want) problems.push(`${rel}: the Viewing Room's script appears ${k} times (needs ${want})`);
+    n += k;
+    if (want && k && !/content="[^"]*noindex/.test(html)) for (const m of html.matchAll(/<source src="[^"]*?(\/video\/[^"#?]+)/g)) if (!listed.has(m[1])) problems.push(`${rel}: ${m[1]} is not in videos.json`);
+  }
+  console.log(`viewing room: ${listed.size} videos listed, counter on ${n} pages`);
+}
+
 // ── Search and sharing: unique titles/descriptions, valid structured data, sharing images ──
 const seenTitle = new Map(), seenDesc = new Map();
 const meta = (html, attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`)) || [])[1];

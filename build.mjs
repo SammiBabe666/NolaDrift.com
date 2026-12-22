@@ -104,6 +104,12 @@ supportObservatory(out);
   }));
 }
 
+// The Viewing Room: the public list of the website's videos (the counter only counts these).
+{
+  const { videoList } = await import('./src/viewing.mjs');
+  videoList(out, { base: env.base, siteUrl: env.siteUrl });
+}
+
 // sitemap.xml + robots.txt
 // <lastmod> is the date of the last commit that touched the files a page is made from
 // (page.sources, else the page templates), so it only moves when the page really changes.

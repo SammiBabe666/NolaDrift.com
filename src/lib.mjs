@@ -3,6 +3,7 @@
 // Pages are plain template strings; nothing here runs in the browser.
 // ─────────────────────────────────────────────────────────────
 
+import { COUNTER, hasVideo, listenable } from './viewing.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
@@ -273,6 +274,8 @@ function finish(html, p) {
   html = placeInscriptions(html, p.path, env.base);
   // the House Builder's styles, only on pages that show something from it
   if (html.includes('class="hs') || html.includes(' hs-')) html = html.replace('</head>', `<link rel="stylesheet" href="${url('/css/house.css')}?v=${ver('/css/house.css')}">\n</head>`);
+  // the Viewing Room's counter, only on pages with a video (never in the admin's private previews)
+  if (env.gtm && hasVideo(html)) html = listenable(html, env.siteUrl).replace('</body>', () => `<script src="${url('/js/viewing.js')}?v=${ver('/js/viewing.js')}" data-to="${process.env.VIEWING_ROOM_URL || COUNTER}" data-base="${env.base}" defer></script>\n</body>`);
   if (!html.includes('data-inscription=')) return html;
   const font = html.includes('dg-north insc-glyphs') ? '/fonts/northern-drift-glyphs.woff2' : '/fonts/drift-glyphs.woff2';
   return html
