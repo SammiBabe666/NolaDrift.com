@@ -2142,4 +2142,4 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 .tool .mono, .tool-devices .mono { font-size: .75rem; }
 .tool p.tool-get { margin-top: auto; padding-top: .7rem; }
 @media (min-width: 40rem) { .tool-devices { grid-template-columns: repeat(3, 1fr); } .tool-list { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 62rem) { .tool-list { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 62rem) { .tool-list { grid-template-columns: repeat(3, 1fr); } }
