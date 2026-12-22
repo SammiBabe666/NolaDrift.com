@@ -9,7 +9,7 @@ import { statSync, readFileSync } from 'node:fs';
 import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
-import { instruments, altarIntro } from './data/instruments.mjs';
+import { instruments, altarIntro, tools } from './data/instruments.mjs';
 import { fxHub, op1Intro, op1Projects, op1FeaturedVideo, hundekraft, otherWorks, otherWorksIntro, toolsIntro, creativeTools } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
@@ -425,17 +425,31 @@ ${pageHero({ eyebrow: 'iii · the sound', mark: 'descent', title: 'Haunted comfo
 // ═════════════════════════════════════════════════════════════
 // THE ALTAR — instruments
 // ═════════════════════════════════════════════════════════════
+// Tools of the trade: the devices and apps, from `tools` in src/data/instruments.mjs
+function toolsSection() {
+  const app = (a) => `<li class="tool"><h4>${esc(a.name)}</h4><p class="mono dim">${esc(a.maker)}</p><p>${esc(a.what)}</p><p class="tool-get">${ext(a.url, `<span class="vh">${esc(a.name)} on the </span>App Store ↗`, 'text-link')}</p></li>`;
+  return `<section class="band tools" id="tools" aria-labelledby="tools-h">
+  ${heading({ eyebrow: 'in the bag', title: esc(tools.title), id: 'tools-h' })}
+  <div class="prose">${tools.text.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
+  <h3>The devices</h3>
+  <ul class="tool-devices">${tools.devices.map((d) => `<li><strong>${esc(d.name)}</strong><span class="mono dim">${esc(d.kind)}</span></li>`).join('')}</ul>
+  ${tools.groups.map((g) => `<h3>${esc(g.name)}</h3>
+  <ul class="tool-list">${g.apps.map(app).join('')}</ul>`).join('\n  ')}
+</section>`;
+}
+
 function altar() {
   return {
     path: '/altar/',
     sources: ['src/data/instruments.mjs'],
     title: 'The Altar — Instruments',
-    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4.',
+    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4, plus the devices and apps used alongside them.',
     body: `
 ${pageHero({ eyebrow: 'iv · the altar', mark: 'vessel', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 <section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
+${toolsSection()}
 <section class="band" aria-labelledby="session-h">
   ${heading({ eyebrow: 'low-bit', title: 'Mid-session', id: 'session-h', lede: 'The machines where they actually live: on the bed, between the blankets, mid-thought.' })}
   <div class="art-gallery art-gallery-3">${['altar-ep1320-op-xy', 'altar-keyboard-dithered', 'drift-gear-on-the-bed'].map((f) => `<figure class="art-plate">${artPic(f)}</figure>`).join('')}</div>

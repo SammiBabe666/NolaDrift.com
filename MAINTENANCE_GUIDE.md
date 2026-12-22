@@ -20,7 +20,7 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 | Releases and tracks | `src/data/music/releases.json` (newest first; written by the music admin) |
 | Demos from the Drift | `src/data/music/demos.json` (newest first; written by the music admin) |
 | "Now playing in the drift" on the threshold | `src/data/now-playing.json` (set in the music admin; `featured` follows the featured release) |
-| The Altar | `src/data/instruments.mjs` |
+| The Altar (instruments, and the devices and apps in "Tools of the trade") | `src/data/instruments.mjs` |
 | The Workshop (FX Mic Hub card, OP-1 creations, Other Works) | `src/data/projects.mjs` |
 | The Archive | `src/data/archive.mjs` |
 | What's new in the drift (home page strip and `/updates/`) | `src/data/updates.mjs` |
