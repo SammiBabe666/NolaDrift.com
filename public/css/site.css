@@ -2128,3 +2128,4 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
   .whatsnew .wn-list:has(.wn-long) { grid-template-columns: repeat(2, 1fr); }
   .whatsnew .wn-long { grid-column: 1 / -1; }
 }
+.op1a-body dd .text-link { text-transform: none; letter-spacing: .02em; } /* original filenames, exactly as they are */
