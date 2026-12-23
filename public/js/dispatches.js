@@ -2,6 +2,7 @@
 //  · A long post on the threshold starts folded, with "Read more" / "Show less". The whole text
 //    is always in the page: folding only hides part of it from view, and only with this script.
 //  · Photographs open larger, with their captions; a post's photographs can be stepped through.
+//  · The Facebook invitation beneath the newest dispatch tells analytics when it is seen and pressed.
 //  · The Timeline shows ten posts at a time, with "load older dispatches" for the rest.
 // Without this file every post is shown whole and every photograph opens as its large JPG.
 (function () {
@@ -51,6 +52,30 @@
       if (first) { var h = first.querySelector('.dsp-when'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: false }); } }
     });
     if (target) target.scrollIntoView();
+  }
+
+  // ── The Facebook invitation (the threshold) ──
+  // Two events: seen (once per page view, when half the card is on screen) and pressed. They go
+  // through the page's own gtag() to the Google tag already inside the site's one Tag Manager
+  // container, under the visitor's consent choice, so the container needs no trigger for them.
+  // Nothing about the visitor is added.
+  var invite = document.querySelector('.fb-invite');
+  if (invite) {
+    var tell = function (event) {
+      if (typeof window.gtag !== 'function') return; // private previews have no analytics
+      window.gtag('event', event, { page_location: location.origin + location.pathname, placement: invite.getAttribute('data-placement') });
+    };
+    var card = invite.querySelector('.fbi-card'), go = invite.querySelector('.fbi-btn');
+    if (typeof IntersectionObserver === 'function') {
+      var seen = new IntersectionObserver(function (list) {
+        if (!list.some(function (e) { return e.isIntersecting; })) return;
+        seen.disconnect();
+        tell('facebook_dispatches_impression');
+      }, { threshold: 0.5 });
+      seen.observe(card);
+    }
+    go.addEventListener('click', function () { tell('facebook_dispatches_click'); });
+    go.addEventListener('auxclick', function (e) { if (e.button === 1) tell('facebook_dispatches_click'); }); // middle click
   }
 
   // ── Photographs, larger ──

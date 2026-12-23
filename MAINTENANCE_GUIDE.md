@@ -49,6 +49,8 @@ How to look after the three sites. Each one rebuilds and publishes itself when y
 
 The sitemap, sharing tags and structured data come automatically. The check fails if the title or description repeats another page's.
 
+**The Facebook invitation.** The card directly beneath Dispatches from the Drift on the threshold, and nowhere else (`npm run check` fails if it moves or appears twice). Words and link: `facebookInvite` in `src/dispatches-render.mjs`; look: "The Facebook invitation" in `site.css`; behaviour: `public/js/dispatches.js`. Analytics: `facebook_dispatches_impression` (once per page view, when half the card is on screen) and `facebook_dispatches_click`, both with `page_location` and `placement` (`below_dispatches`). They are sent with `gtag('event', …)` to the Google tag inside GTM-NVW5WT8J, so they reach Google Analytics without a trigger: don't add a `facebook_` trigger in GTM, or they would be counted twice. To see `placement` in reports, add it in Google Analytics as an event-scoped custom dimension.
+
 **Download tracking.** `public/js/downloads.js` (on every page through `layout()` and `bare()`) sends one `nd_download` event to Google Tag Manager for every download: the PDFs and EPUBs, the Drift Glyphs font, and files made in the browser (Tarot reading cards, Decoder images). Site files send their file name; files made in the browser send only the room that made them (`tarot-room`, `drift-decoder`…), never anything a visitor typed. It is the same script as the FX Mic Hub's `hub/downloads.js`, so in Google Analytics one event covers both sites (`download_site` tells them apart).
 
 **Google indexing rules** (enforced by `npm run check`; see "Indexing" in `scripts/check.mjs`). Every built page is one of three kinds:
