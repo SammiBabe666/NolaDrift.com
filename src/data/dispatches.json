@@ -2,6 +2,24 @@
   "schema": 1,
   "posts": [
     {
+      "id": "ND-D-006",
+      "status": "published",
+      "text": "A little face paint, a little magic, and a whole lot of happiness. 🖤 Sometimes the ritual isn’t about becoming someone else. It’s about celebrating the person you’re becoming.",
+      "images": [
+        {
+          "image": "/images/dispatches/a-little-face-paint-a-little-mag",
+          "width": 1500,
+          "height": 2000,
+          "caption": "Drifting happily, exactly as I am",
+          "original": "/originals/dispatches/a-little-face-paint-a-little-mag.jpg"
+        }
+      ],
+      "publishedAt": "2026-12-23T00:22:10.455Z",
+      "createdAt": "2026-12-23T00:22:10.455Z",
+      "updatedAt": "2026-12-23T00:22:10.455Z",
+      "everPublished": true
+    },
+    {
       "id": "ND-D-005",
       "status": "published",
       "text": "Thanks for visiting 🖤🙏😊.\nRemember the Adult Swim promotions? This is my take on it.",
