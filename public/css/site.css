@@ -2039,20 +2039,17 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 @media print { .dsp-text.is-folded { max-height: none; -webkit-mask-image: none; mask-image: none; } .dsp-fold, .dsp-more { display: none; } }
 
 /* ── The Facebook invitation, beneath the newest dispatch (the threshold only) ──
-   Facebook's blue is an accent here: the light at the top of the card, the mark and the button. */
-.fb-invite { --fb: #1877f2; --fb-deep: #1463d6; position: relative; z-index: 4; padding: .4rem var(--gut) clamp(2rem, 4vw, 3rem); background: #070609; }
-.fbi-card { position: relative; display: grid; justify-items: center; gap: .7rem; max-width: 44rem; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.3rem) clamp(1.1rem, 5vw, 3rem); text-align: center; border: 1px solid rgba(24, 119, 242, .34); border-radius: 1.25rem; background: radial-gradient(75% 85% at 50% 0%, rgba(24, 119, 242, .17), transparent 72%), linear-gradient(180deg, rgba(36, 26, 54, .6), rgba(22, 20, 27, .7)); box-shadow: 0 0 2.6rem rgba(24, 119, 242, .1); transition: border-color .6s var(--ease), box-shadow .6s var(--ease); }
-.fbi-card::before { content: ""; position: absolute; inset: .4rem; border: 1px solid rgba(179, 166, 201, .1); border-radius: .95rem; pointer-events: none; }
-.fbi-mark { width: 2.7rem; height: 2.7rem; color: var(--fb); border-radius: 50%; background: radial-gradient(circle closest-side, #fff 96%, transparent 98%); box-shadow: 0 0 1.6rem rgba(24, 119, 242, .5); }
-.fbi-t { margin: .2rem 0 0; font-family: var(--f-black); font-weight: 400; font-size: clamp(2rem, 1.6rem + 1.6vw, 2.7rem); line-height: 1.05; color: #f4f1f9; text-shadow: 0 0 1.6rem rgba(179, 166, 201, .35); text-wrap: balance; }
-.fbi-line { margin: 0; font-family: var(--f-serif); font-style: italic; font-size: 1.12rem; line-height: 1.45; color: var(--lavender); text-wrap: balance; }
-.fbi-text { margin: 0; max-width: 34rem; font-family: var(--f-serif); font-size: 1.05rem; line-height: 1.55; color: #dcd8e4; text-wrap: pretty; }
-.fbi-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .7rem; margin-top: .5rem; min-height: 3.2rem; padding: .75rem 1.6rem; border-radius: 999px; background: var(--fb-deep); color: #fff; font-family: var(--f-sans); font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; box-shadow: 0 0 1.4rem rgba(24, 119, 242, .3); transition: background .3s var(--ease), box-shadow .4s var(--ease); }
-.fbi-btn-mark { flex: none; width: 1.45rem; height: 1.45rem; }
-.fbi-btn:hover { background: #0f56bf; color: #fff; box-shadow: 0 0 2.4rem rgba(24, 119, 242, .6); }
+   A slim banner. Facebook's blue is only an accent: the mark, the button and a faint light. */
+.fb-invite { --fb: #1877f2; position: relative; z-index: 4; padding: 0 var(--gut) clamp(1.4rem, 3vw, 2rem); background: #070609; }
+.fbi-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem 1rem; max-width: 44rem; margin: 0 auto; padding: .8rem 1rem; border: 1px solid rgba(24, 119, 242, .3); border-radius: .6rem; background: radial-gradient(50% 160% at 0% 50%, rgba(24, 119, 242, .14), transparent 75%), linear-gradient(180deg, rgba(36, 26, 54, .5), rgba(22, 20, 27, .6)); transition: border-color .6s var(--ease), box-shadow .6s var(--ease); }
+.fbi-mark { width: 2rem; height: 2rem; color: var(--fb); border-radius: 50%; background: radial-gradient(circle closest-side, #fff 96%, transparent 98%); box-shadow: 0 0 1rem rgba(24, 119, 242, .4); }
+.fbi-t { margin: 0; font-family: var(--f-black); font-weight: 400; font-size: 1.45rem; line-height: 1.1; color: #f4f1f9; }
+.fbi-line { margin: .15rem 0 0; font-family: var(--f-serif); font-style: italic; font-size: .98rem; line-height: 1.35; color: var(--lavender); }
+.fbi-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: .45rem; background: #1463d6; color: #fff; font-family: var(--f-sans); font-weight: 600; font-size: .9rem; line-height: 1.2; text-align: center; text-decoration: none; transition: background .3s var(--ease), box-shadow .4s var(--ease); }
+.fbi-btn:hover { background: #0f56bf; color: #fff; box-shadow: 0 0 1.6rem rgba(24, 119, 242, .5); }
 .fbi-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-@media (hover: hover) { .fbi-card:hover { border-color: rgba(24, 119, 242, .6); box-shadow: 0 0 3.4rem rgba(24, 119, 242, .2); } }
-@media (max-width: 30rem) { .fbi-btn { width: 100%; padding-inline: 1rem; } }
+@media (hover: hover) { .fbi-card:hover { border-color: rgba(24, 119, 242, .55); box-shadow: 0 0 2rem rgba(24, 119, 242, .16); } }
+@media (max-width: 42rem) { .fbi-card { grid-template-columns: auto 1fr; } .fbi-btn { grid-column: 1 / -1; } }
 @media print { .fb-invite { display: none; } }
 
 /* ── Her own videos: in a dispatch, and in the Journal ── */
