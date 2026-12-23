@@ -371,6 +371,10 @@ problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base
   if (ds < 0) problems.push('/: the Dispatches from the Drift section is missing');
   else if (wn >= 0 && ds > wn) problems.push('/: Dispatches from the Drift must come before What’s new in the drift');
   if (!gate.includes(`href="${base}timeline/"`)) problems.push('/: no link to the Timeline');
+  // the Facebook invitation: once, directly beneath the dispatches, and nowhere else
+  const fb = gate.indexOf('class="fb-invite"');
+  if (fb < ds || (wn >= 0 && fb > wn) || gate.split('class="fb-invite"').length !== 2) problems.push('/: the Facebook invitation must appear once, between Dispatches from the Drift and What’s new');
+  if (tl.includes('class="fb-invite"')) problems.push('timeline: the Facebook invitation belongs only on the threshold');
   if (dispatches[0]) {
     if (!gate.includes(`id="${postAnchor(dispatches[0])}"`)) problems.push(`/: the newest dispatch ${dispatches[0].id} is not shown`);
     if (dispatches[0].text && !gate.includes(dispatchTextHtml(dispatches[0].text))) problems.push(`/: the words of ${dispatches[0].id} are not all there`);

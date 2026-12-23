@@ -31,7 +31,7 @@ import { journalPages } from './journal.mjs';
 import { gallery } from './data/gallery.mjs';
 import { gallerySection, galleryLD } from './gallery-render.mjs';
 import { dispatches } from './data/dispatches.mjs';
-import { dispatchesSection, timelineBody, timelineLD, timelineIntro, TIMELINE_PATH } from './dispatches-render.mjs';
+import { dispatchesSection, facebookInvitation, timelineBody, timelineLD, timelineIntro, TIMELINE_PATH } from './dispatches-render.mjs';
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
@@ -141,6 +141,8 @@ ${glyphField('/', 22)}
   </a>
 
   ${dispatchesSection(dispatches)}
+
+  ${facebookInvitation()}
 
   ${whatsNew(3)}
 
