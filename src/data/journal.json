@@ -2,6 +2,32 @@
   "schema": 1,
   "entries": [
     {
+      "id": "ND-J-007",
+      "number": 7,
+      "status": "published",
+      "title": "The Ritual of Becoming",
+      "slug": "the-ritual-of-becoming",
+      "date": "2026-12-23",
+      "summary": "A Bell, a Scream, and a Silent Night.",
+      "whatsNew": "One last entry before Christmas: a modded 3DS, a tolling bell I can play like a keyboard, and a first glimpse of the album and sister EP taking shape in my studio. It's all about becoming.",
+      "content": "<p>This is my last entry before Christmas, and I'm writing it with a full heart.</p>\n<p>The day began the way most of mine do: coffee, then an early shift in the kitchen. I'm a prep cook, so I'm up before most of the world. A coworker's mood turned out of nowhere near the end, but I was an hour from the door. I have mixed feelings about that place, but I no longer let it follow me home.</p>\n<p>Home is where the good part starts.</p>\n<p>Today's side quest was modding my 3DS XL, the Pokémon Sun and Moon edition, a beautiful black console with the legendaries etched in silver. It was easier than I expected, thanks to brilliant documentation written by bright people. Now it's packed with my Game Boy Color, GBA, and DS favorites, with Balatro and Slay the Spire waiting for me. The card is only a little over half full. Dangerous.</p>\n<p>Most of my hours, though, belong to my studio. It's my favorite place in my apartment, the room where I get lost in a world of sound.</p>\n<p>Lately I've been building my own instruments from a folder of dark, strange recordings. A tolling bell I can play like a keyboard. A scream reshaped into a lead. A bass with something beastly in its throat. A single ghostly voice singing \"la.\"</p>\n<p>Each machine has its role. The OP-XY is the conductor, carrying the leads and bass while telling the others when to speak. The Roland P-6 is the heartbeat, all percussion. The EP-1320, my medieval sampler, holds the textures and voices, and I play part of it live by hand.</p>\n<p>Then there's my original OP-1. One of them is coming with me for the holiday so I can keep practicing. I still haven't decided who gets the seat.</p>\n<p>All of this is leading somewhere. I'm preparing an album, along with a sister EP to give you a first taste of its world. It will be the first time I've used my entire setup on a project, and I'm somewhere between thrilled and nervous. I know I'll work hard. I just don't know how long these bigger compositions will ask of me.</p>\n<p>What I can tell you is that it's about becoming: the slow ritual of it, the path we're all walking whether we notice or not.</p>\n<p>I'll keep the rest close for now. My first EP, Two Mirrors Facing, taught me that the vision and the finished work are rarely the same thing. But I know these machines better now, and I feel at home in this universe.</p>\n<p>If you're still here, thank you. You are loved and appreciated in this mysterious world I've brought you to. My in-laws are such kind folks, and I can't wait to be around their table. I hope you have somewhere warm to be, too.</p>\n<p>Take care of yourself, and have a wonderful celebration.</p>\n<p>I'll be back on the 26th.</p>\n<p>Nola Drift<br> The Static Oracle</p>",
+      "category": "personal reflections",
+      "tags": [
+        "studio",
+        "christmas",
+        "3ds",
+        "gaming",
+        "music"
+      ],
+      "image": "/images/journal/entries/nd-j-007-the-ritual-of-becoming-my1303iz",
+      "imageAlt": "A 3DSxl",
+      "socialImage": "/images/journal/entries/nd-j-007-the-ritual-of-becoming-my130p4j-share.jpg",
+      "socialAlt": "A 2DS showing Balatro on it",
+      "createdAt": "2026-12-24T04:51:44.012Z",
+      "everPublished": true,
+      "updatedAt": "2026-12-24T04:51:44.012Z"
+    },
+    {
       "id": "ND-J-006",
       "number": 6,
       "status": "published",
