@@ -2,6 +2,16 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-journal-nd-j-007",
+      "date": "2026-12-23",
+      "title": "The Ritual of Becoming",
+      "text": "One last entry before Christmas: a modded 3DS, a tolling bell I can play like a keyboard, and a first glimpse of the album and sister EP taking shape in my studio. It's all about becoming.",
+      "category": "journal",
+      "url": "/journal/the-ritual-of-becoming/",
+      "about": "ND-J-007",
+      "createdAt": "2026-12-24T04:51:44.012Z"
+    },
+    {
       "id": "upd-journal-nd-j-006",
       "date": "2026-12-22",
       "title": "A Creative Soul, A New Chapter 🦋",
