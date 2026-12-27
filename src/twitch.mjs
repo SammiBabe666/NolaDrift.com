@@ -2,13 +2,17 @@
 // The card is the Facebook invitation's own (.fbi-* in site.css), so the two stay a matching pair:
 // change its shape there and both follow. The purple and the video are .tw-*.
 import { esc, ext } from './render-core.mjs';
+import { COUNTER } from './viewing.mjs';
 
 export const twitch = {
   title: 'LIVE ON TWITCH',
   button: 'FOLLOW NOLA DRIFT ON TWITCH!',
   url: 'https://twitch.tv/noladrift666', // her channel
-  video: '2970004184', // the number at the end of twitch.tv/videos/…
-  videoTitle: 'A Bloodborne broadcast by Nola Drift, on Twitch',
+  // The video is chosen in the admin (What's New → Live on Twitch) and put into this player by
+  // public/js/twitch.js. This one, the number at the end of twitch.tv/videos/…, only plays when that can't be asked.
+  video: '2970004184',
+  videoTitle: 'A broadcast by Nola Drift, on Twitch',
+  from: (process.env.VIEWING_ROOM_URL || COUNTER).replace(/\/note$/, '/twitch'),
   // Twitch only plays on addresses named here, exactly as they appear in the address bar.
   parents: ['noladrift.com', 'www.noladrift.com'],
 };

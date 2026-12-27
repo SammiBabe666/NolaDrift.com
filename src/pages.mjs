@@ -24,7 +24,7 @@ import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPages } from './decoder.mjs';
 import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody, nowPlayingSection, resolveNowPlaying } from './music-pages.mjs';
 import { nowPlaying } from './data/music.mjs';
-import { twitchSection } from './twitch.mjs';
+import { twitch, twitchSection } from './twitch.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
 import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
 import { edition, editions, history } from './data/low-way-edition.mjs';
@@ -87,7 +87,7 @@ function gateway() {
     head: `<script>if(/(^#|&)fxshare=/.test(location.hash))location.replace(${JSON.stringify(hub.url + 'share.html')}+location.hash)</script>`,
     wrap: bare,
     // Links open with Enter on their own; this lets Space open the Daily Drift moth too.
-    scripts: `<script src="${url('/js/dispatches.js')}?v=${ver('/js/dispatches.js')}" defer></script>` + whispersScript + `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
+    scripts: `<script src="${url('/js/twitch.js')}?v=${ver('/js/twitch.js')}" data-from="${esc(twitch.from)}"></script>` + `<script src="${url('/js/dispatches.js')}?v=${ver('/js/dispatches.js')}" defer></script>` + whispersScript + `<script>document.querySelector('.threshold-daily').addEventListener('keydown',function(e){if(e.key===' '||e.key==='Spacebar'){e.preventDefault();this.click();}});</script>`,
     body: `<div class="grain" aria-hidden="true"></div>
 ${glyphField('/', 22)}
 <main class="gate" id="main">
