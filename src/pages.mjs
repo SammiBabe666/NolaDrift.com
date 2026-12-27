@@ -9,7 +9,9 @@ import { statSync, readFileSync } from 'node:fs';
 import { site, hub, links, link, contact, dailyDrift } from './data/site.mjs';
 import { artist } from './data/artist.mjs';
 import { releases, linkLabels } from './data/releases.mjs';
-import { instruments, altarIntro, tools } from './data/instruments.mjs';
+import { altarIntro, tools } from './data/instruments.mjs';
+import { gear } from './data/altar.mjs';
+import { gearSection } from './altar-render.mjs';
 import { fxHub, op1Intro, op1Projects, op1FeaturedVideo, hundekraft, otherWorks, otherWorksIntro, toolsIntro, creativeTools } from './data/projects.mjs';
 import { featuredVideo, shelves } from './data/archive.mjs';
 import { oath } from './data/oath.mjs';
@@ -37,7 +39,7 @@ import { dispatchesSection, facebookInvitation, timelineBody, timelineLD, timeli
 import { hubStats, tarotStats, numberWord, count } from './data/stats.mjs';
 import {
   env, esc, url, abs, ext, fmtDate, shareImage, moth, layout, bare, heading, pageHero, pic, placeholder,
-  listenRow, bandcampPlayer, roomGrid, audioPlayer, releaseCard, instrumentCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine, ver,
+  listenRow, bandcampPlayer, roomGrid, audioPlayer, releaseCard, projectCard, workEntry, socialList, voice, sigil, glyphField, glyphLine, ver,
 } from './lib.mjs';
 
 const featured = releases.find((r) => r.featured) || releases[0];
@@ -447,14 +449,15 @@ function toolsSection() {
 function altar() {
   return {
     path: '/altar/',
-    sources: ['src/data/instruments.mjs'],
+    sources: ['src/data/instruments.mjs', 'src/data/altar.json', 'src/altar-render.mjs'],
+    scripts: `<script src="${url('/js/altar.js')}?v=${ver('/js/altar.js')}" defer></script>`,
     title: 'The Altar — Instruments',
-    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Roland P-6, Teenage Engineering OP-XY, OP-1 and EP-1320, K.O. Sidekick mixer, HiChord, wind instruments and Zoom R4, plus the devices and apps used alongside them.',
+    description: 'Small machines. Big feelings. The instruments behind Nola Drift: Teenage Engineering, Roland, M-VAVE and other small machines, plus the devices and apps used alongside them.',
     body: `
 ${pageHero({ eyebrow: 'iv · the altar', mark: 'vessel', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
 <figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
-<section class="band altar-list" aria-labelledby="inst-h"><h2 id="inst-h" class="vh">The instruments</h2>${instruments.map(instrumentCard).join('')}</section>
+${gearSection(gear)}
 ${toolsSection()}
 <section class="band" aria-labelledby="session-h">
   ${heading({ eyebrow: 'low-bit', title: 'Mid-session', id: 'session-h', lede: 'The machines where they actually live: on the bed, between the blankets, mid-thought.' })}

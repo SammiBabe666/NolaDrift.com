@@ -239,6 +239,22 @@ try {
   counts.prayers = (sh.prayers || []).length;
 } catch (e) { problems.push(`src/data/shrine.json: cannot be read (${e.message})`); }
 
+// The Altar (src/data/altar.json): written by the admin too. Every photograph is real.
+try {
+  const al = JSON.parse(readFileSync(join(root, 'src/data/altar.json'), 'utf8'));
+  if (al.schema !== 1 || !Array.isArray(al.gear)) problems.push('altar.json: expected { "schema": 1, "gear": [...] }');
+  for (const [i, g] of (al.gear || []).entries()) {
+    const label = `gear ${g.id || '#' + (i + 1)}`;
+    if (g.status !== 'published') problems.push(`${label}: only published gear belongs in altar.json (drafts stay in the private vault)`);
+    for (const p of g.images || []) {
+      if (!/^\/images\/gear\/[a-z0-9-]+$/.test(p.image || '') || !(p.width > 0 && p.height > 0)) problems.push(`${label}: a photograph is not one added in the Gear & Altar Manager`);
+      else checkImage(label, 'public', p.image, ['.jpg', '.webp', '-sm.jpg', '-sm.webp']);
+    }
+    for (const u of [g.website, g.makerUrl, g.docsUrl, ...(g.links || []).map((l) => l.url)]) if (u && !/^(?:https?:\/\/|\/)[^\s"<>]*$/.test(u)) problems.push(`${label}: the link "${u}" is not a web address`);
+  }
+  counts.gear = (al.gear || []).length;
+} catch (e) { problems.push(`src/data/altar.json: cannot be read (${e.message})`); }
+
 // Dispatches from the Drift (src/data/dispatches.json): written by the admin too. Every size is a real image.
 try {
   const dsp = JSON.parse(readFileSync(join(root, 'src/data/dispatches.json'), 'utf8'));

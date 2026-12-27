@@ -223,7 +223,7 @@ for (const u of updates) {
     const [path, hash] = u.url.split('#');
     const full = base + path.replace(/^\//, '');
     if (!exists(full)) problems.push(`${where}: link ${u.url} leads nowhere`);
-    else if (hash) { const h = readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8'); if (!h.includes(`id="${hash}"`)) problems.push(`${where}: ${path} has no #${hash}`); }
+    else if (hash && path !== '/altar/') { const h = readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8'); if (!h.includes(`id="${hash}"`)) problems.push(`${where}: ${path} has no #${hash}`); }
   }
 }
 {
@@ -330,6 +330,28 @@ for (const u of updates) {
   }
   for (const f of ['index.html', 'drift/index.html', 'observatory/index.html']) if (!readFileSync(join(dist, f), 'utf8').includes(`href="${base}shrine/"`)) problems.push(`${f}: no way into the Shrine`);
   console.log(`shrine: ${prayers.length} prayer${prayers.length === 1 ? '' : 's'}, the founding prayer first, each complete on its own page; her altar at the top; nothing private in the public manifest`);
+}
+
+// ── The Altar: every published piece on /altar/, in order, with its words and photographs; no link to one that is gone ──
+{
+  const { altarManifest, gear } = await import('../src/data/altar.mjs');
+  const page = readFileSync(join(dist, 'altar/index.html'), 'utf8');
+  const ids = new Set(), slugs = new Set(['tools', 'tools-h', 'inst-h', 'session-h', 'main']);
+  for (const g of altarManifest.gear) {
+    const where = `gear ${g.id || '(no id)'}`;
+    if (!/^ND-A-\d{3,}$/.test(g.id || '') || ids.has(g.id)) problems.push(`${where}: bad or repeated id`); ids.add(g.id);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug || '') || slugs.has(g.slug)) problems.push(`${where}: bad or repeated address "${g.slug}"`); slugs.add(g.slug);
+    if (g.status !== 'published') problems.push(`${where}: status "${g.status}" must never be in src/data/altar.json (this repository is public)`);
+    if (!g.title || !g.category) problems.push(`${where}: needs a name and a category`);
+  }
+  let at = -1;
+  for (const g of gear) {
+    const i = page.indexOf(`id="${g.slug}" data-gear="${g.id}"`);
+    if (i <= at) problems.push(`gear ${g.id}: missing from /altar/, or out of order`);
+    at = i;
+    for (const p of g.images || []) if (!page.includes(`${p.image}.jpg"`)) problems.push(`gear ${g.id}: ${p.image} is not shown`);
+  }
+  console.log(`altar: ${gear.length} pieces of gear on /altar/, in order; nothing private in the public manifest`);
 }
 
 // ── Music is for listening only: no page may link to an MP3 (so the site never offers one as a download) ──
@@ -457,7 +479,8 @@ problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base
     const [path, hash] = l.href.split('#');
     const full = base + path.replace(/^\//, '');
     if (!exists(full)) { problems.push(`field guide cross-link ${l.id}: ${l.href} leads nowhere`); continue; }
-    if (hash && !readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8').includes(`id="${hash}"`)) problems.push(`field guide cross-link ${l.id}: ${path} has no #${hash}`);
+    // a piece of gear can be hidden at any time: its links then lead to the Altar itself (altarLinks)
+    if (hash && path !== '/altar/' && !readFileSync(join(dist, full.slice(base.length), 'index.html'), 'utf8').includes(`id="${hash}"`)) problems.push(`field guide cross-link ${l.id}: ${path} has no #${hash}`);
     if (l.anchor && !html.includes(`id="${l.chapter}--${l.anchor}"`)) problems.push(`field guide cross-link ${l.id}: section ${l.anchor} isn't in ${l.chapter}`);
   }
   for (const f of ['Nola-Drift-Field-Guide.pdf', 'Nola-Drift-Field-Guide.epub']) if (!existsSync(join(dist, 'downloads', f))) problems.push(`field guide: downloads/${f} missing`);

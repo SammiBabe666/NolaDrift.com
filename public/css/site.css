@@ -376,10 +376,10 @@ main { display: block; outline: none; }
 .instrument { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
 @media (min-width: 52rem) {
   .instrument { grid-template-columns: 1.05fr .95fr; }
-  .instrument:nth-child(even) .inst-photo { order: 2; }
+  .instrument:nth-of-type(even) .inst-photos, .instrument:nth-of-type(even) > .inst-photo { order: 2; }
 }
 .inst-photo { position: relative; margin: 0; }
-.inst-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 1px solid var(--line-2); filter: contrast(1.05) saturate(.92); transition: filter .8s var(--ease); }
+.inst-photo img { width: 100%; height: auto; border: 1px solid var(--line-2); filter: contrast(1.05) saturate(.92); transition: filter .8s var(--ease); }
 .instrument:hover .inst-photo img { filter: contrast(1.08) saturate(1.05); }
 .inst-photo::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px rgba(9,8,12,.8); pointer-events: none; }
 .inst-ph { display: grid; place-content: center; justify-items: center; gap: 1rem; aspect-ratio: 4/3; border: 1px dashed var(--line-2); background: radial-gradient(60% 60% at 50% 45%, rgba(58,43,86,.55), rgba(9,8,12,.9)); color: var(--lavender); }
@@ -2162,6 +2162,48 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
   .whatsnew .wn-long { grid-column: 1 / -1; }
 }
 .op1a-body dd .text-link { text-transform: none; letter-spacing: .02em; } /* original filenames, exactly as they are */
+
+/* ── The Altar: the gear collection (src/altar-render.mjs) ──
+   Each photograph is shown whole; the long words of one piece never stretch its picture. */
+.altar-list .instrument { scroll-margin-top: 6rem; }
+.altar-list .inst-photos, .altar-list .inst-body { min-width: 0; }
+.altar-list .inst-photos { align-self: start; }
+@media (min-width: 52rem) { .altar-list .inst-photos { position: sticky; top: 6rem; } }
+.inst-photos .inst-photo { width: min(100%, var(--r, 1) * 44rem); margin-inline: auto; }
+.inst-photos .inst-photo::after { display: none; }
+.inst-open { position: relative; display: block; cursor: zoom-in; }
+.inst-open::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 70px rgba(9, 8, 12, .8); pointer-events: none; }
+.inst-more .inst-open::after { box-shadow: inset 0 0 24px rgba(9, 8, 12, .7); }
+.inst-photo figcaption { margin-top: .7rem; font-family: var(--f-serif); font-style: italic; color: var(--silver-dim); text-align: center; }
+.inst-more { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .7rem; }
+.inst-more li { margin: 0; }
+.inst-more img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #0d0b11; border: 1px solid var(--line-2); }
+.altar-list .nb { white-space: nowrap; }
+.inst-sub { margin: 0 0 .3rem; font-family: var(--f-black); font-size: clamp(1.4rem, 1.2rem + .7vw, 1.8rem); line-height: 1.15; color: var(--gold); }
+.inst-tag { margin: 0 0 1.3rem; font-family: var(--f-serif); font-style: italic; font-size: 1.28rem; line-height: 1.45; color: var(--lavender); text-wrap: balance; }
+.inst-text p { margin: 0 0 1em; }
+.inst-text p:first-child { font-family: var(--f-serif); font-size: 1.25rem; line-height: 1.5; color: #f1edf7; }
+.her-words p + p { margin-top: .8em; }
+.inst-tech { margin: 1.4rem 0 0; border-block: 1px solid var(--line-2); }
+.inst-tech summary { display: flex; align-items: center; min-height: 3rem; cursor: pointer; list-style: none; color: var(--lavender); }
+.inst-tech summary::-webkit-details-marker { display: none; }
+.inst-tech summary::after { content: "+"; margin-left: auto; font: 1.4rem/1 var(--f-serif); color: var(--gold); }
+.inst-tech[open] summary::after { content: "–"; }
+.inst-tech dl { margin: 0; padding: .2rem 0 1rem; }
+.inst-tech dl > div { display: grid; grid-template-columns: minmax(6.5rem, 9rem) 1fr; gap: .3rem 1rem; padding: .45rem 0; border-top: 1px solid var(--line); }
+.inst-tech dl > .is-line { grid-template-columns: 1fr; }
+.inst-tech dt { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--silver-dim); padding-top: .2em; }
+.inst-tech dd { margin: 0; overflow-wrap: anywhere; }
+.inst-links { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: 1.2rem; }
+.inst-links .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.instrument.is-featured { padding: clamp(1.1rem, 3vw, 2.2rem); border: 1px solid rgba(184, 155, 94, .5); box-shadow: inset 0 0 0 .35rem rgba(9, 8, 12, .8), inset 0 0 0 calc(.35rem + 1px) rgba(184, 155, 94, .2), 0 0 4rem rgba(200, 88, 154, .1); background: radial-gradient(70% 90% at 30% 20%, rgba(58, 43, 86, .4), rgba(13, 11, 16, .7)); }
+.inst-feat { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; color: var(--gold); }
+.inst-feat .sigil { width: auto; height: 1.6rem; }
+.inst-index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .4rem; font-family: var(--f-sc); font-size: 1.08rem; }
+.inst-index li { margin: 0; }
+.inst-index li:not(:last-child)::after { content: "·"; margin-left: .4rem; color: var(--gold); }
+.inst-index a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; color: var(--silver); text-decoration: none; }
+.inst-index a:hover, .inst-index a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
 
 /* ── The Altar: tools of the trade (devices and apps) ── */
 .tools h3 { margin: 2.6rem 0 1rem; font-size: 1.5rem; }

@@ -34,7 +34,8 @@ src/
     drift.mjs        the eight sections of the Drift page
     releases.mjs     releases (loaded from music/releases.json)
     music/           releases.json + demos.json: the music manifests the admin writes
-    instruments.mjs  the Altar
+    altar.json       the Altar's gear (written by the private admin)
+    instruments.mjs  the Altar's introduction and its tools of the trade
     projects.mjs     FX Mic Hub card, OP-1 creations, Other Works
     archive.mjs      featured video, archive shelves
     oath.mjs         the Low Way oath

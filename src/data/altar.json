@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "gear": [
+    {
+      "id": "ND-A-010",
+      "slug": "m-vave-fm-1-ghoulbox",
+      "status": "published",
+      "title": "M-VAVE FM-1 — GHOULBOX",
+      "subtitle": "The Dungeon Synth Oracle",
+      "category": "Synthesizer",
+      "maker": "M-VAVE",
+      "tagline": "A cathedral in your pocket. A haunted orchestra beneath your fingertips.",
+      "description": "A little machine with a rather haunted soul.\n\nThe M-VAVE FM-1, running Jason Persinger’s GHOULBOX custom firmware, transforms this compact FM synthesizer into a portable instrument for dungeon synth, dark ambient, medieval atmospheres, and strange musical rituals.\n\nGHOULBOX opens the door to an entirely different sound world: cathedral-sized reverbs, worn cassette textures, haunting choirs, ancient organs, harps, psaltery, drones, and a wonderfully strange hurdy-gurdy engine.\n\nUnderneath its old-world appearance lives a collection of synthesis engines, including FM, analog-style synthesis, granular textures, physical modeling, sampling, and experimental sound generators.\n\nIt’s less about making conventional synthesizer sounds and more about building places you can hear.\n\nFor the Drift, this little instrument feels right at home. I imagine forgotten chapels, distant bells, underground kingdoms, decaying tapestries, and the soundtrack to a world that never quite existed.\n\nAn instrument for wandering through the ruins of imaginary places.",
+      "specs": "Hardware: M-VAVE FM-1",
+      "firmware": "GHOULBOX",
+      "firmwareVersion": "2.4.1",
+      "developer": "Jason Persinger",
+      "license": "GPL-3.0",
+      "docsUrl": "https://thefirmwarehub.com/firmware/ghoulbox/",
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/pbarilla/ghoulbox-fm1-dungeon-synth"
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/m-vave-fm-1-ghoulbox",
+          "width": 1792,
+          "height": 896,
+          "alt": "The M-VAVE FM-1 in dark violet and grey pixel art: its screen, a block of small square buttons and two rows of long rounded keys catching the light"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-001",
+      "slug": "p6",
+      "status": "published",
+      "title": "Roland P-6",
+      "category": "Sampler",
+      "kind": "Granular sampler",
+      "maker": "Roland · AIRA Compact",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Capturing and twisting sound: a pocket sampler for chopping, stretching and replaying fragments."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "Its granular engine can take any sound — a voice, a breath, a bell — and smear it into slow clouds and shimmering textures."
+        },
+        {
+          "label": "In the sound",
+          "text": "Grains of memory. Ordinary recordings turned into something half-remembered."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/p6",
+          "width": 827,
+          "height": 620,
+          "alt": "The Roland P-6 sampler on an orange stand, its six white pads and gold knobs on a wooden desk"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-002",
+      "slug": "op-xy",
+      "status": "published",
+      "title": "Teenage Engineering OP-XY",
+      "category": "Synthesizer",
+      "kind": "Synthesizer & sequencer",
+      "maker": "Teenage Engineering",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Composing and arranging: a whole small studio of synth engines, drums and sequencing in one slab."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "Deep sequencing in a compact body means whole pieces can grow away from the computer."
+        },
+        {
+          "label": "In the sound",
+          "text": "The pulse underneath: patterns, drones and the ritual rhythms that hold a track together."
+        },
+        {
+          "label": "",
+          "text": "Also a playground for custom Open-XY firmware experiments."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/op-xy",
+          "width": 1000,
+          "height": 750,
+          "alt": "The black Teenage Engineering OP-XY on an orange stand, lit by a warm lamp"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-003",
+      "slug": "op-1",
+      "status": "published",
+      "title": "Teenage Engineering OP-1",
+      "category": "Synthesizer",
+      "kind": "Portable synthesizer, sampler & tape",
+      "maker": "Teenage Engineering · the original, not OP-1 Field",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Sketching and building: synths, sampling and a four-track tape machine in one tiny instrument."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "A cult instrument with a playful screen and tape workflow. On a modded unit it also runs community plugins, including Nola Drift’s own: Hollow Saint, Bloodmoon and the Tarot Oracle."
+        },
+        {
+          "label": "In the sound",
+          "text": "Tape warmth, strange engines and happy accidents."
+        }
+      ],
+      "links": [
+        {
+          "label": "See the OP-1 creations",
+          "url": "/workshop/#op-1"
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/op-1",
+          "width": 720,
+          "height": 540,
+          "alt": "The original OP-1 on a desk, its screen glowing with a red and blue plugin graphic"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-004",
+      "slug": "ep-2350",
+      "status": "published",
+      "title": "Teenage Engineering EP-2350 FX Mic",
+      "category": "Microphone",
+      "kind": "Microphone & effects instrument",
+      "maker": "Teenage Engineering",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Vocal manipulation and experimentation: haunted vocal characters, atmospheric effects, and live experiments with whatever sound is nearby."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "It’s more than a microphone. It’s another instrument for building haunted environments, manipulating sound and creating characters, away from a conventional recording workflow."
+        },
+        {
+          "label": "In the sound",
+          "text": "The little voice of controlled chaos: witch house and dark ambient textures, distortion and strange transformations."
+        },
+        {
+          "label": "",
+          "text": "The inspiration behind the unofficial FX Mic Hub: a growing collection of custom effects, sound packs, creative experiments, and tools for the Teenage Engineering EP-2350."
+        }
+      ],
+      "notes": "Experimentation doesn’t always need to begin with a song. Sometimes it begins with a voice, a strange sound, or an idea that doesn’t have a name yet.",
+      "links": [
+        {
+          "label": "Explore the FX Mic Hub",
+          "url": "https://fx.noladrift.com/"
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/ep-2350",
+          "width": 1000,
+          "height": 750,
+          "alt": "Nola Drift holding a Teenage Engineering EP-2350 FX Mic."
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-005",
+      "slug": "ep-1320",
+      "status": "published",
+      "title": "Teenage Engineering EP-1320",
+      "category": "Sampler",
+      "kind": "Sampler & drum machine",
+      "maker": "Teenage Engineering · medieval",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Beats and sampled sound: a sampler with a medieval soul."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "Its sound library leans into old instruments and ancient textures: a natural fit for cathedral atmospheres."
+        },
+        {
+          "label": "In the sound",
+          "text": "Ritual percussion, old-world tones, the medieval undercurrent."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/ep-1320",
+          "width": 1000,
+          "height": 553,
+          "alt": "The EP-1320 Medieval sampler with illuminated-manuscript A B C D pads, between lit candles before a ruined cathedral"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-006",
+      "slug": "ko-sidekick",
+      "status": "published",
+      "title": "K.O. Sidekick",
+      "category": "Mixer",
+      "kind": "Stereo mixer",
+      "maker": "2-channel stereo mixer · docked beside the EP-1320",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Mixing: two stereo channels, each with gain, three-band EQ, cue and a fader, sitting right beside the sampler."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "Real knobs and faders mean the machines get balanced and shaped by ear, live, without a computer in between."
+        },
+        {
+          "label": "In the sound",
+          "text": "Where the machines meet: two voices blended, carved and sent out as one."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/ko-sidekick",
+          "width": 1000,
+          "height": 750,
+          "alt": "The K.O. Sidekick two-channel stereo mixer, with orange gain knobs and white, grey and black EQ knobs, docked beside the EP-1320 Medieval"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-007",
+      "slug": "hichord",
+      "status": "published",
+      "title": "HiChord",
+      "category": "Instrument",
+      "kind": "Pocket chord instrument",
+      "maker": "HiChord",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Harmony: whole chords at the press of a key."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "It makes harmony immediate and tactile, which makes it easy to follow a feeling rather than a theory book."
+        },
+        {
+          "label": "In the sound",
+          "text": "The tender chords that make haunted music feel like comfort."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/hichord-upright",
+          "width": 880,
+          "height": 660,
+          "alt": "The HiChord, a small dark chord instrument with cream keys and yellow and red buttons, beside an OP-1 on a dark blanket"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-008",
+      "slug": "wind",
+      "status": "published",
+      "title": "Wind instruments",
+      "category": "Instrument",
+      "kind": "Acoustic",
+      "maker": "Whistles, flutes & an ocarina · several 3D-printed",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Breath, melody and air in the room."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "Breath is the most human sound there is. It keeps the electronics from ever feeling cold."
+        },
+        {
+          "label": "In the sound",
+          "text": "Breath as texture: the living voice inside the static."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/wind",
+          "width": 1000,
+          "height": 750,
+          "alt": "Wind instruments laid out on a blue blanket: a double ocarina, a dark whistle, a cream flute and three folded whistles, several of them 3D-printed"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    },
+    {
+      "id": "ND-A-009",
+      "slug": "zoom-r4",
+      "status": "published",
+      "title": "Zoom R4",
+      "category": "Recorder",
+      "kind": "32-bit float multitrack recorder",
+      "maker": "Zoom · MultiTrak",
+      "passages": [
+        {
+          "label": "Its role",
+          "text": "Recording and capture: the machine everything else plays into."
+        },
+        {
+          "label": "Why it’s interesting",
+          "text": "32-bit float recording means quiet whispers and loud moments can be captured without worrying about levels."
+        },
+        {
+          "label": "In the sound",
+          "text": "The room, the voice and the field: the space where it all comes together."
+        }
+      ],
+      "images": [
+        {
+          "image": "/images/gear/zoom-r4",
+          "width": 1000,
+          "height": 750,
+          "alt": "The Zoom R4 MultiTrak recorder with blue faders, resting in front of the Roland P-6"
+        }
+      ],
+      "createdAt": "2026-12-27T22:30:00.000Z",
+      "updatedAt": "2026-12-27T22:30:00.000Z",
+      "everPublished": true
+    }
+  ]
+}

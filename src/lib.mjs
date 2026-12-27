@@ -365,28 +365,6 @@ ${p.scripts || ''}
 
 // ── Components ───────────────────────────────────────────────
 
-export const instrumentCard = (i, n) => `<article class="instrument" id="${i.id}">
-  <figure class="inst-photo">${
-    i.photo
-      ? pic({ src: i.photo.src, alt: i.photo.alt, w: i.photo.w, h: i.photo.h })
-      : `<div class="inst-ph" role="img" aria-label="Photograph of the ${esc(i.name)} coming soon">${moth('moth')}<span class="mono">photograph to come</span></div>`
-  }</figure>
-  <div class="inst-body">
-    <p class="mono inst-no">${String(n + 1).padStart(2, '0')} · ${esc(i.kind)}</p>
-    <h3>${esc(i.name)}</h3>
-    <p class="mono inst-maker">${esc(i.maker)}</p>
-    <dl class="inst-dl">
-      <div><dt>Its role</dt><dd>${esc(i.role)}</dd></div>
-      <div><dt>Why it’s interesting</dt><dd>${esc(i.why)}</dd></div>
-      <div><dt>In the sound</dt><dd>${esc(i.sound)}</dd></div>
-    </dl>
-    ${i.extra ? `<p class="small">${esc(i.extra)}</p>` : ''}
-    ${i.inHerWords ? `<blockquote class="her-words">${esc(i.inHerWords)}</blockquote>` : ''}
-    ${i.placeholder ? placeholder(esc(i.placeholder)) : ''}
-    ${i.link ? `<p>${i.link.url ? ext(i.link.url, `${esc(i.link.label)} ↗`, 'text-link') : `<a class="text-link" href="${url(i.link.path)}">${esc(i.link.label)} →</a>`}</p>` : ''}
-  </div>
-</article>`;
-
 export const projectCard = (p) => `<article class="project" id="${p.id}">
   <figure class="project-img">${p.video ? `${video(p.video)}<figcaption class="mono">${esc(p.video.caption)}</figcaption>` : pic({ src: p.image, alt: p.imageAlt, w: p.imageSize[0], h: p.imageSize[1] })}</figure>
   <div class="project-body">

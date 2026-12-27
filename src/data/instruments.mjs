@@ -1,9 +1,7 @@
 // ─────────────────────────────────────────────────────────────
-// THE ALTAR — instrument collection
-// `photo`: { src, w, h, alt } — src without extension; expects .webp + .jpg in public/images/altar/.
-//          While null, the card shows an atmospheric placeholder.
-// `inHerWords`: a line from the artist about this machine. Null until provided.
-// The `role`, `why` and `sound` text is a first draft for the artist to approve.
+// THE ALTAR — the introduction, and the tools of the trade.
+// The instruments themselves are in src/data/altar.json, managed from the Gear & Altar Manager in the
+// private music admin (see src/data/altar.mjs).
 // ─────────────────────────────────────────────────────────────
 
 export const altarIntro = {
@@ -15,112 +13,6 @@ export const altarIntro = {
     'You don’t need to know anything about synthesizers to read this page. Think of it as a shelf of familiars: each one with its own temperament, each one bringing something different into the ritual.',
   ],
 };
-
-export const instruments = [
-  {
-    id: 'p6',
-    name: 'Roland P-6',
-    maker: 'Roland · AIRA Compact',
-    kind: 'Granular sampler',
-    photo: { src: '/images/altar/p6', w: 827, h: 620, alt: 'The Roland P-6 sampler on an orange stand, its six white pads and gold knobs on a wooden desk' },
-    role: 'Capturing and twisting sound: a pocket sampler for chopping, stretching and replaying fragments.',
-    why: 'Its granular engine can take any sound — a voice, a breath, a bell — and smear it into slow clouds and shimmering textures.',
-    sound: 'Grains of memory. Ordinary recordings turned into something half-remembered.',
-    inHerWords: null,
-  },
-  {
-    id: 'op-xy',
-    name: 'Teenage Engineering OP-XY',
-    maker: 'Teenage Engineering',
-    kind: 'Synthesizer & sequencer',
-    photo: { src: '/images/altar/op-xy', w: 1000, h: 750, alt: 'The black Teenage Engineering OP-XY on an orange stand, lit by a warm lamp' },
-    role: 'Composing and arranging: a whole small studio of synth engines, drums and sequencing in one slab.',
-    why: 'Deep sequencing in a compact body means whole pieces can grow away from the computer.',
-    sound: 'The pulse underneath: patterns, drones and the ritual rhythms that hold a track together.',
-    inHerWords: null,
-    extra: 'Also a playground for custom Open-XY firmware experiments.',
-  },
-  {
-    id: 'op-1',
-    name: 'Teenage Engineering OP-1',
-    maker: 'Teenage Engineering · the original, not OP-1 Field',
-    kind: 'Portable synthesizer, sampler & tape',
-    photo: { src: '/images/altar/op-1', w: 720, h: 540, alt: 'The original OP-1 on a desk, its screen glowing with a red and blue plugin graphic' },
-    role: 'Sketching and building: synths, sampling and a four-track tape machine in one tiny instrument.',
-    why: 'A cult instrument with a playful screen and tape workflow. On a modded unit it also runs community plugins, including Nola Drift’s own: Hollow Saint, Bloodmoon and the Tarot Oracle.',
-    sound: 'Tape warmth, strange engines and happy accidents.',
-    inHerWords: null,
-    link: { path: '/workshop/#op-1', label: 'See the OP-1 creations' },
-  },
-  {
-    id: 'ep-2350',
-    name: 'Teenage Engineering EP-2350 FX Mic',
-    maker: 'Teenage Engineering',
-    kind: 'Microphone & effects instrument',
-    photo: { src: '/images/altar/ep-2350', w: 1000, h: 750, alt: 'Nola Drift holding a Teenage Engineering EP-2350 FX Mic.' },
-    role: 'Vocal manipulation and experimentation: haunted vocal characters, atmospheric effects, and live experiments with whatever sound is nearby.',
-    why: 'It’s more than a microphone. It’s another instrument for building haunted environments, manipulating sound and creating characters, away from a conventional recording workflow.',
-    sound: 'The little voice of controlled chaos: witch house and dark ambient textures, distortion and strange transformations.',
-    inHerWords: 'Experimentation doesn’t always need to begin with a song. Sometimes it begins with a voice, a strange sound, or an idea that doesn’t have a name yet.',
-    extra: 'The inspiration behind the unofficial FX Mic Hub: a growing collection of custom effects, sound packs, creative experiments, and tools for the Teenage Engineering EP-2350.',
-    link: { url: 'https://fx.noladrift.com/', label: 'Explore the FX Mic Hub' },
-  },
-  {
-    id: 'ep-1320',
-    name: 'Teenage Engineering EP-1320',
-    maker: 'Teenage Engineering · medieval',
-    kind: 'Sampler & drum machine',
-    photo: { src: '/images/altar/ep-1320', w: 1000, h: 553, alt: 'The EP-1320 Medieval sampler with illuminated-manuscript A B C D pads, between lit candles before a ruined cathedral' },
-    role: 'Beats and sampled sound: a sampler with a medieval soul.',
-    why: 'Its sound library leans into old instruments and ancient textures: a natural fit for cathedral atmospheres.',
-    sound: 'Ritual percussion, old-world tones, the medieval undercurrent.',
-    inHerWords: null,
-  },
-  {
-    id: 'ko-sidekick',
-    name: 'K.O. Sidekick',
-    maker: '2-channel stereo mixer · docked beside the EP-1320',
-    kind: 'Stereo mixer',
-    photo: { src: '/images/altar/ko-sidekick', w: 1000, h: 750, alt: 'The K.O. Sidekick two-channel stereo mixer, with orange gain knobs and white, grey and black EQ knobs, docked beside the EP-1320 Medieval' },
-    role: 'Mixing: two stereo channels, each with gain, three-band EQ, cue and a fader, sitting right beside the sampler.',
-    why: 'Real knobs and faders mean the machines get balanced and shaped by ear, live, without a computer in between.',
-    sound: 'Where the machines meet: two voices blended, carved and sent out as one.',
-    inHerWords: null,
-  },
-  {
-    id: 'hichord',
-    name: 'HiChord',
-    maker: 'HiChord',
-    kind: 'Pocket chord instrument',
-    photo: { src: '/images/altar/hichord-upright', w: 880, h: 660, alt: 'The HiChord, a small dark chord instrument with cream keys and yellow and red buttons, beside an OP-1 on a dark blanket' },
-    role: 'Harmony: whole chords at the press of a key.',
-    why: 'It makes harmony immediate and tactile, which makes it easy to follow a feeling rather than a theory book.',
-    sound: 'The tender chords that make haunted music feel like comfort.',
-    inHerWords: null,
-  },
-  {
-    id: 'wind',
-    name: 'Wind instruments',
-    maker: 'Whistles, flutes & an ocarina · several 3D-printed',
-    kind: 'Acoustic',
-    photo: { src: '/images/altar/wind', w: 1000, h: 750, alt: 'Wind instruments laid out on a blue blanket: a double ocarina, a dark whistle, a cream flute and three folded whistles, several of them 3D-printed' },
-    role: 'Breath, melody and air in the room.',
-    why: 'Breath is the most human sound there is. It keeps the electronics from ever feeling cold.',
-    sound: 'Breath as texture: the living voice inside the static.',
-    inHerWords: null,
-  },
-  {
-    id: 'zoom-r4',
-    name: 'Zoom R4',
-    maker: 'Zoom · MultiTrak',
-    kind: '32-bit float multitrack recorder',
-    photo: { src: '/images/altar/zoom-r4', w: 1000, h: 750, alt: 'The Zoom R4 MultiTrak recorder with blue faders, resting in front of the Roland P-6' },
-    role: 'Recording and capture: the machine everything else plays into.',
-    why: '32-bit float recording means quiet whispers and loud moments can be captured without worrying about levels.',
-    sound: 'The room, the voice and the field: the space where it all comes together.',
-    inHerWords: null,
-  },
-];
 
 // ─────────────────────────────────────────────────────────────
 // TOOLS OF THE TRADE — the devices and apps around the instruments (/altar/#tools)

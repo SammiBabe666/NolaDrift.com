@@ -62,6 +62,11 @@ if (rel.length) {
   for (const p of prayers) same(`/shrine/${p.slug}/`, page(`shrine/${p.slug}`), sr.prayerBody(p, prayers));
 }
 {
+  const ar = await import(join(admin, 'altar-render.mjs'));
+  const { gear } = await import('../src/data/altar.mjs');
+  same('/altar/ gear', page('altar'), ar.gearSection(gear));
+}
+{
   const gr = await import(join(admin, 'gallery-render.mjs'));
   const { gallery } = await import('../src/data/gallery.mjs');
   same('/drift/ gallery', page('drift'), gr.gallerySection(gallery));
