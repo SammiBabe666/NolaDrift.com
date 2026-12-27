@@ -2,6 +2,24 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-27-a-new-sanctuary-in-the-drift",
+      "date": "2026-12-27",
+      "title": "A New Sanctuary in the Drift",
+      "links": [
+        {
+          "label": "Enter the Shrine",
+          "url": "/shrine/"
+        }
+      ],
+      "text": "A new room has opened within the Drift.\n\nThe Shrine of the Old Ones is a place for prayers, invocations, offerings, and reflections dedicated to the ancient figures who have become part of my creative and spiritual journey.\n\nIts first prayer is an offering to Inanna, Nebu, Enki, Nanna, Ereshkigal, and Nergal.\n\nThis space will continue to grow as I write new prayers, document my offerings, and explore the relationship between creativity, darkness, transformation, and the sacred.\n\nI’ve also built the room to accommodate future prayers accompanied by photographs and audio recordings.\n\nAs with everything in the Drift, this is a living space. Something that will grow alongside me.\n\nCome visit the new sanctuary.\n\nFrom the darkness, I make beauty.\n\n— Nola Drift, the Static Oracle",
+      "category": "site",
+      "url": "/shrine/",
+      "image": "/images/shrine/altar-sq",
+      "alt": "Nola Drift’s altar: a dark polished stone skull before a raised white hand with an eye in its palm, ringed by black rune stones on a round pewter tray",
+      "createdAt": "2026-12-27T16:49:53.472Z",
+      "updatedAt": "2026-12-27T16:49:53.472Z"
+    },
+    {
       "id": "upd-journal-nd-j-007",
       "date": "2026-12-23",
       "title": "The Ritual of Becoming",
