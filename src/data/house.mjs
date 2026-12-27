@@ -27,7 +27,7 @@ export const retired = houseIndex.retired || [];
 
 // The rooms made in code that can hold pages: those with a page of their own on this site, whose
 // inner addresses nothing else uses (releases, Journal entries and the Observatory have their own).
-const OWN_INSIDE = new Set(['discography', 'journal', 'observatory']);
+const OWN_INSIDE = new Set(['discography', 'journal', 'observatory', 'shrine']);
 export const hostRooms = Object.entries(rooms).filter(([k, r]) => !r.href && !r.path.includes('#') && !OWN_INSIDE.has(k)).map(([key, r]) => ({ key, name: r.name, path: r.path, note: r.note }));
 export const builtin = new Map(hostRooms.map((r) => [r.key, r]));
 

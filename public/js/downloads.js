@@ -36,7 +36,7 @@
     var name = (a.getAttribute('download') || path.split('/').pop() || '');
     var ext = ((name.match(/\.([a-z0-9]+)$/i) || [])[1] || '').toLowerCase();
     var label = a.getAttribute('data-nd-item') || (a.getAttribute('data-goatcounter-click') || '').replace(/^download-/, '');
-    var tool = generated ? (TOOLS[page] || page) : 'file';
+    var tool = generated ? (TOOLS[page] || (/\/shrine\//.test(location.pathname) ? 'the-shrine' : page)) : 'file';
     var ev = {
       event: 'nd_download',
       download_site: 'noladrift.com',

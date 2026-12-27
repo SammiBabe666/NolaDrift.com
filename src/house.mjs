@@ -8,6 +8,7 @@ import { abs, esc, url, env, pageHero, support, ver } from './lib.mjs';
 import { describe } from './journal.mjs';
 import { houseBody, describeDoc } from './house-render.mjs';
 import * as house from './data/house.mjs';
+import { nav } from './data/site.mjs';
 
 const near = (n) => {
   const sib = house.insideOf(n.parent || '-');
@@ -158,6 +159,23 @@ export function dressObservatory(dist) {
   if (!h.includes(`id="ix-${cat}"`) || !h.includes(`data-filter="${cat}"`)) throw new Error('house: the Observatory page has changed shape, so rooms could not be added to its map (src/house.mjs, dressObservatory).');
   writeFileSync(page, h);
   return stars.length;
+}
+// The Observatory's pages carry the menu they were built with: rooms that joined Explore the Drift
+// since then are added to it, so every room can be reached from there too.
+export function menuObservatory(dist) {
+  const root = join(dist, 'observatory');
+  if (!existsSync(root)) return;
+  const items = nav.find((n) => n.id === 'explore').items;
+  (function walk(dir) {
+    for (const f of readdirSync(dir)) {
+      const p = join(dir, f);
+      if (statSync(p).isDirectory()) { walk(p); continue; }
+      if (!p.endsWith('.html')) continue;
+      const h = readFileSync(p, 'utf8');
+      const out = h.replace(/(<ul class="nav-sub" aria-label="Explore the Drift">)([\s\S]*?)(<\/ul>)/, (_, a, list, b) => a + list + items.filter((n) => !list.includes(`href="${n.href ? esc(n.href) : url(n.path)}"`)).map((n) => `<li><a href="${n.href ? esc(n.href) : url(n.path)}">${esc(n.label)}<span class="nav-note">${esc(n.note || '')}</span></a></li>`).join('') + b);
+      if (out !== h) writeFileSync(p, out);
+    }
+  })(root);
 }
 // The support button on the Observatory's ready-made pages, with the current stylesheet.
 export function supportObservatory(dist) {

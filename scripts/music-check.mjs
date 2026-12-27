@@ -214,6 +214,31 @@ try {
   counts.gallery = (gal.photos || []).length;
 } catch (e) { if (existsSync(join(root, 'src/data/gallery.json'))) problems.push(`src/data/gallery.json: cannot be read (${e.message})`); }
 
+// The Shrine of the Old Ones (src/data/shrine.json): written by the admin too. Every photograph and recording is real.
+try {
+  const sh = JSON.parse(readFileSync(join(root, 'src/data/shrine.json'), 'utf8'));
+  if (sh.schema !== 1 || !Array.isArray(sh.prayers)) problems.push('shrine.json: expected { "schema": 1, "prayers": [...] }');
+  checkImage('the Shrine’s altar', 'public', '/images/shrine/altar', ['.jpg', '.webp', '-sq.jpg', '-sq.webp']);
+  for (const [i, p] of (sh.prayers || []).entries()) {
+    const label = `prayer ${p.id || '#' + (i + 1)}`;
+    if (!['published', 'scheduled'].includes(p.status)) problems.push(`${label}: only published prayers belong in shrine.json (drafts stay in the private vault)`);
+    if (p.image) {
+      if (!/^\/images\/prayers\/[a-z0-9-]+$/.test(p.image) || !(p.width > 0 && p.height > 0)) problems.push(`${label}: its photograph is not one added in the Prayer Manager`);
+      else checkImage(label, 'public', p.image, ['.jpg', '.webp', '-sm.jpg', '-sm.webp']);
+    }
+    if (p.audio) {
+      const f = join(root, 'public', p.audio);
+      if (!/^\/audio\/prayers\/[a-z0-9-]+\.(?:mp3|m4a)$/.test(p.audio)) problems.push(`${label}: its recording is not one added in the Prayer Manager`);
+      else if (!existsSync(f)) problems.push(`${label}: ${p.audio} is missing`);
+      else {
+        const b = readFileSync(f).subarray(0, 12);
+        if (/m4a$/.test(p.audio) ? b.toString('latin1', 4, 8) !== 'ftyp' : !(b.toString('latin1', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0))) problems.push(`${label}: ${p.audio} is not a real recording`);
+      }
+    }
+  }
+  counts.prayers = (sh.prayers || []).length;
+} catch (e) { problems.push(`src/data/shrine.json: cannot be read (${e.message})`); }
+
 // Dispatches from the Drift (src/data/dispatches.json): written by the admin too. Every size is a real image.
 try {
   const dsp = JSON.parse(readFileSync(join(root, 'src/data/dispatches.json'), 'utf8'));
@@ -244,4 +269,4 @@ if (problems.length) {
   console.error(`music check: ${problems.length} problem${problems.length === 1 ? '' : 's'}\n  ` + problems.join('\n  '));
   process.exit(1);
 }
-console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates, ${counts.gallery || 0} gallery photographs, ${counts.dispatches || 0} dispatches; every file present and valid`);
+console.log(`music: ${counts.releases} releases (${counts.onSite} on the site, ${counts.tracks} tracks), ${counts.demos} demos (${counts.demosOnSite} on the site), ${counts.updates} what's-new updates, ${counts.gallery || 0} gallery photographs, ${counts.dispatches || 0} dispatches, ${counts.prayers || 0} prayers; every file present and valid`);

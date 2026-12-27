@@ -64,6 +64,7 @@ export const nav = [
       { path: '/altar/', label: 'The Altar', note: 'the instruments' },
       { path: '/workshop/', label: 'The Workshop', note: 'what she builds' },
       { path: '/tarot/', label: 'The Tarot Room', note: 'draw three cards' },
+      { path: '/shrine/', label: 'The Shrine of the Old Ones', note: 'prayers and offerings' },
       { path: '/daily/', label: 'Daily Drift', href: dailyDrift.url, note: 'an omen a day' },
       { path: '/drift/#gallery', label: 'The Gallery', note: 'moments and curiosities' },
       { path: '/archive/', label: 'The Archive', note: 'everything left behind' },

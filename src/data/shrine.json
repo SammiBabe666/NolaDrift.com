@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "prayers": [
+    {
+      "id": "ND-P-001",
+      "slug": "a-prayer-to-the-old-ones",
+      "status": "published",
+      "founding": true,
+      "title": "A Prayer to the Old Ones",
+      "subtitle": "From Nola Drift, the Static Oracle",
+      "date": "2026-12-27",
+      "deities": [
+        "Inanna",
+        "Nebu",
+        "Enki",
+        "Nanna",
+        "Ereshkigal",
+        "Nergal"
+      ],
+      "text": "To Inanna and Nebu,\nTo Enki, Nanna, and Ereshkigal,\nTo Nergal, Lord of the depths and keeper of the unseen—\n\nI come not as a servant seeking permission,\nbut as a soul standing at the threshold of becoming.\n\nInanna, Queen of Heaven and Earth,\nteach me the courage to descend without losing my fire.\nLet me shed the skins that no longer serve me.\nMay my beauty be my own, my strength unquestioned,\nand my becoming a rebellion against every force that would diminish me.\n\nNebu, keeper of wisdom and sacred words,\nguide my hand and sharpen my understanding.\nLet my creations carry meaning beyond the moment.\nMay the things I speak, write, and compose leave echoes in places I may never see.\n\nEnki, ancient keeper of waters and hidden knowledge,\nwash away what has grown stagnant within me.\nOpen the channels of invention.\nLet strange ideas find their way into my hands,\nand let my imagination become a vessel for things not yet named.\n\nNanna, silver light of the night,\nwatch over my dreams and the quiet hours.\nTeach me the wisdom of cycles,\nthat I may honor both my fullness and my fading,\nmy creation and my rest.\n\nEreshkigal, Queen of the Great Below,\nI do not fear the darkness simply because I cannot see through it.\nSit with me in the depths.\nTeach me that grief is not weakness,\nthat endings are sacred,\nand that even in the underworld something may still take root.\n\nNergal, mighty guardian of the shadowed realms,\nlend me the strength to face what cannot be avoided.\nLet my boundaries be firm, my spirit resilient,\nand my courage greater than the things that seek to break me.\n\nAnd to all the Old Ones:\n\nMay I walk between darkness and beauty without abandoning either.\nMay I create without fear.\nMay I love without surrendering myself.\nMay I rest without guilt.\nMay I become without apology.\n\nLet my music be an offering.\nLet my art be a living altar.\nLet my life be a testament to transformation.\n\nI am not finished.\nI am not lost.\nI am still becoming.\n\nFrom the Drift, I offer my words.\nFrom the darkness, I make beauty.\nFrom the silence, I summon sound.\n\nMay the Old Ones hear me.\n\nSo it is spoken.",
+      "closing": "— Nola Drift, the Static Oracle",
+      "everPublished": true,
+      "createdAt": "2026-12-27T15:45:00.000Z",
+      "updatedAt": "2026-12-27T15:45:00.000Z"
+    },
+    {
+      "id": "ND-P-002",
+      "slug": "a-blessing-for-the-day",
+      "status": "published",
+      "title": "A Blessing for the Day",
+      "subtitle": "From Nola Drift, the Static Oracle",
+      "date": "2026-12-27",
+      "deities": [
+        "Inanna",
+        "Enki",
+        "Nanna",
+        "Ereshkigal",
+        "Nergal",
+        "Nebu"
+      ],
+      "text": "Old Ones, keepers of the seen and unseen, bless the hours that lie before me.\n\nInanna, lend me courage. Enki, let inspiration find me. Nanna, guide me through the changing light. Ereshkigal, remind me that even darkness holds wisdom. Nergal, strengthen my boundaries. Nebu, bless my words and creations.\n\nMay my steps be steady, my heart remain open, and my spirit unafraid of becoming.\n\nLet me recognize beauty in unexpected places, peace in moments of stillness, and magic in the ordinary.\n\nMay this day bring no unnecessary sorrow, and may I leave a little beauty wherever I wander.\n\nFrom the Drift, I welcome the day.\n\nSo it is spoken. 🖤",
+      "everPublished": true,
+      "createdAt": "2026-12-27T15:46:00.000Z",
+      "updatedAt": "2026-12-27T15:46:00.000Z"
+    }
+  ]
+}

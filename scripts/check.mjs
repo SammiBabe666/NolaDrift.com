@@ -304,6 +304,34 @@ for (const u of updates) {
   console.log(`gallery: ${gallery.length} photograph${gallery.length === 1 ? '' : 's'} on /drift/, in order, every size present; nothing private in the public manifest`);
 }
 
+// ── The Shrine of the Old Ones: her altar at the top, the founding prayer first, every prayer complete on its own page ──
+{
+  const { allPrayers, prayers } = await import('../src/data/shrine.mjs');
+  const { prayerPath, prayerText, altar } = await import('../src/shrine-render.mjs');
+  const room = readFileSync(join(dist, 'shrine/index.html'), 'utf8'), smap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+  const ids = new Set(), slugs = new Set();
+  for (const p of allPrayers) {
+    const where = `prayer ${p.id || '(no id)'}`;
+    if (!/^ND-P-\d{3,}$/.test(p.id || '')) problems.push(`${where}: id must look like ND-P-001`);
+    if (ids.has(p.id)) problems.push(`${where}: duplicate id`); ids.add(p.id);
+    if (!['published', 'scheduled'].includes(p.status)) problems.push(`${where}: status "${p.status}" must never be in src/data/shrine.json (this repository is public)`);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug || '') || slugs.has(p.slug)) problems.push(`${where}: bad or repeated address "${p.slug}"`); slugs.add(p.slug);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) problems.push(`${where}: bad date ${p.date}`);
+    if (!p.title || !String(p.text || '').trim()) problems.push(`${where}: needs a title and its words`);
+  }
+  if (allPrayers.filter((p) => p.founding).length !== 1 || !prayers[0]?.founding) problems.push('shrine: the founding prayer must be on the site, once, and first');
+  if (room.indexOf(`/images${altar.src.slice(7)}.jpg"`) < 0 || room.indexOf('class="sh-altar"') > room.indexOf('data-prayer=')) problems.push('shrine/: her altar photograph must be at the top');
+  for (const p of prayers) {
+    const f = join(dist, prayerPath(p), 'index.html');
+    if (!existsSync(f)) { problems.push(`prayer ${p.id}: ${prayerPath(p)} was not built`); continue; }
+    if (!readFileSync(f, 'utf8').includes(prayerText(p))) problems.push(`prayer ${p.id}: its page does not show the whole prayer`);
+    if (!room.includes(`id="${p.id.toLowerCase()}"`)) problems.push(`prayer ${p.id}: not in the collection on /shrine/`);
+    if (!smap.includes(`${prayerPath(p)}</loc>`)) problems.push(`prayer ${p.id}: not in the sitemap`);
+  }
+  for (const f of ['index.html', 'drift/index.html', 'observatory/index.html']) if (!readFileSync(join(dist, f), 'utf8').includes(`href="${base}shrine/"`)) problems.push(`${f}: no way into the Shrine`);
+  console.log(`shrine: ${prayers.length} prayer${prayers.length === 1 ? '' : 's'}, the founding prayer first, each complete on its own page; her altar at the top; nothing private in the public manifest`);
+}
+
 // ── Music is for listening only: no page may link to an MP3 (so the site never offers one as a download) ──
 {
   const { readdirSync, statSync } = await import('node:fs');

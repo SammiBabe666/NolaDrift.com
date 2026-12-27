@@ -16,6 +16,7 @@ import { oath } from './data/oath.mjs';
 import { drift, demos, demosIntro, tenets } from './data/drift.mjs';
 import { rooms } from './data/rooms.mjs';
 import { allRoomKeys } from './data/house.mjs';
+import { shrinePages } from './shrine.mjs';
 import { housePages } from './house.mjs';
 import { dailyPages } from './daily.mjs';
 import { whatsNew, updatesPage } from './updates.mjs';
@@ -875,7 +876,7 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), archive(), ...decoderPages(), contactPage(), privacyPage(), pressKit(), notFound()];
+  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), ...shrinePages(), archive(), ...decoderPages(), contactPage(), privacyPage(), pressKit(), notFound()];
   // rooms and pages made in the House Builder (src/house.mjs)
   return [...made, ...housePages(made)].map((p) => ({ wrap: layout, ...p }));
 }

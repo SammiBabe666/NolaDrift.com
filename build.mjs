@@ -26,7 +26,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(new URL('./public/', import.meta.url).pathname, out, { recursive: true });
 
-const { checkConflicts, linkFixer, dressObservatory, supportObservatory } = await import('./src/house.mjs');
+const { checkConflicts, linkFixer, dressObservatory, menuObservatory, supportObservatory } = await import('./src/house.mjs');
 const pages = [...allPages(), ...legacyStubs()];
 checkConflicts(pages, out); // a House Builder room can never replace something that exists
 const fixLinks = linkFixer(pages, out);
@@ -36,6 +36,7 @@ for (const p of pages) {
   mkdirSync(dirname(dest), { recursive: true });
   writeFileSync(dest, fixLinks(p.wrap(p), p));
 }
+menuObservatory(out);
 dressObservatory(out);
 supportObservatory(out);
 
@@ -73,7 +74,7 @@ supportObservatory(out);
 // modules so the private admin can render a release exactly as the site will before it is
 // published. Only data-free template code goes here (no manifests, nothing private).
 {
-  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'gallery-render.mjs', 'dispatches-render.mjs', 'house-render.mjs', 'house-schema.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
+  const files = ['render-core.mjs', 'music-pages.mjs', 'updates-render.mjs', 'journal-render.mjs', 'journal-html.mjs', 'gallery-render.mjs', 'shrine-render.mjs', 'dispatches-render.mjs', 'house-render.mjs', 'house-schema.mjs', 'sigils.mjs', 'glyphs.mjs', 'data/site.mjs', 'data/link-labels.mjs', 'data/update-categories.mjs'];
   for (const f of files) {
     const dest = join(out, '_admin', f);
     mkdirSync(dirname(dest), { recursive: true });
@@ -88,7 +89,7 @@ supportObservatory(out);
     ver: Object.fromEntries(sprites.map((p) => [p, ver(p)])),
     demosIntro,
     // Pages the admin preview swaps its rendering into (their header, footer and styles are kept).
-    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/', journal: '/journal/', timeline: '/timeline/', house: '/updates/' },
+    shells: { home: '/drift/', discography: '/discography/', release: '/discography/two-mirrors-facing/', demos: '/demos/', threshold: '/', updates: '/updates/', journal: '/journal/', shrine: '/shrine/', timeline: '/timeline/', house: '/updates/' },
   }));
   // What the House Builder needs to know about the rest of the site: the rooms that can hold
   // pages, the order of all the rooms, and every address already in use.

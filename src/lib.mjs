@@ -292,6 +292,7 @@ const roomKeyFor = (path = '') => {
   if (path.startsWith('/discography/')) return 'discography';
   if (path.startsWith('/observatory/')) return 'observatory';
   if (path.startsWith('/decoder/')) return 'decoder';
+  if (path.startsWith('/shrine/')) return 'shrine';
   return '';
 };
 export const threadsFor = (path = '') =>

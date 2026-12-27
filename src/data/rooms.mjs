@@ -31,12 +31,13 @@ export const rooms = {
   daily: { path: '/daily/', href: dailyDrift.url, name: 'The Daily Drift', mark: '☾', sigil: 'watcher', note: 'an omen a day' },
   journal: { path: '/journal/', name: 'The Journal', mark: '❦', sigil: 'vessel', note: 'a living book' },
   gallery: { path: '/drift/#gallery', name: 'The Gallery of the Drift', mark: 'x', sigil: 'watcher', note: 'moments and curiosities' },
+  shrine: { path: '/shrine/', name: 'The Shrine of the Old Ones', mark: '✷', sigil: 'descent', note: 'prayers and offerings' },
   contact: { path: '/contact/', name: 'Contact', mark: 'ix', sigil: 'vessel', note: 'an invitation' },
   hub: { path: '/workshop/#fx-hub', href: hub.url, name: 'The FX Mic Hub', mark: 'ii', sigil: 'descent', note: 'the machines' },
 };
 
 // The order rooms are listed in on the threshold and at the foot of /drift/.
-export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'daily', 'journal', 'gallery', 'archive', 'decoder', 'contact'];
+export const roomOrder = ['artist', 'lowWay', 'fieldGuide', 'observatory', 'sound', 'altar', 'discography', 'demos', 'workshop', 'tarot', 'shrine', 'daily', 'journal', 'gallery', 'archive', 'decoder', 'contact'];
 
 // Threads: from a room (by path) to the rooms it opens onto.
 const t = (room, why) => ({ room, why });
@@ -49,12 +50,13 @@ export const threads = {
   '/discography/': [t('demos', 'the sketches between releases'), t('altar', 'the instruments on the desk'), t('sound', 'haunted comfort, in her words')],
   '/demos/': [t('altar', 'the machines these came from'), t('discography', 'the finished releases'), t('archive', 'videos, experiments, writing')],
   '/workshop/': [t('hub', 'free FX collections, the Forge and the Academy'), t('altar', 'the instruments these are built for'), t('tarot', 'the Tarot Oracle, as a room'), t('observatory', 'experiments and their connections')],
-  '/tarot/': [t('daily', 'a daily tarot beside the omen'), t('lowWay', 'a way of moving through the world'), t('fieldGuide', 'the Tarot Room chapter'), t('observatory', 'the Tarot Oracle on the map')],
+  '/tarot/': [t('daily', 'a daily tarot beside the omen'), t('lowWay', 'a way of moving through the world'), t('shrine', 'prayers to the Old Ones'), t('fieldGuide', 'the Tarot Room chapter'), t('observatory', 'the Tarot Oracle on the map')],
   '/archive/': [t('demos', 'unpolished, unmastered'), t('discography', 'the releases'), t('observatory', 'where everything connects')],
   '/decoder/': [t('lowWay', 'Part XVI: the written language'), t('fieldGuide', 'the Language chapter'), t('observatory', 'the living map')],
   '/decoder/northern/': [t('decoder', 'the first script of the Drift'), t('lowWay', 'Part XVI: the written language'), t('observatory', 'the living map')],
   '/contact/': [t('artist', 'who you are writing to'), t('workshop', 'projects open to collaboration'), t('discography', 'the music')],
-  '/journal/': [t('lowWay', 'the philosophy underneath the writing'), t('artist', 'who is writing'), t('demos', 'what the desk sounds like'), t('daily', 'one omen and one experiment, every day')],
+  '/journal/': [t('lowWay', 'the philosophy underneath the writing'), t('artist', 'who is writing'), t('shrine', 'prayers, invocations and offerings'), t('demos', 'what the desk sounds like'), t('daily', 'one omen and one experiment, every day')],
+  '/shrine/': [t('lowWay', 'the philosophy underneath'), t('tarot', 'three cards, for reflection'), t('journal', 'the living book'), t('daily', 'one omen and one experiment, every day')],
   '/updates/': [t('observatory', 'the living map'), t('daily', 'today’s omen and experiment'), t('discography', 'the music')],
 };
 // Every release page shares one set.

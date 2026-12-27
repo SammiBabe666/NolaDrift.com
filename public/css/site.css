@@ -1741,17 +1741,18 @@ body[class*="room-"]::before { content: ""; position: fixed; inset: 0; z-index: 
 .room-demos { --room-air: radial-gradient(60% 40% at 80% 100%, rgba(140, 28, 46, .1), transparent 70%); }
 .room-workshop { --room-air: radial-gradient(60% 40% at 50% 0%, rgba(184, 155, 94, .05), transparent 70%), radial-gradient(70% 50% at 100% 100%, rgba(18, 24, 51, .6), transparent 70%); }
 .room-tarot { --room-air: radial-gradient(45% 35% at 50% 0%, rgba(232, 170, 90, .1), transparent 75%), radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)); }
+.room-shrine { --room-air: radial-gradient(60% 45% at 50% 0%, rgba(232, 170, 90, .11), transparent 72%), radial-gradient(50% 40% at 8% 100%, rgba(140, 28, 46, .1), transparent 70%), radial-gradient(120% 90% at 50% 50%, transparent 50%, rgba(0, 0, 0, .6)); }
 .room-archive { --room-air: radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, .5)), radial-gradient(50% 35% at 10% 0%, rgba(207, 204, 216, .05), transparent 70%); }
 .room-decoder { --room-air: radial-gradient(55% 40% at 90% 5%, rgba(200, 88, 154, .07), transparent 70%); }
 .room-contact { --room-air: radial-gradient(60% 45% at 50% 100%, rgba(179, 166, 201, .08), transparent 70%); }
 
 /* Dust in the light: a few slow motes drifting up through the darker rooms. Composited (transform only);
    still for reduced motion, gone in print. */
-.room-tarot::after, .room-altar::after, .room-lowWay::after, .room-archive::after { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 200vh; z-index: -1; pointer-events: none; opacity: .5;
+.room-tarot::after, .room-shrine::after, .room-altar::after, .room-lowWay::after, .room-archive::after { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 200vh; z-index: -1; pointer-events: none; opacity: .5;
   background-image: radial-gradient(1px 1px at 20px 40px, rgba(231, 220, 195, .55), transparent 70%), radial-gradient(1.5px 1.5px at 150px 120px, rgba(179, 166, 201, .5), transparent 70%), radial-gradient(1px 1px at 90px 210px, rgba(231, 220, 195, .4), transparent 70%), radial-gradient(1px 1px at 230px 60px, rgba(179, 166, 201, .35), transparent 70%);
   background-size: 260px 280px, 330px 310px, 290px 350px, 410px 390px; }
 @media (prefers-reduced-motion: no-preference) {
-  .room-tarot::after, .room-altar::after, .room-lowWay::after, .room-archive::after { will-change: transform; animation: motes 140s linear infinite; }
+  .room-tarot::after, .room-shrine::after, .room-altar::after, .room-lowWay::after, .room-archive::after { will-change: transform; animation: motes 140s linear infinite; }
 }
 @keyframes motes { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-40px, -100vh, 0); } }
 @media print { body[class*="room-"]::before, body[class*="room-"]::after, .leads { display: none !important; } }
@@ -2177,3 +2178,81 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 .tool p.tool-get { margin-top: auto; padding-top: .7rem; }
 @media (min-width: 40rem) { .tool-devices { grid-template-columns: repeat(3, 1fr); } .tool-list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 62rem) { .tool-list { grid-template-columns: repeat(3, 1fr); } }
+
+/* ── The Shrine of the Old Ones (src/shrine-render.mjs) ────
+   Dark stone and candlelight around her own altar; the prayers are read on the Journal's
+   parchment. The altar photograph is always shown whole: the light sits behind it, never over it. */
+.sh-head { position: relative; overflow-x: clip; max-width: var(--w); margin: 0 auto; padding: clamp(1.4rem, 4vw, 3rem) var(--gut) clamp(2.2rem, 6vw, 4rem); text-align: center; }
+.sh-altar { position: relative; width: min(100%, 60rem, 66svh * 4 / 3); margin: 0 auto clamp(1.8rem, 5vw, 3rem); padding: clamp(.45rem, 1.2vw, .8rem); isolation: isolate;
+  background: linear-gradient(165deg, #2b2830, #17151b 45%, #0e0c11); border: 1px solid rgba(184, 155, 94, .38);
+  box-shadow: inset 0 1px 0 rgba(231, 220, 195, .14), inset 0 0 0 clamp(.25rem, .7vw, .45rem) rgba(9, 8, 12, .55), 0 2rem 4.5rem rgba(0, 0, 0, .75); }
+.sh-altar img { width: 100%; }
+.sh-altar::before { content: ""; position: absolute; inset: -14% -12%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(232, 160, 78, .3), rgba(184, 110, 50, .12) 55%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .sh-altar::before { animation: sh-candle 9s ease-in-out infinite; } }
+@keyframes sh-candle { 0%, 100% { opacity: .82; } 22% { opacity: 1; } 37% { opacity: .88; } 58% { opacity: .97; } 76% { opacity: .78; } }
+.sh-head .eyebrow { display: flex; justify-content: center; align-items: center; gap: .6rem; color: var(--gold); }
+.sh-h { font-family: var(--f-black); font-weight: 500; font-size: clamp(2.6rem, 1.7rem + 4.6vw, 5rem); line-height: 1; margin: .5rem auto 0; max-width: 18ch; text-wrap: balance; color: #efe6d2; text-shadow: 0 0 2.4rem rgba(232, 170, 90, .28); }
+.sh-head .lede { max-width: 38rem; margin: 1.2rem auto 0; }
+.sh-head .hero-glyphs { justify-content: center; margin-top: 1.6rem; }
+
+.shrine-page main > .sh-prayer { margin-inline: auto; }
+.shrine-page:not(.shrine-room) main > .sh-prayer { margin-top: clamp(1.5rem, 5vw, 4rem); }
+.sh-title { text-wrap: balance; }
+.sh-prayer .j-pos time { white-space: nowrap; }
+.sh-ded { margin-top: .5rem; font-family: var(--f-serif); font-size: 1.1rem; color: var(--ink-soft); }
+.sh-names { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 0; margin: 1rem auto 0; max-width: 32rem; font-family: var(--f-sc); font-size: 1.12rem; letter-spacing: .05em; color: var(--ink-red); }
+.sh-names li:not(:last-child)::after { content: "·"; margin: 0 .55em; color: var(--ink-faint); }
+.sh-plate { width: fit-content; max-width: min(100%, 36rem, var(--r) * 34rem); }
+.sh-intro { max-width: 34rem; margin: 1.6rem auto 0; font-family: var(--f-serif); font-style: italic; font-size: 1.12rem; line-height: 1.65; color: var(--ink-soft); }
+.sh-intro p + p { margin-top: .8em; }
+/* her verses, each line as she broke it; a long line wraps with a small hanging indent */
+.sh-text { width: fit-content; max-width: min(100%, 36rem); }
+.sh-line { display: block; padding-left: 1.1em; text-indent: -1.1em; }
+.j-text.sh-text > p:first-child::first-letter { font: inherit; float: none; padding: 0; color: inherit; }
+.sh-text > * + * { margin-top: 1.35em; }
+.sh-name { font-family: var(--f-sc); font-size: 1.12em; letter-spacing: .02em; color: var(--ink-red); }
+.sh-closing { font-style: italic; color: var(--ink-soft); }
+.sh-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.4rem; }
+.sh-dl[hidden] { display: none; }
+.parchment .sh-dl { background: #2b1a10; border-color: #2b1a10; color: #f0e2c2; }
+.parchment .sh-dl:hover { background: var(--ink-red); border-color: var(--ink-red); color: #fff4dc; box-shadow: none; }
+
+/* the card panel: a tall scroll moves inside its frame, so the buttons stay in reach */
+.sh-relic .relic-pages { max-height: 52svh; overflow: auto; align-items: start; }
+.sh-relic .btn { justify-content: center; text-align: center; }
+@media (max-width: 40rem) { .sh-relic .relic-pages { max-height: 36svh; } .sh-relic .relic-choice { grid-template-columns: 1fr 1fr; } .sh-relic .relic-opt { padding: .6rem .7rem; gap: .5rem; } .sh-relic .relic-desc { margin-bottom: .8rem; } }
+
+/* a recording: the site's player with one voice in it, so nothing to skip between */
+.sh-audio { max-width: 36rem; margin: 1.8rem auto 0; }
+.sh-audio .nd-player { margin: 0; border-color: rgba(60, 36, 14, .6); border-radius: 3px; background: linear-gradient(170deg, #2a1e1a, #120d10); color: var(--silver); }
+.sh-audio .mono { color: var(--silver-dim); }
+.sh-audio [data-prev], .sh-audio [data-next], .sh-audio .np-num, .sh-audio .np-list { display: none; }
+.sh-audio .np-title { white-space: normal; line-height: 1.2; }
+
+.sh-collection { max-width: var(--w); margin: 0 auto; padding-top: clamp(3rem, 8vw, 5.5rem); }
+.sh-collection > .eyebrow { display: flex; justify-content: center; align-items: center; gap: .6rem; color: var(--gold); }
+.sh-all-h { text-align: center; font-family: var(--f-black); font-weight: 500; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); color: #efe6d2; margin-top: .3rem; }
+.sh-cards { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.sh-card { display: grid; grid-template-rows: auto 1fr; scroll-margin-top: 6rem; background: linear-gradient(170deg, #201d25, #131117 60%, #0d0b10); border: 1px solid rgba(184, 155, 94, .24); border-radius: var(--r); box-shadow: inset 0 1px 0 rgba(231, 220, 195, .08), 0 1.2rem 2.4rem rgba(0, 0, 0, .45); transition: border-color .4s var(--ease); }
+.sh-card:hover, .sh-card:focus-within { border-color: rgba(184, 155, 94, .55); }
+.sh-card-pic { display: block; border-bottom: 1px solid rgba(184, 155, 94, .24); }
+.sh-card-pic img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.sh-card-seal { display: grid; place-items: center; padding-top: 1.7rem; color: var(--gold); opacity: .75; }
+.sh-card-seal .sigil { width: auto; height: 3.4rem; }
+.sh-card-body { display: flex; flex-direction: column; padding: 1.3rem clamp(1.2rem, 4vw, 1.7rem) 1.5rem; }
+.sh-card-meta { font-size: .7rem; letter-spacing: .1em; }
+.sh-card-t { font-family: var(--f-serif); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin-top: .4rem; }
+.sh-card-t a { color: #f4eddd; text-decoration: none; }
+.sh-card-t a:hover, .sh-card-t a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.sh-card-names { margin-top: .45rem; font-family: var(--f-sc); letter-spacing: .04em; color: var(--gold); }
+.sh-card-open { margin: .8rem 0 1.2rem; font-family: var(--f-serif); font-style: italic; font-size: 1.1rem; line-height: 1.55; }
+.sh-card-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1rem; margin-top: auto; }
+.sh-card-acts .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; gap: .35em; }
+.sh-card-acts .btn { min-height: 2.75rem; padding: .5rem 1rem; font-size: .9rem; }
+@media (min-width: 46rem) { .sh-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 70rem) { .sh-cards:has(> :nth-child(3)) { grid-template-columns: repeat(3, 1fr); } }
+@media print { .sh-altar::before, .sh-acts, .sh-audio, .sh-card-acts { display: none; } }
+
+/* the picture of a longer What's new announcement (on /updates/) */
+.wn-plate { display: block; max-width: 22rem; margin: .8rem 0 .2rem; }
+.wn-plate img { width: 100%; height: auto; border-radius: var(--r); }

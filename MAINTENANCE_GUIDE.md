@@ -100,6 +100,17 @@ The gallery section on **/drift/** (`#gallery`, after the Contact chapter) shows
 * **Code:** `src/gallery-render.mjs` (the section, shared with the admin preview at `/_admin/`), `src/data/gallery.mjs` (loads the manifest), `public/js/gallery.js` (the lightbox; photos still open without it), styles under "Gallery of the Drift" at the end of `public/css/site.css`.
 * **Checks:** `scripts/music-check.mjs` (every size exists and is a real JPEG/WebP), `scripts/check.mjs` (only published photos, shown in order, sizes reserved), `scripts/admin-preview-check.mjs` (the admin preview matches the built page).
 
+## The Shrine of the Old Ones
+
+`/shrine/` and one page per prayer (`/shrine/<slug>/`). **Run it from the music admin → Shrine of the Old Ones (Prayer Manager).** It writes `src/data/shrine.json` and the files in `public/images/prayers/` and `public/audio/prayers/`.
+
+* **What is public:** only published prayers. Drafts, trashed prayers and full-size originals stay in the private vault.
+* **The founding prayer** (`founding: true`) is always on the site and always first: the checks fail otherwise.
+* **The altar** at the top is her own photograph, `public/images/shrine/altar.*` (whole, never cropped), with a square (`altar-sq`, for What's new and the player) and a sharing size (`altar-share.jpg`). The photograph as she sent it, minus hidden details: `src/content/shrine/altar-original.jpg`.
+* **Code:** `src/shrine-render.mjs` (templates, shared with the admin preview at `/_admin/`), `src/shrine.mjs` (pages), `src/data/shrine.mjs` (loads the manifest), `public/js/shrine-card.js` (the downloadable cards, drawn in the visitor's browser), styles under "The Shrine of the Old Ones" in `site.css`.
+* **Checks:** `scripts/music-check.mjs` (files are real), `scripts/check.mjs` (every prayer complete, in the sitemap, the room reachable), `scripts/admin-preview-check.mjs` (previews match).
+* **Analytics:** pages carry `content_group: shrine` and `prayer_id`; a saved card sends `nd_download` with `download_item: prayer-card`.
+
 ## The OP-1 Archive
 
 The SAMMIBABE Collection in the Workshop (`/workshop/#op-1-archive`). **Run it from the music admin → OP-1 Archive.** It writes `src/data/op1-archive.json` and the files.

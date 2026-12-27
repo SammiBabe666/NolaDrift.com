@@ -55,6 +55,13 @@ if (rel.length) {
   if (a !== b) problems.push('/_admin/journal-html.mjs');
 }
 {
+  const sr = await import(join(admin, 'shrine-render.mjs'));
+  const { prayers } = await import('../src/data/shrine.mjs');
+  same('/shrine/ altar', page('shrine'), sr.shrineHead());
+  same('/shrine/ prayers', page('shrine'), sr.shrineBody(prayers));
+  for (const p of prayers) same(`/shrine/${p.slug}/`, page(`shrine/${p.slug}`), sr.prayerBody(p, prayers));
+}
+{
   const gr = await import(join(admin, 'gallery-render.mjs'));
   const { gallery } = await import('../src/data/gallery.mjs');
   same('/drift/ gallery', page('drift'), gr.gallerySection(gallery));
