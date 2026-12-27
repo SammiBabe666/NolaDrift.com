@@ -532,7 +532,7 @@ function workshop() {
     sources: ['src/data/projects.mjs', 'src/data/hub-collections.json', 'src/data/op1-archive.json', 'src/op1-render.mjs', 'src/lib.mjs'],
     scripts: `<script src="${url('/js/op1-archive.js')}?v=${ver('/js/op1-archive.js')}" defer></script>`,
     title: 'The Workshop',
-    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, the OP-1 Archive of downloadable sounds, and Other Works: Hurdy Gurdy, Project Erdtree, Daath and The Bronze Choir.',
+    description: 'What Nola Drift builds beyond the music: the EP–2350 FX Mic Hub, the Ring Ritual creative audio tool, OP-1 creations Hollow Saint, Bloodmoon and the Tarot Oracle, the OP-1 Archive of downloadable sounds, and Other Works: Hurdy Gurdy, Project Erdtree, Daath, The Bronze Choir and GHOULBOX.',
     body: `
 ${pageHero({ eyebrow: 'vi · the workshop', mark: 'descent', title: 'Built, then given away', lede: 'Instruments, effects and tools made for the music, then shared freely with the community.' })}
 <nav class="band page-index" aria-label="On this page">
@@ -574,7 +574,7 @@ ${op1ArchiveSection(op1Manifest, op1Resources, op1Bundles)}
 <section class="band other-works" id="other-works" aria-labelledby="ow-h">
   ${heading({ eyebrow: 'beyond the releases · instrument development', title: 'Other Works', id: 'ow-h' })}
   <div class="ow-intro">${otherWorksIntro.map((p, i) => `<p${i === 0 ? ' class="lede"' : ''}>${esc(p)}</p>`).join('')}</div>
-  <ol class="ow-index" aria-label="The four projects">${otherWorks.map((w, i) => `<li style="--accent:${w.accent}"><a href="#${w.id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><strong>${esc(w.name)}</strong><span class="mono">${esc(w.category)}</span></a></li>`).join('')}</ol>
+  <ol class="ow-index" aria-label="The projects">${otherWorks.map((w, i) => `<li style="--accent:${w.accent}"><a href="#${w.id}"><span class="mono">${String(i + 1).padStart(2, '0')}</span><strong>${esc(w.name)}</strong><span class="mono">${esc(w.category)}</span></a></li>`).join('')}</ol>
   <div class="works">${otherWorks.map(workEntry).join('')}</div>
 </section>
 <section class="band narrow small-print" id="notice" aria-labelledby="notice-h">
