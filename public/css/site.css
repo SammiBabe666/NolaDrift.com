@@ -746,7 +746,7 @@ main { display: block; outline: none; }
 /* desktop: side by side, full height */
 @media (min-width: 52rem) {
   /* Three fixed gateways: the columns never change size, so nothing slides. */
-  .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: minmax(30rem, calc(100svh - 11.5rem)) auto auto auto auto auto auto auto; min-height: 100svh; }
+  .gate { display: grid; grid-template-columns: 1fr 1px 1fr; grid-template-rows: minmax(30rem, calc(100svh - 11.5rem)) auto auto auto auto auto auto auto auto; min-height: 100svh; }
   .gate-crest { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding-top: 2rem; width: max-content; }
   .door { grid-row: 1; min-height: 0; padding-bottom: clamp(3.5rem, 8vh, 6rem); }
   .door-drift { grid-column: 1; justify-content: flex-start; padding-left: clamp(2rem, 6vw, 6rem); }
@@ -760,9 +760,10 @@ main { display: block; outline: none; }
   .fb-invite { grid-column: 1 / -1; grid-row: 3; }
   .whatsnew { grid-column: 1 / -1; grid-row: 4; }
   .gate-music { grid-column: 1 / -1; grid-row: 5; }
-  .whispers { grid-column: 1 / -1; grid-row: 6; }
-  .gate-rooms { grid-column: 1 / -1; grid-row: 7; }
-  .gate-foot { grid-column: 1 / -1; grid-row: 8; }
+  .tw-live { grid-column: 1 / -1; grid-row: 6; }
+  .whispers { grid-column: 1 / -1; grid-row: 7; }
+  .gate-rooms { grid-column: 1 / -1; grid-row: 8; }
+  .gate-foot { grid-column: 1 / -1; grid-row: 9; }
   .gate:has(.door-drift:is(:hover, :focus-visible)) .door-hub,
   .gate:has(.door-hub:is(:hover, :focus-visible)) .door-drift { filter: saturate(.5) brightness(.6); }
 }
@@ -2051,6 +2052,22 @@ ol.dsp-timeline { list-style: none; margin: 0; padding: 0 0 0 clamp(1rem, 3vw, 1
 @media (hover: hover) { .fbi-card:hover { border-color: rgba(24, 119, 242, .55); box-shadow: 0 0 2rem rgba(24, 119, 242, .16); } }
 @media (max-width: 42rem) { .fbi-card { grid-template-columns: auto 1fr; } .fbi-btn { grid-column: 1 / -1; } }
 @media print { .fb-invite { display: none; } }
+
+/* ── Live on Twitch, beneath "Now playing" (the threshold only; src/twitch.mjs) ──
+   Its card is the Facebook invitation's (.fbi-*), so the two keep the same shape; only the light is Twitch's purple. */
+.tw-live { --fb: #9146ff; position: relative; z-index: 4; display: grid; gap: 1rem; padding: clamp(1.4rem, 3vw, 2.2rem) var(--gut); background: #070609; border-top: 1px solid var(--line); }
+.tw-live .fbi-card, .tw-film { width: 100%; max-width: 44rem; margin: 0 auto; }
+.tw-live .fbi-t { font-family: var(--f-serif); font-size: clamp(1.1rem, 5.2vw, 1.35rem); letter-spacing: .05em; } /* the blackletter is hard to read in capitals */
+.tw-film .video { overflow: hidden; border-color: rgba(145, 70, 255, .3); border-radius: .6rem; box-shadow: 0 0 2.4rem rgba(145, 70, 255, .12); }
+.tw-wait { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 1rem; text-align: center; font-size: .72rem; color: var(--silver-dim); }
+.tw-else { margin: .6rem 0 0; text-align: center; font-size: .9rem; color: var(--silver-dim); }
+.tw-else a { display: inline-block; padding: .4rem 0; }
+.tw-live .fbi-card { border-color: rgba(145, 70, 255, .35); background: radial-gradient(50% 160% at 0% 50%, rgba(145, 70, 255, .16), transparent 75%), linear-gradient(180deg, rgba(36, 26, 54, .5), rgba(22, 20, 27, .6)); }
+.tw-live .fbi-mark { box-shadow: 0 0 1rem rgba(145, 70, 255, .45); }
+.tw-live .fbi-btn { background: #7a2ff0; }
+.tw-live .fbi-btn:hover { background: #6a22d8; box-shadow: 0 0 1.6rem rgba(145, 70, 255, .55); }
+@media (hover: hover) { .tw-live .fbi-card:hover { border-color: rgba(145, 70, 255, .6); box-shadow: 0 0 2rem rgba(145, 70, 255, .18); } }
+@media print { .tw-live { display: none; } }
 
 /* ── Her own videos: in a dispatch, and in the Journal ── */
 .dsp-film, .j-film { margin: 0; display: grid; gap: .5rem; justify-items: center; }

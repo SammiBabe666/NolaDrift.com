@@ -375,6 +375,9 @@ problems.push(...await (await import('./house-check.mjs')).houseCheck(dist, base
   const fb = gate.indexOf('class="fb-invite"');
   if (fb < ds || (wn >= 0 && fb > wn) || gate.split('class="fb-invite"').length !== 2) problems.push('/: the Facebook invitation must appear once, between Dispatches from the Drift and What’s new');
   if (tl.includes('class="fb-invite"')) problems.push('timeline: the Facebook invitation belongs only on the threshold');
+  // Live on Twitch: once, directly beneath "Now playing in the drift"
+  const tw = gate.indexOf('class="tw-live"'), gm = gate.indexOf('class="gate-music"'), wh = gate.indexOf('class="whispers"');
+  if (tw < 0 || tw < gm || (wh >= 0 && tw > wh) || gate.split('class="tw-live"').length !== 2) problems.push('/: Live on Twitch must appear once, directly beneath Now playing in the drift');
   if (dispatches[0]) {
     if (!gate.includes(`id="${postAnchor(dispatches[0])}"`)) problems.push(`/: the newest dispatch ${dispatches[0].id} is not shown`);
     if (dispatches[0].text && !gate.includes(dispatchTextHtml(dispatches[0].text))) problems.push(`/: the words of ${dispatches[0].id} are not all there`);

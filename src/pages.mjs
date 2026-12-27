@@ -24,6 +24,7 @@ import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPages } from './decoder.mjs';
 import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody, nowPlayingSection, resolveNowPlaying } from './music-pages.mjs';
 import { nowPlaying } from './data/music.mjs';
+import { twitchSection } from './twitch.mjs';
 import { writtenLanguageSection } from './low-way-language.mjs';
 import { pair, sealedOath, twoScriptsNote } from './low-way-manuscript.mjs';
 import { edition, editions, history } from './data/low-way-edition.mjs';
@@ -77,7 +78,7 @@ const albumLD = (r) => ({
 function gateway() {
   return {
     path: '/',
-    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/house/index.json', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json', 'src/data/dispatches.json', 'src/dispatches-render.mjs'],
+    sources: ['src/data/updates.mjs', 'src/data/updates.json', 'src/updates.mjs', 'src/updates-render.mjs', 'src/whispers.mjs', 'src/data/rooms.mjs', 'src/data/house/index.json', 'src/data/releases.mjs', 'src/data/music/releases.json', 'src/data/now-playing.json', 'src/data/dispatches.json', 'src/dispatches-render.mjs', 'src/twitch.mjs'],
     title: null,
     description: 'Two doors, one world. Enter the Drift — the music and philosophy of Nola Drift — or enter the FX Mic Hub, her workshop of custom effects for the Teenage Engineering EP–2350.',
     bodyClass: 'gate-body',
@@ -147,6 +148,8 @@ ${glyphField('/', 22)}
   ${whatsNew(3)}
 
   ${(() => { const np = resolveNowPlaying(nowPlaying, releases, demos); return np ? nowPlayingSection(np) : ''; })()}
+
+  ${twitchSection()}
 
   ${whispers()}
 
