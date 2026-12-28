@@ -313,7 +313,7 @@ export const otherWorks = [
     imageAlt: 'Two FM-1 screens. Left: a bone-coloured skull over the word GRAVEDRIFT in amber blackletter, with the worn Nola Drift logo and the words Made from GHOULBOX below. Right: the Banks page, sixteen numbered patterns with the third playing and the fifth waiting its turn',
     imageCaption: 'The startup screen and the Banks page, drawn by the firmware running in a browser, not captured from an FM-1.',
     credit: 'GPL-3.0. GHOULBOX by Jason Persinger, on Felucca by Leo Kuroshita / Hügelton Instruments. Please support the originals: ghoulbox.messy.quest.',
-    repo: { label: 'Explore GRAVEDRIFT', url: 'https://github.com/SammiBabe666/Ghoulbox-Nola-Drift-edition-expanded-pattens-' },
+    repo: { label: 'Explore GRAVEDRIFT', url: 'https://github.com/SammiBabe666/gravedrift' },
     demo: { label: 'The original GHOULBOX, by Jason Persinger', url: 'https://ghoulbox.messy.quest/' },
   },
 ];
