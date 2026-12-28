@@ -294,7 +294,7 @@ export const otherWorks = [
     category: 'Custom firmware · M-VAVE FM-1',
     accent: '#ef9a29',
     origin: 'An unofficial edition of GHOULBOX, the free FM-1 firmware by Jason Persinger, which is built on Felucca by Leo Kuroshita of Hügelton Instruments. Nola Drift added the pattern banks, the in-scale keys and two sounds of her own. Not affiliated with or endorsed by them, M-VAVE or Roland.',
-    status: 'Edition 1 is installed and working on Nola Drift’s own FM-1. Edition 2, with the new sounds and keys, passes its tests on a computer and has not been confirmed on an FM-1 yet. Save a backup before you install it.',
+    status: 'Edition 2 is installed and working on Nola Drift’s own FM-1, and it passes its tests on a computer. One unit so far, so save a backup before you install it.',
     description: [
       'Dungeon synth: a cathedral hall reverb, tape and crush, a hurdy-gurdy engine, choirs, organs and recorded psaltery and harp, an old-RPG screen with wall torches. With Roland P-6 inspired sequencing.',
       'The instrument and nearly all its sounds are Jason Persinger’s GHOULBOX, described here in his words. This edition adds room for sixty-four patterns, in four banks of sixteen, and lets you move between them while the music plays.',
