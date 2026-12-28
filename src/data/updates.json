@@ -2,9 +2,9 @@
   "schema": 1,
   "updates": [
     {
-      "id": "upd-2026-12-27-ghoulbox-nola-drift-edition",
+      "id": "upd-2026-12-27-ghoulbox-nola-drift-edition-2",
       "date": "2026-12-27",
-      "title": "GHOULBOX: Nola Drift edition",
+      "title": "GHOULBOX: Nola Drift edition 2",
       "links": [
         {
           "label": "See it in the Workshop",
@@ -19,12 +19,12 @@
           "url": "https://sammibabe666.github.io/Ghoulbox-Nola-Drift-edition-expanded-pattens-/webapp/installer/"
         }
       ],
-      "text": "There’s a new instrument in the Workshop: my own edition of GHOULBOX, the free dungeon synth firmware for the M-VAVE FM-1.\n\nA cathedral hall reverb, tape and crush, a hurdy-gurdy engine, choirs, organs and recorded psaltery and harp, an old-RPG screen with wall torches. Now with Roland P-6 inspired sequencing: sixty-four patterns in four banks of sixteen, and you can move between them while the music plays.\n\nGHOULBOX and its sounds are the work of Jason Persinger. This is an unofficial edition, built on his with gratitude.\n\nIt’s installed and working on my own FM-1. If you’d like it on yours, save a backup first. Or just play it in your browser, with nothing to install.",
+      "text": "My edition of GHOULBOX, the free dungeon synth firmware for the M-VAVE FM-1, now carries a little of my own sound.\n\nThere are two new instruments inside, made from my own recordings: Scale Piano and Music Box.\n\nThere are new in-scale keys too, for any sound on the synth. Pick a mood, and every white key fits it, while each black key plays a whole chord. You don’t need to know any music theory. Just wander.\n\nIt still holds sixty-four patterns in four banks of sixteen, with Roland P-6 inspired sequencing, and you can move between them while the music plays.\n\nGHOULBOX is the work of Jason Persinger: the cathedral hall reverb, the hurdy-gurdy, the choirs and organs, the old-RPG screen with its wall torches. This is an unofficial edition, built on his with gratitude.\n\nIt’s installed and working on my own FM-1. If you’d like it on yours, save a backup first. Or just play it in your browser, with nothing to install.",
       "category": "tools",
       "url": "/workshop/#ghoulbox-nola-drift",
       "image": "/images/works/ghoulbox-nola-drift",
       "alt": "Two FM-1 screens. Left: a bone-coloured skull over the word GHOULBOX in amber blackletter, with the worn Nola Drift logo and the word Edition below. Right: the Banks page, sixteen numbered patterns with the third playing and the fifth waiting its turn",
-      "createdAt": "2026-12-27T23:22:10.000Z"
+      "createdAt": "2026-12-28T00:41:34.000Z"
     },
     {
       "id": "upd-2026-12-27-a-new-sanctuary-in-the-drift",
