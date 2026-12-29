@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-29-gravedrift-4-4-2",
+      "date": "2026-12-29",
+      "title": "GRAVEDRIFT 4.4.2: leveled for jamming, mix to perfection",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "Leveled for jamming. Mix to perfection.\n\nAll 92 sounds sit together now.\n\nI had to turn my own mixer way down before my FM-1 sounded right. Two choirs at once would distort. A lute would nearly disappear. I knew to fix it because I live with this thing, but nobody else would, and nobody should have to.\n\nSo I evened them out. The choirs, the horns, the organs, the hurdy-gurdy and my own voice all start from the same place now. Turn it on, leave the mixer at 0, set the volume, and play.\n\nI did the last part by ear, on headphones. Dark sounds are sneaky: they measure loud and feel quiet. So I put them next to the hurdy-gurdy, one at a time, and turned them up until they stood beside it.\n\nThe mixer is still there for what it should be for, which is making a mix that’s yours. The first time 4.4.2 starts it goes to 0 by itself, just once. After that it keeps what you set, and your saved projects aren’t touched.\n\nIf you already use GRAVEDRIFT, some sounds will be louder than you remember and some quieter. Start with the volume low.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-4-2",
+      "alt": "Two FM-1 screens in violet and rose. Left: Home on Hurdy Gurdy, a sound wave over a round window with sixteen panes. Right: the Mixer, four voices side by side, Hurdy Gurdy, Static Veil, Ren Organ and Lute, each at 0 dB",
+      "createdAt": "2026-12-29T22:02:58.000Z"
+    },
+    {
       "id": "upd-journal-nd-j-008",
       "date": "2026-12-29",
       "title": "A Little Christmas Magic, a Lot of Synth Work",
