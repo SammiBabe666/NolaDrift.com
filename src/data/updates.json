@@ -4,7 +4,7 @@
     {
       "id": "upd-2026-12-28-gravedrift-4-1",
       "date": "2026-12-28",
-      "title": "GRAVEDRIFT 4.1: a sequencer that answers back",
+      "title": "GRAVEDRIFT 4.1.1: a sequencer that answers back",
       "links": [
         {
           "label": "See it in the Workshop",
@@ -19,7 +19,7 @@
           "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
         }
       ],
-      "text": "The dungeon synth I’ve been building for the M-VAVE FM-1 has grown up. It holds sixty-four patterns, moves between them while the music plays, and answers the phrases you give it.\n\nI put my own voice in it too. I recorded an ahh, an ohh, a hum and a breath, and you can play them like any other instrument. Beside them are old horns, an accordion that gets tired, a flute made of bone, and the ring of wine glasses.\n\nPlay it a short phrase and it plays it back changed: higher, lower, backwards, sparser, busier. Keep the one you love. Delete a note and it may come back as a ghost. Turn one knob and the room blooms behind everything. Leave it alone, and it goes dark and keeps you company.\n\nThe drums are gone. It breathes better without them. If you have drum tracks from before, they go quiet but keep their steps.\n\nGRAVEDRIFT is made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita, with gratitude. It’s free, it’s unofficial, and it runs on my own FM-1. Save a backup first, or just play it in your browser.",
+      "text": "The dungeon synth I’ve been building for the M-VAVE FM-1 has grown up. It holds sixty-four patterns, moves between them while the music plays, and answers the phrases you give it.\n\nI put my own voice in it too. I recorded an ahh, an ohh, a hum and a breath, and you can play them like any other instrument. Beside them are old horns, an accordion that gets tired, a flute made of bone, and the ring of wine glasses.\n\nPlay it a short phrase and it plays it back changed: higher, lower, backwards, sparser, busier. Keep the one you love. Delete a note and it may come back as a ghost. Turn one knob and the room blooms behind everything. Leave it alone, and it goes dark and keeps you company.\n\nThe drums are gone. It breathes better without them. If you have drum tracks from before, they go quiet but keep their steps.\n\nGRAVEDRIFT is made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita, with gratitude. It’s free, it’s unofficial, and it runs on my own FM-1. Save a backup first, or just play it in your browser.\n\n4.1.1 fixes three small things: the sequencer plays on when no other machine is keeping time, the tempo number holds still, and two menu settings show their changes right away.",
       "category": "tools",
       "url": "/workshop/#gravedrift",
       "image": "/images/works/gravedrift-4-1",
