@@ -4,7 +4,7 @@
     {
       "id": "upd-2026-12-29-gravedrift-4-4",
       "date": "2026-12-29",
-      "title": "GRAVEDRIFT 4.4: a whole song, window by window",
+      "title": "GRAVEDRIFT 4.4.1: a whole song, window by window",
       "links": [
         {
           "label": "See it in the Workshop",
@@ -19,7 +19,7 @@
           "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
         }
       ],
-      "text": "My FM-1 can play a whole song now.\n\nI’d been making small pieces and switching between them by hand. Now I can lay them out in order. There are thirty-two windows on the screen, and each one holds a pattern. I choose which one goes where, and how many times it plays before the next one begins. Then I press play and sit back.\n\nThe window that’s playing lights up, and it counts along with you. When the last one ends, the song can stop there, or go round again until you tell it to rest.\n\nIt only plays the song when you ask it to. Everywhere else it still listens to my OP-XY, and plays along the way it always has.\n\nThe pieces you were working on wait for you, just as you left them.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "text": "My FM-1 can play a whole song now.\n\nI’d been making small pieces and switching between them by hand. Now I can lay them out in order. There are thirty-two windows on the screen, and each one holds a pattern. I choose which one goes where, and how many times it plays before the next one begins. Then I press play and sit back.\n\nThe window that’s playing lights up, and it counts along with you. When the last one ends, the song can stop there, or go round again until you tell it to rest.\n\nIt only plays the song when you ask it to. Everywhere else it still listens to my OP-XY, and plays along the way it always has.\n\nThe pieces you were working on wait for you, just as you left them.\n\nStarting something new is easier too. Touch an empty window and it opens blank, ready for you. If you have notes you haven’t saved, it asks before it lets them go.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
       "category": "tools",
       "url": "/workshop/#gravedrift",
       "image": "/images/works/gravedrift-4-4",

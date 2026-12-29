@@ -294,7 +294,7 @@ export const otherWorks = [
     category: 'Custom firmware · M-VAVE FM-1',
     accent: '#b3a6c9',
     origin: 'Made from GHOULBOX, the free FM-1 firmware by Jason Persinger, which is built on Felucca by Leo Kuroshita of Hügelton Instruments. Most of its engines and sounds are their work. Nola Drift added her voice, the horns, the accordion, bone flute and wine glasses, Bloom, Answer, Mutate, Haunt, the song of patterns, the rose window, the pattern banks and the in-scale keys. Until 27 December 2026 it was called GHOULBOX: Nola Drift edition. Unofficial, and not affiliated with or endorsed by them, M-VAVE or Roland.',
-    status: 'Version 4.4 is installed and working on Nola Drift’s own FM-1, and it passes its tests on a computer. One unit so far, so save a backup before you install it.',
+    status: 'Version 4.4.1 is installed and working on Nola Drift’s own FM-1, and it passes its tests on a computer. One unit so far, so save a backup before you install it.',
     description: [
       'Free firmware that turns the FM-1 into four tracks of ghost choirs, old horns, organs and hurdy-gurdy, in a cathedral that blooms. Ninety-two sounds, and one of them is Nola Drift herself.',
       'It answers the phrases you play, it lets deleted notes come back as ghosts, and it remembers where you were when you switched it off.',
@@ -311,7 +311,7 @@ export const otherWorks = [
       'A rose window on the screen, its sixteen panes lit by the sixteen steps of your sequence.',
       'Hand: one knob makes a sequence sound played by a person, and any note can be a soft one.',
       'It can send its tempo over USB, so a recorder or a computer follows along.',
-      'Sixty-four patterns in four banks, switched while the music plays, with Roland P-6 inspired sequencing. MIDI program changes 0 to 63 pick them.',
+      'Sixty-four patterns in four banks, switched while the music plays, with Roland P-6 inspired sequencing. MIDI program changes 0 to 63 pick them. An empty one opens blank, and it asks before unsaved notes go.',
       'In-scale keys: pick a scale and the white keys never play a wrong note.',
       'Eight colours from this website, from violet to parchment.',
       'No drums: a drum track from an older version goes silent and keeps its steps.',
