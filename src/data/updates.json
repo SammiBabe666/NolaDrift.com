@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-29-gravedrift-4-3-1",
+      "date": "2026-12-29",
+      "title": "GRAVEDRIFT 4.3.1: a window lit by your music",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "There’s a cathedral inside my FM-1 now.\n\nA rose window hangs behind the sound. It has sixteen panes, one for every step of your sequence. The ones that hold a note are coloured, and the one that’s playing lights up, so the light walks around the glass while your song does. Your saved patterns are a wall of windows, dark until you put something in them. The mixer’s windows fill with light as each voice rises.\n\nAnd there’s something new to play with: MUTATE. Give it a rhythm you wrote and it hands you another version. Some notes move, some vanish, some come back twice. Press again for another. Turn it down low and it’s barely a whisper of a change. Turn it up and it gets strange. Yours is always kept safe underneath, so you can wander as far as you like and still come home.\n\nWhen you find one you love while the music is playing, keep it. It waits quietly and saves itself after you press stop.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-3",
+      "alt": "Two FM-1 screens in violet and rose. Left: Home, a round window of sixteen glass panes behind a sound wave, one pane lit. Right: the Mutate page, a rhythm drawn as bars, and below it a new version with the changed notes in rose",
+      "createdAt": "2026-12-29T12:39:53.000Z"
+    },
+    {
       "id": "upd-2026-12-29-gravedrift-4-2",
       "date": "2026-12-29",
       "title": "GRAVEDRIFT 4.2: played by hand",
