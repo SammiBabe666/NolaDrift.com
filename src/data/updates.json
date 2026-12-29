@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-29-gravedrift-4-2",
+      "date": "2026-12-29",
+      "title": "GRAVEDRIFT 4.2: played by hand",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "The keys on my FM-1 can’t feel how hard I press them. Every note comes out the same. So I gave the sequencer a hand.\n\nHAND is one knob. Turn it up a little and each note lands a touch softer or harder, a touch late, never the same way twice. Turn it all the way and it plays like something old and tired that still remembers the song. The beat underneath never moves, and what you wrote is never changed.\n\nThere are soft notes now too, for the ones that should only be whispered.\n\nAnd GRAVEDRIFT can lead. It sends its tempo out over USB, so a recorder like Reel can follow along on your phone while you play.\n\nI took the ready-made scenes out. Every sound they used is still there. I’d rather you wander in and make your own.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-2",
+      "alt": "Two FM-1 screens in violet and rose. Left: the Clock page, with the tempo at 98, the new Hand knob at 45 percent and a sound wave below. Right: the Step page, a melody of thick and thin bars, with a thin one selected and marked Soft",
+      "createdAt": "2026-12-29T09:56:02.000Z"
+    },
+    {
       "id": "upd-2026-12-28-gravedrift-4-1",
       "date": "2026-12-28",
       "title": "GRAVEDRIFT 4.1.1: a sequencer that answers back",
