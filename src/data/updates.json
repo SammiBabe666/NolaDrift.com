@@ -4,7 +4,7 @@
     {
       "id": "upd-2026-12-29-gravedrift-4-4-1",
       "date": "2026-12-29",
-      "title": "GRAVEDRIFT 4.4.1: easier to find your way",
+      "title": "GRAVEDRIFT 4.4.1: move like a P-6, sound like a synth",
       "links": [
         {
           "label": "See it in the Workshop",
@@ -19,7 +19,7 @@
           "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
         }
       ],
-      "text": "Finding your way around my FM-1 is much easier now.\n\nI nearly forgot how to switch patterns on my own synth. If I can get lost in there, so can anyone. So I went back through it and lit the path.\n\nSixty-four patterns, and every one is a touch or two away. Press its key and it opens. If the window is empty, it opens blank and waits for you to write in it.\n\nIt looks after you, too. If you have notes you haven’t saved, it asks before it lets them go. And if you answer too fast, hold SAVE and they come back.\n\nThe screen tells you what to press now: which keys open a pattern, which keys change the bank, and which knob makes a note longer. No manual open beside you. Just you and the music.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "text": "Finding your way around my FM-1 is much easier now.\n\nI nearly forgot how to switch patterns on my own synth. If I can get lost in there, so can anyone. So I went back through it and lit the path.\n\nI love how the Roland P-6 lets you move between patterns, fast and without thinking. That’s what inspired this. The difference is that this one is a synth. Every pattern you jump to is played live by choirs, old horns, an accordion, and my own voice.\n\nSixty-four patterns, and every one is a touch or two away. Press its key and it opens. If the window is empty, it opens blank and waits for you to write in it.\n\nIt looks after you, too. If you have notes you haven’t saved, it asks before it lets them go. And if you answer too fast, hold SAVE and they come back.\n\nThe screen tells you what to press now: which keys open a pattern, which keys change the bank, and which knob makes a note longer. No manual open beside you. Just you and the music.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita, and not affiliated with Roland. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
       "category": "tools",
       "url": "/workshop/#gravedrift",
       "image": "/images/works/gravedrift-4-4-1",

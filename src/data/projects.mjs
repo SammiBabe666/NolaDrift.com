@@ -311,7 +311,7 @@ export const otherWorks = [
       'A rose window on the screen, its sixteen panes lit by the sixteen steps of your sequence.',
       'Hand: one knob makes a sequence sound played by a person, and any note can be a soft one.',
       'It can send its tempo over USB, so a recorder or a computer follows along.',
-      'Sixty-four patterns in four banks, switched while the music plays, with Roland P-6 inspired sequencing. MIDI program changes 0 to 63 pick them. An empty one opens blank, and it asks before unsaved notes go.',
+      'Sixty-four patterns in four banks, switched while the music plays: Roland P-6 inspired navigation, on a synth. MIDI program changes 0 to 63 pick them. An empty one opens blank, and it asks before unsaved notes go.',
       'In-scale keys: pick a scale and the white keys never play a wrong note.',
       'Eight colours from this website, from violet to parchment.',
       'No drums: a drum track from an older version goes silent and keeps its steps.',
