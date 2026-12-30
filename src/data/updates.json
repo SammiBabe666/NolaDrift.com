@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-29-gravedrift-4-5",
+      "date": "2026-12-29",
+      "title": "GRAVEDRIFT 4.5: speak, and it remembers",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "Speak, and it remembers. Every note you play leaves a ghost.\n\nI played something I loved, and I wasn’t recording. I never got it back.\n\nSo now my FM-1 remembers what you play, whether you hit record or not. It’s a page called SEANCE, and there’s nothing to switch on. Play. If something good happens, go to SEANCE, hear it again, and keep it as a pattern.\n\nIt works out your speed from the way you played, and it keeps the early and late notes that made it yours. If it reads the speed wrong, one knob fixes it and nothing is lost. If you want it neat, press a key and every note lands right on the step.\n\nPause for a few seconds and it starts a new take, so noodling afterwards doesn’t push out the good one. It holds the last 512 notes. It never writes over a pattern that has something in it without asking you first.\n\nOne thing to know: it forgets when you switch it off. Keep the good ones before you go to bed.\n\nTo make room I let one sound go, TENOR RECORD. Songs that used it play BOWED PSALT now, and FOG VEIL is made from BOWED PSALT too.\n\nIt’s free and unofficial, made from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita. It’s working on my own FM-1. Save a backup first, or just play it in your browser.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-5",
+      "alt": "Two FM-1 screens in violet and rose, both the Seance page. Left: Nothing yet, play something, it is listening. Right: a jam that was never recorded, its notes as small lines across 64 steps, playing back at 74 BPM, ready to keep in pattern A01",
+      "createdAt": "2026-12-30T00:07:06.000Z"
+    },
+    {
       "id": "upd-2026-12-29-gravedrift-4-4-2",
       "date": "2026-12-29",
       "title": "GRAVEDRIFT 4.4.2: leveled for jamming, mix to perfection",

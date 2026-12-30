@@ -293,10 +293,10 @@ export const otherWorks = [
     subtitle: 'A haunted dungeon synth with sixty-four patterns and a sequencer that answers back',
     category: 'Custom firmware · M-VAVE FM-1',
     accent: '#b3a6c9',
-    origin: 'Made from GHOULBOX, the free FM-1 firmware by Jason Persinger, which is built on Felucca by Leo Kuroshita of Hügelton Instruments. Most of its engines and sounds are their work. Nola Drift added her voice, the horns, the accordion, bone flute and wine glasses, Bloom, Answer, Mutate, Haunt, the song of patterns, the rose window, the pattern banks and the in-scale keys. Until 27 December 2026 it was called GHOULBOX: Nola Drift edition. Unofficial, and not affiliated with or endorsed by them, M-VAVE or Roland.',
-    status: 'Version 4.4.2 is installed and working on Nola Drift’s own FM-1, and it passes its tests on a computer. One unit so far, so save a backup before you install it.',
+    origin: 'Made from GHOULBOX, the free FM-1 firmware by Jason Persinger, which is built on Felucca by Leo Kuroshita of Hügelton Instruments. Most of its engines and sounds are their work. Nola Drift added her voice, the horns, the accordion, bone flute and wine glasses, Bloom, Answer, Mutate, Seance, Haunt, the song of patterns, the rose window, the pattern banks and the in-scale keys. Until 27 December 2026 it was called GHOULBOX: Nola Drift edition. Unofficial, and not affiliated with or endorsed by them, M-VAVE or Roland.',
+    status: 'Version 4.5 is installed and working on Nola Drift’s own FM-1, and it passes its tests on a computer. One unit so far, so save a backup before you install it.',
     description: [
-      'Free firmware that turns the FM-1 into four tracks of ghost choirs, old horns, organs and hurdy-gurdy, in a cathedral that blooms. Ninety-two sounds, and one of them is Nola Drift herself.',
+      'Free firmware that turns the FM-1 into four tracks of ghost choirs, old horns, organs and hurdy-gurdy, in a cathedral that blooms. Ninety-one sounds, and one of them is Nola Drift herself.',
       'It answers the phrases you play, it lets deleted notes come back as ghosts, and it remembers where you were when you switched it off.',
     ],
     highlights: [
@@ -308,6 +308,7 @@ export const otherWorks = [
       'Even levels: every sound starts equally loud with the mixer at 0, so the mixer is only for your own balance.',
       'Song: put your patterns in order, up to thirty-two places, and it plays them as one piece.',
       'Mutate: new versions of the rhythm you wrote, with your own always kept safe.',
+      'Seance: it remembers what you play when you are not recording. Hear it again, and keep it as a pattern.',
       'Haunt: notes you delete come back now and then, faint and a little late.',
       'A rose window on the screen, its sixteen panes lit by the sixteen steps of your sequence.',
       'Hand: one knob makes a sequence sound played by a person, and any note can be a soft one.',
