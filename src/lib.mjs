@@ -415,7 +415,7 @@ export const workEntry = (w, n) => `<article class="work" id="${w.id}" style="--
     ${w.note ? `<p class="small work-note">${esc(w.note)}</p>` : ''}
     <ul class="project-links">
       <li>${ext(w.repo.url, `${esc(w.repo.label)} <span class="mono">on GitHub</span> ↗`, 'btn')}</li>
-      ${(w.more || []).map((l) => `<li>${ext(l.url, `${esc(l.label)} ↗`, 'btn btn-ghost')}</li>`).join('')}
+      ${(w.more || []).map((l) => `<li>${l.url.startsWith('/') ? `<a class="btn btn-ghost" href="${url(l.url)}">${esc(l.label)}</a>` : ext(l.url, `${esc(l.label)} ↗`, 'btn btn-ghost')}</li>`).join('')}
       ${w.demo ? `<li>${ext(w.demo.url, `${esc(w.demo.label)} ↗`, 'btn btn-ghost')}</li>` : ''}
     </ul>
     <p class="work-top"><a class="text-link" href="#other-works">↑ back to the index</a></p>

@@ -50,6 +50,7 @@ export const threads = {
   '/discography/': [t('demos', 'the sketches between releases'), t('altar', 'the instruments on the desk'), t('sound', 'haunted comfort, in her words')],
   '/demos/': [t('altar', 'the machines these came from'), t('discography', 'the finished releases'), t('archive', 'videos, experiments, writing')],
   '/workshop/': [t('hub', 'free FX collections, the Forge and the Academy'), t('altar', 'the instruments these are built for'), t('tarot', 'the Tarot Oracle, as a room'), t('observatory', 'experiments and their connections')],
+  '/scriptorium/': [t('workshop', 'GRAVEDRIFT, and what else she builds'), t('altar', 'the instruments on the desk'), t('demos', 'what the desk sounds like')],
   '/tarot/': [t('daily', 'a daily tarot beside the omen'), t('lowWay', 'a way of moving through the world'), t('shrine', 'prayers to the Old Ones'), t('fieldGuide', 'the Tarot Room chapter'), t('observatory', 'the Tarot Oracle on the map')],
   '/archive/': [t('demos', 'unpolished, unmastered'), t('discography', 'the releases'), t('observatory', 'where everything connects')],
   '/decoder/': [t('lowWay', 'Part XVI: the written language'), t('fieldGuide', 'the Language chapter'), t('observatory', 'the living map')],

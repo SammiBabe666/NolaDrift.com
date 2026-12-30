@@ -25,6 +25,7 @@ import { whatsNew, updatesPage } from './updates.mjs';
 import { whispers, whispersScript } from './whispers.mjs';
 import { fieldGuidePage, artPic } from './field-guide.mjs';
 import { decoderPages } from './decoder.mjs';
+import { scriptoriumPage } from './scriptorium.mjs';
 import { featuredRelease, featuredMusic, demosBody, discographyBody, releaseBody, nowPlayingSection, resolveNowPlaying } from './music-pages.mjs';
 import { nowPlaying } from './data/music.mjs';
 import { twitch, twitchSection } from './twitch.mjs';
@@ -770,13 +771,13 @@ function privacyPage() {
 ${pageHero({ eyebrow: 'what is counted here', title: 'Privacy', lede: 'Nola Drift is one artist’s website. This page says, plainly, what is counted here and what isn’t.', motif: false })}
 ${part('Visits', 'Google Analytics counts which pages are read, using cookies. In the EU, the UK and Switzerland those cookies stay off until you accept. Elsewhere they are on unless you decline. You can change your mind at any time with <a href="#" data-consent-open>privacy choices</a> at the bottom of any page.')}
 ${part('Video plays', 'This site counts how its videos are watched: which one, for how long, and how far. No names or IP addresses are kept. Outside Europe, a random number in your browser tells one person watching twice from two people; the copy we keep is scrambled and removed after 13 months. If you decline, your plays aren’t counted.')}
-${part('What stays with you', 'A few features, such as the tarot journal, save things in your own browser. They are not sent to us.')}
+${part('What stays with you', 'A few features, such as the tarot journal, save things in your own browser. They are not sent to us. The Scriptorium asks to use your microphone and to reach your FM-1 only when you press its buttons, and nothing you hum or open there leaves your browser.')}
 ${part('Other services', 'YouTube, Twitch and Bandcamp players, PayPal and Buy Me a Coffee follow their own privacy policies when you use them.')}
 ${part('Nola Drift’s own YouTube statistics', `A private tool used only by Nola Drift reads her own channel’s statistics through YouTube API Services, with read-only access. They are stored privately and never sold or shared. Access can be removed at any time in ${ext('https://myaccount.google.com/connections', 'Google’s security settings', 'text-link')}. See the ${ext('https://www.youtube.com/t/terms', 'YouTube Terms of Service', 'text-link')} and the ${ext('https://policies.google.com/privacy', 'Google Privacy Policy', 'text-link')}.`)}
 ${part('Nola Drift’s own Facebook statistics', 'The same private dashboard also reads statistics from Nola Drift’s own Facebook Page, such as views, followers and reactions. It is read-only and is never shared or sold.')}
 ${part('Nola Drift’s own Twitch statistics', 'It also reads statistics from Nola Drift’s own Twitch channel, such as follower counts, the days people followed, and how many are watching. It is read-only, keeps no names, and is never shared or sold.')}
 ${part('Your data', `We don’t sell it. Questions, or want something removed? Write to <a class="text-link" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>.`)}
-<p class="center small">Last changed December 27, 2026</p>`,
+<p class="center small">Last changed December 30, 2026</p>`,
   };
 }
 
@@ -879,7 +880,7 @@ export function legacyStubs() {
 }
 
 export function allPages() {
-  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), ...shrinePages(), archive(), ...decoderPages(), contactPage(), privacyPage(), pressKit(), notFound()];
+  const made = [gateway(), home(), artistPage(), lowWay(), fieldGuidePage(), sound(), altar(), discography(), demosPage(), ...releases.map(releasePage), workshop(), scriptoriumPage(), tarot(), ...dailyPages(), updatesPage(), timelinePage(), ...journalPages(), ...shrinePages(), archive(), ...decoderPages(), contactPage(), privacyPage(), pressKit(), notFound()];
   // rooms and pages made in the House Builder (src/house.mjs)
   return [...made, ...housePages(made)].map((p) => ({ wrap: layout, ...p }));
 }

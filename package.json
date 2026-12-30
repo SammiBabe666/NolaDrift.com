@@ -14,7 +14,7 @@
     "import-tarot": "node scripts/import-tarot.mjs",
     "book": "node scripts/make-book.mjs",
     "sync-hub": "node scripts/sync-hub-stats.mjs",
-    "test": "node scripts/music-check.mjs && node build.mjs && node scripts/check.mjs && node scripts/admin-preview-check.mjs",
+    "test": "node scripts/music-check.mjs && node scripts/scriptorium-check.mjs && node build.mjs && node scripts/check.mjs && node scripts/admin-preview-check.mjs",
     "check:browser": "node scripts/browser-check.mjs",
     "check:tarot-cards": "node scripts/tarot-card-check.mjs",
     "sync-field-guide": "node scripts/sync-field-guide.mjs",
@@ -25,6 +25,7 @@
     "font:northern:test": "python3 font/tests/test_font.py --northern && node font/tests/test-typing.mjs --northern",
     "check:drift": "node scripts/drift-check.mjs",
     "check:music": "node scripts/music-check.mjs",
+    "check:scriptorium": "node scripts/scriptorium-check.mjs",
     "check:admin-preview": "node scripts/admin-preview-check.mjs"
   },
   "devDependencies": {
