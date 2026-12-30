@@ -29,12 +29,14 @@ ${pageHero({ eyebrow: 'for GRAVEDRIFT on the M-VAVE FM-1', mark: 'descent', titl
     <div class="scr-wide" style="display:flex;flex-direction:column;gap:14px">
       <canvas id="scr-wave" role="img" aria-label="The shape of your recording"></canvas>
       <p class="scr-say" id="scr-heard" role="status">Pick a track below, press Record, and hum after four clicks.</p>
+      <div id="scr-lights" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
       <div class="scr-row"><button id="scr-rec" class="scr-red">Record on Track 1</button><button id="scr-hearTake" hidden>Play my voice back</button><label class="scr-file">Use a recording<input id="scr-voiceFile" type="file" accept="audio/*,.m4a,.mp3,.wav,.aif,.aiff,.caf"></label></div>
     </div>
     <div class="scr-side" style="flex-basis:370px">
       <div class="scr-set"><span>Speed (BPM)</span><span class="scr-row"><button class="scr-sq" id="scr-slower" aria-label="Slower">−</button><b id="scr-bpm">84</b><button class="scr-sq" id="scr-faster" aria-label="Faster">+</button><button id="scr-tap">Tap</button></span></div>
       <div class="scr-set" id="scr-lenRow"><span>How long</span><span class="scr-row" id="scr-lens"></span></div>
-      <div class="scr-set"><span>Click in my headphones</span><button id="scr-click" aria-pressed="true">On</button></div>
+      <div class="scr-set"><span>Keep the beat</span><span class="scr-row"><button id="scr-beat-light">Lights</button><button id="scr-beat-sound">Click</button><button id="scr-beat-off">Off</button></span></div>
+      <p class="scr-tip" id="scr-beatTip"></p>
       <div class="scr-set"><span>Play my other tracks too</span><button id="scr-back" aria-pressed="true">On</button></div>
       <div class="scr-set"><span>Humming</span><span class="scr-row"><button id="scr-smooth">Smooth</button><button id="scr-fine">Quick notes</button></span></div>
       <div class="scr-set" id="scr-micRow" hidden><label for="scr-mic">Microphone</label><select id="scr-mic" style="width:190px"></select></div>

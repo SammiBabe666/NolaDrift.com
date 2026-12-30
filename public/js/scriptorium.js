@@ -5,7 +5,7 @@
   "use strict";
   const Core = Scriptorium;
   const $ = (id) => document.getElementById("scr-" + id), { clamp, NSTEP } = Core, MAXS = 16 * NSTEP, BLACK = [1, 3, 6, 8, 10];
-  const S = { tracks: [[], [], [], []], total: 32, bpm: 84, sel: 0, page: 0, mode: "fit", loose: false, fine: false, click: true, back: true, slot: 2 };
+  const S = { tracks: [[], [], [], []], total: 32, bpm: 84, sel: 0, page: 0, mode: "fit", loose: false, fine: false, beat: "light", back: true, slot: 2 };
   let failed = false, past = [], last = null, take = null, range = null, dev = null, used = null, asked = false, undoSend = null, busy = false, sentTo = null;
   const sec = () => S.page >> 2, secs = () => Math.ceil(S.total / NSTEP), secLen = () => Math.min(NSTEP, S.total - sec() * NSTEP), stepSec = () => 15 / S.bpm;
   const show = (e) => (S.mode === "raw" && e.notes.some((n) => n.raw !== undefined) ? { ...e, notes: uniq(e.notes.map((n) => ({ ...n, m: n.raw ?? n.m }))) } : e);
@@ -112,7 +112,7 @@
     $("lenRow").hidden = S.total > NSTEP;
     buttons($("lens"), [16, 32, 48, 64].map((n) => ({ html: String(n), name: n + " steps", on: S.total === n, go: () => { stop(); keep(); S.total = n; S.page = Math.min(S.page, n / 16 - 1); changed(); } })));
     $("bpm").textContent = S.bpm; if (!rec) $("rec").textContent = "Record on Track " + (S.sel + 1);
-    press($("click"), S.click); $("click").textContent = S.click ? "On" : "Off"; press($("back"), S.back); $("back").textContent = S.back ? "On" : "Off";
+    for (const b of ["light", "sound", "off"]) press($("beat-" + b), S.beat === b); $("beatTip").textContent = BEAT[S.beat]; press($("back"), S.back); $("back").textContent = S.back ? "On" : "Off";
     press($("fit"), S.mode === "fit"); press($("raw"), S.mode === "raw"); press($("smooth"), !S.fine); press($("fine"), S.fine); press($("tight"), !S.loose); press($("loose"), S.loose);
     $("fitTip").textContent = S.mode === "fit" ? "Notes you hummed a little off move to the nearest key that sounds right with the rest." : "Each note goes to the key nearest to where your voice landed.";
     $("timeTip").textContent = S.loose ? "Notes keep a little of your early and late." : "Every note lands exactly on its step.";
@@ -134,6 +134,8 @@
 
   /* ---------- a voice ---------- */
   let rec = null;
+  const BEAT = { light: "Watch the four lights. The click stops when you start humming, so it stays out of your recording.", sound: "Only with headphones on. Through speakers, the microphone records the click too.", off: "Hum freely, and I'll guess your speed afterwards." };
+  const lamp = (n) => { [...$("lights").children].forEach((x, i) => { x.className = i === n ? "lit" : ""; }); };   // the beat to watch: 0-3, or -1 for none
   const at16k = async (buf) => { const n = Math.max(1, Math.ceil(buf.duration * 16000)), o = new OfflineAudioContext(1, n, 16000), s = o.createBufferSource(); s.buffer = buf; s.connect(o.destination); s.start(); return (await o.startRendering()).getChannelData(0); };
   function wave(x, notes = [], sr = 16000) {
     const c = $("wave"), w = c.width = c.clientWidth * devicePixelRatio, h = c.height = 116 * devicePixelRatio, g = c.getContext("2d"), n = Math.floor(w / (5 * devicePixelRatio)); let top = 0.01; const v = [];
@@ -171,20 +173,20 @@
     try { const url = URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })); if (!ac.tape) { await ac.audioWorklet.addModule(url); ac.tape = true; } node = new AudioWorkletNode(ac, "tape"); node.port.onmessage = (e) => chunks.push(e.data); }
     catch (e) { node = ac.createScriptProcessor(1024, 1, 1); node.onaudioprocess = (ev) => chunks.push([Math.round(ev.playbackTime * ac.sampleRate) - 2048, ev.inputBuffer.getChannelData(0).slice()]); }
     src.connect(node); node.connect(quiet);
-    const out = ac.createGain(); out.connect(ac.destination); const st = stepSec(), k = sec(), len = secLen(), t0 = ac.currentTime + 0.25 + 16 * st, end = t0 + len * st, sel = S.sel;
+    const out = ac.createGain(); out.connect(ac.destination); const st = stepSec(), k = sec(), len = secLen(), beat = S.beat, t0 = ac.currentTime + 0.25 + 16 * st, end = t0 + len * st, sel = S.sel;
     for (let i = 0; i < 4; i++) tick(t0 - (4 - i) * 4 * st, !i, out);
-    if (S.click) for (let i = 0; i < len; i += 4) tick(t0 + i * st, !(i % 16), out);
+    if (S.beat === "sound") for (let i = 0; i < len; i += 4) tick(t0 + i * st, !(i % 16), out);
     const along = S.back && S.tracks.some((t, i) => i !== sel && Core.section(t, k).length); if (S.back) for (let t = 0; t < 4; t++) if (t !== sel) for (let s = 0; s < len; s++) lay(t, k, s, t0 + s * st, out, st);
     const lag = (ac.outputLatency || ac.baseLatency || 0) + (stream.getAudioTracks()[0].getSettings().latency || 0.01);
-    btn.disabled = false; btn.textContent = "Stop"; const r = rec = {}; S.page = k * 4; drawGrid();
+    btn.disabled = false; btn.textContent = "Stop"; $("lights").hidden = beat === "off"; const r = rec = {}; S.page = k * 4; drawGrid();
     r.finish = async (early) => {
-      if (rec !== r) return; rec = null; const stopAt = Math.min(ac.currentTime, end + 0.4); mark(-1); stream.getTracks().forEach((t) => t.stop()); src.disconnect(); node.disconnect(); quiet.disconnect(); out.gain.value = 0; setTimeout(() => out.disconnect(), 100); draw();
+      if (rec !== r) return; rec = null; const stopAt = Math.min(ac.currentTime, end + 0.4); mark(-1); lamp(-1); $("lights").hidden = true; stream.getTracks().forEach((t) => t.stop()); src.disconnect(); node.disconnect(); quiet.disconnect(); out.gain.value = 0; setTimeout(() => out.disconnect(), 100); draw();
       if (early && stopAt < t0 + st) { $("heard").textContent = "Stopped. Nothing was changed."; return; }
       const sr = ac.sampleRate, a = Math.round((t0 - 0.15) * sr), n = Math.max(1, Math.round((stopAt - t0 + 0.15) * sr)), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0);
       for (const [f, c] of chunks) { const o = f - a; for (let i = Math.max(0, -o); i < c.length && o + i < n; i++) d[o + i] = c[i]; }
-      heardBuf = b; $("hearTake").hidden = false; $("heard").textContent = "Writing it down…"; const x = await at16k(b); setTimeout(() => listen(x, 0.15 + lag, { free: !S.click && !along, along, sel, k, len, bpm: Math.round(15 / st) }), 20);
+      heardBuf = b; $("hearTake").hidden = false; $("heard").textContent = "Writing it down…"; const x = await at16k(b); setTimeout(() => listen(x, 0.15 + lag, { free: beat === "off" && !along, along, sel, k, len, bpm: Math.round(15 / st) }), 20);
     };
-    const look = () => { if (rec !== r) return; const now = ac.currentTime; if (now < t0) $("heard").textContent = "Ready… " + clamp(Math.ceil((t0 - now) / (4 * st)), 1, 4); else { const s = Math.floor((now - t0) / st); $("heard").textContent = "Hum now."; if (s < len) { const pg = k * 4 + (s >> 4); if (S.page !== pg) { S.page = pg; drawGrid(); } mark(s & 15); } } if (now > end + 0.4) r.finish(false); else setTimeout(look, 30); };
+    const look = () => { if (rec !== r) return; const now = ac.currentTime, q = Math.floor((now - t0) / (4 * st)); lamp(now < end && q >= -4 ? (q + 4) % 4 : -1); if (now < t0) $("heard").textContent = "Ready… " + clamp(Math.ceil((t0 - now) / (4 * st)), 1, 4); else { const s = Math.floor((now - t0) / st); $("heard").textContent = "Hum now."; if (s < len) { const pg = k * 4 + (s >> 4); if (S.page !== pg) { S.page = pg; drawGrid(); } mark(s & 15); } } if (now > end + 0.4) r.finish(false); else setTimeout(look, 30); };
     look();
   }
   let heardBuf = null, heardSrc = null;
@@ -232,7 +234,7 @@
   const bpm = (v) => { S.bpm = clamp(v, 40, 240); if (untouched()) putTake(false); else changed(); };
   $("slower").onclick = () => bpm(S.bpm - 1); $("faster").onclick = () => bpm(S.bpm + 1);
   let taps = []; $("tap").onclick = () => { const n = performance.now(); if (taps.length && n - taps[taps.length - 1] > 2000) taps = []; taps.push(n); if (taps.length > 8) taps.shift(); if (taps.length > 2) bpm(Math.round(60000 * (taps.length - 1) / (n - taps[0]))); };
-  $("click").onclick = go(() => { S.click = !S.click; }); $("back").onclick = go(() => { S.back = !S.back; });
+  for (const b of ["light", "sound", "off"]) $("beat-" + b).onclick = go(() => { S.beat = b; }); $("back").onclick = go(() => { S.back = !S.back; });
   $("rec").onclick = () => (rec ? rec.finish(true) : record());
   for (const [id, v] of [["smooth", false], ["fine", true]]) $(id).onclick = () => { if (S.fine === v || rec) return; S.fine = v; stop(); if (again) listen(...again, true); draw(); };
   $("hearTake").onclick = () => { audio(); if (heardSrc) { heardSrc.stop(); return; } const s = heardSrc = ac.createBufferSource(); s.buffer = heardBuf; s.connect(ac.destination); s.onended = () => { heardSrc = null; $("hearTake").textContent = "Play my voice back"; }; s.start(); $("hearTake").textContent = "Stop my voice"; };
