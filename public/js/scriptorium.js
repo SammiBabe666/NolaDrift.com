@@ -38,19 +38,21 @@
   }
   function tick(at, loud, out) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = loud ? 1760 : 1320; g.gain.setValueAtTime(loud ? 0.35 : 0.22, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.04); o.connect(g); g.connect(out || ac.destination); o.start(at); o.stop(at + 0.05); }
   function lay(t, k, s, at, out, st) { for (const e of Core.section(seen(t), k)) if (e.s === s) for (const n of e.notes) tone(n.m, Math.max(ac.currentTime, at + (S.loose ? e.nudge / 16 * st : 0)), Math.min(e.l, NSTEP) * st * 0.96, t, out); }
-  // a take as loud as a song, however quiet the microphone was: its loud parts to nearly full, rounded off softly (which a phone's small speaker needs to carry a low hum)
-  function voice(buf) {
-    const d = buf.getChannelData(0), w = Math.max(1, Math.round(buf.sampleRate * 0.05)), loud = [];
-    for (let i = 0; i < d.length; i += w) { const n = Math.min(w, d.length - i); let m = 0, q = 0; for (let j = i; j < i + n; j++) m += d[j]; m /= n; for (let j = i; j < i + n; j++) q += (d[j] - m) ** 2; loud.push(Math.sqrt(q / n)); }
-    loud.sort((a, b) => a - b); const rms = loud[Math.floor(loud.length * 0.9)] || 0;
-    const s = ac.createBufferSource(), low = ac.createBiquadFilter(), g = ac.createGain(), soft = ac.createWaveShaper(), curve = new Float32Array(2049);
-    for (let i = 0; i < 2049; i++) curve[i] = 0.9 * Math.tanh((i / 1024 - 1) * 4);
-    s.buffer = buf; low.type = "highpass"; low.frequency.value = 60; g.gain.value = clamp(0.2 / Math.max(rms, 1e-5), 0.25, 100); soft.curve = curve;
-    s.connect(low); low.connect(g); g.connect(soft); soft.connect(ac.destination); return s;
+  // a take as an ordinary sound file, as loud as a song however quiet the microphone was: its loud parts to nearly full, rounded off softly
+  // (a phone's small speaker needs that to carry a low hum). A file, not Web Audio: an iPhone plays it like a voice memo, whatever its microphone did before
+  function loudFile(buf) {
+    const d = buf.getChannelData(0), sr = buf.sampleRate, N = d.length, w = Math.max(1, Math.round(sr * 0.05)), k = Math.exp(-2 * Math.PI * 60 / sr), x = new Float32Array(N), loud = [];
+    let was = 0, y = 0; for (let i = 0; i < N; i++) { const v = Number.isFinite(d[i]) ? d[i] : 0; y = k * (y + v - was); was = v; x[i] = y; }
+    for (let i = 0; i < N; i += w) { const n = Math.min(w, N - i); let q = 0; for (let j = i; j < i + n; j++) q += x[j] * x[j]; loud.push(Math.sqrt(q / n)); }
+    loud.sort((a, b) => a - b); const g = clamp(0.8 / Math.max(loud[Math.floor(loud.length * 0.9)] || 0, 1e-5), 1, 400);
+    const v = new DataView(new ArrayBuffer(44 + N * 2)), word = (at, t) => { for (let i = 0; i < 4; i++) v.setUint8(at + i, t.charCodeAt(i)); };
+    word(0, "RIFF"); v.setUint32(4, 36 + N * 2, true); word(8, "WAVE"); word(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); word(36, "data"); v.setUint32(40, N * 2, true);
+    for (let i = 0; i < N; i++) v.setInt16(44 + i * 2, Math.round(Math.tanh(x[i] * g) * 29000), true);
+    return v.buffer;
   }
   function stop() { if (!playing) return; clearInterval(playing.timer); const g = playing.out.gain; g.setTargetAtTime(0, ac.currentTime, 0.015); const o = playing.out; setTimeout(() => o.disconnect(), 200); playing = null; $("play").textContent = "▶ Hear it"; mark(-1); }
   function start() {
-    audio(); const out = ac.createGain(); out.connect(ac.destination); const k = sec();
+    hush(); audio(); const out = ac.createGain(); out.connect(ac.destination); const k = sec();
     const p = playing = { out, k, step: 0, at: ac.currentTime + 0.08, seen: [] };
     const run = () => { while (p.at < ac.currentTime + 0.12) { const st = stepSec(); for (let t = 0; t < 4; t++) lay(t, k, p.step, p.at, out, st); p.seen.push([p.at, p.step]); p.at += st; p.step = (p.step + 1) % secLen(); } };
     p.timer = setInterval(run, 25); run(); $("play").textContent = "■ Stop";
@@ -177,7 +179,7 @@
   const WORKLET = "registerProcessor('tape', class extends AudioWorkletProcessor { process(i) { const c = i[0] && i[0][0]; if (c) this.port.postMessage([currentFrame, c.slice()]); return true; } });";
   async function record() {
     stop(); audio(); const btn = $("rec"); btn.disabled = true; let stream;
-    if (heardSrc) heardSrc.stop();
+    hush();
     micOpen = true; session("play-and-record");
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: $("mic").value ? { exact: $("mic").value } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
     catch (e) { micOpen = false; session("playback"); btn.disabled = false; $("heard").textContent = e && e.name === "NotFoundError" ? "I can't find a microphone." : e && e.name === "NotAllowedError" ? "Chrome needs your OK to use the microphone. Look for the microphone sign at the top of the window." : "This browser can't open the microphone here. Open this page in Chrome."; return; }
@@ -205,7 +207,7 @@
   }
   let heardBuf = null, heardSrc = null;
   async function voiceFile(file) {
-    stop(); audio(); $("heard").textContent = "Listening to " + file.name + "…";
+    hush(); stop(); audio(); $("heard").textContent = "Listening to " + file.name + "…";
     let b; try { b = await ac.decodeAudioData(await file.arrayBuffer()); } catch (e) { $("heard").textContent = "I couldn't open that recording. Voice Memos (.m4a), .wav and .mp3 should work."; return; }
     if (b.duration > 180) { $("heard").textContent = "That recording is over 3 minutes. Trim it to the part you want first."; return; }
     heardBuf = b; $("hearTake").hidden = false; const x = await at16k(b); setTimeout(() => listen(x, 0, { free: true, along: false, sel: S.sel, k: 0, len: NSTEP }), 20);
@@ -251,7 +253,17 @@
   for (const b of ["light", "sound", "off"]) $("beat-" + b).onclick = go(() => { S.beat = b; }); $("back").onclick = go(() => { S.back = !S.back; });
   $("rec").onclick = () => (rec ? rec.finish(true) : record());
   for (const [id, v] of [["smooth", false], ["fine", true]]) $(id).onclick = () => { if (S.fine === v || rec) return; S.fine = v; stop(); if (again) listen(...again, true); draw(); };
-  $("hearTake").onclick = () => { if (rec || micOpen) return; stop(); audio(); if (heardSrc) { heardSrc.stop(); return; } const s = heardSrc = voice(heardBuf); s.onended = () => { heardSrc = null; $("hearTake").textContent = "Play my voice back"; }; s.start(); $("hearTake").textContent = "Stop my voice"; };
+  const player = new Audio(); let heardFile = null, heardUrl = "";
+  function hush() { if (!heardSrc) return; const s = heardSrc; heardSrc = null; clearTimeout(s.wait); player.pause(); if (s.node) { s.node.onended = null; s.node.stop(); } $("hearTake").textContent = "Play my voice back"; }
+  player.onended = hush;
+  $("hearTake").onclick = () => {
+    if (rec || micOpen) return; if (heardSrc) { hush(); return; }
+    stop(); audio(); const s = heardSrc = {}; $("hearTake").textContent = "Stop my voice";
+    if (heardFile !== heardBuf) { const file = loudFile(heardBuf); heardFile = heardBuf; if (heardUrl) URL.revokeObjectURL(heardUrl); heardUrl = URL.createObjectURL(new Blob([file], { type: "audio/wav" })); player.src = heardUrl; player.bytes = file; }
+    // (a browser that won't play the file: the same sound the other way)
+    const other = () => { if (heardSrc !== s || s.node) return; clearTimeout(s.wait); player.pause(); const v = new Int16Array(player.bytes, 44), b = ac.createBuffer(1, v.length, heardBuf.sampleRate), d = b.getChannelData(0); for (let i = 0; i < v.length; i++) d[i] = v[i] / 32768; s.node = ac.createBufferSource(); s.node.buffer = b; s.node.connect(ac.destination); s.node.onended = hush; s.node.start(); };
+    player.currentTime = 0; const p = player.play(); if (p) p.catch(other); s.wait = setTimeout(() => { if (!player.currentTime) other(); }, 1500);
+  };
   const filed = (id, f) => { $(id).onchange = async (e) => { const x = e.target.files[0]; e.target.value = ""; if (x && !rec) await f(x); }; }; filed("voiceFile", voiceFile);
   filed("open", async (f) => { try { const o = JSON.parse(await f.text()); keep(); stop(); take_in(o); take = null; failed = false; changed(); } catch (e) { past.pop(); fail(new Error("That isn't a file saved from here.")); draw(); } });
   $("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(pick())], { type: "application/json" })); a.download = "scriptorium-" + new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-") + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
