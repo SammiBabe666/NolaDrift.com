@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-31-esoteric-beats-1-0",
+      "date": "2026-12-31",
+      "title": "Esoteric Beats: the crypt opens",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#esoteric-beats"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/esotericbeats-a-gravedrift-machine/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/esotericbeats-a-gravedrift-machine/webapp/installer/"
+        }
+      ],
+      "text": "GRAVEDRIFT is the cathedral. This is the crypt underneath it.\n\nEsoteric Beats is my new gothic drum and bass machine for the FM-1. Every key is a different hit: iron, stone, coffin lids, smoky jazz brushes, a medieval siege. Ten basses wait below them, and most of them began as real instruments.\n\nIf you don’t know where to start, open a coffin. There are seven, and each one holds a rite. SUMMON raises a new beat and bass line. OMEN draws a card and lets your beat meet its fate. BURY puts it back in the ground.\n\nThen turn up PUMP and feel the kick push everything down.\n\nIt’s 1.0, it’s free, and it’s working on my own FM-1. Save a backup first, because it can write over the patterns you already have.\n\nIt’s unofficial, made from my GRAVEDRIFT, which comes from GHOULBOX by Jason Persinger, built on Felucca by Leo Kuroshita.",
+      "category": "tools",
+      "url": "/workshop/#esoteric-beats",
+      "image": "/images/works/esoteric-beats",
+      "alt": "Two FM-1 screens in bone and blood red. Left: a red moth inside a crown of thorns, over the words Esoteric Beats, Nola Drift, a GRAVEDRIFT machine. Right: the Rites, seven coffins in a row with the first one lit red, and the words Summon, a new beat rises",
+      "createdAt": "2026-12-31T16:33:57.000Z"
+    },
+    {
       "id": "upd-2026-12-31-gravedrift-4-5-1",
       "date": "2026-12-31",
       "title": "GRAVEDRIFT 4.5.1: only what belongs here",
