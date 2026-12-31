@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2026-12-31-gravedrift-4-5-1",
+      "date": "2026-12-31",
+      "title": "GRAVEDRIFT 4.5.1: only what belongs here",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "I went through every screen and asked it one question: do you belong here?\n\nThe ready-made patterns are gone. What it plays now is what you wrote. Erasing a pattern really erases it, and if you slip, you can bring it back.\n\nThen I fixed what should have just worked. The arpeggiator plays the moment you turn it on. The count-in counts. And when a sound can only hold one note, the screen shows you how to change that.\n\nNothing new to learn. Just less in your way.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-5-1",
+      "alt": "Two FM-1 screens in violet and rose. Left: the step page says One note only, and shows the way to change it: Home, Edit, Voice, set poly. Right: the arpeggiator page, switched off, with a reminder that Knob 1 turns it on",
+      "createdAt": "2026-12-31T15:00:00.000Z"
+    },
+    {
       "id": "upd-2026-12-29-gravedrift-4-5",
       "date": "2026-12-29",
       "title": "GRAVEDRIFT 4.5: speak, and it remembers",
