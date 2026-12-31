@@ -25,8 +25,10 @@
   }
 
   /* ---------- sound ---------- */
-  let ac = null, playing = null;
-  const audio = () => { ac = ac || new AudioContext({ latencyHint: "interactive" }); if (ac.state !== "running") ac.resume(); return ac; };
+  let ac = null, playing = null, micOpen = false;
+  // an iPhone that had its microphone open plays everything from the small speaker by the ear, until it is told this is playback
+  const session = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { /* other browsers have no such thing */ } };
+  const audio = () => { if (!micOpen) session("playback"); ac = ac || new AudioContext({ latencyHint: "interactive" }); if (ac.state !== "running") ac.resume(); return ac; };
   function tone(m, at, len, t, out) {
     const o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(), hz = 440 * 2 ** ((m - 69) / 12);
     o.type = "triangle"; o.frequency.value = hz; f.type = "lowpass"; f.frequency.value = Math.min(6000, hz * 5 + 300);
@@ -36,6 +38,16 @@
   }
   function tick(at, loud, out) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = loud ? 1760 : 1320; g.gain.setValueAtTime(loud ? 0.35 : 0.22, at); g.gain.exponentialRampToValueAtTime(0.001, at + 0.04); o.connect(g); g.connect(out || ac.destination); o.start(at); o.stop(at + 0.05); }
   function lay(t, k, s, at, out, st) { for (const e of Core.section(seen(t), k)) if (e.s === s) for (const n of e.notes) tone(n.m, Math.max(ac.currentTime, at + (S.loose ? e.nudge / 16 * st : 0)), Math.min(e.l, NSTEP) * st * 0.96, t, out); }
+  // a take as loud as a song, however quiet the microphone was: its loud parts to nearly full, rounded off softly (which a phone's small speaker needs to carry a low hum)
+  function voice(buf) {
+    const d = buf.getChannelData(0), w = Math.max(1, Math.round(buf.sampleRate * 0.05)), loud = [];
+    for (let i = 0; i < d.length; i += w) { const n = Math.min(w, d.length - i); let m = 0, q = 0; for (let j = i; j < i + n; j++) m += d[j]; m /= n; for (let j = i; j < i + n; j++) q += (d[j] - m) ** 2; loud.push(Math.sqrt(q / n)); }
+    loud.sort((a, b) => a - b); const rms = loud[Math.floor(loud.length * 0.9)] || 0;
+    const s = ac.createBufferSource(), low = ac.createBiquadFilter(), g = ac.createGain(), soft = ac.createWaveShaper(), curve = new Float32Array(2049);
+    for (let i = 0; i < 2049; i++) curve[i] = 0.9 * Math.tanh((i / 1024 - 1) * 4);
+    s.buffer = buf; low.type = "highpass"; low.frequency.value = 60; g.gain.value = clamp(0.2 / Math.max(rms, 1e-5), 0.25, 100); soft.curve = curve;
+    s.connect(low); low.connect(g); g.connect(soft); soft.connect(ac.destination); return s;
+  }
   function stop() { if (!playing) return; clearInterval(playing.timer); const g = playing.out.gain; g.setTargetAtTime(0, ac.currentTime, 0.015); const o = playing.out; setTimeout(() => o.disconnect(), 200); playing = null; $("play").textContent = "▶ Hear it"; mark(-1); }
   function start() {
     audio(); const out = ac.createGain(); out.connect(ac.destination); const k = sec();
@@ -165,8 +177,10 @@
   const WORKLET = "registerProcessor('tape', class extends AudioWorkletProcessor { process(i) { const c = i[0] && i[0][0]; if (c) this.port.postMessage([currentFrame, c.slice()]); return true; } });";
   async function record() {
     stop(); audio(); const btn = $("rec"); btn.disabled = true; let stream;
+    if (heardSrc) heardSrc.stop();
+    micOpen = true; session("play-and-record");
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: $("mic").value ? { exact: $("mic").value } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
-    catch (e) { btn.disabled = false; $("heard").textContent = e && e.name === "NotFoundError" ? "I can't find a microphone." : e && e.name === "NotAllowedError" ? "Chrome needs your OK to use the microphone. Look for the microphone sign at the top of the window." : "This browser can't open the microphone here. Open this page in Chrome."; return; }
+    catch (e) { micOpen = false; session("playback"); btn.disabled = false; $("heard").textContent = e && e.name === "NotFoundError" ? "I can't find a microphone." : e && e.name === "NotAllowedError" ? "Chrome needs your OK to use the microphone. Look for the microphone sign at the top of the window." : "This browser can't open the microphone here. Open this page in Chrome."; return; }
     try { const cur = stream.getAudioTracks()[0].getSettings().deviceId, list = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "audioinput"); $("mic").textContent = ""; for (const d of list) $("mic").add(new Option(d.label || "Microphone", d.deviceId, false, d.deviceId === cur)); $("micRow").hidden = list.length < 2; } catch (e) { /* the list is only a help */ }
     await ac.resume();
     const src = ac.createMediaStreamSource(stream), quiet = ac.createGain(), chunks = []; quiet.gain.value = 0; quiet.connect(ac.destination); let node;
@@ -180,7 +194,7 @@
     const lag = (ac.outputLatency || ac.baseLatency || 0) + (stream.getAudioTracks()[0].getSettings().latency || 0.01);
     btn.disabled = false; btn.textContent = "Stop"; $("lights").hidden = beat === "off"; const r = rec = {}; S.page = k * 4; drawGrid();
     r.finish = async (early) => {
-      if (rec !== r) return; rec = null; const stopAt = Math.min(ac.currentTime, end + 0.4); mark(-1); lamp(-1); $("lights").hidden = true; stream.getTracks().forEach((t) => t.stop()); src.disconnect(); node.disconnect(); quiet.disconnect(); out.gain.value = 0; setTimeout(() => out.disconnect(), 100); draw();
+      if (rec !== r) return; rec = null; const stopAt = Math.min(ac.currentTime, end + 0.4); mark(-1); lamp(-1); $("lights").hidden = true; stream.getTracks().forEach((t) => t.stop()); micOpen = false; session("playback"); src.disconnect(); node.disconnect(); quiet.disconnect(); out.gain.value = 0; setTimeout(() => out.disconnect(), 100); draw();
       if (early && stopAt < t0 + st) { $("heard").textContent = "Stopped. Nothing was changed."; return; }
       const sr = ac.sampleRate, a = Math.round((t0 - 0.15) * sr), n = Math.max(1, Math.round((stopAt - t0 + 0.15) * sr)), b = ac.createBuffer(1, n, sr), d = b.getChannelData(0);
       for (const [f, c] of chunks) { const o = f - a; for (let i = Math.max(0, -o); i < c.length && o + i < n; i++) d[o + i] = c[i]; }
@@ -237,7 +251,7 @@
   for (const b of ["light", "sound", "off"]) $("beat-" + b).onclick = go(() => { S.beat = b; }); $("back").onclick = go(() => { S.back = !S.back; });
   $("rec").onclick = () => (rec ? rec.finish(true) : record());
   for (const [id, v] of [["smooth", false], ["fine", true]]) $(id).onclick = () => { if (S.fine === v || rec) return; S.fine = v; stop(); if (again) listen(...again, true); draw(); };
-  $("hearTake").onclick = () => { audio(); if (heardSrc) { heardSrc.stop(); return; } const s = heardSrc = ac.createBufferSource(); s.buffer = heardBuf; s.connect(ac.destination); s.onended = () => { heardSrc = null; $("hearTake").textContent = "Play my voice back"; }; s.start(); $("hearTake").textContent = "Stop my voice"; };
+  $("hearTake").onclick = () => { if (rec || micOpen) return; stop(); audio(); if (heardSrc) { heardSrc.stop(); return; } const s = heardSrc = voice(heardBuf); s.onended = () => { heardSrc = null; $("hearTake").textContent = "Play my voice back"; }; s.start(); $("hearTake").textContent = "Stop my voice"; };
   const filed = (id, f) => { $(id).onchange = async (e) => { const x = e.target.files[0]; e.target.value = ""; if (x && !rec) await f(x); }; }; filed("voiceFile", voiceFile);
   filed("open", async (f) => { try { const o = JSON.parse(await f.text()); keep(); stop(); take_in(o); take = null; failed = false; changed(); } catch (e) { past.pop(); fail(new Error("That isn't a file saved from here.")); draw(); } });
   $("save").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(pick())], { type: "application/json" })); a.download = "scriptorium-" + new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-") + ".json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
