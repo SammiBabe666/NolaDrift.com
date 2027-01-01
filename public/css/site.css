@@ -369,8 +369,8 @@ main { display: block; outline: none; }
 .theme-cloud li:nth-child(4n+2) { font-family: var(--f-mono); font-style: normal; font-size: clamp(.9rem, .8rem + .6vw, 1.2rem); letter-spacing: .2em; text-transform: lowercase; color: var(--silver-dim); align-self: center; }
 
 /* ── The Altar ─────────────────────────────────────────── */
-.altar-banner { width: min(100% - 2 * var(--gut), 90rem); margin: 0 auto; position: relative; }
-.altar-banner img { width: 100%; aspect-ratio: 1800/475; object-fit: cover; border: 1px solid var(--line-2); filter: brightness(1.3) saturate(1.05); }
+.altar-banner { width: min(100% - 2 * var(--gut), 72rem); margin: 0 auto; position: relative; }
+.altar-banner img { width: 100%; height: auto; border: 1px solid var(--line-2); }
 /* a soft edge that grows with the picture, so it never hides it on a phone */
 .altar-banner::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 clamp(.6rem, 3vw, 3rem) rgba(9, 8, 12, .75); pointer-events: none; }
 .altar-list { display: grid; gap: clamp(3rem, 7vw, 6rem); }

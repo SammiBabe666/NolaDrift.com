@@ -6,6 +6,8 @@
 
 export const altarIntro = {
   photo: { src: '/images/altar/altar-desk', w: 1800, h: 475, alt: 'The altar at night: OP-1, K.O. Sidekick mixer, EP-1320 Medieval and OP-XY side by side, screens and pads glowing' },
+  // The big picture at the top of /altar/. (`photo` above is the wide one on the front page.)
+  banner: { src: '/images/altar/altar-rig', w: 1800, h: 1036, alt: 'The whole rig on a dark violet desk: OP-XY and OP-1, two K.O. Sidekick mixers, EP-1320 Medieval, Roland P-6, and the M-VAVE FM-1 on a gothic-arched stand, between two grey speakers' },
   motto: 'Small machines. Big feelings.',
   text: [
     'No wall of rack gear, no glowing studio monitor at the centre of everything. The Nola Drift sound comes from instruments that fit in a bag, run on batteries, and ask to be touched.',

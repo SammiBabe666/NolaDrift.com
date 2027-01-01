@@ -456,7 +456,7 @@ function altar() {
     description: 'Small machines. Big feelings. The instruments behind Nola Drift: Teenage Engineering, Roland, M-VAVE and other small machines, plus the devices and apps used alongside them.',
     body: `
 ${pageHero({ eyebrow: 'iv · the altar', mark: 'vessel', title: esc(altarIntro.motto), lede: 'The machines and instruments that make the sound.' })}
-<figure class="altar-banner">${pic({ src: altarIntro.photo.src, alt: altarIntro.photo.alt, w: altarIntro.photo.w, h: altarIntro.photo.h, eager: true })}</figure>
+<figure class="altar-banner">${pic({ src: altarIntro.banner.src, alt: altarIntro.banner.alt, w: altarIntro.banner.w, h: altarIntro.banner.h, eager: true })}</figure>
 <section class="band narrow prose">${altarIntro.text.map((t) => `<p>${esc(t)}</p>`).join('')}</section>
 ${gearSection(gear)}
 ${toolsSection()}
