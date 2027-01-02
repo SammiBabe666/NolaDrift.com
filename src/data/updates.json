@@ -2,6 +2,31 @@
   "schema": 1,
   "updates": [
     {
+      "id": "upd-2027-01-01-gravedrift-4-5-4",
+      "date": "2027-01-01",
+      "title": "GRAVEDRIFT 4.5.4: DARK GURDY",
+      "links": [
+        {
+          "label": "See it in the Workshop",
+          "url": "/workshop/#gravedrift"
+        },
+        {
+          "label": "Try it in your browser",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/emu/"
+        },
+        {
+          "label": "Install it on an FM-1",
+          "url": "https://sammibabe666.github.io/gravedrift/webapp/installer/"
+        }
+      ],
+      "text": "A new hurdy-gurdy for the FM-1, darker and bigger. The melody sings with itself an octave lower, over a deep hum that slowly swells.\n\nAnd now you can hold a note on any hurdy-gurdy sound set to POLY, and play over it.",
+      "category": "tools",
+      "url": "/workshop/#gravedrift",
+      "image": "/images/works/gravedrift-4-5-4",
+      "alt": "Two FM-1 screens in violet and rose, both playing the sound Dark Gurdy: its sound wave drawn over a round cathedral window, with the knobs for the low string, the hum and the wheel above",
+      "createdAt": "2027-01-02T00:46:48.000Z"
+    },
+    {
       "id": "upd-2026-12-31-esoteric-beats-1-0",
       "date": "2026-12-31",
       "title": "Esoteric Beats: the crypt opens",
